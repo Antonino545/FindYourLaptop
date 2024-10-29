@@ -3,7 +3,7 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
-        <entry key="$USER_HOME$/Desktop/laptop_prices.csv">
+        <entry key="/Data analytics/laptop_prices.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
@@ -11,6 +11,13 @@
           </value>
         </entry>
         <entry key="/data analytics fro amazon/laptop.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/data analytics fro amazon/laptopCleaned.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
