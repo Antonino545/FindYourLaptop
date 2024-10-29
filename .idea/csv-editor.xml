@@ -10,7 +10,7 @@
             </Attribute>
           </value>
         </entry>
-        <entry key="/data analytics fro amazon/laptop.csv">
+        <entry key="/data analytics fro amazon/LaptopWithClassification.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
