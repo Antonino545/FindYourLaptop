@@ -14,7 +14,7 @@ stop_words = stopwords.words('italian')
 punctuation = list(string.punctuation) + ["...", "`"]
 remove_words = stop_words + punctuation + ['os', 'gb', 'with', 'display', 'mojave', 'snow', 'white', 'leopard', 'lion',
                                            'mountain', 'sierra', 'catalina', 'el', 'capitan', 'yosemite', 'mavericks',
-                                           'high', 'Unknown Resolution', 'unknown']
+                                           'high', 'Unknown Resolution', 'unknown','/']
 
 # Synonym mapping
 synonym_mapping = {
