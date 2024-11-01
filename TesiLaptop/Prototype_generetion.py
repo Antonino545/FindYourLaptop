@@ -26,7 +26,7 @@ remove_words = stop_words + punctuation + [  # Parole da rimuovere
     'os', 'gb', 'with', 'display', 'mojave', 'snow', 'white',
     'leopard', 'lion', 'mountain', 'sierra', 'catalina',
     'el', 'capitan', 'yosemite', 'mavericks', 'high',
-    'Unknown Resolution', 'unknown', '/', 'resolution', '0.0','ssd','hdd','hd','fhd','uhd','qhd','wqhd','whd','wxga','wxga+','hybrid'
+    'Unknown Resolution', 'unknown', '/', 'resolution', '0.0','ssd','hdd','hd','fhd','uhd','qhd','wqhd','whd','wxga','wxga+','hybrid','no','yes','to','pcie','is','graphic'
 ]
 
 # Mappatura dei sinonimi per uniformare le varianti di nomi
