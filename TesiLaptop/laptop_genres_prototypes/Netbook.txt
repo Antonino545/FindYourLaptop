@@ -6,27 +6,25 @@ Netbook: {
   }}
   CPU Model: {
     atom: 0.90
-    atomn450: 0.75
-    atomn270: 0.69
-    atomn280: 0.63
+    atomn450: 0.73
+    atomn270: 0.70
+    m1: 0.64
+    atomn280: 0.64
     athlon: 0.63
     cseries: 0.62
-    atomn455: 0.61
     atomz520: 0.60
     atomn2600: 0.60
+    atomn455: 0.60
   }}
   Graphics Coprocessor: {
     intel: 0.90
-    gma: 0.77
-    hd: 0.70
-    graphics: 0.69
-    integrated: 0.66
+    gma: 0.78
+    graphics: 0.72
+    hd: 0.71
+    integrated: 0.70
     radeon: 0.65
     amd: 0.60
     ati: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
   }}
   Brand: {
     asus: 0.90
@@ -64,6 +62,9 @@ Netbook: {
   }}
   Ram (GB): {
     mb: 0.90
+    2048: 0.60
+    16: 0.60
+    1024: 0.60
   }}
   GraficDedication: {
     falso: 0.90
