@@ -5,7 +5,7 @@ from nltk.corpus import stopwords
 import string
 import treetaggerwrapper
 import os
-
+from tqdm import tqdm
 # Variabili globali e preimpostazioni
 language = "it"
 genres = ['workstation', 'convertible', 'ultrabook', 'professional', 'education', 'gaming', 'chromebook', 'apple',
@@ -48,6 +48,11 @@ path = "laptop_genres_prototypes/"
 
 # Functions for word processing
 def getLemma(word):
+    # If the word is numeric, return it directly
+    if word.isdigit():
+        return word
+
+    # Otherwise, use TreeTagger for lemmatization
     tags = treetaggerwrapper.make_tags(tagger.tag_text(word))
     return tags[0].lemma.split(":")[0] if tags else word
 
@@ -66,20 +71,18 @@ def isAdverb(word):
 
 
 def insertLaptopInDict(row):
-    # Define columns to process
     columns = [
         'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Graphics Card Ram Size',
         'Brand', 'Series', 'Operating System', 'Item Weight (kg)',
         'Screen Resolution', 'Ram (GB)', 'Length', 'Width', 'Height', 'GraficDedication'
     ]
 
-    category = row['Category'].lower()  # Get category once per row
+    category = row['Category'].lower()
     if category not in laptop_dict:
-        # Initialize dictionary structure for the category if not present
         laptop_dict[category] = {column: {} for column in columns}
 
     for column in columns:
-        ColRow = str(row[column]) if not pd.isnull(row[column]) else ""  # Handle NaN
+        ColRow = str(row[column]) if not pd.isnull(row[column]) else ""
         word_tokens = word_tokenize(ColRow)
 
         for word in word_tokens:
@@ -87,18 +90,19 @@ def insertLaptopInDict(row):
             if "'" in word:
                 word = word.split("'")[1]
 
-            # Check if the word is in the synonym mapping
             if word in synonym_mapping:
                 word = synonym_mapping[word]
 
-            if len(word) > 1 and word not in remove_words and not isNumber(word) and not isAdverb(word):
+            if len(word) > 1 and word not in remove_words and word != "@card@" and not isAdverb(word):
+                # Skip isNumber check for 'Ram (GB)' column only
+                if column != 'Ram (GB)' and isNumber(word):
+                    continue
+
                 word = getLemma(word)
 
-                # Initialize word frequency in dictionary for this column
                 if word not in laptop_dict[category][column]:
                     laptop_dict[category][column][word] = 0
-                laptop_dict[category][column][word] += 1  # Increment count
-
+                laptop_dict[category][column][word] += 1
 
 def printCategoryDataWithScore():
     for category, attributes in laptop_dict.items():
@@ -138,14 +142,16 @@ def printCategoryDataWithScore():
     print("Files generated in the directory:", os.path.abspath(path))
 
 
+# Your other code here, including the definition of insertLaptopInDict and printCategoryDataWithScore
+
 def main():
     # Load the CSV and process each row
-    df = pd.read_csv("laptop.csv")
+    df = pd.read_csv("../Data/laptop.csv")
     print("Inizio elaborazione dei laptop...")
     print("Numero di laptop:", len(df))
 
-    # Insert each laptop's data into the dictionary
-    for _, row in df.iterrows():
+    # Insert each laptop's data into the dictionary with a progress bar
+    for _, row in tqdm(df.iterrows(), total=len(df), desc="Elaborazione laptop"):
         insertLaptopInDict(row)
 
     # Print the structured data

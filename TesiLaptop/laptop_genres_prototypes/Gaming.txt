@@ -9,26 +9,28 @@ Gaming: {
     sata: 0.62
     /: 0.60
     hybrid_drive: 0.60
-    the: 0.60
     nvme: 0.60
+    the: 0.60
     and: 0.60
     to: 0.60
+    m.2: 0.60
     hard: 0.60
     1tb: 0.60
   }}
   CPU Model: {
     i7-9750h: 0.90
-    i7: 0.90
+    i7: 0.89
     i7-1075: 0.80
     i7-8750h: 0.80
-    i7-1180: 0.76
+    i7-1180: 0.75
     i7-6700h: 0.73
-    i7-7700h: 0.71
-    i7-1087: 0.70
+    i7-7700h: 0.72
     r7-5800: 0.70
     r9-5900: 0.70
+    i7-1087: 0.70
+    i5-1030: 0.70
     i7-1270: 0.69
-    i5-1030: 0.69
+    m1: 0.69
     r7-4800: 0.69
     i5-9300h: 0.66
     r5-5600: 0.65
@@ -38,19 +40,18 @@ Gaming: {
     r5-4600: 0.63
     i5: 0.63
     r7-3750: 0.62
-    i7-1137: 0.62
-    i5-1126: 0.62
     i7-6820h: 0.62
+    i5-1126: 0.61
+    i7-1137: 0.61
     i5-7300h: 0.61
     i7-1265: 0.61
     i7-7820h: 0.61
     r5-3550: 0.61
     i5-1140: 0.61
     i5-1130: 0.61
-    mobilecpu: 0.61
     i7-4700m: 0.61
     i5-1250: 0.61
-    i9-1190: 0.60
+    mobilecpu: 0.60
     r9-: 0.60
     i7-5700h: 0.60
     r7-6800: 0.60
@@ -66,37 +67,34 @@ Gaming: {
     geforce: 0.90
     gtx: 0.74
     rtx: 0.73
+    graphics: 0.61
+    integrated: 0.61
     1660ti: 0.61
-    radeon: 0.61
     amd: 0.61
+    radeon: 0.61
     960m: 0.61
-    graphics: 0.60
+    apple: 0.60
     max-q: 0.60
-    integrated: 0.60
     laptop: 0.60
     rx: 0.60
-    intel: 0.60
     gpu: 0.60
     970m: 0.60
+    intel: 0.60
     4gb: 0.60
     gddr6: 0.60
-    hd: 0.60
-    dedicated: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
   }}
   Brand: {
     asus: 0.90
     msi: 0.87
     lenovo: 0.79
-    acer: 0.70
-    hp: 0.69
-    alienware: 0.63
-    sager: 0.62
-    razer: 0.61
-    gigabyte: 0.61
-    excaliberpc: 0.60
+    acer: 0.71
+    hp: 0.70
+    alienware: 0.64
+    sager: 0.63
+    razer: 0.62
+    gigabyte: 0.62
+    excaliberpc: 0.61
+    computer: 0.60
   }}
   Series: {
     rog: 0.90
@@ -150,11 +148,11 @@ Gaming: {
     g17: 0.61
     dash: 0.61
     ryzen: 0.61
+    thinkpad: 0.61
     gl75: 0.61
     gs65: 0.61
     oled: 0.61
     helios: 0.61
-    thinkpad: 0.61
     edition: 0.61
     gs66: 0.61
     pulse: 0.61
@@ -198,6 +196,7 @@ Gaming: {
     np8977: 0.60
     geforce: 0.60
     12ugs: 0.60
+    precision: 0.60
     r5: 0.60
     np7856: 0.60
     gp66: 0.60
@@ -261,7 +260,9 @@ Gaming: {
     resolution: 0.90
   }}
   Ram (GB): {
-    tb: 0.90
+    16: 0.90
+    32: 0.73
+    64: 0.60
   }}
   GraficDedication: {
     true: 0.90

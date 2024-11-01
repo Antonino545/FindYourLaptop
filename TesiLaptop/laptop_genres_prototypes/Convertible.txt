@@ -24,9 +24,9 @@ Convertible: {
     i5-8250u: 0.72
     celeronn3350: 0.70
     pentium: 0.69
-    i7-8565u: 0.69
     r5-4500u: 0.68
     i7: 0.68
+    i7-8565u: 0.68
     celeronn4000: 0.67
     i7-8550u: 0.67
     i5-1035g: 0.67
@@ -34,6 +34,7 @@ Convertible: {
     i7-1195g: 0.65
     i7-1255u: 0.64
     r5-5625u: 0.64
+    m3: 0.64
     r5-2500u: 0.63
     i3-1115g: 0.63
     i7-1260p: 0.63
@@ -50,29 +51,25 @@ Convertible: {
     i5-8350u: 0.61
     r3-4300u: 0.61
     r7-5825u: 0.61
-    mfamily: 0.61
     r5-3500u: 0.61
     i7-1065g: 0.61
     mediatekheliop60t: 0.61
-    i3: 0.61
     i7-8650u: 0.60
+    i3: 0.60
     rseries: 0.60
   }}
   Graphics Coprocessor: {
     graphics: 0.90
-    intel: 0.88
+    intel: 0.87
     uhd: 0.70
     iris: 0.66
     xe: 0.65
     amd: 0.65
     radeon: 0.65
+    integrated: 0.63
     hd: 0.63
-    integrated: 0.62
     geforce: 0.60
     nvidia: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
   }}
   Brand: {
     hp: 0.90
@@ -126,6 +123,10 @@ Convertible: {
   }}
   Screen Resolution: {
     resolution: 0.90
+  }}
+  Ram (GB): {
+    16: 0.90
+    32: 0.60
   }}
   GraficDedication: {
     falso: 0.90

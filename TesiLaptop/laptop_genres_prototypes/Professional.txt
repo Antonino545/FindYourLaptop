@@ -3,7 +3,7 @@ Professional: {
     ssd: 0.90
     tb: 0.73
     hdd: 0.67
-    emmc: 0.62
+    emmc: 0.61
     br: 0.61
     hybrid: 0.60
   }}
@@ -20,15 +20,15 @@ Professional: {
     i5-8250u: 0.68
     i5-7200u: 0.67
     i7-1065g: 0.67
-    celeron: 0.66
     pentium: 0.66
+    celeron: 0.66
     r7-5700u: 0.66
-    2duo: 0.66
     i7-1051: 0.65
+    2duo: 0.65
     i3-1005g: 0.65
     i7-1255u: 0.65
     r5-3500u: 0.65
-    i5: 0.65
+    i5: 0.64
     i7-8550u: 0.63
     athlon: 0.63
     i7: 0.63
@@ -45,28 +45,29 @@ Professional: {
     i5-1235u: 0.62
     a6: 0.62
     i7-1075: 0.61
+    m3: 0.61
+    m5: 0.61
     i3-7100u: 0.61
+    m4: 0.60
     i3: 0.60
     athlon64x2dual3800+: 0.60
     i7-6500u: 0.60
+    m7: 0.60
   }}
   Graphics Coprocessor: {
     graphics: 0.90
-    intel: 0.86
-    uhd: 0.70
-    radeon: 0.69
-    amd: 0.69
-    iris: 0.67
+    intel: 0.85
+    uhd: 0.69
+    amd: 0.68
+    radeon: 0.68
+    iris: 0.66
     hd: 0.66
     xe: 0.66
     integrated: 0.64
     nvidia: 0.62
-    geforce: 0.62
-    vega: 0.61
-    gtx: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
+    geforce: 0.61
+    vega: 0.60
+    apple: 0.60
   }}
   Brand: {
     hp: 0.90
@@ -81,7 +82,7 @@ Professional: {
   }}
   Series: {
     hp: 0.90
-    thinkpad: 0.85
+    thinkpad: 0.86
     lenovo: 0.82
     ideapad: 0.76
     laptop: 0.74
@@ -94,6 +95,7 @@ Professional: {
     e15: 0.63
     asus: 0.63
     business: 0.62
+    precision: 0.62
     surface: 0.62
     acer: 0.62
     modern: 0.61
@@ -113,9 +115,9 @@ Professional: {
     dynabook: 0.61
     i5: 0.61
     creator: 0.61
+    series: 0.61
     newest: 0.61
     i7: 0.61
-    series: 0.61
     prestige: 0.61
     aspire: 0.60
     3i: 0.60
@@ -131,14 +133,13 @@ Professional: {
     17t-cn000: 0.60
     expertbook: 0.60
     t14: 0.60
-    precision: 0.60
     travelmate: 0.60
     ryzen: 0.60
     satellite: 0.60
+    zbook: 0.60
     aba: 0.60
     e590: 0.60
     17z-cp000: 0.60
-    zbook: 0.60
     14w: 0.60
     x360: 0.60
     l15: 0.60
@@ -149,14 +150,16 @@ Professional: {
     windows: 0.90
     pro: 0.73
     chrome: 0.60
-    home: 0.60
     professional: 0.60
+    home: 0.60
   }}
   Screen Resolution: {
     resolution: 0.90
   }}
   Ram (GB): {
-    mb: 0.90
+    16: 0.90
+    32: 0.63
+    12: 0.60
   }}
   GraficDedication: {
     falso: 0.90

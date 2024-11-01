@@ -19,14 +19,12 @@ Education: {
   }}
   Graphics Coprocessor: {
     graphics: 0.90
-    intel: 0.89
+    intel: 0.87
     uhd: 0.76
     hd: 0.64
-    amd: 0.60
-    radeon: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
+    amd: 0.62
+    radeon: 0.61
+    integrated: 0.60
   }}
   Brand: {
     hp: 0.90
@@ -53,6 +51,10 @@ Education: {
   }}
   Screen Resolution: {
     resolution: 0.90
+  }}
+  Ram (GB): {
+    16: 0.90
+    32: 0.60
   }}
   GraficDedication: {
     falso: 0.90

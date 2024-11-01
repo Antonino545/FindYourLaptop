@@ -1,7 +1,7 @@
 Everyday computing: {
   Hard Drive: {
     ssd: 0.90
-    hdd: 0.77
+    hdd: 0.76
     tb: 0.71
     sata: 0.62
     emmc: 0.60
@@ -10,31 +10,31 @@ Everyday computing: {
     pentium: 0.90
     i5: 0.87
     celeron: 0.81
-    i5-1135g: 0.78
+    i5-1135g: 0.79
     i3-1115g: 0.77
+    i5-1035g: 0.76
     i3: 0.75
-    i5-1035g: 0.75
-    celeronn4020: 0.68
+    celeronn4020: 0.69
     i3-1005g: 0.66
     i5-7200u: 0.65
-    celeronn4000: 0.64
     i5-8250u: 0.64
+    celeronn4000: 0.64
     i5-8265u: 0.64
     i5-1021: 0.63
     i5-5200u: 0.63
     i5-6200u: 0.63
-    pentiumm: 0.63
-    i5-3210m: 0.62
     celeronn3350: 0.62
+    i5-3210m: 0.62
     pentium4: 0.62
+    pentiumm: 0.62
     i3-8130u: 0.62
     i3-7100u: 0.62
     celeronn3050: 0.62
     i5-2450m: 0.62
     celeronn3060: 0.61
-    celeronn: 0.61
     i5-3337u: 0.61
     i5-4200u: 0.61
+    celeronn: 0.61
     i3-8145u: 0.61
     i3-1011: 0.60
     i5-6300u: 0.60
@@ -49,7 +49,6 @@ Everyday computing: {
     pentiumother: 0.60
     celeronn5095: 0.60
     i3-6100u: 0.60
-    i5-3317u: 0.60
     pentiumn5000: 0.60
   }}
   Graphics Coprocessor: {
@@ -66,16 +65,13 @@ Everyday computing: {
     nvidia: 0.60
     amd: 0.60
   }}
-  Graphics Card Ram Size: {
-    mb: 0.90
-  }}
   Brand: {
     hp: 0.90
     lenovo: 0.78
     asus: 0.70
     acer: 0.70
-    sony: 0.65
-    toshiba: 0.63
+    sony: 0.66
+    toshiba: 0.62
     gateway: 0.62
     samsung: 0.61
     msi: 0.60
@@ -87,19 +83,19 @@ Everyday computing: {
     lenovo: 0.78
     ideapad: 0.78
     laptop: 0.73
-    aspire: 0.71
+    aspire: 0.70
     vaio: 0.70
     pavilion: 0.69
     series: 0.69
     thinkpad: 0.67
     vivobook: 0.66
-    acer: 0.66
     asus: 0.66
+    acer: 0.66
     notebook: 0.66
     sony: 0.66
-    toshiba: 0.64
-    satellite: 0.64
     stream: 0.64
+    satellite: 0.63
+    toshiba: 0.63
     aba: 0.61
     i5: 0.61
     ezbook: 0.61
@@ -107,22 +103,22 @@ Everyday computing: {
     inch: 0.61
     i3: 0.61
     travelmate: 0.61
-    pro: 0.61
-    gateway: 0.61
     touchscreen: 0.61
     toughbook: 0.61
+    gateway: 0.60
     s5: 0.60
+    pro: 0.60
     one: 0.60
     premium: 0.60
     newest: 0.60
-    precision: 0.60
     intel: 0.60
     touch: 0.60
-    book: 0.60
     cf-31: 0.60
     15r: 0.60
+    precision: 0.60
     14inch: 0.60
     s15: 0.60
+    book: 0.60
     x360: 0.60
     3i: 0.60
     flagship: 0.60
@@ -155,7 +151,6 @@ Everyday computing: {
     custom: 0.60
     brand: 0.60
     fhd: 0.60
-    galaxy: 0.60
   }}
   Operating System: {
     windows: 0.90
@@ -164,13 +159,16 @@ Everyday computing: {
     pro: 0.61
     xp: 0.60
     64-bit: 0.60
-    professional: 0.60
   }}
   Screen Resolution: {
     resolution: 0.90
   }}
   Ram (GB): {
-    mb: 0.90
+    16: 0.90
+    12: 0.79
+    32: 0.65
+    20: 0.63
+    mb: 0.60
   }}
   GraficDedication: {
     falso: 0.90
