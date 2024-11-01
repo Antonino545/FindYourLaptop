@@ -1,0 +1,50 @@
+Apple: {
+  Hard Drive: {
+    ssd: 0.90
+    tb: 0.62
+    sata: 0.60
+  }}
+  CPU Model: {
+    i5: 0.90
+    i7: 0.89
+    2duo: 0.74
+    m1: 0.65
+    duo: 0.61
+    i9: 0.60
+  }}
+  Graphics Coprocessor: {
+    intel: 0.90
+    graphics: 0.85
+    hd: 0.71
+    iris: 0.69
+    plus: 0.63
+    integrated: 0.63
+    geforce: 0.60
+  }}
+  Graphics Card Ram Size: {
+    mb: 0.90
+  }}
+  Brand: {
+    apple: 0.90
+  }}
+  Series: {
+    macbook: 0.90
+    pro: 0.75
+    air: 0.68
+    apple: 0.60
+  }}
+  Operating System: {
+    macbook: 0.90
+    macos: 0.69
+    apple: 0.60
+  }}
+  Screen Resolution: {
+    resolution: 0.90
+  }}
+  Ram (GB): {
+    mb: 0.90
+  }}
+  GraficDedication: {
+    falso: 0.90
+  }}
+}}
