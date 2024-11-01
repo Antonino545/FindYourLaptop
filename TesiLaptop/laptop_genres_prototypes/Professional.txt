@@ -1,0 +1,164 @@
+Professional: {
+  Hard Drive: {
+    ssd: 0.90
+    tb: 0.73
+    hdd: 0.67
+    emmc: 0.62
+    br: 0.61
+    hybrid: 0.60
+  }}
+  CPU Model: {
+    i5-1135g: 0.90
+    i7-1165g: 0.84
+    i3-1115g: 0.81
+    aseries: 0.77
+    i5-1035g: 0.77
+    r5-5500u: 0.74
+    celeronn4020: 0.71
+    r3-3250u: 0.69
+    i5-1021: 0.68
+    i5-8250u: 0.68
+    i5-7200u: 0.67
+    i7-1065g: 0.67
+    celeron: 0.66
+    pentium: 0.66
+    r7-5700u: 0.66
+    2duo: 0.66
+    i7-1051: 0.65
+    i3-1005g: 0.65
+    i7-1255u: 0.65
+    r5-3500u: 0.65
+    i5: 0.65
+    i7-8550u: 0.63
+    athlon: 0.63
+    i7: 0.63
+    celeronn3350: 0.63
+    i5-6300u: 0.63
+    i3-8130u: 0.63
+    i5-8265u: 0.62
+    celeronn4000: 0.62
+    i7-8565u: 0.62
+    i7-7500u: 0.62
+    i7-1195g: 0.62
+    i5-6200u: 0.62
+    r7-4700u: 0.62
+    i5-1235u: 0.62
+    a6: 0.62
+    i7-1075: 0.61
+    i3-7100u: 0.61
+    i3: 0.60
+    athlon64x2dual3800+: 0.60
+    i7-6500u: 0.60
+  }}
+  Graphics Coprocessor: {
+    graphics: 0.90
+    intel: 0.86
+    uhd: 0.70
+    radeon: 0.69
+    amd: 0.69
+    iris: 0.67
+    hd: 0.66
+    xe: 0.66
+    integrated: 0.64
+    nvidia: 0.62
+    geforce: 0.62
+    vega: 0.61
+    gtx: 0.60
+  }}
+  Graphics Card Ram Size: {
+    mb: 0.90
+  }}
+  Brand: {
+    hp: 0.90
+    lenovo: 0.87
+    asus: 0.64
+    msi: 0.62
+    acer: 0.61
+    sony: 0.60
+    microsoft: 0.60
+    computer: 0.60
+    toshiba: 0.60
+  }}
+  Series: {
+    hp: 0.90
+    thinkpad: 0.85
+    lenovo: 0.82
+    ideapad: 0.76
+    laptop: 0.74
+    inspiron: 0.71
+    pavilion: 0.67
+    chromebook: 0.67
+    vivobook: 0.65
+    gen: 0.64
+    notebook: 0.64
+    e15: 0.63
+    asus: 0.63
+    business: 0.62
+    surface: 0.62
+    acer: 0.62
+    modern: 0.61
+    book: 0.61
+    15t: 0.61
+    pro: 0.61
+    pc: 0.61
+    commercial: 0.61
+    microsoft: 0.61
+    e14: 0.61
+    tecra: 0.61
+    thinkbook: 0.61
+    vaio: 0.61
+    11th: 0.61
+    inch: 0.61
+    sony: 0.61
+    dynabook: 0.61
+    i5: 0.61
+    creator: 0.61
+    newest: 0.61
+    i7: 0.61
+    series: 0.61
+    prestige: 0.61
+    aspire: 0.60
+    3i: 0.60
+    t480: 0.60
+    compaq: 0.60
+    pavillion: 0.60
+    14z: 0.60
+    i3: 0.60
+    samsung: 0.60
+    g3: 0.60
+    stream: 0.60
+    hd: 0.60
+    17t-cn000: 0.60
+    expertbook: 0.60
+    t14: 0.60
+    precision: 0.60
+    travelmate: 0.60
+    ryzen: 0.60
+    satellite: 0.60
+    aba: 0.60
+    e590: 0.60
+    17z-cp000: 0.60
+    zbook: 0.60
+    14w: 0.60
+    x360: 0.60
+    l15: 0.60
+    g2: 0.60
+    15t-dy200: 0.60
+  }}
+  Operating System: {
+    windows: 0.90
+    pro: 0.73
+    chrome: 0.60
+    home: 0.60
+    professional: 0.60
+  }}
+  Screen Resolution: {
+    resolution: 0.90
+  }}
+  Ram (GB): {
+    mb: 0.90
+  }}
+  GraficDedication: {
+    falso: 0.90
+  }}
+}}

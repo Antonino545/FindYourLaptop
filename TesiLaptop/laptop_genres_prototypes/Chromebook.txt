@@ -1,0 +1,93 @@
+Chromebook: {
+  Hard Drive: {
+    ssd: 0.90
+    emmc: 0.60
+  }}
+  CPU Model: {
+    celeron: 0.90
+    celeronn3350: 0.74
+    celeronn4000: 0.73
+    celeronn3060: 0.71
+    celeronn4020: 0.66
+    mediatekmt8183: 0.64
+    celeronn2840: 0.63
+    pentium: 0.62
+    celeronn4500: 0.62
+    celeronn: 0.62
+    atom: 0.61
+    aseries: 0.61
+    i5: 0.61
+    a4: 0.61
+    i3-8130u: 0.61
+    celeronn3450: 0.60
+    celeronn3160: 0.60
+    i3-1011: 0.60
+    mediatek_mt8127: 0.60
+  }}
+  Graphics Coprocessor: {
+    intel: 0.90
+    graphics: 0.89
+    hd: 0.75
+    uhd: 0.70
+    integrated: 0.61
+    amd: 0.60
+    radeon: 0.60
+  }}
+  Graphics Card Ram Size: {
+    mb: 0.90
+  }}
+  Brand: {
+    hp: 0.90
+    acer: 0.83
+    lenovo: 0.62
+    asus: 0.62
+    samsung: 0.60
+  }}
+  Series: {
+    chromebook: 0.90
+    hp: 0.70
+    acer: 0.66
+    samsung: 0.63
+    asus: 0.62
+    lenovo: 0.62
+    laptop: 0.61
+    toshiba: 0.60
+    pro: 0.60
+    macbook: 0.60
+    ideapad: 0.60
+    aba: 0.60
+    100e: 0.60
+    x360: 0.60
+    11a: 0.60
+    flagship: 0.60
+    s330: 0.60
+    flip: 0.60
+    touch: 0.60
+    series: 0.60
+    satellite: 0.60
+    inch: 0.60
+    14inch: 0.60
+    c300ma: 0.60
+    c710: 0.60
+    pavilion: 0.60
+    aspire: 0.60
+    thinkpad: 0.60
+    inspiron: 0.60
+    replaced-dns: 0.60
+    chrombook: 0.60
+    touchscreen: 0.60
+    cx1: 0.60
+  }}
+  Operating System: {
+    chrome: 0.90
+  }}
+  Screen Resolution: {
+    resolution: 0.90
+  }}
+  Ram (GB): {
+    mb: 0.90
+  }}
+  GraficDedication: {
+    falso: 0.90
+  }}
+}}

@@ -1,6 +1,5 @@
 import nltk
 import pandas as pd
-from jupyterlab.semver import Range
 from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 import string
@@ -9,17 +8,20 @@ import os
 
 # Variabili globali e preimpostazioni
 language = "it"
-genres = ['workstation', 'convertible', 'ultrabook', 'professional', 'education', 'gaming', 'chromebook', 'apple', 'netbook', 'everyday computing']
+genres = ['workstation', 'convertible', 'ultrabook', 'professional', 'education', 'gaming', 'chromebook', 'apple',
+          'netbook', 'everyday computing']
 stop_words = stopwords.words('italian')
 punctuation = list(string.punctuation) + ["...", "`"]
-remove_words = stop_words + punctuation + ['os', 'gb', 'with', 'display', 'mojave', 'snow', 'white', 'leopard', 'lion', 'mountain', 'sierra', 'catalina', 'el', 'capitan', 'yosemite', 'mavericks', 'high','Unknown Resolution','unknown']
+remove_words = stop_words + punctuation + ['os', 'gb', 'with', 'display', 'mojave', 'snow', 'white', 'leopard', 'lion',
+                                           'mountain', 'sierra', 'catalina', 'el', 'capitan', 'yosemite', 'mavericks',
+                                           'high', 'Unknown Resolution', 'unknown']
 
 # Synonym mapping
 synonym_mapping = {
     'applem1': 'm1',
     'm1': 'm1',
-    'macbook': 'macbook',  # Keeping macbook as canonical
-    'mac': 'macbook',       # Mapping mac to macbook
+    'macbook': 'macbook',
+    'mac': 'macbook',
     'macbookpro': 'macbook pro',
     'macbookair': 'macbook air',
     'macbookpro13': 'macbook pro 13',
@@ -36,104 +38,125 @@ synonym_mapping = {
     'retinadisplay': 'retina',
     'retina display': 'retina',
 }
-
-tagger = treetaggerwrapper.TreeTagger(TAGLANG=language, TAGDIR="/Users/antonino/Documents/tree-tagger")
-dict = {}
-path = "laptop_genres_prototypes/"
 MIN_SCORE = 0.6
 MAX_SCORE = 0.9
+# TreeTagger configuration
+tagger = treetaggerwrapper.TreeTagger(TAGLANG=language, TAGDIR="/Users/antonino/Documents/tree-tagger")
+laptop_dict = {}
+path = "laptop_genres_prototypes/"
 
-# Funzioni per il lemmatizzatore e gestione delle parole
+
+# Functions for word processing
 def getLemma(word):
     tags = treetaggerwrapper.make_tags(tagger.tag_text(word))
     return tags[0].lemma.split(":")[0] if tags else word
+
 
 def getTypeOfWord(word):
     tags = treetaggerwrapper.make_tags(tagger.tag_text(word))
     return tags[0].pos.split(":")[0] if tags else ""
 
+
 def isNumber(word):
     return getTypeOfWord(word) == "NUM"
 
-def isVerb(word):
-    return getTypeOfWord(word) == "VER"
-
-def isAdjective(word):
-    return getTypeOfWord(word) == "ADJ"
 
 def isAdverb(word):
     return getTypeOfWord(word) == "ADV"
 
+
 def insertLaptopInDict(row):
-    # Concatenare le caratteristiche principali del laptop come una "descrizione"
-    CPUMODEL = row['CPU Model'] if not pd.isnull(row['CPU Model']) else ""
+    # Define columns to process
+    columns = [
+        'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Graphics Card Ram Size',
+        'Brand', 'Series', 'Operating System', 'Item Weight (kg)',
+        'Screen Resolution', 'Ram (GB)', 'Length', 'Width', 'Height', 'GraficDedication'
+    ]
 
-    category = row['Category'].lower()
-    word_tokens = word_tokenize(CPUMODEL)
-    verbo = None
+    category = row['Category'].lower()  # Get category once per row
+    if category not in laptop_dict:
+        # Initialize dictionary structure for the category if not present
+        laptop_dict[category] = {column: {} for column in columns}
 
-    # Inseriamo le parole nel dizionario del genere
-    for word in word_tokens:
-        word = word.lower()
-        if "'" in word:
-            word = word.split("'")[1]
+    for column in columns:
+        ColRow = str(row[column]) if not pd.isnull(row[column]) else ""  # Handle NaN
+        word_tokens = word_tokenize(ColRow)
 
-        # Check if the word is in the synonym mapping
-        if word in synonym_mapping:
-            word = synonym_mapping[word]
+        for word in word_tokens:
+            word = word.lower()
+            if "'" in word:
+                word = word.split("'")[1]
 
-        if len(word) > 1 and word not in remove_words and not isNumber(word) and not isAdverb(word):
-            word = getLemma(word)
+            # Check if the word is in the synonym mapping
+            if word in synonym_mapping:
+                word = synonym_mapping[word]
 
-            # Verifica il genere del laptop e inserisci nel dizionario
-            if category in genres and category not in dict:
-                dict[category] = {}
-            if word not in dict[category]:
-                dict[category][word] = 0
-            dict[category][word] += 1
+            if len(word) > 1 and word not in remove_words and not isNumber(word) and not isAdverb(word):
+                word = getLemma(word)
 
-            if verbo is not None:
-                if verbo not in dict[category]:
-                    dict[category][verbo] = 0
-                dict[category][verbo] += 1
-                verbo = None
+                # Initialize word frequency in dictionary for this column
+                if word not in laptop_dict[category][column]:
+                    laptop_dict[category][column][word] = 0
+                laptop_dict[category][column][word] += 1  # Increment count
 
-def writeWordInFile(file, word, value):
-    file.write(f"{word}: {' ' * (20 - len(word))}{value}\n")
+
+def printCategoryDataWithScore():
+    for category, attributes in laptop_dict.items():
+        # Apri un file per ogni categoria
+        file_path = os.path.join(path, f"{category.capitalize()}.txt")
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(f"{category.capitalize()}: {{\n")  # Start category block
+
+            for attribute, word_freq in attributes.items():
+                # Calcola la frequenza totale per l'attributo
+                totWords = sum(word_freq.values())
+
+                # Salta l'attributo se non ci sono parole (totWords == 0)
+                if totWords == 0:
+                    continue
+
+                avgFreq = sum(count / totWords for count in word_freq.values()) / len(word_freq)
+                minFreq = min((count / totWords) for count in word_freq.values() if (count / totWords) >= avgFreq)
+                maxFreq = max((count / totWords) for count in word_freq.values() if (count / totWords) >= avgFreq)
+                rangeFreq = maxFreq - minFreq
+                rangeScore = MAX_SCORE - MIN_SCORE
+
+                file.write(f"  {attribute}: {{\n")  # Start attribute block
+
+                for word, count in sorted(word_freq.items(), key=lambda kv: kv[1], reverse=True):
+                    freq = count / totWords
+                    if freq >= avgFreq:
+                        # Calcola lo score basato sul range per l'attributo
+                        score = (MIN_SCORE + (rangeScore * (freq - minFreq) / rangeFreq)
+                                 if rangeFreq > 0 else MAX_SCORE)
+                        file.write(f"    {word}: {score:.2f}\n")  # Print score for each word
+
+                file.write("  }}\n")  # End attribute block
+
+            file.write("}}\n")  # End category block
+
+    print("Files generated in the directory:", os.path.abspath(path))
+
 
 def main():
-    # Caricamento del file CSV e elaborazione
+    # Load the CSV and process each row
     df = pd.read_csv("laptop.csv")
     print("Inizio elaborazione dei laptop...")
     print("Numero di laptop:", len(df))
 
-    # Inserimento di ogni laptop nel dizionario
+    # Insert each laptop's data into the dictionary
     for _, row in df.iterrows():
         insertLaptopInDict(row)
 
-    # Creazione della directory di output se non esiste
+    # Print the structured data
+    printCategoryDataWithScore()  # Call the function to print the structured data
+
+    # Create output directory if it doesn't exist
     if not os.path.exists(path):
         os.makedirs(path)
 
-    # Scrittura dei file prototipo per ciascun genere
-    for category in dict:
-        totWords = sum(dict[category].values())
-        avgFreq = sum(count / totWords for count in dict[category].values()) / len(dict[category])
-        minFreq = min(freq / totWords for word, freq in dict[category].items() if freq / totWords >= avgFreq)
-        maxFreq = max(freq / totWords for word, freq in dict[category].items() if freq / totWords >= avgFreq)
-        rangeFreq = maxFreq - minFreq
-        rangeScore = MAX_SCORE - MIN_SCORE
-
-        with open(f"{path}{category}.txt", "w", encoding="utf-8") as file:
-            for word, count in sorted(dict[category].items(), key=lambda kv: kv[1], reverse=True):
-                freq = count / totWords
-                if freq >= avgFreq:
-                    score = MIN_SCORE + (rangeScore * (freq - minFreq) / rangeFreq) if rangeFreq > 0 else MAX_SCORE
-                    writeWordInFile(file, word, score)
-                else:
-                    break
-
     print("Prototipi generati nella cartella:", os.path.abspath(path))
+
 
 if __name__ == "__main__":
     main()

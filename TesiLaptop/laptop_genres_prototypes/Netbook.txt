@@ -1,0 +1,71 @@
+Netbook: {
+  Hard Drive: {
+    sata: 0.90
+    hdd: 0.82
+    ssd: 0.60
+  }}
+  CPU Model: {
+    atom: 0.90
+    atomn450: 0.75
+    atomn270: 0.69
+    atomn280: 0.63
+    athlon: 0.63
+    cseries: 0.62
+    atomn455: 0.61
+    atomz520: 0.60
+    atomn2600: 0.60
+  }}
+  Graphics Coprocessor: {
+    intel: 0.90
+    gma: 0.77
+    hd: 0.70
+    graphics: 0.69
+    integrated: 0.66
+    radeon: 0.65
+    amd: 0.60
+    ati: 0.60
+  }}
+  Graphics Card Ram Size: {
+    mb: 0.90
+  }}
+  Brand: {
+    asus: 0.90
+    acer: 0.85
+    samsung: 0.65
+    hp: 0.64
+    lenovo: 0.64
+    toshiba: 0.60
+  }}
+  Series: {
+    aspire: 0.90
+    eee: 0.86
+    one: 0.86
+    pc: 0.85
+    mini: 0.67
+    inspiron: 0.65
+    lenovo: 0.63
+    series: 0.62
+    ideapad: 0.61
+    thinkpad: 0.61
+    hp: 0.60
+    seashell: 0.60
+  }}
+  Operating System: {
+    windows: 0.90
+    starter: 0.73
+    home: 0.69
+    xp: 0.64
+    premium: 0.62
+    edition: 0.61
+    microsoft: 0.60
+  }}
+  Screen Resolution: {
+    resolution: 0.90
+  }}
+  Ram (GB): {
+    mb: 0.90
+  }}
+  GraficDedication: {
+    falso: 0.90
+  }}
+}}

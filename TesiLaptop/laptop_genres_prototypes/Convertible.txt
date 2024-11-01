@@ -1,0 +1,133 @@
+Convertible: {
+  Hard Drive: {
+    ssd: 0.90
+    tb: 0.69
+    /: 0.68
+    br: 0.64
+    emmc: 0.63
+    hdd: 0.61
+    yes: 0.61
+    to: 0.61
+    the: 0.61
+    intel: 0.60
+    and: 0.60
+    upgraded: 0.60
+    graphics: 0.60
+  }}
+  CPU Model: {
+    i5-1135g: 0.90
+    i7-1165g: 0.84
+    r7-5700u: 0.77
+    i5-1021: 0.76
+    i7-1051: 0.75
+    i5-8265u: 0.72
+    i5-8250u: 0.72
+    celeronn3350: 0.70
+    pentium: 0.69
+    i7-8565u: 0.69
+    r5-4500u: 0.68
+    i7: 0.68
+    celeronn4000: 0.67
+    i7-8550u: 0.67
+    i5-1035g: 0.67
+    mediatekmt8183: 0.66
+    i7-1195g: 0.65
+    i7-1255u: 0.64
+    r5-5625u: 0.64
+    r5-2500u: 0.63
+    i3-1115g: 0.63
+    i7-1260p: 0.63
+    i5-1235u: 0.62
+    i3-1011: 0.62
+    r7-4700u: 0.62
+    i3-1005g: 0.62
+    r5-5500u: 0.62
+    i3-8130u: 0.62
+    celeron: 0.62
+    celeronn4020: 0.62
+    aseries: 0.62
+    i5: 0.61
+    i5-8350u: 0.61
+    r3-4300u: 0.61
+    r7-5825u: 0.61
+    mfamily: 0.61
+    r5-3500u: 0.61
+    i7-1065g: 0.61
+    mediatekheliop60t: 0.61
+    i3: 0.61
+    i7-8650u: 0.60
+    rseries: 0.60
+  }}
+  Graphics Coprocessor: {
+    graphics: 0.90
+    intel: 0.88
+    uhd: 0.70
+    iris: 0.66
+    xe: 0.65
+    amd: 0.65
+    radeon: 0.65
+    hd: 0.63
+    integrated: 0.62
+    geforce: 0.60
+    nvidia: 0.60
+  }}
+  Graphics Card Ram Size: {
+    mb: 0.90
+  }}
+  Brand: {
+    hp: 0.90
+    lenovo: 0.77
+    asus: 0.60
+    acer: 0.60
+  }}
+  Series: {
+    hp: 0.90
+    x360: 0.83
+    lenovo: 0.77
+    chromebook: 0.76
+    envy: 0.76
+    flex: 0.73
+    pavilion: 0.72
+    inspiron: 0.72
+    yoga: 0.68
+    2-in-1: 0.66
+    laptop: 0.65
+    ideapad: 0.64
+    acer: 0.64
+    spectre: 0.63
+    asus: 0.63
+    thinkpad: 0.62
+    touch: 0.62
+    spiare: 0.62
+    flip: 0.62
+    elitebook: 0.62
+    notebook: 0.61
+    i7: 0.61
+    latitude: 0.61
+    vivobook: 0.61
+    samsung: 0.61
+    2in1: 0.61
+    zenbook: 0.61
+    convertible: 0.61
+    probook: 0.61
+    intel: 0.60
+    core: 0.60
+    15t: 0.60
+    x1: 0.60
+    pro: 0.60
+    9i: 0.60
+    11e: 0.60
+    gen: 0.60
+  }}
+  Operating System: {
+    windows: 0.90
+    chrome: 0.62
+    pro: 0.60
+  }}
+  Screen Resolution: {
+    resolution: 0.90
+  }}
+  GraficDedication: {
+    falso: 0.90
+  }}
+}}
