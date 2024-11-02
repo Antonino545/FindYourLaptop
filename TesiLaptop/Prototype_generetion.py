@@ -7,209 +7,202 @@ from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from tqdm import tqdm
+from collections import defaultdict
 
-# Assicurati che i dati necessari di NLTK siano scaricati
-nltk.download('punkt')      # Scarica il tokenizer per suddividere il testo in parole
-nltk.download('wordnet')    # Scarica il dizionario WordNet per la lemmatizzazione
-nltk.download('stopwords')   # Scarica la lista delle stop words in italiano
+# Ensure necessary NLTK data is downloaded
+nltk.download('punkt')  # Download tokenizer for splitting text into words
+nltk.download('wordnet')  # Download WordNet dictionary for lemmatization
+nltk.download('stopwords')  # Download list of English stop words
 
-# Variabili globali e impostazioni
-language = "it"  # Lingua impostata su italiano
+# Global variables and settings
+language = "english"  # Set language to English
 genres = ['workstation', 'convertible', 'ultrabook', 'professional',
           'education', 'gaming', 'chromebook', 'apple',
-          'netbook', 'everyday computing']  # Generi di laptop da considerare
+          'netbook', 'everyday computing']  # Laptop genres to consider
 
-# Creazione della lista di stop words italiane e punteggiatura
-stop_words = stopwords.words('italian')  # Stop words in italiano
-punctuation = list(string.punctuation) + ["...", "`"]  # Punteggiatura da rimuovere
-remove_words = stop_words + punctuation + [  # Parole da rimuovere
+# Create list of English stop words and punctuation
+stop_words = stopwords.words('english')  # Stop words like "the", "a", etc.
+punctuation = list(string.punctuation) + ["..."]  # Punctuation to remove
+remove_words = stop_words + punctuation + [  # Words to remove from text processing
     'os', 'gb', 'with', 'display', 'mojave', 'snow', 'white',
     'leopard', 'lion', 'mountain', 'sierra', 'catalina',
     'el', 'capitan', 'yosemite', 'mavericks', 'high',
-    'Unknown Resolution', 'unknown', '/', 'resolution', '0.0','ssd','hdd','hd','fhd','uhd','qhd','wqhd','whd','wxga','wxga+','hybrid','no','yes','to','pcie','is','graphic'
+    'Unknown Resolution', 'unknown', '/', 'resolution', '0.0', 'ssd', 'hdd', 'hd',
+    'fhd', 'uhd', 'qhd', 'wqhd', 'whd', 'wxga', 'wxga+', 'hybrid', 'no', 'yes',
+    'to', 'pcie', 'is', 'graphic','cpu'
 ]
 
-# Mappatura dei sinonimi per uniformare le varianti di nomi
+# Define patterns to remove from titles
+title_remove_patterns = [
+    r'202[0-9]',  # Matches any year from 2020 to 2024
+    'ottimizzato', 'versione',
+    r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',  # Combined CPU brands
+    r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',  # Combined cores
+    r'\b(8|16|32|64|128|256|512|1|2|4)\s*(gb|giga|tb|tera|terabyte)\b',  # Matches storage sizes
+    r'\b([0-5](\.\d+)?|5\.5)ghz\b',  # Matches frequencies from 0.0ghz to 5.5ghz
+    r'\b([0-5](\.\d+)?|5\.5)\b',  # Matches frequencies from 0.0ghz to 5.5ghz
+    r'ghz|mhz|hz|tb|gb|mb|kb|b|tb/s|gb/s|mb/s|kb/s|b/s',  # Combined unit types
+    r'n\d\d\d\d+',  # Matches N3450, N4200, etc.
+    r'm\d+',  # Matches M2, M1, etc.
+    r'i[3579]',  # Matches i3, i5, i7, i9
+    'ram','drive','inch','hard','memory','processor','solid','state','x2','chip''version','renewed','gpu','flash','camera','notebook','superdrive'
+    'refurbished','acer','asus','dell','hp','lenovo','toshiba']
+
+
+# Synonym mapping to unify naming variants
 synonym_mapping = {
     'applem1': 'm1',
     'm1': 'm1',
     'macbook': 'macbook',
     'mac': 'macbook',
-    'macbookpro': 'macbook pro',
-    'macbookair': 'macbook air',
-    'macbookpro13': 'macbook pro 13',
-    'macbookpro15': 'macbook pro 15',
-    'macbookpro16': 'macbook pro 16',
+    'quad': 'quad-core',
+    'dual': 'dual-core',
+    'macbook pro': 'macbookpro',
+    'macbook air': 'macbookair',
 }
 
-# Costanti per il calcolo dei punteggi
-MIN_SCORE = 0.6  # Punteggio minimo
-MAX_SCORE = 0.9  # Punteggio massimo
-laptop_dict = {}  # Dizionario per memorizzare le informazioni sui laptop
-path = "laptop_genres_prototypes/"  # Percorso per la directory di output
-lemmatizer = WordNetLemmatizer()  # Inizializza il lemmatizzatore
+# Scoring constants
+MIN_SCORE = 0.6  # Minimum score
+MAX_SCORE = 0.9  # Maximum score
 
-# Funzioni per l'elaborazione delle parole
+# Initialize the laptop dictionary
+laptop_dict = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+
+# Define output path for category prototype files
+output_path = "laptop_genres_prototypes/"
+
+# Initialize the WordNet lemmatizer
+lemmatizer = WordNetLemmatizer()
+
+
 def getLemma(word):
     """
-    Lemmatizza una parola, restituendo la sua forma base.
-    Se la parola è numerica, viene restituita senza modifica.
+    Lemmatizes a word, returning its base form.
+    If the word is numeric, it returns the original.
 
     Args:
-        word (str): La parola da lemmatizzare.
+        word (str): The word to lemmatize.
 
     Returns:
-        str: La parola lemmatizzata se non è numerica, altrimenti la parola originale.
+        str: The lemmatized word or the original if numeric.
     """
     if word.isdigit():
-        return word  # Restituisce il numero senza modifiche
-    return lemmatizer.lemmatize(word)  # Restituisce la forma lemmatizzata della parola
+        return word  # Return number as is
+    return lemmatizer.lemmatize(word)  # Return lemmatized word
 
-def isNumber(word):
-    """
-    Verifica se una parola è un numero.
-
-    Args:
-        word (str): La parola da verificare.
-
-    Returns:
-        bool: True se la parola è un numero, False altrimenti.
-    """
-    return word.isdigit()  # Restituisce True se la parola è composta solo da cifre
-
-def isAdverb(word):
-    """
-    Controlla se una parola è un avverbio. Questa funzione attualmente restituisce False
-    in quanto non viene implementato il tagging delle parti del discorso.
-
-    Args:
-        word (str): La parola da controllare.
-
-    Returns:
-        bool: False, poiché non stiamo utilizzando il tagging POS.
-    """
-    return False  # Funzione placeholder; modifica secondo necessità
 
 def insertLaptopInDict(row):
     """
-    Inserisce i dati del laptop nel dizionario laptop_dict.
-    Categorizza i dati in base ai vari attributi del laptop.
+    Inserts laptop data into the laptop_dict.
+    Categorizes data based on various laptop attributes.
 
     Args:
-        row (pd.Series): Una riga del DataFrame contenente i dati del laptop.
+        row (pd.Series): A row of the DataFrame containing laptop data.
     """
-    # Elenco delle colonne di interesse
+    # List of columns of interest
     columns = [
-        'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Graphics Card Ram Size',
-        'Brand', 'Series', 'Operating System', 'Item Weight (kg)',
-        'Screen Resolution', 'Ram (GB)', 'Length', 'Width', 'Height', 'GraficDedication'
+        'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
+        'Graphics Card Ram Size', 'Brand', 'Series',
+        'Operating System', 'Item Weight (kg)', 'Screen Resolution',
+        'Ram (GB)', 'Length', 'Width', 'Height', 'GraficDedication'
     ]
 
-    # Normalizza il nome della categoria
+    # Normalize the category name
     category = row['Category'].lower()
-    if category not in laptop_dict:
-        # Inizializza il dizionario per la categoria se non esiste
-        laptop_dict[category] = {column: {} for column in columns}
 
+    # Process each relevant column
     for column in columns:
-        # Estrae il valore della colonna e gestisce i valori NaN
-        ColRow = str(row[column]) if not pd.isnull(row[column]) else ""
-
-        # Sostituisce i formati di risoluzione con un segnaposto unico
-        ColRow = re.sub(r'(\d{1,4})\s*x\s*(\d{1,4})', r'\1x\2', ColRow)
-
-        # Tokenizza il testo della colonna
-        word_tokens = word_tokenize(ColRow)
+        col_value = str(row[column]) if not pd.isnull(row[column]) else ""
+        # Normalize resolution formats
+        col_value = re.sub(r'(\d{1,4})\s*x\s*(\d{1,4})', r'\1x\2', col_value)
+        word_tokens = word_tokenize(col_value.lower())  # Tokenize and convert to lowercase
 
         for word in word_tokens:
-            word = word.lower()  # Normalizza la parola in minuscolo
-            if "'" in word:
-                word = word.split("'")[1]  # Gestisce le apostrofi
+            # Handle apostrophes and synonym mapping
+            word = word.split("'")[1] if "'" in word else word
+            word = synonym_mapping.get(word, word)
 
-            if word in synonym_mapping:
-                word = synonym_mapping[word]  # Sostituisce il sinonimo
-
-            # Filtra parole in base alla loro lunghezza e presenza in remove_words
-            if len(word) > 1 and word not in remove_words and word != "@card@" and not isAdverb(word):
-                # Salta il controllo isNumber solo per 'Ram (GB)' e 'Screen Resolution'
-
-
-                word = getLemma(word)  # Lemmatizza la parola
-
-                # Aggiorna il conteggio della parola nel dizionario
-                if word not in laptop_dict[category][column]:
-                    laptop_dict[category][column][word] = 0
-                laptop_dict[category][column][word] += 1  # Incrementa il conteggio
+            # Filter words based on criteria
+            if (len(word) > 1 and word != "@card@" and
+                    (column != 'title' or not re.match(r'^\d+$', word)) and  # Exclude numbers only if in title
+                    (column != 'title' or not any(re.match(pattern, word) for pattern in title_remove_patterns)) and
+                    word not in remove_words):
+                word = getLemma(word)  # Lemmatize the word
+                laptop_dict[category][column][word] += 1  # Increment word count
 
 def printCategoryDataWithScore():
     """
-    Stampa i dati delle categorie nel dizionario laptop_dict in file di testo
-    separati, calcolando e normalizzando i punteggi per ogni parola in base alla
-    loro frequenza.
+    Writes category data from laptop_dict into text files,
+    calculating and normalizing scores for each word based on their frequency.
 
-    Ogni file contiene le parole associate ad ogni attributo del laptop
-    e il relativo punteggio, che indica l'importanza relativa di ciascuna parola
-    all'interno della categoria.
+    Each file contains words associated with each laptop attribute
+    and their score, indicating the relative importance of each word
+    within the category.
     """
     for category, attributes in laptop_dict.items():
-        # Crea un file di testo per ogni categoria
-        file_path = os.path.join(path, f"{category.capitalize()}.txt")
+        # Create a text file for each category
+        file_path = os.path.join(output_path, f"{category.capitalize()}.txt")
+
         with open(file_path, "w", encoding="utf-8") as file:
-            file.write(f"{category.capitalize()}: {{\n")  # Inizio del blocco categoria
+            file.write(f"{category.capitalize()}: {{\n")  # Start of category block
 
             for attribute, word_freq in attributes.items():
-                # Calcola la frequenza totale delle parole per l'attributo
-                totWords = sum(word_freq.values())
+                total_words = sum(word_freq.values())  # Total word count for the attribute
 
-                # Salta l'attributo se non ci sono parole
-                if totWords == 0:
+                # Skip attribute if there are no words
+                if total_words == 0:
                     continue
 
-                # Calcola la frequenza media delle parole
-                avgFreq = sum(count / totWords for count in word_freq.values()) / len(word_freq)
-                minFreq = min((count / totWords) for count in word_freq.values() if (count / totWords) >= avgFreq)
-                maxFreq = max((count / totWords) for count in word_freq.values() if (count / totWords) >= avgFreq)
-                rangeFreq = maxFreq - minFreq
-                rangeScore = MAX_SCORE - MIN_SCORE
+                # Calculate average frequency for words
+                avg_freq = sum(count / total_words for count in word_freq.values()) / len(word_freq)
+                min_freq = min(
+                    (count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
+                max_freq = max(
+                    (count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
+                range_freq = max_freq - min_freq
+                range_score = MAX_SCORE - MIN_SCORE
 
-                file.write(f"  {attribute}: {{\n")  # Inizio del blocco attributo
+                file.write(f"  {attribute}: {{\n")  # Start of attribute block
 
-                # Scrive le parole e i loro punteggi nel file
+                # Write words and their scores to the file
                 for word, count in sorted(word_freq.items(), key=lambda kv: kv[1], reverse=True):
-                    freq = count / totWords  # Calcola la frequenza normalizzata della parola
-                    if freq >= avgFreq:  # Considera solo parole con frequenza superiore alla media
-                        # Calcola il punteggio basato sull'intervallo per l'attributo
-                        score = (MIN_SCORE + (rangeScore * (freq - minFreq) / rangeFreq)
-                                 if rangeFreq > 0 else MAX_SCORE)
-                        file.write(f"    {word}: {score:.2f}\n")  # Stampa il punteggio per ogni parola
+                    freq = count / total_words  # Calculate normalized frequency
+                    if freq >= avg_freq:  # Only consider words with frequency above average
+                        # Calculate score based on the range for the attribute
+                        score = (MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
+                                 if range_freq > 0 else MAX_SCORE)
+                        file.write(f"    {word}: {score:.2f}\n")  # Write score for each word
 
-                file.write("  }}\n")  # Fine del blocco attributo
+                file.write("  }}\n")  # End of attribute block
 
-            file.write("}}\n")  # Fine del blocco categoria
+            file.write("}}\n")  # End of category block
+
 
 def main():
     """
-    Funzione principale per eseguire l'elaborazione dei dati dei laptop.
-    Carica i dati da un file CSV, elabora ogni riga e genera file di output
-    contenenti i prototipi delle categorie di laptop.
+    Main function to execute the laptop data processing.
+    Loads data from a CSV file, processes each row, and generates output files
+    containing prototypes for laptop categories.
     """
-    # Carica il CSV contenente i dati sui laptop
+    # Load the CSV containing laptop data
     df = pd.read_csv("../Data/laptop.csv")
-    print("Inizio elaborazione dei laptop...")
-    print("Numero di laptop:", len(df))  # Stampa il numero totale di laptop nel dataset
+    print("Starting laptop processing...")
+    print("Total laptops:", len(df))  # Print the total number of laptops in the dataset
 
-    # Crea la directory di output se non esiste
-    if not os.path.exists(path):
-        os.makedirs(path)
+    # Create output directory if it does not exist
+    if not os.path.exists(output_path):
+        os.makedirs(output_path)
 
-    # Inserisce i dati di ogni laptop nel dizionario con una barra di avanzamento
-    for _, row in tqdm(df.iterrows(), total=len(df), desc="Elaborazione laptop"):
+    # Insert data for each laptop into the dictionary with a progress bar
+    for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops"):
         insertLaptopInDict(row)
 
-    # Stampa i dati strutturati in file di output
-    printCategoryDataWithScore()  # Chiama la funzione per stampare i dati strutturati
+    print("Finished processing laptops.")
 
-    print("Prototipi generati nella cartella:", os.path.abspath(path))  # Stampa il percorso della cartella di output
+    # Generate and save category data
+    printCategoryDataWithScore()
+    print("Category data saved to files.")
+
 
 if __name__ == "__main__":
-    main()  # Esegue la funzione principale
+    main()
