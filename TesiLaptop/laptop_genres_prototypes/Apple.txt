@@ -38,13 +38,16 @@ Apple: {
     15in: 0.60
   }}
   Hard Drive: {
-    256gb: 0.90
-    512gb: 0.87
-    1tb: 0.64
-    128gb: 0.64
+    512gb-ssd: 0.90
+    256gb-ssd: 0.89
+    256gb: 0.83
+    512gb: 0.80
+    1tb-ssd: 0.72
+    128gb-ssd: 0.70
+    1tb: 0.62
+    128gb: 0.62
     160-gb-sata: 0.61
-    120-gb-sata: 0.61
-    500-gb: 0.60
+    120-gb-sata: 0.60
   }}
   CPU Model: {
     i5: 0.90
@@ -57,26 +60,46 @@ Apple: {
     i9: 0.60
   }}
   Graphics Coprocessor: {
-    intel: 0.90
-    graphic: 0.89
-    iris: 0.71
-    integrated: 0.67
-    plus: 0.64
-    geforce: 0.62
-    apple: 0.62
-    5000: 0.61
-    gma: 0.60
-    6000: 0.60
-    630: 0.60
+    integrated: 0.90
+    apple-integrated-graphics: 0.84
+    intel-hd-graphics-5000: 0.79
+    intel-hd-graphics-6000: 0.73
+    intel-iris-graphics-6100: 0.70
+    intel-hd-graphics-4000: 0.69
+    intel-iris-plus: 0.68
+    intel-uhd-graphics-617: 0.67
+    intel-iris-plus-graphics-655: 0.67
+    intel-uhd-graphics-630: 0.66
+    intel-iris-plus-graphics-640: 0.65
+    intel-iris-graphics-550: 0.65
+    intel-hd-graphics-5300: 0.63
+    geforce-gt: 0.63
+    intel: 0.62
+    intel-iris-plus-graphics-650: 0.62
+    intel-hd-graphics-630: 0.62
+    intel-hd-graphics-515: 0.61
+    geforce: 0.61
+    nvidia-geforce-9400m: 0.60
+    intel-iris-graphics: 0.60
+    nvidia-geforce-320m: 0.60
+    radeon: 0.60
+    intel-hd-graphics-3000: 0.60
+    intel-hd-graphics-615: 0.60
+    intel-gma-x3100: 0.60
+  }}
+  Graphics Card Ram Size: {
+    0gb: 0.90
   }}
   Brand: {
     apple: 0.90
   }}
   Series: {
-    macbook: 0.90
-    pro: 0.75
-    air: 0.68
-    apple: 0.60
+    macbook-pro: 0.90
+    macbook-air: 0.77
+    macbook: 0.69
+    --: 0.60
+    2022-apple-macbook-air-m2: 0.60
+    -midnight-: 0.60
   }}
   Operating System: {
     macbook: 0.90
@@ -206,10 +229,5 @@ Apple: {
     1440x900: 0.65
     2736x1824: 0.63
     1920x1080: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
-    256: 0.65
-    64: 0.60
   }}
 }}
