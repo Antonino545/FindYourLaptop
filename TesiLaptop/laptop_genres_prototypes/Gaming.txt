@@ -196,6 +196,7 @@ Gaming: {
     2560x1440: 0.60
     micro: 0.60
     duo: 0.60
+    ddr3: 0.60
     republic: 0.60
     gamers: 0.60
     1650ti: 0.60
@@ -204,7 +205,6 @@ Gaming: {
     wifi6: 0.60
     model: 0.60
     srgb: 0.60
-    ddr3: 0.60
     cue: 0.60
     dts: 0.60
     5ms: 0.60
@@ -229,13 +229,13 @@ Gaming: {
     g3: 0.60
     vega: 0.60
     triton: 0.60
+    4g: 0.60
     l340: 0.60
     ge66: 0.60
     3550h: 0.60
     dominator: 0.60
     ist: 0.60
     phantom: 0.60
-    4g: 0.60
     y50: 0.60
     win10pro: 0.60
     940mx: 0.60
@@ -415,7 +415,6 @@ Gaming: {
     geforce: 0.61
     nvidia-geforce-rtx-3070-laptop-gpu: 0.61
     nvidia-geforce-gtx-765m: 0.61
-    --: 0.60
     nvidia-geforce-rtx-2060-max-q: 0.60
     amd-radeon-rx-560: 0.60
     nvidia-geforce-mx250: 0.60
@@ -451,395 +450,396 @@ Gaming: {
     computer: 0.60
   }}
   Series: {
-    lenovo-legion: 0.90
-    asus-rog-strix: 0.87
+    lenovolegion: 0.90
+    asusrogstrix: 0.87
     legion: 0.80
-    lenovo-ideapad: 0.79
+    lenovoideapad: 0.79
     alienware: 0.79
-    acer-predator-series: 0.77
-    hp-pavilion: 0.77
-    asus-rog-zephyrus: 0.76
-    acer-nitro: 0.76
+    acerpredatorseries: 0.77
+    hppavilion: 0.77
+    acernitro: 0.76
+    asusrogzephyrus: 0.75
     tuf: 0.74
-    blade-15: 0.73
-    hp: 0.73
-    hp-omen: 0.72
+    blade15: 0.73
+    hp: 0.72
+    hpomen: 0.72
     rog: 0.72
-    lenovo-legion-5: 0.71
-    legion-5: 0.70
+    lenovolegion5: 0.71
+    legion5: 0.70
     lenovo: 0.70
-    razer-blade: 0.70
+    razerblade: 0.70
     laptop: 0.69
-    dell-inspiron: 0.69
-    asus: 0.69
-    --: 0.69
-    acer-aspire: 0.67
-    asus-tuf: 0.67
+    dellinspiron: 0.69
+    asus: 0.68
+    aceraspire: 0.67
+    asustuf: 0.67
     blade: 0.66
-    nitro-5: 0.66
-    acer-nitro-5: 0.65
-    gt-series: 0.64
+    nitro5: 0.66
+    acernitro5: 0.65
+    gtseries: 0.64
     msi: 0.64
-    omen: 0.63
-    max-17: 0.63
-    aspire-v-nitro-series: 0.63
-    blade-pro: 0.63
-    ideapad-gaming-3: 0.63
-    victus: 0.63
+    max17: 0.63
+    aspirevnitroseries: 0.63
+    bladepro: 0.63
+    ideapadgaming3: 0.63
     m15: 0.63
-    gf75-thin: 0.63
+    gf75thin: 0.63
     qosmio: 0.63
-    msi-gl75-leopard-gaming-laptop: 0.63
-    razer-blade-pro: 0.63
-    alienware-15: 0.63
+    msigl75leopardgaminglaptop: 0.63
+    razerbladepro: 0.63
+    alienware15: 0.63
     g15: 0.63
-    rog-strix-scar-15: 0.63
+    rogstrixscar15: 0.63
+    omen: 0.63
     pd70: 0.63
     vn7-591g: 0.63
     gf65: 0.63
     pavilion: 0.63
-    rog-zephyrus-g15: 0.63
-    msi-gaming: 0.63
+    rogzephyrusg15: 0.63
+    victus: 0.63
+    msigaming: 0.63
     gf63: 0.63
     np8977: 0.63
-    lenovo-legion-5-gaming-laptop: 0.63
-    tuf-gaming: 0.63
+    lenovolegion5gaminglaptop: 0.63
+    tufgaming: 0.63
     np7856: 0.63
-    ge75-raider: 0.63
-    asus-rog: 0.63
-    alienware-m-series: 0.63
-    2022-new-asus-tuf-high-performance-gaming-laptop: 0.63
-    rog-strix-g15: 0.62
-    lenovo-ideapad-3: 0.62
+    ge75raider: 0.63
+    asusrog: 0.63
+    alienwaremseries: 0.63
+    2022newasustufhigh-performancegaminglaptop: 0.63
+    rogstrixg15: 0.62
+    lenovoideapad3: 0.62
     np8957: 0.62
     np7877dw: 0.62
-    asus-rog-strix-g15: 0.62
+    asusrogstrixg15: 0.62
     vn7-791g: 0.62
-    max-15: 0.62
+    max15: 0.62
     ideapad: 0.62
     np7876: 0.62
-    rog-strix-g17: 0.62
-    tuf-gaming-a15: 0.62
-    alienware-17: 0.62
+    rogstrixg17: 0.62
+    tufgaminga15: 0.62
+    alienware17: 0.62
     aba: 0.62
-    rog-strix-scar-17: 0.62
-    asus-vivobook-pro: 0.62
-    rog-zephyrus-g14-ga401iv-br9n6: 0.62
-    hp-victus: 0.62
-    predator-helios-300: 0.62
-    asus-vivobook: 0.62
-    rog-zephyrus-g14: 0.62
+    rogstrixscar17: 0.62
+    asusvivobookpro: 0.62
+    hpvictus: 0.62
+    predatorhelios300: 0.62
+    asusvivobook: 0.62
+    rogzephyrusg14: 0.62
     vn7-792g: 0.62
-    inspiron-15: 0.62
-    g-series: 0.62
-    tuf-gaming-fx504: 0.62
-    alienware-13: 0.62
+    gseries: 0.62
+    tufgamingfx504: 0.62
+    alienware13: 0.62
     dell: 0.62
-    asus-tuf-gaming-f15: 0.62
+    asustufgamingf15: 0.62
     ge75: 0.62
-    g74-series: 0.62
+    g74series: 0.62
     acer: 0.62
     g3: 0.62
     nh77: 0.62
-    razer-blade-pro-17: 0.62
-    g73-series: 0.62
-    tuf-gaming-fx505: 0.62
-    mech-15-g3: 0.62
-    aspire-7: 0.62
+    razerbladepro17: 0.62
+    g73series: 0.62
+    tufgamingfx505: 0.62
+    mech-15g3: 0.62
+    aspire7: 0.62
     np7858dw: 0.62
-    evoo-gaming-laptop: 0.61
+    evoogaminglaptop: 0.61
     g5: 0.61
-    lenovo-ideapad-3-gaming-laptop: 0.61
+    lenovoideapad3gaminglaptop: 0.61
     y50: 0.61
-    ideapad-700: 0.61
+    ideapad700: 0.61
     np8872n: 0.61
-    -7559: 0.61
-    asus-rog-strix-g17: 0.61
-    tuf-gaming-fx705dt: 0.61
-    ideapad-gaming: 0.61
-    asus-tuf-dash-f15: 0.61
-    legion-5-pro: 0.61
-    rog-zephyrus-s17: 0.61
+    asusrogstrixg17: 0.61
+    tufgamingfx705dt: 0.61
+    ideapadgaming: 0.61
+    asustufdashf15: 0.61
+    legion5pro: 0.61
+    rogzephyruss17: 0.61
     np8358f2: 0.61
-    g53-series: 0.61
-    msi-alpha-17-amd-advantage-edition-ryzen-7-rx6600m: 0.61
+    g53series: 0.61
+    msialpha17amdadvantageeditionryzen7rx6600m: 0.61
     np7879pq: 0.61
-    hp-victus-15t: 0.61
-    lenovo-thinkpad: 0.61
-    ideapad-y700: 0.61
-    ge76-raider: 0.61
-    15: 0.61
-    acer-predator-helios: 0.61
-    dell-precision: 0.61
-    17: 0.61
-    lenovo-legion-5-15-gaming-laptop: 0.61
-    g3-gaming: 0.61
-    asus-rog-zephyrus-g15: 0.61
+    hpvictus15t: 0.61
+    lenovothinkpad: 0.61
+    ideapady700: 0.61
+    ge76raider: 0.61
+    acerpredatorhelios: 0.61
+    dellprecision: 0.61
+    lenovolegion515gaminglaptop: 0.61
+    g3gaming: 0.61
+    tufdash15: 0.61
+    asusrogzephyrusg15: 0.61
     np70: 0.61
-    g5-15-gaming: 0.61
-    raider-ge76-12uhs: 0.61
-    sony-vaio: 0.61
+    g515gaming: 0.61
+    raiderge7612uhs: 0.61
+    sonyvaio: 0.61
+    raiderge66-15: 0.61
     y700: 0.61
     nitro: 0.61
-    msi-alpha-17-laptop-ryzen-7-rx6600m: 0.61
+    msialpha17laptopryzen7rx6600m: 0.61
     g9-791: 0.61
-    tuf-gaming-tuf505: 0.61
-    alienware-m15-r6: 0.61
-    alienware-18: 0.61
-    tuf-a15: 0.61
-    dell-alienware-area-51m: 0.61
+    tufgamingtuf505: 0.61
+    alienwarem15r6: 0.61
+    alienware18: 0.61
+    tufa15: 0.61
+    inspiron15,7559: 0.61
+    dellalienwarearea51m: 0.61
     notebook: 0.61
-    gf63-thin: 0.61
-    ge66-raider-10ug-211: 0.61
-    rog-gl752vw: 0.61
-    rog-zephyrus-s: 0.61
-    gp-series: 0.61
-    lenovo-legion-5-17-gaming-laptop: 0.61
-    ge76-raider-11ue-046: 0.61
-    titan-gt77-12ugs: 0.61
-    rog-strix-scar-17-g733: 0.61
+    gf63thin: 0.61
+    alienware15r3: 0.61
+    ge66raider10ug-211: 0.61
+    roggl752vw: 0.61
+    rogzephyruss: 0.61
+    gpseries: 0.61
+    lenovolegion517gaminglaptop: 0.61
+    ge76raider11ue-046: 0.61
+    titangt7712ugs: 0.61
+    rogstrixscar17g733: 0.61
     inspiron: 0.61
     82b5000tus: 0.61
-    msi-gf75-raider-17: 0.61
-    msi-gf63-thin-gaming: 0.61
-    lenovo-y: 0.61
-    legion-5-15: 0.61
-    asus-tuf-f15: 0.61
+    msigf75raider17: 0.61
+    msigf63thingaming: 0.61
+    lenovoy: 0.61
+    legion515: 0.61
+    asustuff15: 0.61
     vn7-592g: 0.61
-    tuf-gaming-f17: 0.61
-    r-series: 0.61
-    ge-series: 0.61
+    tufgamingf17: 0.61
+    rseries: 0.61
+    geseries: 0.61
     np50: 0.61
-    rog-strix-g15-advantage-edition: 0.61
+    rogstrixg15advantageedition: 0.61
     f15-tuf506lh-us53-i5: 0.61
     pd50: 0.61
     zephyrus: 0.61
-    lenovo-legion-5-pro: 0.61
-    hp-victus-gaming-laptop: 0.61
-    tuf-gaming-f15: 0.61
+    lenovolegion5pro: 0.61
+    hpvictusgaminglaptop: 0.61
+    tufgamingf15: 0.61
     np7877pq: 0.61
-    aspire-v-nitro: 0.61
-    tuf-dash-15-: 0.61
+    aspirevnitro: 0.61
     2021: 0.61
-    17-r5: 0.61
-    lenovo-legion-5i: 0.61
-    msi-ge76-raider-gaming-laptop: 0.61
-    book-13: 0.61
-    gf65-thin-10ue-091: 0.61
-    msi-gf65-thin-i5-10500h-rtx3060: 0.61
-    victus-15: 0.61
+    17r5: 0.61
+    lenovolegion5i: 0.61
+    rogzephyrusg14-ga401iv-br9n6: 0.61
+    msige76raidergaminglaptop: 0.61
+    book13: 0.61
+    gf65thin10ue-091: 0.61
+    msigf65thini5-10500hrtx3060: 0.61
+    victus15: 0.61
     np8956: 0.61
-    asus-vivobook-pro-16x: 0.61
+    asusvivobookpro16x: 0.61
     vostro: 0.61
-    asus-tuf-gaming-a15: 0.61
-    legion-y540: 0.61
-    gt76-titan-dt-10sgs: 0.61
-    msi-gf75: 0.61
-    lenovo-17.3-l: 0.61
-    razer-book-13: 0.61
-    asus-rog-strix-g17-g713: 0.61
-    hp-omen-gaming-notebook: 0.61
-    lenovo-legion-7: 0.61
+    asustufgaminga15: 0.61
+    legiony540: 0.61
+    gt76titandt10sgs: 0.61
+    msigf75: 0.61
+    lenovo17.3l: 0.61
+    razerbook13: 0.61
+    asusrogstrixg17g713: 0.61
+    hpomengamingnotebook: 0.61
+    lenovolegion7: 0.61
     an515-54-5812: 0.61
-    asus-rog-zephyrus-duo-16: 0.61
-    alienware-m15: 0.61
+    asusrogzephyrusduo16: 0.61
+    alienwarem15: 0.61
     g75vw: 0.61
-    alienware-m14x: 0.61
+    alienwarem14x: 0.61
     fx505dt: 0.61
-    rog-strix: 0.61
-    rog-zephyrus: 0.61
+    rogstrix: 0.61
+    asus-rogzephyrus: 0.61
+    rogzephyrus: 0.61
     fa506iv-br7n12: 0.61
     an515-53: 0.61
     cb5-311: 0.61
-    asus-rog-zephyrus-g14-ga401: 0.61
+    asusrogzephyrusg14ga401: 0.61
     np7853: 0.61
-    lenovo-legion-5-17.3-amd-ryzen-5-5600h: 0.61
-    pavilion-15: 0.61
-    omen-17: 0.61
-    gf65-thin-9sexr: 0.61
+    lenovolegion517.3amdryzen55600h: 0.61
+    pavilion15: 0.61
+    omen17: 0.61
+    rogzephyrusg14ga401iv-br9n6: 0.61
+    gf65thin9sexr: 0.61
     nh58rdq: 0.61
-    acer-chromebook: 0.60
-    lenovo-ideapad-3i: 0.60
-    rog-strix-scar-gl703ge: 0.60
-    lenovo-legion-y540: 0.60
+    acerchromebook: 0.60
+    lenovoideapad3i: 0.60
+    rogstrixscargl703ge: 0.60
+    lenovolegiony540: 0.60
     80ru00fsus: 0.60
     chromebook: 0.60
     fx505dy-es51-p: 0.60
-    gf65-thin: 0.60
-    msi-sword-gaming: 0.60
-    ideapad-l340: 0.60
-    legion-slim-7: 0.60
+    gf65thin: 0.60
+    msiswordgaming: 0.60
+    ideapadl340: 0.60
+    legionslim7: 0.60
     tuf705du-pb74: 0.60
-    macbook-air: 0.60
-    pulse-gl66-11ugk-001: 0.60
-    prometheus-xvii: 0.60
-    dell-g15-5511: 0.60
+    macbookair: 0.60
+    pulsegl6611ugk-001: 0.60
+    prometheusxvii: 0.60
+    dellg155511: 0.60
     vivobook: 0.60
-    blade-17: 0.60
-    rog-strix-scar-15-gaming-laptop: 0.60
-    acer-predator: 0.60
+    blade17: 0.60
+    rogstrixscar15gaminglaptop: 0.60
+    msikatanagf76i7-11800h3050ti: 0.60
+    acerpredator: 0.60
     np7: 0.60
-    asus-tuf-gaming-a17-laptop: 0.60
-    lenovo-y540-15: 0.60
-    gl65-leopard-10scxk-211: 0.60
+    asustufgaminga17laptop: 0.60
+    lenovoy54015: 0.60
+    gl65leopard10scxk-211: 0.60
     17t-ck100: 0.60
-    rog-strix-g: 0.60
+    rogstrixg: 0.60
     gl503ge-es73: 0.60
     asus-15.6-x512ja-i7: 0.60
-    asus-rog-strix-g17-17-144hz-rtx-3060: 0.60
-    asus-rog-strix-scar-15: 0.60
-    rog-zephyrus-g15-ga502iv: 0.60
+    asusrogstrixg1717144hzrtx3060: 0.60
+    alienware15r2: 0.60
+    asusrogstrixscar15: 0.60
+    rogzephyrusg15ga502iv: 0.60
     gf75: 0.60
-    asus-rog-strix-g-gaming-laptop: 0.60
+    asusrogstrixggaminglaptop: 0.60
     alpha: 0.60
-    p-series: 0.60
+    pseries: 0.60
     awm15-7272wht-pus: 0.60
-    legion-y545: 0.60
-    rog-zephyrus-g15-ga503qm: 0.60
-    tuf-dash: 0.60
+    legiony545: 0.60
+    rogzephyrusg15ga503qm: 0.60
+    tufdash: 0.60
     15.6: 0.60
     np6876: 0.60
-    hp-pavilion-gaming-laptop-15-dk0042nr: 0.60
+    hppaviliongaminglaptop15-dk0042nr: 0.60
     awm15-7830slv-pus: 0.60
     np7958f1: 0.60
     g9-592: 0.60
-    zephyrus-14: 0.60
-    dell-precision-m7730: 0.60
+    zephyrus14: 0.60
+    dellprecisionm7730: 0.60
     ge62: 0.60
-    asus-rog-zephyrus-g15-ga503: 0.60
-    gs66-stealth-11uh-020: 0.60
-    asus-tuf-gaming-f17: 0.60
-    tuf-gaming-fx705dy: 0.60
+    asusrogzephyrusg15ga503: 0.60
+    gs66stealth11uh-020: 0.60
+    asustufgamingf17: 0.60
+    tufgamingfx705dy: 0.60
+    gl639sdk: 0.60
     np8454: 0.60
-    rog-zephyrus-m-gu502gw: 0.60
-    ideapad-gaming-3-15ihu6: 0.60
-    legion-5i: 0.60
+    rogzephyrusmgu502gw: 0.60
+    ideapadgaming315ihu6: 0.60
+    legion5i: 0.60
     g531gt-bi7n6: 0.60
-    asus-tuf-gaming-laptop: 0.60
-    vivobook-k570: 0.60
-    gs65-stealth-thin-051: 0.60
+    asustufgaminglaptop: 0.60
+    vivobookk570: 0.60
+    gs65stealththin-051: 0.60
     np6877eq: 0.60
-    rog-strix-scar-ii: 0.60
+    rogstrixscarii: 0.60
     g9-593: 0.60
-    gs75-stealth-8se-204us: 0.60
+    gs75stealth8se-204us: 0.60
     gp63: 0.60
-    tuf-gaming-a17: 0.60
-    ge75-raider-10sfs-291: 0.60
-    alienware-x17-r1: 0.60
-    alienware-14: 0.60
-    lenovo-legion-5-ryzen-7-5800h-rtx-3070: 0.60
-    vivobook-pro-17-n705: 0.60
-    asus-vivobook-pro-15: 0.60
-    rog-zephyrus-14: 0.60
-    gf75-thin-i5-laptop: 0.60
-    asus-tuf-a15: 0.60
-    pulse-gl66-12uek: 0.60
+    tufgaminga17: 0.60
+    ge75raider10sfs-291: 0.60
+    alienwarex17r1: 0.60
+    alienware14: 0.60
+    lenovolegion5ryzen75800hrtx3070: 0.60
+    inspiron15: 0.60
+    vivobookpro17n705: 0.60
+    15: 0.60
+    asusvivobookpro15: 0.60
+    rogzephyrus14: 0.60
+    gf75thini5laptop: 0.60
+    asustufa15: 0.60
+    pulsegl6612uek: 0.60
     59436278: 0.60
-    hp-pavilion-i7-1660ti: 0.60
-    rog-wqxga-165hz: 0.60
-    alienware-m18x: 0.60
+    hppavilioni71660ti: 0.60
+    rogwqxga165hz: 0.60
+    alienwarem18x: 0.60
     np8955: 0.60
-    lenovo-y540-15-gaming-laptop: 0.60
-    alienware-13-r2: 0.60
-    omen-15-gaming-laptop: 0.60
-    acer-predator-helios-300: 0.60
-    gl75-leopard-10sdk-651: 0.60
-    hp-15: 0.60
-    alienware-15-r3: 0.60
-    aorus-15g: 0.60
+    lenovoy54015gaminglaptop: 0.60
+    alienware13r2: 0.60
+    omen15gaminglaptop: 0.60
+    acerpredatorhelios300: 0.60
+    gl75leopard10sdk-651: 0.60
+    hp15: 0.60
+    aorus15g: 0.60
     f15: 0.60
-    rog-zephyrus-duo-15-se: 0.60
-    ideapad-gaming-3-15-laptop: 0.60
-    vivobook-s15-s512fl: 0.60
-    omen-15: 0.60
-    asus-tuf-gaming-a17: 0.60
-    p75-creator: 0.60
-    titan-gt77-12uhs: 0.60
+    rogzephyrusduo15se: 0.60
+    ideapadgaming315laptop: 0.60
+    vivobooks15s512fl: 0.60
+    omen15: 0.60
+    asustufgaminga17: 0.60
+    p75creator: 0.60
+    titangt7712uhs: 0.60
+    m15r5: 0.60
     m15r6: 0.60
-    rog-hero-ii-gl504: 0.60
+    rogheroiigl504: 0.60
     np6856: 0.60
-    crosshair-15-a11uck-264: 0.60
+    crosshair15a11uck-264: 0.60
     w520: 0.60
-    tuf-f15: 0.60
+    tuff15: 0.60
     aspire: 0.60
-    gv63-8se-014: 0.60
-    lenovo-legion-7-gaming-laptop: 0.60
-    asus-rog-strix-scar-17: 0.60
-    msi-ge76-raider: 0.60
-    hp-pavilion-gaming-15-laptop: 0.60
-    alienware-m14x-r2: 0.60
-    2022-lenovo-ideapad-gaming: 0.60
-    aero-15-oled-yd-94us648sp: 0.60
-    y70-touch: 0.60
+    gv638se-014: 0.60
+    lenovolegion7gaminglaptop: 0.60
+    asusrogstrixscar17: 0.60
+    msige76raider: 0.60
+    hppaviliongaming15laptop: 0.60
+    2022lenovoideapadgaming: 0.60
+    aero15oledyd-94us648sp: 0.60
+    y70touch: 0.60
     k501ux: 0.60
     16-d0020nr: 0.60
     an515-54: 0.60
     2022: 0.60
-    raider-ge66-12ugs: 0.60
-    victus-16: 0.60
-    ge75-raider-10sfs-226: 0.60
+    raiderge6612ugs: 0.60
+    victus16: 0.60
+    ge75raider10sfs-226: 0.60
     np8: 0.60
-    vector-pro: 0.60
-    asus-rog-strix-g16: 0.60
-    vivobook-pro-15: 0.60
-    msi-ge75-raider-laptop-i7-rtx2060: 0.60
-    blade-pro-17: 0.60
-    lenovo-legion-slim-7-gaming-laptop: 0.60
-    hp-full-hd-15: 0.60
-    -most-affordable-gaming-laptop: 0.60
-    gf65-thin-9sd: 0.60
+    vectorpro: 0.60
+    asusrogstrixg16: 0.60
+    vivobookpro15: 0.60
+    msige75raiderlaptopi7rtx2060: 0.60
+    bladepro17: 0.60
+    lenovolegionslim7gaminglaptop: 0.60
+    hpfullhd15-mostaffordablegaminglaptop: 0.60
+    gf65thin9sd: 0.60
     t8: 0.60
-    triton-300: 0.60
-    lenovo-legion-5-15: 0.60
+    triton300: 0.60
+    lenovolegion515: 0.60
     np8378f2: 0.60
     e1-472g: 0.60
-    msi-cyborg: 0.60
-    ideapad-510: 0.60
+    msicyborg: 0.60
+    ideapad510: 0.60
     nx: 0.60
-    alienware-m17x: 0.60
-    lg-ultra-pc: 0.60
-    acer-nitro5: 0.60
-    hp-15-gaming-laptop: 0.60
-    lenovo-y520: 0.60
-    msi-ge75-raider-laptop: 0.60
-    hp-omen-gaming: 0.60
+    alienwarem17x: 0.60
+    lgultrapc: 0.60
+    hp15gaminglaptop: 0.60
+    lenovoy520: 0.60
+    msige75raiderlaptop: 0.60
+    hpomengaming: 0.60
     ga502du: 0.60
     nh58ddw: 0.60
-    msi-gf75-17-laptop: 0.60
-    legion-7-16ithg6: 0.60
+    msigf7517laptop: 0.60
+    legion716ithg6: 0.60
     tuf506: 0.60
-    inspiron-16-5620: 0.60
+    inspiron165620: 0.60
     gaming: 0.60
     np7858pq: 0.60
     np7873: 0.60
-    omen-15z-en100: 0.60
-    gs-series: 0.60
+    omen15z-en100: 0.60
+    gsseries: 0.60
     anw15-8214slv: 0.60
     np7871: 0.60
-    msi-sword-17: 0.60
-    vivobook-s15: 0.60
-    legion-5-gaming-pc: 0.60
+    msisword17: 0.60
+    gaminglaptop: 0.60
+    vivobooks15: 0.60
+    legion5gamingpc: 0.60
     gl703gs-ds74: 0.60
-    raider-ge66: 0.60
-    rog-zephyrus-m16-gu603: 0.60
-    msi-pulse-gl66-gaming: 0.60
-    lenovo-legion-165hz-rtx-3070: 0.60
+    rogzephyrusm16gu603: 0.60
+    msipulsegl66gaming: 0.60
+    lenovolegion165hzrtx3070: 0.60
     np8872p: 0.60
-    hp-omen-15-gaming-laptop: 0.60
+    hpomen15gaminglaptop: 0.60
     np6875: 0.60
-    hp-chromebook: 0.60
-    aero-15vb: 0.60
+    hpchromebook: 0.60
+    aero15vb: 0.60
     np8961: 0.60
     10scxr: 0.60
-    stealth-gs77-12ugs: 0.60
+    stealthgs7712ugs: 0.60
     fx517zm-as73: 0.60
-    gigabyte-aorus-17-xe5: 0.60
+    gigabyteaorus17xe5: 0.60
     fx505dt-8gb-256gb: 0.60
-    msi-alpha-17-laptop: 0.60
-    rog-strix-scar-15-g533: 0.60
-    tracer-iv-edge: 0.60
+    msialpha17laptop: 0.60
+    rogstrixscar15g533: 0.60
+    tracerivedge: 0.60
     np7860p: 0.60
-    raider-ge66-15: 0.60
   }}
   Operating System: {
     window: 0.90

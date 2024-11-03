@@ -231,64 +231,62 @@ Convertible: {
     acer: 0.60
   }}
   Series: {
-    hp-envy: 0.90
+    hpenvy: 0.90
     hp: 0.87
-    dell-inspiron: 0.79
+    dellinspiron: 0.79
     inspiron: 0.79
-    pavilion-x360: 0.76
     chromebook: 0.76
-    hp-pavilion: 0.75
+    pavilionx360: 0.75
+    hppavilion: 0.75
     lenovo: 0.72
-    lenovo-ideapad: 0.72
+    lenovoideapad: 0.72
     envy: 0.70
-    envy-x360: 0.69
-    hp-pavilion-x360: 0.68
-    flex-14: 0.65
-    hp-chromebook: 0.65
+    hppavilionx360: 0.68
+    envyx360: 0.67
+    flex14: 0.65
+    hpchromebook: 0.65
     x360: 0.65
     pavilion: 0.64
-    acer-chromebook: 0.64
-    intel-core-i7: 0.64
+    acerchromebook: 0.64
+    intelcorei7: 0.64
     dell: 0.64
-    lenovo-flex-5: 0.64
+    lenovoflex5: 0.64
     yoga: 0.64
     flex: 0.63
-    --: 0.63
     asus: 0.63
+    laptop: 0.63
     spectre: 0.62
-    hp-elitebook: 0.62
+    hpelitebook: 0.62
     acer: 0.62
-    asus-vivobook: 0.62
-    hp-spectre: 0.62
-    samsung-chromebook: 0.62
-    lenovo-yoga: 0.61
-    dell-latitude: 0.61
+    asusvivobook: 0.62
+    hpspectre: 0.62
+    samsungchromebook: 0.62
+    lenovoyoga: 0.61
+    delllatitude: 0.61
     samsung: 0.61
-    yoga-9i: 0.61
+    yoga9i: 0.61
     15-eb00: 0.61
-    lenovo-chromebook: 0.61
-    flex-5: 0.61
-    hp-envy-x360: 0.61
-    spectre-x360-16: 0.61
-    laptop: 0.61
-    hp-envy-x360-2-in-1: 0.61
-    ideapad-flex-5: 0.61
-    asus-zenbook: 0.60
-    lenovo-thinkpad-l13: 0.60
-    asus-chromebook: 0.60
-    elitebook-x360-1030-g3-notebook: 0.60
-    newest-lenovo-yoga-2-in-1-laptop: 0.60
-    ideapad-flex: 0.60
-    yoga-7i: 0.60
-    flex-3: 0.60
-    x1-yoga: 0.60
-    hp-probook-x360-11.6: 0.60
-    pavilion-14: 0.60
-    lenovo-laptop: 0.60
+    lenovochromebook: 0.61
+    flex5: 0.61
+    hpenvyx360: 0.61
+    spectrex360-16: 0.61
+    ideapadflex5: 0.61
+    asuszenbook: 0.60
+    lenovothinkpadl13: 0.60
+    asuschromebook: 0.60
+    elitebookx3601030g3notebook: 0.60
+    newestlenovoyoga2-in-1laptop: 0.60
+    ideapadflex: 0.60
+    yoga7i: 0.60
+    x1yoga: 0.60
+    hpprobookx36011.6: 0.60
+    pavilion14: 0.60
+    lenovolaptop: 0.60
     touch: 0.60
-    pavilion-x360-14t: 0.60
+    hpenvyx3602-in-1: 0.60
+    pavilionx36014t: 0.60
     notebook: 0.60
-    inspiron-7000: 0.60
+    inspiron7000: 0.60
   }}
   Operating System: {
     window: 0.90

@@ -119,19 +119,19 @@ Netbook: {
     toshiba: 0.60
   }}
   Series: {
-    aspire-one: 0.90
-    eee-pc: 0.87
-    dell-inspiron: 0.62
-    lenovo-ideapad: 0.62
+    aspireone: 0.90
+    eeepc: 0.88
+    dellinspiron: 0.62
+    lenovoideapad: 0.62
     inspiron: 0.61
-    eee-pc-seashell: 0.61
+    eeepcseashell: 0.61
     aspire: 0.61
-    acer-aspire: 0.61
-    lenovo-thinkpad: 0.61
-    inspiron-mini: 0.61
+    aceraspire: 0.61
+    lenovothinkpad: 0.61
+    inspironmini: 0.61
     e431: 0.60
-    mini-210: 0.60
-    n-series: 0.60
+    mini210: 0.60
+    nseries: 0.60
     mini: 0.60
   }}
   Operating System: {

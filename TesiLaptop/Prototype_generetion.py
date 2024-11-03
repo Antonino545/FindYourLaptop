@@ -29,7 +29,7 @@ remove_words = stop_words + punctuation + [  # Words to remove from text process
     'el', 'capitan', 'yosemite', 'mavericks', 'high',
     'Unknown Resolution', 'unknown', '/', 'resolution', '0.0', 'ssd', 'hdd', 'hd',
     'fhd', 'uhd', 'qhd', 'wqhd', 'whd', 'wxga', 'wxga+', 'hybrid', 'no', 'yes',
-    'to', 'pcie', 'is', 'graphic','cpu','gma']
+    'to', 'pcie', 'is', 'graphic','cpu','gma','--']
 
 # Define patterns to remove from titles
 title_remove_patterns = [
