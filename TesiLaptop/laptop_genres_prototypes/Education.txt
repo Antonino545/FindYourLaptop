@@ -102,13 +102,19 @@ Education: {
     r3-3250u: 0.60
   }}
   Graphics Coprocessor: {
-    graphic: 0.90
-    intel: 0.87
-    600: 0.66
-    amd: 0.62
-    radeon: 0.61
-    500: 0.61
+    intel-uhd-graphics-600: 0.90
+    intel-uhd-graphics: 0.88
+    intel-hd-graphics-500: 0.72
+    amd-radeon-r4: 0.61
+    intel-hd-graphics-400: 0.61
+    amd-radeon-graphics: 0.60
+    apple-integrated-graphics: 0.60
+    amd-radeon-vega-3: 0.60
+    intel: 0.60
     integrated: 0.60
+  }}
+  Graphics Card Ram Size: {
+    0gb: 0.90
   }}
   Brand: {
     hp: 0.90
@@ -116,20 +122,24 @@ Education: {
     lenovo: 0.60
   }}
   Series: {
-    hp: 0.90
-    chromebook: 0.90
-    asus: 0.71
-    laptop: 0.64
-    ideapad: 0.63
-    14: 0.63
-    lenovo: 0.62
-    c523: 0.62
-    acer: 0.61
-    pavilion: 0.60
-    8vul0086: 0.60
-    c423: 0.60
-    11: 0.60
-    aspire: 0.60
+    hp-chromebook: 0.90
+    hp: 0.81
+    lenovo-ideapad: 0.66
+    hp-pavilion: 0.63
+    asus-chromebook: 0.63
+    8vul0086: 0.63
+    chromebook: 0.63
+    asus-chromebook-c523: 0.63
+    3nu58ut: 0.60
+    imaginebook: 0.60
+    asus: 0.60
+    hp-14-laptop: 0.60
+    chromebook-c523: 0.60
+    hp-14: 0.60
+    br1100cka: 0.60
+    hp-laptop: 0.60
+    chromebook-c423: 0.60
+    laptop: 0.60
   }}
   Operating System: {
     window: 0.90
@@ -206,12 +216,15 @@ Education: {
   }}
   Hard Drive: {
     128gb: 0.90
+    64-gb-ssd: 0.88
+    32-gb-ssd: 0.86
+    128gb-ssd: 0.75
     256gb: 0.68
-    emmc: 0.66
+    32-gb-emmc: 0.66
+    1tb-ssd: 0.60
+    512gb-ssd: 0.60
+    256gb-ssd: 0.60
+    16-gb-ssd: 0.60
     128gb-emmc: 0.60
-    32-gb-emmc: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
   }}
 }}

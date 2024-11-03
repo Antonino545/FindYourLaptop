@@ -29,8 +29,7 @@ remove_words = stop_words + punctuation + [  # Words to remove from text process
     'el', 'capitan', 'yosemite', 'mavericks', 'high',
     'Unknown Resolution', 'unknown', '/', 'resolution', '0.0', 'ssd', 'hdd', 'hd',
     'fhd', 'uhd', 'qhd', 'wqhd', 'whd', 'wxga', 'wxga+', 'hybrid', 'no', 'yes',
-    'to', 'pcie', 'is', 'graphic','cpu'
-]
+    'to', 'pcie', 'is', 'graphic','cpu','gma']
 
 # Define patterns to remove from titles
 title_remove_patterns = [
@@ -201,7 +200,7 @@ def main():
 
     # Generate and save category data
     printCategoryDataWithScore()
-    print("Category data saved to files.")
+    print("Category prototypes saved in 'laptop_genres_prototypes/'.")
 
 
 if __name__ == "__main__":

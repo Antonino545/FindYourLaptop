@@ -136,13 +136,20 @@ Convertible: {
     x1: 0.60
   }}
   Hard Drive: {
-    1tb: 0.90
-    512gb: 0.82
-    256gb: 0.75
+    512gb-ssd: 0.90
+    256gb-ssd: 0.81
+    1tb-ssd: 0.79
+    1tb: 0.78
+    512gb: 0.74
+    128gb-ssd: 0.70
+    256gb: 0.70
+    64-gb-ssd: 0.66
     128gb: 0.65
     2tb: 0.63
-    64-gb-emmc: 0.60
-    32-gb-emmc: 0.60
+    32-gb-ssd: 0.63
+    32-gb-emmc: 0.62
+    64-gb-emmc: 0.62
+    2tb-ssd: 0.60
   }}
   CPU Model: {
     i5-1135g: 0.90
@@ -189,17 +196,32 @@ Convertible: {
     rseries: 0.60
   }}
   Graphics Coprocessor: {
-    graphic: 0.90
-    intel: 0.87
-    iris: 0.67
-    xe: 0.66
-    amd: 0.66
-    radeon: 0.66
-    integrated: 0.64
-    620: 0.64
-    geforce: 0.62
-    nvidia: 0.62
-    vega: 0.60
+    intel-iris-xe-graphics: 0.90
+    intel-uhd-graphics: 0.84
+    intel-uhd-graphics-620: 0.76
+    amd-radeon-graphics: 0.72
+    integrated: 0.69
+    intel: 0.68
+    intel-hd-graphics-500: 0.63
+    amd-radeon: 0.62
+    intel-hd-graphics-620: 0.62
+    integrated-amd-radeon-graphics: 0.62
+    intel-uhd-graphics-605: 0.62
+    intel-uhd-graphics-600: 0.62
+    intel-hd-graphics-520: 0.61
+    amd-radeon-vega-8: 0.61
+    intel-hd-graphics: 0.61
+    intel-hd-graphics-615: 0.61
+    apple-integrated-graphics: 0.61
+    amd-radeon-r5: 0.61
+    nvidia-geforce-mx130: 0.61
+    intel-iris-plus: 0.60
+    amd-radeon-rx-vega-8: 0.60
+    powervr-gx6250: 0.60
+    intel-hd-graphics-400: 0.60
+  }}
+  Graphics Card Ram Size: {
+    0gb: 0.90
   }}
   Brand: {
     hp: 0.90
@@ -209,52 +231,64 @@ Convertible: {
     acer: 0.60
   }}
   Series: {
-    hp: 0.90
-    x360: 0.83
-    lenovo: 0.77
+    hp-envy: 0.90
+    hp: 0.87
+    dell-inspiron: 0.79
+    inspiron: 0.79
+    pavilion-x360: 0.76
     chromebook: 0.76
-    envy: 0.76
-    flex: 0.73
-    pavilion: 0.72
-    inspiron: 0.72
-    yoga: 0.68
-    dell: 0.68
-    2-in-1: 0.66
-    14: 0.66
-    laptop: 0.65
-    ideapad: 0.64
-    acer: 0.64
-    spectre: 0.63
+    hp-pavilion: 0.75
+    lenovo: 0.72
+    lenovo-ideapad: 0.72
+    envy: 0.70
+    envy-x360: 0.69
+    hp-pavilion-x360: 0.68
+    flex-14: 0.65
+    hp-chromebook: 0.65
+    x360: 0.65
+    pavilion: 0.64
+    acer-chromebook: 0.64
+    intel-core-i7: 0.64
+    dell: 0.64
+    lenovo-flex-5: 0.64
+    yoga: 0.64
+    flex: 0.63
+    --: 0.63
     asus: 0.63
-    thinkpad: 0.62
-    touch: 0.62
-    15: 0.62
-    spin: 0.62
-    flip: 0.62
-    elitebook: 0.62
-    15.6: 0.61
-    notebook: 0.61
-    i7: 0.61
-    latitude: 0.61
-    vivobook: 0.61
-    11.6: 0.61
+    spectre: 0.62
+    hp-elitebook: 0.62
+    acer: 0.62
+    asus-vivobook: 0.62
+    hp-spectre: 0.62
+    samsung-chromebook: 0.62
+    lenovo-yoga: 0.61
+    dell-latitude: 0.61
     samsung: 0.61
-    2in1: 0.61
-    zenbook: 0.61
-    convertible: 0.61
-    7000: 0.61
-    11: 0.61
-    probook: 0.61
-    13: 0.60
-    intel: 0.60
-    core: 0.60
-    15t: 0.60
-    x1: 0.60
-    pro: 0.60
-    9i: 0.60
-    11e: 0.60
-    1030: 0.60
-    gen: 0.60
+    yoga-9i: 0.61
+    15-eb00: 0.61
+    lenovo-chromebook: 0.61
+    flex-5: 0.61
+    hp-envy-x360: 0.61
+    spectre-x360-16: 0.61
+    laptop: 0.61
+    hp-envy-x360-2-in-1: 0.61
+    ideapad-flex-5: 0.61
+    asus-zenbook: 0.60
+    lenovo-thinkpad-l13: 0.60
+    asus-chromebook: 0.60
+    elitebook-x360-1030-g3-notebook: 0.60
+    newest-lenovo-yoga-2-in-1-laptop: 0.60
+    ideapad-flex: 0.60
+    yoga-7i: 0.60
+    flex-3: 0.60
+    x1-yoga: 0.60
+    hp-probook-x360-11.6: 0.60
+    pavilion-14: 0.60
+    lenovo-laptop: 0.60
+    touch: 0.60
+    pavilion-x360-14t: 0.60
+    notebook: 0.60
+    inspiron-7000: 0.60
   }}
   Operating System: {
     window: 0.90
@@ -462,10 +496,5 @@ Convertible: {
   Screen Resolution: {
     1920x1080: 0.90
     1366x768: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
-    4.00: 0.62
-    2.00: 0.60
   }}
 }}

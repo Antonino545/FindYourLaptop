@@ -67,11 +67,13 @@ Netbook: {
   Hard Drive: {
     250-gb: 0.90
     160-gb: 0.87
-    250-gb-sata: 0.70
-    320-gb: 0.66
-    320-gb-sata: 0.62
-    160-gb-sata: 0.62
-    sata: 0.60
+    250-gb-hdd: 0.74
+    250-gb-sata: 0.73
+    320-gb: 0.67
+    160-gb-sata: 0.65
+    320-gb-sata: 0.63
+    160-gb-hdd: 0.63
+    500-gb-sata: 0.60
   }}
   CPU Model: {
     atom: 0.90
@@ -86,18 +88,26 @@ Netbook: {
     atomn455: 0.60
   }}
   Graphics Coprocessor: {
-    intel: 0.90
-    gma: 0.78
-    graphic: 0.73
-    3150: 0.72
-    integrated: 0.71
-    radeon: 0.66
-    amd: 0.62
-    ati: 0.61
-    accelerator: 0.61
-    apple: 0.60
-    medium: 0.60
-    950: 0.60
+    intel-gma-3150: 0.90
+    integrated: 0.75
+    apple-integrated-graphics: 0.66
+    intel-gma950: 0.64
+    no-information: 0.64
+    intel-gma-950: 0.63
+    amd-radeon-hd-6250: 0.61
+    intel-graphics-media-accelerator-3150: 0.61
+    intel-hd-graphics-4000: 0.61
+    integrated-graphics: 0.61
+    ati-radeon-hd-4225: 0.61
+    intel-hd-graphics: 0.60
+    ati-radeon-hd-4250: 0.60
+    intel-uma: 0.60
+    intel-gma-3600: 0.60
+    ati-radeon-hd-3200: 0.60
+    intel-hd-graphics-520: 0.60
+  }}
+  Graphics Card Ram Size: {
+    0gb: 0.90
   }}
   Brand: {
     asus: 0.90
@@ -109,19 +119,20 @@ Netbook: {
     toshiba: 0.60
   }}
   Series: {
-    aspire: 0.90
-    eee: 0.86
-    one: 0.86
-    pc: 0.85
-    mini: 0.67
-    inspiron: 0.65
-    lenovo: 0.63
-    series: 0.62
-    dell: 0.61
-    ideapad: 0.61
-    thinkpad: 0.61
-    hp: 0.60
-    seashell: 0.60
+    aspire-one: 0.90
+    eee-pc: 0.87
+    dell-inspiron: 0.62
+    lenovo-ideapad: 0.62
+    inspiron: 0.61
+    eee-pc-seashell: 0.61
+    aspire: 0.61
+    acer-aspire: 0.61
+    lenovo-thinkpad: 0.61
+    inspiron-mini: 0.61
+    e431: 0.60
+    mini-210: 0.60
+    n-series: 0.60
+    mini: 0.60
   }}
   Operating System: {
     window: 0.90
@@ -239,10 +250,5 @@ Netbook: {
   Ram (GB): {
     1.0: 0.90
     2.0: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
-    64: 0.60
-    256: 0.60
   }}
 }}

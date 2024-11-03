@@ -140,6 +140,20 @@ Chromebook: {
     satellite: 0.60
     g5: 0.60
   }}
+  Hard Drive: {
+    16-gb-ssd: 0.90
+    32-gb-ssd: 0.89
+    32-gb-emmc: 0.77
+    64-gb-ssd: 0.74
+    16-gb-emmc: 0.72
+    64-gb-emmc: 0.70
+    emmc: 0.67
+    128gb: 0.65
+    16-gb: 0.62
+    128gb-emmc: 0.62
+    32-gb: 0.62
+    128gb-ssd: 0.60
+  }}
   CPU Model: {
     celeron: 0.90
     celeronn3350: 0.74
@@ -164,16 +178,26 @@ Chromebook: {
     mediatek_mt8127: 0.60
   }}
   Graphics Coprocessor: {
-    intel: 0.90
-    graphic: 0.90
-    integrated: 0.63
-    600: 0.63
-    400: 0.63
-    500: 0.63
-    amd: 0.61
-    radeon: 0.61
-    mediatek: 0.60
-    620: 0.60
+    intel-hd-graphics: 0.90
+    intel-uhd-graphics: 0.90
+    intel-uhd-graphics-600: 0.76
+    intel-hd-graphics-400: 0.76
+    intel-hd-graphics-500: 0.75
+    intel: 0.68
+    integrated: 0.64
+    intel-uhd-graphics-620: 0.62
+    apple-integrated-graphics: 0.62
+    amd-radeon-r4: 0.62
+    mediatek-integrated-graphics: 0.61
+    amd-radeon-r5: 0.60
+    intel-integrated-graphics: 0.60
+    hd-graphics: 0.60
+    integrated_graphics: 0.60
+    intel-uhd-graphics-605: 0.60
+    powervr-gx6250: 0.60
+  }}
+  Graphics Card Ram Size: {
+    0gb: 0.90
   }}
   Brand: {
     hp: 0.90
@@ -185,43 +209,57 @@ Chromebook: {
   }}
   Series: {
     chromebook: 0.90
-    hp: 0.70
-    acer: 0.66
-    samsung: 0.63
-    asus: 0.62
-    lenovo: 0.62
-    14: 0.62
-    11: 0.62
-    dell: 0.61
+    hp-chromebook: 0.87
+    acer-chromebook: 0.82
+    hp: 0.68
+    -chromebook: 0.66
+    samsung: 0.65
+    asus-chromebook: 0.65
+    samsung-chromebook: 0.64
+    aba: 0.62
+    chromebook-4: 0.62
+    acer: 0.61
+    hp-14: 0.61
+    toshiba-satellite: 0.61
+    asus: 0.61
+    lenovo: 0.61
+    c710: 0.61
+    chromebook-4+: 0.61
+    chromebook-c300ma: 0.61
+    series-5: 0.61
+    --: 0.61
+    macbook-pro: 0.61
     laptop: 0.61
-    11.6: 0.60
-    toshiba: 0.60
-    pro: 0.60
-    macbook: 0.60
-    ideapad: 0.60
-    aba: 0.60
+    chromebook-s330: 0.61
+    chromebook-3: 0.61
+    hp-chromebook-x360: 0.61
+    hp-chromebook-11: 0.60
+    chromebook-11: 0.60
+    lenovo-14: 0.60
+    c720: 0.60
     100e: 0.60
-    x360: 0.60
-    11a: 0.60
-    flagship: 0.60
-    s330: 0.60
-    flip: 0.60
-    touch: 0.60
-    series: 0.60
-    satellite: 0.60
-    inch: 0.60
-    14inch: 0.60
-    c300ma: 0.60
-    c710: 0.60
-    4+: 0.60
-    pavilion: 0.60
-    aspire: 0.60
-    thinkpad: 0.60
-    inspiron: 0.60
-    chrombook: 0.60
-    touchscreen: 0.60
-    17: 0.60
-    cx1: 0.60
+    hp-chromebook-14: 0.60
+    asus-chromebook-cx1: 0.60
+    lenovo-thinkpad: 0.60
+    dell-inspiron: 0.60
+    cb5-571: 0.60
+    lenovo-chromebook: 0.60
+    lenovo-ideapad: 0.60
+    hp-14inch-chromebook: 0.60
+    macbook: 0.60
+    acer-14inch-chromebook: 0.60
+    hp-pavilion: 0.60
+    hp-11a-chrombook-touchscreen: 0.60
+    hp-chromebook-14-laptop: 0.60
+    chromebook-14: 0.60
+    sony-vaio: 0.60
+    100e-chromebook: 0.60
+    acer-aspire: 0.60
+    chromebook-15: 0.60
+    macbook-air: 0.60
+    c720p: 0.60
+    11-g4: 0.60
+    chromebook-3-11: 0.60
   }}
   Operating System: {
     chrome: 0.90
@@ -412,19 +450,5 @@ Chromebook: {
   }}
   GraficDedication: {
     false: 0.90
-  }}
-  Hard Drive: {
-    emmc: 0.90
-    32-gb-emmc: 0.83
-    16-gb-emmc: 0.81
-    64-gb-emmc: 0.74
-    128gb: 0.68
-    16-gb: 0.61
-    128gb-emmc: 0.61
-    32-gb: 0.60
-  }}
-  Graphics Card Ram Size: {
-    mb: 0.90
-    128: 0.60
   }}
 }}
