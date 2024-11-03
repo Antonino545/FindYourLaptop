@@ -200,7 +200,6 @@ Professional: {
     16g: 0.60
     kyb: 0.60
     10-silver: 0.60
-    aba: 0.60
     usb-a: 0.60
     15.6in: 0.60
     non-touch: 0.60
@@ -208,6 +207,7 @@ Professional: {
     r5: 0.60
     14.1: 0.60
     ti: 0.60
+    aba: 0.60
     warranty: 0.60
     generation: 0.60
     mediatek: 0.60
@@ -270,10 +270,10 @@ Professional: {
     i7-8565u: 0.62
     i7-7500u: 0.62
     i7-1195g: 0.62
-    i5-6200u: 0.62
     r7-4700u: 0.62
     i5-1235u: 0.62
     a6: 0.62
+    i5-6200u: 0.61
     i7-1075: 0.61
     m3: 0.61
     m5: 0.61
@@ -336,121 +336,119 @@ Professional: {
   }}
   Series: {
     thinkpad: 0.90
-    hp: 0.90
-    lenovo-thinkpad: 0.88
+    hp: 0.89
+    lenovothinkpad: 0.87
     ideapad: 0.84
     inspiron: 0.77
-    lenovo-ideapad: 0.76
-    hp-laptop: 0.76
+    lenovoideapad: 0.76
+    hplaptop: 0.76
     vivobook: 0.72
-    dell-inspiron: 0.72
-    pavilion: 0.71
-    lenovo: 0.70
-    --: 0.69
-    hp-15: 0.68
-    chromebook: 0.68
-    hp-notebook: 0.66
-    ideapad-3: 0.65
-    hp-pavilion: 0.65
-    lenovo-320: 0.65
+    dellinspiron: 0.72
+    lenovo: 0.69
+    chromebook: 0.69
+    hp15: 0.68
+    pavilion: 0.68
+    ideapad3: 0.65
+    hppavilion: 0.65
     vostro: 0.64
-    hp-17: 0.64
-    asus-vivobook: 0.64
-    hp-chromebook: 0.64
-    dell-precision: 0.64
-    pavilion-15: 0.64
-    sony-vaio: 0.64
-    thinkpad-e15: 0.63
+    lenovo320: 0.64
+    hp17: 0.64
+    laptop: 0.64
+    asusvivobook: 0.64
+    hpchromebook: 0.64
+    hpnotebook: 0.64
+    dellprecision: 0.64
+    pavilion15: 0.64
+    sonyvaio: 0.64
+    thinkpade15: 0.63
     acer: 0.63
-    microsoft-surface-book: 0.63
-    15: 0.63
-    hp-laptop-17: 0.63
+    microsoftsurfacebook: 0.63
+    hplaptop17: 0.63
     tecra: 0.63
-    hp-pavillion: 0.63
+    hppavillion: 0.63
     dynabook: 0.62
-    inspiron-3000: 0.62
-    laptop: 0.62
-    inspiron-15: 0.62
-    ideapad-3i: 0.62
+    inspiron3000: 0.62
+    inspiron15: 0.62
+    ideapad3i: 0.62
     17t-cn000: 0.62
-    thinkpad-e15-gen-2: 0.62
+    thinkpade15gen4: 0.62
+    thinkpade15gen2: 0.62
     14z: 0.61
-    thinkpad-e15-business-laptop: 0.61
-    thinkpad-t14: 0.61
+    15: 0.61
+    thinkpade15businesslaptop: 0.61
+    thinkpadt14: 0.61
     aba: 0.61
     asus: 0.61
     17z-cp000: 0.61
-    hp-compaq: 0.61
-    thinkpad-t480-commercial-notebook-pc: 0.61
-    thinkpad-e15-gen-4: 0.61
-    dell-5000-series: 0.61
-    -15: 0.61
-    notebook: 0.61
+    hpcompaq: 0.61
+    thinkpadt480commercialnotebookpc: 0.61
+    dell5000series: 0.61
+    hpnotebook-15: 0.61
     15t-dy200: 0.61
-    -laptop: 0.61
-    satellite-pro: 0.61
+    satellitepro: 0.61
     precision: 0.61
     15t: 0.61
-    ideapad-3-15itl05: 0.61
-    hp-laptop-17-11th-i3: 0.61
-    -hd: 0.60
-    thinkpad-p51: 0.60
-    dell-inspiron-15-3000: 0.60
-    thinkpad-p50: 0.60
-    hp-17.3-inch-laptop: 0.60
-    thinkpad-l15-gen-2: 0.60
-    surface-pro: 0.60
-    precision-m7510: 0.60
+    ideapad315itl05: 0.61
+    notebook: 0.61
+    hplaptop1711thi3: 0.61
+    thinkpadp51: 0.60
+    dellinspiron153000: 0.60
+    thinkpadp50: 0.60
+    hp17.3inchlaptop: 0.60
+    thinkpadl15gen2: 0.60
+    surfacepro: 0.60
+    precisionm7510: 0.60
     dell3000: 0.60
-    17t-by-11th-gen: 0.60
-    hp-stream: 0.60
+    17tby11thgen: 0.60
+    hpstream: 0.60
     thinkbook: 0.60
     v5510: 0.60
-    e590-notebook-pc: 0.60
-    aspire-vero: 0.60
+    e590notebookpc: 0.60
+    aspirevero: 0.60
     dell: 0.60
     travelmate: 0.60
-    thinkpad-e14-gen-3: 0.60
-    -15t-15-cs3019nr: 0.60
-    15t-dw-hd: 0.60
+    thinkpade14gen3: 0.60
+    pavilion-15t15-cs3019nr: 0.60
+    15t-dwhd: 0.60
     gateway: 0.60
-    ideapad-5: 0.60
-    lenovo-330-15ast: 0.60
+    ideapad5: 0.60
+    lenovo330-15ast: 0.60
     17z-ca200: 0.60
     3580: 0.60
-    legion-5: 0.60
-    galaxy-book: 0.60
-    pavilion-15t: 0.60
+    legion5: 0.60
+    galaxybook: 0.60
+    pavilion15t: 0.60
     14w: 0.60
-    thinkpad-e14: 0.60
-    -ef1010nr-nt: 0.60
-    pavilion-15t-eg000: 0.60
-    dell-5000: 0.60
+    thinkpade14: 0.60
+    15-ef1010nrnt: 0.60
+    pavilion15t-eg000: 0.60
+    dell5000: 0.60
     samsung: 0.60
     expertbook: 0.60
-    hp-pavilion-15: 0.60
+    hppavilion15: 0.60
     15-dy2021nr-plus: 0.60
-    inspiron-3501: 0.60
-    business-laptop: 0.60
+    inspiron3501: 0.60
+    businesslaptop: 0.60
     thinkcentre: 0.60
-    15t-business: 0.60
-    lenovo-ideapad-3: 0.60
+    15tbusiness: 0.60
+    lenovoideapad3: 0.60
     t420: 0.60
     amd: 0.60
     aspire: 0.60
-    thinkpad-t590: 0.60
-    asuspro-essential-p2520la: 0.60
+    thinkpadt590: 0.60
+    asusproessentialp2520la: 0.60
     14: 0.60
-    hp-15t-15-inch-commercial-laptop: 0.60
-    lenovo-ideapad-330s: 0.60
-    thinkpad-x240: 0.60
-    hp-pavilion-i7-laptop: 0.60
+    hp15t15-inchcommerciallaptop: 0.60
+    lenovoideapad330s: 0.60
+    thinkpadx240: 0.60
+    newestacer311chromebook: 0.60
+    hppavilioni7laptop: 0.60
     e410: 0.60
-    hp-premium-chromebook: 0.60
+    hppremiumchromebook: 0.60
     17-cn0065cl: 0.60
-    stream-14: 0.60
-    laptops-hp: 0.60
-    17-3000-3793: 0.60
+    stream14: 0.60
+    laptopshp: 0.60
+    1730003793: 0.60
   }}
   Operating System: {
     window: 0.90

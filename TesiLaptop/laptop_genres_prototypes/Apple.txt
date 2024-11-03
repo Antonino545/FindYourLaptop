@@ -94,12 +94,9 @@ Apple: {
     apple: 0.90
   }}
   Series: {
-    macbook-pro: 0.90
-    macbook-air: 0.77
-    macbook: 0.69
-    --: 0.60
-    2022-apple-macbook-air-m2: 0.60
-    -midnight-: 0.60
+    macbookpro: 0.90
+    macbookair: 0.70
+    macbook: 0.60
   }}
   Operating System: {
     macbook: 0.90

@@ -183,40 +183,40 @@ Workstation: {
     msi: 0.60
   }}
   Series: {
-    lenovo-thinkpad: 0.90
-    thinkpad-p53s: 0.83
+    lenovothinkpad: 0.90
+    thinkpadp53s: 0.83
     thinkpad: 0.76
-    thinkpad-p51: 0.72
-    dell-precision: 0.72
-    thinkpad-p50: 0.72
+    thinkpadp51: 0.72
+    dellprecision: 0.72
+    thinkpadp50: 0.72
     precision: 0.71
     aba: 0.65
-    hp-elitebook: 0.65
+    hpelitebook: 0.65
     zbook: 0.65
-    thinkpad-p17: 0.64
-    thinkpad-p15: 0.62
-    thinkpad-p1: 0.62
-    thinkpad-p73: 0.62
-    ws-series: 0.62
-    thinkpad-p71: 0.62
-    precision-7560-laptop: 0.62
-    lenovo-thinkpad-p15-gen-2: 0.62
-    precision-7750: 0.60
-    dell-precision-7760-laptop: 0.60
-    zbook-17-g3: 0.60
+    thinkpadp17: 0.64
+    thinkpadp15: 0.62
+    thinkpadp1: 0.62
+    thinkpadp73: 0.62
+    wsseries: 0.62
+    thinkpadp71: 0.62
+    precision7560laptop: 0.62
+    lenovothinkpadp15gen2: 0.62
+    precision7750: 0.60
+    dellprecision7760laptop: 0.60
+    zbook17g3: 0.60
     elitebook: 0.60
-    proart-studiobook-16: 0.60
-    dell-precision-7730-laptop: 0.60
-    proart-studiobook-pro: 0.60
-    zbook-studio-g8: 0.60
+    proartstudiobook16: 0.60
+    dellprecision7730laptop: 0.60
+    proartstudiobookpro: 0.60
+    zbookstudiog8: 0.60
     p51s: 0.60
-    thinkpad-p52: 0.60
-    lenovo-thinkpad-p16: 0.60
-    thinkpad-p15-gen-1: 0.60
+    thinkpadp52: 0.60
+    lenovothinkpadp16: 0.60
+    thinkpadp15gen1: 0.60
     gt60: 0.60
-    wt-series: 0.60
-    zbook-15u-g6: 0.60
-    thinkpad-p72: 0.60
+    wtseries: 0.60
+    zbook15ug6: 0.60
+    thinkpadp72: 0.60
   }}
   Operating System: {
     window: 0.90

@@ -122,23 +122,23 @@ Education: {
     lenovo: 0.60
   }}
   Series: {
-    hp-chromebook: 0.90
+    hpchromebook: 0.90
     hp: 0.81
-    lenovo-ideapad: 0.66
-    hp-pavilion: 0.63
-    asus-chromebook: 0.63
+    lenovoideapad: 0.66
+    hppavilion: 0.63
+    asuschromebook: 0.63
     8vul0086: 0.63
     chromebook: 0.63
-    asus-chromebook-c523: 0.63
+    asuschromebookc523: 0.63
     3nu58ut: 0.60
     imaginebook: 0.60
     asus: 0.60
-    hp-14-laptop: 0.60
-    chromebook-c523: 0.60
-    hp-14: 0.60
+    hp14laptop: 0.60
+    chromebookc523: 0.60
+    hp14: 0.60
     br1100cka: 0.60
-    hp-laptop: 0.60
-    chromebook-c423: 0.60
+    hplaptop: 0.60
+    chromebookc423: 0.60
     laptop: 0.60
   }}
   Operating System: {
