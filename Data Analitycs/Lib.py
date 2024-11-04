@@ -6,7 +6,7 @@ import re
 def process_laptop_dimensions(df, dimension_column='Product Dimensions'):
     """
     Process laptop dimension strings into separate numeric columns for length, width, and height.
-    Converts measurements from inches to centimeters.
+    Converts measurements from inches to centimeters only if specified in inches.
 
     Parameters:
     df (pandas.DataFrame): DataFrame containing laptop information
@@ -23,14 +23,15 @@ def process_laptop_dimensions(df, dimension_column='Product Dimensions'):
         if pd.isna(dim_str):
             return None
 
-        # Remove common terms and characters
+        # Remove common terms and characters, keep track if 'inches' was mentioned
+        contains_inches = bool(re.search(r'inches|inch|"', dim_str, flags=re.IGNORECASE))
         cleaned = str(dim_str).lower()
         cleaned = re.sub(r'inches|"|\binch(es)?\b|[whd]', '', cleaned, flags=re.IGNORECASE)
 
         # Standardize delimiter to 'x'
         cleaned = re.sub(r'\s*[×*]\s*', ' x ', cleaned)
 
-        return cleaned.strip()
+        return cleaned.strip(), contains_inches
 
     def extract_measurements(dim_str):
         """Extract numeric measurements from cleaned dimension string"""
@@ -56,22 +57,29 @@ def process_laptop_dimensions(df, dimension_column='Product Dimensions'):
         except:
             return [np.nan, np.nan, np.nan]
 
-    # Clean dimension strings
-    df_processed['cleaned_dimensions'] = df_processed[dimension_column].apply(clean_dimension_string)
+    # Clean dimension strings and check for inches
+    df_processed[['cleaned_dimensions', 'contains_inches']] = df_processed[dimension_column].apply(
+        lambda x: pd.Series(clean_dimension_string(x))
+    )
 
     # Extract and convert measurements
     dimensions = df_processed['cleaned_dimensions'].apply(extract_measurements)
 
-    # Create separate columns for each dimension and convert to centimeters
-    df_processed['Length'] = dimensions.apply(lambda x: x[0] * 2.54 if pd.notnull(x[0]) else np.nan)
-    df_processed['Width'] = dimensions.apply(lambda x: x[1] * 2.54 if pd.notnull(x[1]) else np.nan)
-    df_processed['Height'] = dimensions.apply(lambda x: x[2] * 2.54 if pd.notnull(x[2]) else np.nan)
+    # Create separate columns for each dimension
+    for i, dim in enumerate(['Length', 'Width', 'Height']):
+        df_processed[dim] = dimensions.apply(lambda x: x[i] if pd.notnull(x[i]) else np.nan)
+
+        # Convert to centimeters if the original dimension contained 'inches'
+        df_processed[dim] = df_processed.apply(
+            lambda row: row[dim] * 2.54 if row['contains_inches'] and pd.notnull(row[dim]) else row[dim],
+            axis=1
+        )
 
     # Drop intermediate columns
-    df_processed = df_processed.drop(columns=['cleaned_dimensions', dimension_column])
-
+    df_processed = df_processed.drop(columns=['cleaned_dimensions', 'contains_inches', dimension_column])
 
     return df_processed
+
 
 def convert_to_gb(value):
     # Ignora i valori nulli
