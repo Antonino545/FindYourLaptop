@@ -1,566 +1,517 @@
 Ultrabook: {
   title: {
     laptop: 0.90
-    window: 0.86
+    window: 0.85
     pro: 0.77
-    latitude: 0.71
-    gen: 0.69
-    touchscreen: 0.68
-    ultrabook: 0.67
+    latitude: 0.70
+    touchscreen: 0.69
+    gen: 0.68
     wifi: 0.67
+    ultrabook: 0.67
     15.6: 0.67
     win: 0.67
     webcam: 0.66
-    elitebook: 0.66
     ddr4: 0.66
     hdmi: 0.66
     home: 0.66
-    silver: 0.66
+    elitebook: 0.66
+    silver: 0.65
     ip: 0.65
-    touch: 0.65
-    envy: 0.65
     fingerprint: 0.65
-    professional: 0.64
+    envy: 0.65
+    touch: 0.65
     full: 0.64
+    professional: 0.64
     13.3: 0.64
-    xps: 0.64
+    keyboard: 0.64
     1920x1080: 0.64
     thinkpad: 0.64
-    ddr3: 0.64
-    keyboard: 0.64
-    graphic: 0.63
+    ddr3: 0.63
     reader: 0.63
+    graphic: 0.63
     pc: 0.63
+    xps: 0.63
     probook: 0.63
     computer: 0.63
-    usb: 0.62
-    zenbook: 0.62
-    500gb: 0.62
-    17.3: 0.62
-    x1: 0.62
-    4k: 0.62
+    zenbook: 0.63
+    usb: 0.63
+    17.3: 0.63
     thunderbolt: 0.62
-    carbon: 0.62
+    x1: 0.62
+    500gb: 0.62
     newest: 0.62
-    led: 0.62
-    wi-fi: 0.62
+    4k: 0.62
+    carbon: 0.62
     nvme: 0.62
+    wi-fi: 0.62
     14-inch: 0.62
     8th: 0.62
-    screen: 0.62
-    64-bit: 0.62
     iris: 0.62
+    vga: 0.62
+    10th: 0.62
+    xe: 0.62
+    screen: 0.61
+    support: 0.61
     dvd: 0.61
-    vga: 0.61
-    10th: 0.61
-    11th: 0.61
-    xe: 0.61
-    14in: 0.61
-    64bit: 0.61
     13.3-inch: 0.61
-    microsoft: 0.61
+    11th: 0.61
     lg: 0.61
     gram: 0.61
-    premium: 0.61
     m.2: 0.61
-    support: 0.61
     surface: 0.61
+    microsoft: 0.61
+    14in: 0.61
     win10: 0.61
+    led: 0.61
+    64-bit: 0.61
+    64bit: 0.61
     x360: 0.61
-    12.5: 0.61
-    refurbished: 0.61
+    premium: 0.61
     card: 0.61
-    dvdrw: 0.61
-    g3: 0.61
-    swift: 0.61
+    12.5: 0.61
     light: 0.61
+    swift: 0.61
     thin: 0.61
-    yoga: 0.61
+    dvdrw: 0.61
     usb-c: 0.61
+    yoga: 0.61
+    g3: 0.61
     evo: 0.61
-    g1: 0.61
-    15.6-inch: 0.61
-    certified: 0.61
-    aba: 0.61
-    320gb: 0.61
     pen: 0.61
     oled: 0.61
-    7th: 0.61
     fp: 0.61
-    storage: 0.61
-    11.6: 0.61
+    g1: 0.61
+    refurbished: 0.61
     hub: 0.61
-    1080p: 0.61
+    15.6-inch: 0.61
+    aba: 0.61
+    storage: 0.61
     8g: 0.61
-    14.0: 0.61
     ultra: 0.61
-    radeon: 0.61
-    duo: 0.61
-    anti-glare: 0.61
     flagship: 0.61
-    g2: 0.61
-    aluminum: 0.61
+    14.0: 0.61
     17t: 0.61
+    1080p: 0.61
+    cable: 0.61
     12th: 0.61
-    platinum: 0.61
-    generation: 0.61
+    multi-language: 0.61
+    11.6: 0.61
     discontinued: 0.61
     manufacturer: 0.61
-    cable: 0.61
-    multi-language: 0.61
-    sata: 0.61
-    flex: 0.61
-    3840x2160: 0.61
-    series: 0.61
-    gray: 0.61
+    7th: 0.61
+    radeon: 0.61
     type-c: 0.61
-    lcd: 0.61
-    grey: 0.61
+    certified: 0.61
+    flex: 0.61
     dp: 0.61
-    15.6in: 0.61
-    touch-screen: 0.61
+    320gb: 0.61
+    grey: 0.61
     ultra-slim: 0.61
-    infinityedge: 0.61
+    gray: 0.61
     english/french/spanish: 0.61
-    latest: 0.60
-    sony: 0.60
-    audio: 0.60
-    alexa: 0.60
-    gold: 0.60
-    vaio: 0.60
-    1366x768: 0.60
-    gaming: 0.60
+    series: 0.61
+    anti-glare: 0.61
+    touch-screen: 0.61
+    duo: 0.61
+    platinum: 0.61
+    g2: 0.61
+    alexa: 0.61
+    generation: 0.61
+    sata: 0.61
     plus: 0.60
     aspire: 0.60
-    spectre: 0.60
+    nanoedge: 0.60
     ideapad: 0.60
     802.11ac: 0.60
     ddr3l: 0.60
-    nanoedge: 0.60
-    g5: 0.60
-    model: 0.60
-    13.3in: 0.60
-    performance: 0.60
-    g8: 0.60
+    aluminum: 0.60
     accessory: 0.60
-    14.1: 0.60
-    12gb: 0.60
-    ti: 0.60
-    13.5: 0.60
-    edition: 0.60
-    6gb: 0.60
-    sd: 0.60
-    ultra-lightweight: 0.60
-    fhd+: 0.60
+    gold: 0.60
+    lcd: 0.60
+    3840x2160: 0.60
+    15.6in: 0.60
+    gaming: 0.60
     6e: 0.60
-    nit: 0.60
+    ultra-lightweight: 0.60
+    13.5: 0.60
+    g8: 0.60
+    g5: 0.60
+    sony: 0.60
+    vaio: 0.60
+    audio: 0.60
+    spectre: 0.60
+    sd: 0.60
     2560x1600: 0.60
+    12gb: 0.60
     life: 0.60
-    office: 0.60
-    g6: 0.60
-    250gb: 0.60
-    sdram: 0.60
+    infinityedge: 0.60
+    performance: 0.60
     4g: 0.60
-    e6430: 0.60
-    6-core: 0.60
-    240gb: 0.60
-    folio: 0.60
     lpddr4x: 0.60
-    8.1: 0.60
+    1366x768: 0.60
+    6-core: 0.60
+    g6: 0.60
     slim: 0.60
+    ti: 0.60
+    latest: 0.60
     mp: 0.60
-    qhd+: 0.60
-    e7470: 0.60
-    dvd+/-rw: 0.60
     english/spanish/french: 0.60
     screenpad: 0.60
-    17.3-inch: 0.60
-    gddr5: 0.60
-    e6440: 0.60
-    hour: 0.60
+    6gb: 0.60
+    14.1: 0.60
+    fhd+: 0.60
+    13.3in: 0.60
+    edition: 0.60
     numberpad: 0.60
-    micro: 0.60
-    g4: 0.60
-    1920x1200: 0.60
-    6th: 0.60
-    3rd: 0.60
-    cam: 0.60
-    g7: 0.60
-    new: 0.60
-    8-core: 0.60
+    folio: 0.60
+    e7470: 0.60
+    e6440: 0.60
+    model: 0.60
+    8.1: 0.60
+    hour: 0.60
+    17.3-inch: 0.60
     usb-a: 0.60
     4700u: 0.60
-    non-touch: 0.60
+    e6430: 0.60
+    sdram: 0.60
     upto: 0.60
     500g: 0.60
     pine: 0.60
+    micro: 0.60
     dark: 0.60
-    wuxga: 0.60
-    type: 0.60
-    e7450: 0.60
-    4500u: 0.60
-    e7440: 0.60
-    fast: 0.60
-    lightweight: 0.60
-    w/: 0.60
+    nit: 0.60
+    240gb: 0.60
+    gddr5: 0.60
+    qhd+: 0.60
     samsung: 0.60
-    ethernet: 0.60
-    inspiron: 0.60
+    type: 0.60
+    1920x1200: 0.60
+    dvd+/-rw: 0.60
+    4500u: 0.60
+    lightweight: 0.60
+    8-core: 0.60
+    non-touch: 0.60
+    250gb: 0.60
     srgb: 0.60
+    wuxga: 0.60
+    g7: 0.60
     rj-45: 0.60
-    emmc: 0.60
+    office: 0.60
     allyflex: 0.60
-    extreme: 0.60
-    in-plane: 0.60
+    e7440: 0.60
     2x: 0.60
-    natural: 0.60
-    dvd-rw: 0.60
-    uhd+: 0.60
-    dvd-writer: 0.60
-    8440p: 0.60
-    chromebook: 0.60
-    english: 0.60
-    180gb: 0.60
-    lpddr3: 0.60
-    ir: 0.60
+    6th: 0.60
+    fast: 0.60
     stealth: 0.60
     lpddr5: 0.60
-    optane: 0.60
-    vega: 0.60
-    e6420: 0.60
-    2560x1440: 0.60
-    hd+: 0.60
-    160gb: 0.60
+    w/: 0.60
+    g4: 0.60
+    inspiron: 0.60
+    emmc: 0.60
+    new: 0.60
     12.5in: 0.60
-    512g: 0.60
-    rugged: 0.60
+    ir: 0.60
     razer: 0.60
     13-inch: 0.60
-    8470p: 0.60
-    tech: 0.60
+    cam: 0.60
     celestial: 0.60
-    chrome: 0.60
-    15-inch: 0.60
+    extreme: 0.60
+    in-plane: 0.60
+    optane: 0.60
     256g: 0.60
+    ethernet: 0.60
+    chromebook: 0.60
     6300u: 0.60
-    platform: 0.60
+    2560x1440: 0.60
+    e7450: 0.60
+    uhd+: 0.60
+    tech: 0.60
     ac: 0.60
-    warranty: 0.60
-    switching: 0.60
+    chrome: 0.60
     ash: 0.60
-    4th: 0.60
-    kyb: 0.60
-    8460p: 0.60
-    1050ti: 0.60
-    5600u: 0.60
-    e5440: 0.60
+    3rd: 0.60
+    dvd-rw: 0.60
+    vega: 0.60
     60hz: 0.60
+    lpddr3: 0.60
     graphite: 0.60
     ddr5: 0.60
     speaker: 0.60
-    e7240: 0.60
+    15-inch: 0.60
     e5470: 0.60
-    750gb: 0.60
-    machined: 0.60
-    320g: 0.60
-    e6510: 0.60
-    wqxga: 0.60
-    16:10: 0.60
+    512g: 0.60
+    5600u: 0.60
     ist: 0.60
-    technology: 0.60
-    wireless: 0.60
+    8440p: 0.60
+    180gb: 0.60
+    kyb: 0.60
     led-lit: 0.60
     g9: 0.60
-    11.6-inch: 0.60
+    8470p: 0.60
     active: 0.60
-    student: 0.60
-    5th: 0.60
-    x4: 0.60
+    e6420: 0.60
     w/gm: 0.60
-    anodized: 0.60
-    128g: 0.60
+    switching: 0.60
+    english: 0.60
     e5450: 0.60
-    widescreen: 0.60
-    rj45: 0.60
-    2520m: 0.60
+    natural: 0.60
+    rugged: 0.60
     royal: 0.60
-    led-backlit: 0.60
+    student: 0.60
+    320g: 0.60
+    platform: 0.60
     innovative: 0.60
+    16:10: 0.60
     class: 0.60
-    year: 0.60
-    12.5-inch: 0.60
-    8650u: 0.60
+    x4: 0.60
+    warranty: 0.60
+    hd+: 0.60
+    technology: 0.60
     2256x1504: 0.60
-    rose: 0.60
+    4th: 0.60
     16g: 0.60
-    win7: 0.60
+    rj45: 0.60
     e5570: 0.60
     extension: 0.60
-    3840x2400: 0.60
+    11.6-inch: 0.60
+    wqxga: 0.60
     hr: 0.60
+    8650u: 0.60
     2in1: 0.60
-    5500u: 0.60
-    mini: 0.60
-    e6530: 0.60
-    9th: 0.60
-    gddr6: 0.60
-    port: 0.60
-    matte: 0.60
-    960m: 0.60
-    14inch: 0.60
-    12.1: 0.60
-    day: 0.60
-    20gb: 0.60
-    720p: 0.60
-    2133mhz: 0.60
+    anodized: 0.60
+    128g: 0.60
+    e5440: 0.60
+    e7240: 0.60
+    5th: 0.60
+    led-backlit: 0.60
     cobalt: 0.60
     go: 0.60
-    m: 0.60
-    stylus: 0.60
+    year: 0.60
+    5500u: 0.60
     space: 0.60
-    t460s: 0.60
-    10-core: 0.60
+    port: 0.60
+    matte: 0.60
+    8460p: 0.60
+    750gb: 0.60
     long: 0.60
     cnc: 0.60
-    cache: 0.60
-    satellite: 0.60
+    1050ti: 0.60
     14.0-inch: 0.60
-    total: 0.60
-    8560p: 0.60
-    tablet: 0.60
+    160gb: 0.60
     hdr: 0.60
   }}
   Hard Drive: {
     256gb-ssd: 0.90
-    512gb-ssd: 0.82
+    512gb-ssd: 0.81
     512gb: 0.72
-    1tb-ssd: 0.71
     256gb: 0.71
-    1tb: 0.70
-    128gb-ssd: 0.70
+    1tb-ssd: 0.71
+    1tb: 0.71
+    128gb-ssd: 0.69
     500-gb-hdd: 0.69
-    320-gb-hdd: 0.64
-    500-gb: 0.63
+    320-gb-hdd: 0.63
     500-gb-ssd: 0.63
     128gb: 0.62
+    500-gb: 0.62
     256-gb-ssd: 0.62
-    1tb-hdd: 0.62
-    128-gb-ssd: 0.62
-    512-gb-ssd: 0.61
+    128-gb-ssd: 0.61
     2tb: 0.61
+    1tb-hdd: 0.61
     1tb-nvme: 0.61
-    512gb-nvme: 0.61
+    512-gb-ssd: 0.61
     2tb-ssd: 0.61
-    250-gb-hdd: 0.61
-    240-gb-ssd: 0.61
-    180-gb-ssd: 0.60
+    512gb-nvme: 0.61
+    240-gb-ssd: 0.60
     500-gb-sata: 0.60
-    160-gb-hdd: 0.60
-    320-gb: 0.60
+    250-gb-hdd: 0.60
+    180-gb-ssd: 0.60
   }}
   CPU Model: {
     i5: 0.90
-    i7: 0.82
-    i7-1165g: 0.78
-    i5-6300u: 0.70
+    i7: 0.80
+    i7-1165g: 0.79
+    i5-6300u: 0.72
     i7-6600u: 0.68
-    i7-8550u: 0.66
-    i5-1135g: 0.66
-    i5-8250u: 0.66
-    i7-1065g: 0.66
+    i5-1135g: 0.67
     i7-8565u: 0.66
-    i5-4300u: 0.65
+    i7-1065g: 0.66
+    i5-8250u: 0.66
+    i7-8550u: 0.66
     i7-1051: 0.65
-    i5-5300u: 0.64
-    i7-4600u: 0.64
-    i7-8650u: 0.64
+    i5-4300u: 0.65
+    i7-8650u: 0.65
     i5-1021: 0.64
-    i5-7200u: 0.64
-    i5-6200u: 0.64
     i5-8265u: 0.64
-    i5-8350u: 0.63
-    i5-3317u: 0.63
-    i7-1260p: 0.63
-    i5-2520m: 0.63
+    i7-4600u: 0.64
+    i5-5300u: 0.64
+    i5-8350u: 0.64
+    i7-1260p: 0.64
+    i5-3317u: 0.64
+    i5-7200u: 0.63
+    i5-6200u: 0.63
+    i7-1195g: 0.63
     i7-5600u: 0.62
-    i7-7500u: 0.62
-    i7-1195g: 0.62
-    i5-7300u: 0.62
-    2duo: 0.62
-    i5-4200u: 0.62
-    i7-8665u: 0.62
     i5-1035g: 0.62
-    i5-3320m: 0.62
-    i7-1185g: 0.62
     r5-4500u: 0.62
-    i7-1075: 0.62
-    i7-7600u: 0.62
+    i5-7300u: 0.62
     r7-4700u: 0.62
-    aseries: 0.62
+    i7-8665u: 0.62
+    i7-7500u: 0.62
+    i5-2520m: 0.62
+    i5-4200u: 0.62
     i5-5200u: 0.62
-    i5-8365u: 0.62
-    i3: 0.62
-    m5: 0.61
+    aseries: 0.62
+    i5-3320m: 0.62
+    i5-8365u: 0.61
+    i7-7600u: 0.61
     i5-3337u: 0.61
+    m5: 0.61
+    i3: 0.61
+    i7-1075: 0.61
+    i7-1185g: 0.61
     i7-3517u: 0.61
+    2duo: 0.61
+    i5-520m: 0.61
     i7-8750h: 0.61
     i7-9750h: 0.61
     i5-3210m: 0.61
-    i5-520m: 0.61
+    i7-1255u: 0.61
     i7-3520m: 0.61
-    i7-6500u: 0.61
-    pentium: 0.60
-    i7-1255u: 0.60
-    m7: 0.60
+    i7family: 0.61
+    celeronn4020: 0.61
     r5-5500u: 0.60
-    i7family: 0.60
-    i7-7700h: 0.60
-    celeronn4020: 0.60
+    m7: 0.60
     r7-: 0.60
     mobilecpu: 0.60
-    i5-1145g: 0.60
-    i3-3217u: 0.60
-    i5-3427u: 0.60
-    i5-1031: 0.60
-    i9-1190: 0.60
+    i7-6500u: 0.60
+    i7-1270: 0.60
     i7-3537u: 0.60
-    m3: 0.60
     i7-7560u: 0.60
-    i7-6700h: 0.60
+    i7-7700h: 0.60
+    r5-5600u: 0.60
+    i3-3217u: 0.60
     i7-4500u: 0.60
-    i5-4300m: 0.60
+    pentium: 0.60
     i7-3667u: 0.60
     i5-4200m: 0.60
-    i7-1270: 0.60
-    i5-2467m: 0.60
-    i7-1180: 0.60
-    r5-5600u: 0.60
-    i5-4310u: 0.60
+    i5-1031: 0.60
+    celeronn4000: 0.60
+    i9-1190: 0.60
+    i7-6700h: 0.60
+    i5-4300m: 0.60
     8032: 0.60
+    i5-1145g: 0.60
   }}
   Graphics Coprocessor: {
     intel-iris-xe-graphics: 0.90
-    integrated: 0.87
-    intel-uhd-graphics-620: 0.82
-    intel-hd-graphics-520: 0.77
-    intel-hd-graphics-4000: 0.77
-    intel-hd-graphics-620: 0.76
+    integrated: 0.82
+    intel-uhd-graphics-620: 0.81
+    intel-hd-graphics-520: 0.76
+    intel-hd-graphics-4000: 0.75
     intel: 0.75
-    intel-hd-graphics: 0.75
-    intel-hd-graphics-4400: 0.72
+    intel-hd-graphics-620: 0.75
+    intel-hd-graphics: 0.72
+    intel-hd-graphics-4400: 0.71
     intel-uhd-graphics: 0.71
-    intel-hd-graphics-3000: 0.67
-    intel-hd-graphics-5500: 0.66
-    apple-integrated-graphics: 0.64
+    intel-hd-graphics-5500: 0.65
+    intel-hd-graphics-3000: 0.65
     amd-radeon-graphics: 0.64
-    intel-integrated-graphics: 0.64
+    apple-integrated-graphics: 0.63
+    intel-integrated-graphics: 0.63
     intel-iris-plus: 0.63
     integrated-graphics: 0.63
-    intel-hd-graphics-4600: 0.62
     intel-hd-integrated-graphics: 0.62
+    intel-hd-graphics-4600: 0.62
     nvidia-geforce-mx250: 0.62
-    nvidia-geforce-gtx-1650: 0.62
-    nvidia-geforce-gtx-1050-ti: 0.61
-    nvidia-geforce-mx450: 0.61
     nvidia-geforce-mx150: 0.61
-    nvidia-geforce-gtx-1050: 0.61
-    nvidia-geforce-gtx-960m: 0.61
-    intel-iris: 0.61
+    nvidia-geforce-mx450: 0.61
     intel-uhd-graphics-600: 0.61
     integrated-amd-radeon-graphics: 0.61
-    intel-hd: 0.61
-    radeon: 0.61
-    nvidia-geforce-940mx: 0.61
+    nvidia-geforce-gtx-1650: 0.61
+    nvidia-geforce-gtx-1050: 0.61
+    intel-iris: 0.61
+    nvidia-geforce-gtx-1050-ti: 0.61
     nvidia-geforce-rtx-3050: 0.61
+    nvidia-geforce-gtx-960m: 0.60
+    intel-hd: 0.60
+    nvidia-geforce-940mx: 0.60
+    nvidia-geforce-rtx-2060: 0.60
     nvidia-geforce-gtx-1650-ti: 0.60
     nvidia-geforce-rtx-3060: 0.60
-    nvidia-geforce-rtx-2060: 0.60
-    nvidia-nvs-3100m: 0.60
     amd: 0.60
-    nvidia: 0.60
-    nvidia-geforce-gt-750m: 0.60
   }}
   Graphics Card Ram Size: {
     0gb: 0.90
   }}
   Brand: {
-    dell: 0.90
     hp: 0.90
+    dell: 0.89
     lenovo: 0.70
     asus: 0.64
-    acer: 0.63
-    lg: 0.62
-    microsoft: 0.61
-    sony: 0.60
+    acer: 0.62
+    lg: 0.61
+    microsoft: 0.60
   }}
   Series: {
     delllatitude: 0.90
-    hpelitebook: 0.79
-    dellxps: 0.69
+    hpelitebook: 0.77
     latitude: 0.68
-    hpenvy: 0.67
+    elitebook: 0.67
+    probook: 0.67
     lenovothinkpad: 0.67
-    hpprobook: 0.66
-    probook: 0.66
-    elitebook: 0.66
-    envy: 0.65
+    envy: 0.66
+    hpenvy: 0.66
+    dellxps: 0.66
     xps: 0.65
+    hpprobook: 0.65
     thinkpad: 0.63
     asuszenbook: 0.63
-    acerswift: 0.62
-    zenbook: 0.62
-    microsoftsurface: 0.62
-    lggram: 0.62
+    acerswift: 0.63
+    zenbook: 0.63
+    microsoftsurface: 0.63
+    lggram: 0.63
     xps13: 0.62
-    surfacelaptop: 0.61
-    hp: 0.61
+    hp: 0.62
+    surfacelaptop: 0.62
     thinkpadx1carbon: 0.61
     asuszenbook14: 0.61
-    lenovo: 0.61
     xps15: 0.61
-    vaio: 0.61
     envy17tcg: 0.61
+    lenovo: 0.61
+    vaio: 0.61
+    envy-17t: 0.61
     zenbook14: 0.61
     lenovoideapad: 0.61
-    envy-17t: 0.61
-    hpspectre: 0.61
     elitebookfolio: 0.61
-    latitudee6420: 0.61
     sonyvaiotseries: 0.61
     aba: 0.61
     series9: 0.61
     elitebook8470p: 0.61
-    inspiron15z: 0.60
-    thinkpadx1: 0.60
-    elitebook840g3: 0.60
-    aspire: 0.60
-    latitudee6430: 0.60
-    ideapad: 0.60
-    envy17t-cg000: 0.60
-    latitudee6440: 0.60
-    satellite: 0.60
-    surfacelaptopgo: 0.60
-    notebook: 0.60
-    intelhdgraphics: 0.60
-    hpstream: 0.60
-    xps157590: 0.60
-    e6430: 0.60
-    razerblade: 0.60
-    asuszenbook13: 0.60
+    inspiron15z: 0.61
+    hpspectre: 0.61
+    aspire: 0.61
+    ideapad: 0.61
+    envy17t-cg000: 0.61
+    latitudee6440: 0.61
+    surfacelaptopgo: 0.61
+    thinkpadx1: 0.61
+    hpstream: 0.61
+    razerblade: 0.61
+    asuszenbook13: 0.61
+    latitudee6420: 0.61
+    satellite: 0.61
+    latitudee6430: 0.61
     elitebook840g8: 0.60
     envy17t-cg4k: 0.60
+    elitebook840g3: 0.60
     asus: 0.60
     latitude3000: 0.60
     vaiotseriesultrabook: 0.60
-    latitudee7240: 0.60
-    gram: 0.60
-    thinkpadx1carbongen9: 0.60
     840g3: 0.60
     s7-392: 0.60
+    notebook: 0.60
     envy17t: 0.60
     latitude5480: 0.60
-    hpenvyx360: 0.60
-    lenovothinkpadyoga: 0.60
     s3-391: 0.60
     zenbookproduo15: 0.60
     surface: 0.60
@@ -572,56 +523,47 @@ Ultrabook: {
     probook450g8: 0.60
     latitudee7440: 0.60
     swift: 0.60
-    xps9560: 0.60
+    e6430: 0.60
+    latitudee7240: 0.60
     hpenvy17m: 0.60
     thinkpadx250: 0.60
-    xps9360: 0.60
     xps139380: 0.60
+    hpenvyx360: 0.60
     inspiron14z: 0.60
-    sonyvaio: 0.60
-    x1carbon: 0.60
+    lenovothinkpadyoga: 0.60
     x1carbon6: 0.60
     surfacelaptop3: 0.60
-    xps159570: 0.60
     swift3: 0.60
-    toshibaportégé: 0.60
     envy17t-cg: 0.60
-    inspiron: 0.60
-    latituderugged5430laptop: 0.60
-    huaweimatebookx: 0.60
     bladestealth: 0.60
+    xps157590: 0.60
     spectre: 0.60
     envyx36015z-ee000: 0.60
+    xps9560: 0.60
     hp17inchlaptop: 0.60
     7400: 0.60
     envyx360-15t: 0.60
-    latitude5430: 0.60
     laptop: 0.60
     hpenvyx3602in1: 0.60
     bladestealth13: 0.60
-    e7440: 0.60
     delllatitude7490: 0.60
-    elitebook8460p: 0.60
-    latitudee6400: 0.60
+    xps9360: 0.60
+    gram: 0.60
     xps139310: 0.60
     envy17t-ch100: 0.60
-    dell: 0.60
+    x1carbon: 0.60
     thinkpadx1carbongen10: 0.60
-    hpelitebook840g4: 0.60
-    elitebook840g1: 0.60
-    hpelitebook840g3: 0.60
     intel: 0.60
     latitude5000: 0.60
-    dellinspiron: 0.60
     series5: 0.60
     elitebook8530p: 0.60
     latitudee7450: 0.60
     hpspectrex3602in1: 0.60
     u310: 0.60
     latitudee6510: 0.60
-    xps159500: 0.60
+    xps159570: 0.60
     latitude7280: 0.60
-    hpelitebook8460p: 0.60
+    huaweimatebookx: 0.60
     elitebook845g7: 0.60
     zenbookpro14: 0.60
     latitudee6410: 0.60
@@ -645,15 +587,9 @@ Ultrabook: {
     thinkpadx131e: 0.60
     latitude7490: 0.60
     5300: 0.60
-    touch: 0.60
-    latitude7420: 0.60
-    840g1: 0.60
     hp15gaminglaptop: 0.60
-    hpenvyx36015laptop: 0.60
     spectre14tx360: 0.60
-    carbon: 0.60
     elitebook840g2: 0.60
-    ultrabook: 0.60
     huaweimatebook: 0.60
     envy15t: 0.60
     elitebook8440p: 0.60
@@ -661,128 +597,127 @@ Ultrabook: {
     delllatitude7490laptop: 0.60
     probook650g1: 0.60
     7490: 0.60
+    sonyvaio: 0.60
     probook455: 0.60
     vaiot: 0.60
     asuszenbookduo14: 0.60
-    latitudee6530: 0.60
     latitudee5420: 0.60
     hpenvy17t: 0.60
     lggram17: 0.60
     zenbook13: 0.60
     xps9500: 0.60
-    delllatitudee7270: 0.60
+    elitebook840g1: 0.60
+    hpelitebook840g3: 0.60
     probook6565b: 0.60
+    dell: 0.60
     hpinc: 0.60
     yoga: 0.60
-    e7470: 0.60
+    dellinspiron: 0.60
     elitebook840g3notebook: 0.60
     lenovoideapad3: 0.60
     lggram15: 0.60
     thinkpadx1carbongen11: 0.60
+    e7440: 0.60
     7000: 0.60
   }}
   Operating System: {
     window: 0.90
     10: 0.79
-    pro: 0.70
-    11: 0.62
-    professional: 0.60
-    home: 0.60
+    pro: 0.69
+    11: 0.60
   }}
   Item Weight (kg): {
-    3.55: 0.90
-    1.36: 0.86
-    2.27: 0.85
-    2.0: 0.81
+    1.36: 0.90
+    2.27: 0.86
+    2.0: 0.83
     1.81: 0.79
-    2.72: 0.75
+    2.72: 0.76
+    2.49: 0.76
+    1.59: 0.75
+    1.3: 0.74
     1.2: 0.74
-    1.3: 0.73
-    2.49: 0.73
+    1.27: 0.74
+    1.22: 0.73
     1.54: 0.73
-    1.59: 0.72
-    1.27: 0.72
-    1.22: 0.72
-    1.18: 0.70
-    1.13: 0.70
-    1.5: 0.70
-    1.35: 0.69
+    1.5: 0.72
+    1.18: 0.71
+    1.13: 0.71
+    1.35: 0.70
     2.04: 0.69
-    1.09: 0.67
-    1.76: 0.67
-    2.09: 0.67
-    3.18: 0.67
-    1.48: 0.66
-    1.68: 0.66
-    0.45: 0.66
-    1.7: 0.65
-    1.63: 0.65
-    1.0: 0.65
-    1.25: 0.65
+    2.09: 0.69
+    3.55: 0.68
+    1.48: 0.68
+    1.09: 0.68
+    1.76: 0.68
+    1.68: 0.67
+    1.7: 0.67
+    1.0: 0.66
+    1.25: 0.66
+    1.6: 0.66
+    1.63: 0.66
     1.32: 0.65
-    3.63: 0.65
-    1.6: 0.64
+    3.18: 0.65
+    1.86: 0.65
+    2.79: 0.65
     1.12: 0.64
-    2.13: 0.64
-    2.2: 0.64
-    2.54: 0.64
-    1.86: 0.64
     1.4: 0.64
-    2.79: 0.64
-    1.28: 0.63
-    2.15: 0.63
-    2.73: 0.63
-    1.34: 0.63
+    2.54: 0.64
+    1.28: 0.64
+    2.2: 0.64
+    2.13: 0.64
+    2.73: 0.64
+    2.12: 0.64
+    1.34: 0.64
     1.19: 0.63
-    2.12: 0.63
-    1.31: 0.63
+    0.45: 0.63
+    2.5: 0.63
+    1.41: 0.63
     1.8: 0.63
-    1.65: 0.62
-    2.5: 0.62
-    1.95: 0.62
-    2.05: 0.62
-    1.77: 0.62
-    2.25: 0.62
-    2.31: 0.62
-    1.41: 0.62
-    2.63: 0.62
-    2.45: 0.62
+    1.95: 0.63
+    1.65: 0.63
+    2.15: 0.63
+    1.31: 0.63
+    1.77: 0.63
+    2.63: 0.63
     1.45: 0.62
-    1.9: 0.62
-    1.44: 0.62
-    1.33: 0.62
+    2.31: 0.62
     1.74: 0.62
+    2.45: 0.62
+    1.33: 0.62
+    1.9: 0.62
+    1.37: 0.62
+    2.25: 0.62
+    1.61: 0.62
+    2.3: 0.62
+    0.96: 0.62
+    2.05: 0.62
+    1.44: 0.61
     2.51: 0.61
-    2.3: 0.61
-    1.26: 0.61
-    1.37: 0.61
     1.72: 0.61
-    1.61: 0.61
-    0.96: 0.61
-    2.18: 0.61
-    1.91: 0.61
-    4.54: 0.61
-    1.78: 0.61
+    3.63: 0.61
+    1.26: 0.61
     1.79: 0.61
-    2.36: 0.61
+    1.91: 0.61
     1.43: 0.61
+    2.36: 0.61
     2.1: 0.61
-    2.34: 0.60
+    1.98: 0.61
+    1.39: 0.61
+    1.75: 0.61
+    1.11: 0.60
+    2.18: 0.60
+    1.88: 0.60
     1.97: 0.60
     0.91: 0.60
-    2.07: 0.60
     3.27: 0.60
-    1.98: 0.60
-    2.56: 0.60
-    1.39: 0.60
-    1.75: 0.60
-    1.11: 0.60
+    2.07: 0.60
+    1.78: 0.60
+    0.5: 0.60
+    2.34: 0.60
     3.06: 0.60
-    1.88: 0.60
-    0.73: 0.60
-    2.44: 0.60
-    1.55: 0.60
-    1.29: 0.60
+    1.51: 0.60
+    2.55: 0.60
+    2.01: 0.60
     2.81: 0.60
   }}
   Ram (GB): {
@@ -800,18 +735,18 @@ Ultrabook: {
     35.56: 0.76
     23.11: 0.75
     22.61: 0.74
-    50.8: 0.73
+    50.8: 0.72
     23.62: 0.72
     33.53: 0.72
     30.99: 0.72
-    52.07: 0.70
     39.9: 0.70
+    52.07: 0.69
     37.59: 0.68
     32.51: 0.68
-    43.18: 0.67
     32.31: 0.67
     22.86: 0.67
     33.27: 0.67
+    43.18: 0.67
     35.79: 0.67
     21.59: 0.66
     32.0: 0.66
@@ -824,7 +759,6 @@ Ultrabook: {
     33.1: 0.65
     48.26: 0.64
     25.4: 0.64
-    45.72: 0.64
     37.85: 0.64
     40.49: 0.64
     34.29: 0.64
@@ -833,16 +767,17 @@ Ultrabook: {
     32.36: 0.64
     30.23: 0.64
     35.59: 0.63
+    45.72: 0.63
     22.1: 0.63
     33.81: 0.63
     35.99: 0.63
     20.02: 0.63
     35.71: 0.63
-    40.64: 0.63
     27.94: 0.62
     24.79: 0.62
     39.83: 0.62
     26.59: 0.62
+    40.64: 0.62
     32.41: 0.62
     34.04: 0.62
     30.81: 0.62
@@ -854,12 +789,12 @@ Ultrabook: {
     23.55: 0.62
     39.19: 0.62
     31.5: 0.62
+    23.88: 0.62
     46.99: 0.62
     30.68: 0.61
     33.71: 0.61
     21.84: 0.61
     24.13: 0.61
-    23.88: 0.61
     30.43: 0.61
     55.88: 0.61
     41.61: 0.61
@@ -879,7 +814,6 @@ Ultrabook: {
     24.38: 0.60
     33.5: 0.60
     21.34: 0.60
-    48.59: 0.60
     21.08: 0.60
     23.14: 0.60
     24.89: 0.60
@@ -896,7 +830,6 @@ Ultrabook: {
     29.46: 0.60
     30.4: 0.60
     23.7: 0.60
-    73.66: 0.60
     29.72: 0.60
     31.34: 0.60
     23.5: 0.60
@@ -912,8 +845,8 @@ Ultrabook: {
     22.1: 0.74
     23.37: 0.73
     21.08: 0.72
-    21.59: 0.72
-    25.4: 0.71
+    21.59: 0.71
+    25.4: 0.70
     21.84: 0.69
     2.54: 0.68
     25.65: 0.68
@@ -942,21 +875,21 @@ Ultrabook: {
     21.69: 0.63
     23.55: 0.63
     20.02: 0.63
-    35.56: 0.63
     5.08: 0.63
     2.03: 0.63
     24.89: 0.63
     20.8: 0.63
     23.5: 0.63
-    29.46: 0.63
     3.3: 0.63
     26.42: 0.62
     22.81: 0.62
+    29.46: 0.62
     23.14: 0.62
     21.39: 0.62
     34.29: 0.62
     21.01: 0.62
     21.72: 0.62
+    35.56: 0.62
     1.52: 0.62
     22.3: 0.62
     20.57: 0.61
@@ -984,7 +917,6 @@ Ultrabook: {
     23.39: 0.60
     22.07: 0.60
     21.74: 0.60
-    38.1: 0.60
     26.67: 0.60
     25.5: 0.60
     20.29: 0.60
@@ -996,7 +928,7 @@ Ultrabook: {
     2.54: 0.73
     1.52: 0.72
     2.29: 0.70
-    7.62: 0.70
+    7.62: 0.69
     3.3: 0.69
     1.98: 0.67
     1.8: 0.65
@@ -1007,7 +939,7 @@ Ultrabook: {
     1.88: 0.64
     1.5: 0.64
     10.16: 0.64
-    1.9: 0.64
+    1.9: 0.63
     1.6: 0.63
     3.05: 0.63
     2.11: 0.63
@@ -1016,8 +948,8 @@ Ultrabook: {
     2.24: 0.62
     1.45: 0.62
     2.08: 0.62
-    1.83: 0.62
-    5.08: 0.62
+    1.83: 0.61
+    5.08: 0.61
     6.98: 0.61
     1.47: 0.61
     12.7: 0.61
@@ -1026,21 +958,18 @@ Ultrabook: {
     1.57: 0.61
     1.85: 0.61
     2.16: 0.61
-    1.3: 0.61
-    3.18: 0.61
+    1.3: 0.60
+    3.18: 0.60
     1.75: 0.60
     7.87: 0.60
     8.13: 0.60
-    1.73: 0.60
-    2.44: 0.60
-    3.4: 0.60
   }}
   GraficDedication: {
     false: 0.90
   }}
   Screen Resolution: {
     1920x1080: 0.90
-    1366x768: 0.76
+    1366x768: 0.74
     3840x2160: 0.62
     1600x900: 0.60
     1920x1200: 0.60
