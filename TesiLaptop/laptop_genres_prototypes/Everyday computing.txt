@@ -356,35 +356,49 @@ Everyday computing: {
   }}
   Hard Drive: {
     256gb-ssd: 0.90
-    1tb-hdd: 0.85
-    500-gb-hdd: 0.85
-    1tb: 0.81
-    500-gb: 0.79
+    500-gb-hdd: 0.87
+    1tb-hdd: 0.86
+    1tb: 0.83
+    500-gb: 0.81
     512gb-ssd: 0.77
     128gb-ssd: 0.75
-    256gb: 0.74
-    512gb: 0.73
+    512gb: 0.74
+    256gb: 0.73
     1tb-ssd: 0.69
-    128gb: 0.68
-    500-gb-sata: 0.67
-    320-gb: 0.66
-    320-gb-hdd: 0.65
-    64-gb-ssd: 0.64
-    64-gb-emmc: 0.63
-    750-gb-hdd: 0.62
-    32-gb-emmc: 0.62
+    128gb: 0.69
+    500-gb-sata: 0.68
+    320-gb: 0.67
+    320-gb-hdd: 0.66
+    64-gb-ssd: 0.65
+    64-gb-emmc: 0.64
+    750-gb-hdd: 0.63
+    32-gb-emmc: 0.63
     32-gb-ssd: 0.62
-    640-gb-hdd: 0.61
-    640-gb-sata: 0.61
-    750-gb-sata: 0.61
-    750-gb: 0.61
+    640-gb-hdd: 0.62
+    640-gb-sata: 0.62
+    750-gb-sata: 0.62
+    750-gb: 0.62
     640-gb: 0.61
     2tb: 0.61
-    500-gb-ssd: 0.60
-    256gb-nvme: 0.60
-    320-gb-sata: 0.60
+    500-gb-ssd: 0.61
+    320-gb-sata: 0.61
+    256gb-nvme: 0.61
     2tb-hdd: 0.60
-    128gb-emmc: 0.60
+    1-tb-hdd: 0.60
+    80-gb: 0.60
+    256-gb-ssd: 0.60
+    40-gb: 0.60
+    80-gb-hdd: 0.60
+    250-gb: 0.60
+    2tb-ssd: 0.60
+    256gb-ssd+1tb-hdd: 0.60
+    emmc: 0.60
+    160-gb: 0.60
+    1-tb-sata: 0.60
+    60-gb: 0.60
+    250-gb-hdd: 0.60
+    128-gb-ssd: 0.60
+    512gb-nvme: 0.60
   }}
   CPU Model: {
     pentium: 0.90
@@ -829,7 +843,7 @@ Everyday computing: {
   }}
   Ram (GB): {
     4.0: 0.90
-    8.0: 0.84
+    8.0: 0.82
     16.0: 0.64
     12.0: 0.60
     6.0: 0.60

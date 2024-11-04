@@ -315,21 +315,37 @@ Gaming: {
   }}
   Hard Drive: {
     1tb: 0.90
-    512gb-ssd: 0.83
+    512gb-ssd: 0.79
     1tb-ssd: 0.79
-    1tb-hdd: 0.78
-    256gb-ssd: 0.76
-    512gb: 0.76
-    1tb-nvme: 0.73
-    2tb: 0.69
-    512gb-nvme: 0.68
-    256gb: 0.66
-    2tb-ssd: 0.63
-    128gb-ssd: 0.63
-    256gb-nvme: 0.62
-    2tb-nvme: 0.61
-    750-gb-hdd: 0.61
-    128gb: 0.60
+    512gb: 0.75
+    1tb-nvme: 0.74
+    1tb-hdd: 0.73
+    2tb: 0.70
+    256gb-ssd: 0.69
+    512gb-nvme: 0.69
+    256gb-ssd+1tb-hdd: 0.65
+    256gb: 0.64
+    2tb-ssd: 0.64
+    512gb-ssd+1tb-hdd: 0.63
+    750-gb-hdd: 0.62
+    2tb-nvme: 0.62
+    128gb-ssd+1tb-hdd: 0.61
+    256gb-ssd+1tb: 0.61
+    256gb-nvme: 0.61
+    1tb-hdd+128gb-ssd: 0.61
+    1tb-hdd+256gb-ssd: 0.61
+    1tb-ssd+1tb-hdd: 0.61
+    500-gb-ssd: 0.61
+    128gb-ssd+1tb: 0.61
+    512gb+1tb-hdd: 0.61
+    500-gb-hdd: 0.61
+    512-gb-ssd: 0.61
+    256gb+1tb-hdd: 0.61
+    256gb+1tb: 0.60
+    1-tb-sata: 0.60
+    128gb+1tb: 0.60
+    16-gb-ssd: 0.60
+    750-gb: 0.60
   }}
   CPU Model: {
     i7-9750h: 0.90
@@ -926,9 +942,8 @@ Gaming: {
   }}
   Ram (GB): {
     16.0: 0.90
-    32.0: 0.73
-    8.0: 0.70
-    64.0: 0.60
+    8.0: 0.65
+    32.0: 0.60
   }}
   Length: {
     35.89: 0.90

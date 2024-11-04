@@ -40,7 +40,7 @@ Apple: {
   Hard Drive: {
     512gb-ssd: 0.90
     256gb-ssd: 0.89
-    256gb: 0.83
+    256gb: 0.82
     512gb: 0.80
     1tb-ssd: 0.72
     128gb-ssd: 0.70
