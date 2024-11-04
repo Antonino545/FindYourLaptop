@@ -218,7 +218,7 @@ Education: {
     128gb: 0.90
     64-gb-ssd: 0.88
     32-gb-ssd: 0.86
-    128gb-ssd: 0.75
+    128gb-ssd: 0.73
     256gb: 0.68
     32-gb-emmc: 0.66
     1tb-ssd: 0.60

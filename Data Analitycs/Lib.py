@@ -97,3 +97,67 @@ def convert_to_gb(value):
         return size  # Ritorna il valore originale se l'unità non è riconosciuta
 
     return int(round(gb_size))  # Converti in intero
+
+
+def extract_ram_from_title(title):
+    # Pattern per "32GB RAM" o "32 GB RAM"
+    pattern1 = r'(\d+)\s*(?:GB)?\s*RAM'
+    # Pattern per "32GB 3200" o "32GB 3200 RAM"
+    pattern2 = r'(\d+)\s*GB\s+\d+'
+
+    # Prova prima pattern1
+    match = re.search(pattern1, title, re.IGNORECASE)
+    if match:
+        ram = int(match.group(1))
+        if ram <= 128:  # verifica limite massimo
+            return ram
+
+    # Se non trova o il valore è troppo alto, prova pattern2
+    match = re.search(pattern2, title, re.IGNORECASE)
+    if match:
+        ram = int(match.group(1))
+        if ram <= 128:  # verifica limite massimo
+            return ram
+
+    return None
+
+# Funzione per estrarre il modello della CPU dal titolo senza sovrascrivere i valori esistenti
+def extract_cpu_from_title(title, current_cpu_model):
+    # Regex aggiornata per catturare varianti di modelli di CPU
+    match = re.search(
+        r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12)?\s*\d+\s*\d{4}[U]?|"
+        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+        r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|i[3579][- ]?\d{3,4}[A-Z]?)|"
+        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen)\s*\d+\s*\d{4}[U]?|"
+        r"i[3579][- ]?\d{4}[A-Z]?|"
+        r"Ryzen\s*\d+\s*\d{4}[U]?|"
+        r"Celeron\s*N\d{4}|"
+        r"M[1-9Y](\s*Pro|\s*Max)?)",  # Aggiunta per processori Apple M1, M1 Pro, M1 Max
+        title, re.IGNORECASE  # Ignora maiuscole/minuscole
+    )
+    return match.group(0) if match else current_cpu_model
+
+
+def extract_harddrive_from_title(title, current_harddisk):
+    # Regex to capture specific capacities in GB or TB and the type of disk
+    matches = re.findall(
+        r"((128|256|512)\s*GB|(1|2|3|4)\s*TB)\s*(SSD|HDD|SSHD|eMMC|NVMe)?",
+        title,
+        re.IGNORECASE
+    )
+
+    # If matches are found, format the results
+    if matches:
+        drives = []
+        for match in matches:
+            size = match[0].replace(" ", "")  # Remove spaces in "256 GB" to get "256GB"
+            disk_type = match[3].upper() if match[3] else ""
+            if disk_type:
+                drives.append(f"{size}-{disk_type}")
+            else:
+                drives.append(size)  # Only the capacity if no disk type is found
+
+        return "+".join(drives).strip()  # Join multiple drives with '+'
+
+    # Return current_harddisk if no match is found
+    return current_harddisk.replace(" ", "-").upper() if isinstance(current_harddisk, str) else current_harddisk

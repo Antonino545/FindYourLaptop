@@ -218,24 +218,26 @@ Professional: {
   Hard Drive: {
     512gb-ssd: 0.90
     1tb: 0.87
-    256gb-ssd: 0.85
+    256gb-ssd: 0.84
     1tb-ssd: 0.81
-    512gb: 0.79
+    512gb: 0.80
     1tb-hdd: 0.79
     256gb: 0.75
-    128gb-ssd: 0.71
+    128gb-ssd: 0.70
     128gb: 0.67
-    500-gb-hdd: 0.65
+    500-gb-hdd: 0.66
     2tb: 0.64
-    512gb-nvme: 0.62
-    1tb-nvme: 0.62
-    32-gb-ssd: 0.61
-    2tb-ssd: 0.61
-    32-gb-emmc: 0.61
-    64-gb-emmc: 0.61
-    2tb-hdd: 0.61
-    64-gb-ssd: 0.60
-    320-gb-hdd: 0.60
+    512gb-nvme: 0.64
+    1tb-nvme: 0.63
+    32-gb-ssd: 0.63
+    32-gb-emmc: 0.62
+    2tb-ssd: 0.62
+    64-gb-emmc: 0.62
+    2tb-hdd: 0.62
+    64-gb-ssd: 0.61
+    320-gb-hdd: 0.61
+    512gb-ssd+1tb-hdd: 0.60
+    250-gb-hdd: 0.60
   }}
   CPU Model: {
     i5-1135g: 0.90
@@ -526,8 +528,7 @@ Professional: {
   Ram (GB): {
     16.0: 0.90
     8.0: 0.89
-    4.0: 0.72
-    32.0: 0.63
+    4.0: 0.79
     12.0: 0.60
   }}
   Length: {
