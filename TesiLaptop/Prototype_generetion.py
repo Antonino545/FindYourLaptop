@@ -44,8 +44,8 @@ title_remove_patterns = [
     r'n\d\d\d\d+',  # Matches N3450, N4200, etc.
     r'm\d+',  # Matches M2, M1, etc.
     r'i[3579]',  # Matches i3, i5, i7, i9
-    'ram','drive','inch','hard','memory','processor','solid','state','x2','chip''version','renewed','gpu','flash','camera','notebook','superdrive'
-    'refurbished','acer','asus','dell','hp','lenovo','toshiba']
+    r'\b\d+\s*(g|gb|tb|th|th generation)\b'
+    ,'refurbished','acer','asus','dell','hp','lenovo','toshiba','gen','th','ti','old','new'  ]
 
 
 # Synonym mapping to unify naming variants
