@@ -58,6 +58,7 @@ synonym_mapping = {
     'dual': 'dual-core',
     'macbook pro': 'macbookpro',
     'macbook air': 'macbookair',
+    'aceraspire': 'aspire',
 }
 
 # Scoring constants
@@ -113,7 +114,6 @@ def insertLaptopInDict(row):
     for column in columns:
         col_value = str(row[column]) if not pd.isnull(row[column]) else ""
         # Normalize resolution formats
-        col_value = re.sub(r'(\d{1,4})\s*x\s*(\d{1,4})', r'\1x\2', col_value)
         word_tokens = word_tokenize(col_value.lower())  # Tokenize and convert to lowercase
 
         for word in word_tokens:
@@ -131,16 +131,40 @@ def insertLaptopInDict(row):
 
 import json
 
+
 def printCategoryDataWithScore():
     for category, attributes in laptop_dict.items():
         file_path = os.path.join(output_path, f"{category.capitalize()}.json")
 
         data_to_write = {}
+
+        # Collect words from title
+        title_word_freq = attributes.get('title', {})
+        title_words = set(title_word_freq.keys())  # Get words from the title
+
+        # Collect all words from other attributes to remove from the title
+        exclusion_words = set()
+        for attr, word_freq in attributes.items():
+            if attr != 'title':
+                exclusion_words.update(word_freq.keys())
+
+        # Remove words in the exclusion set from the title
+        title_words -= exclusion_words
+
+        # Update title_word_freq to exclude these words
+        for word in list(title_word_freq.keys()):
+            if word not in title_words:
+                del title_word_freq[word]
+
+        # Update the title in attributes
+        attributes['title'] = title_word_freq
+
         for attribute, word_freq in attributes.items():
             total_words = sum(word_freq.values())
             if total_words == 0:
                 continue
 
+            # Calculate average, min, max frequencies
             avg_freq = sum(count / total_words for count in word_freq.values()) / len(word_freq)
             min_freq = min((count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
             max_freq = max((count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
@@ -150,7 +174,7 @@ def printCategoryDataWithScore():
             attribute_data = {}
             for word, count in sorted(word_freq.items(), key=lambda kv: kv[1], reverse=True):
                 freq = count / total_words
-                if freq >= avg_freq:
+                if freq >= avg_freq:  # Only consider frequency for scoring
                     score = (MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
                              if range_freq > 0 else MAX_SCORE)
                     attribute_data[word] = round(score, 2)
@@ -161,7 +185,6 @@ def printCategoryDataWithScore():
         with open(file_path, "w", encoding="utf-8") as file:
             json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
-
 def main():
     """
     Main function to execute the laptop data processing.
@@ -169,24 +192,28 @@ def main():
     containing prototypes for laptop categories.
     """
     # Load the CSV containing laptop data
-    df = pd.read_csv("../Data/laptop.csv")
-    print("Starting laptop processing...")
-    print("Total laptops:", len(df))  # Print the total number of laptops in the dataset
+    try:
+        df = pd.read_csv("../Data/laptop.csv")
+        print("Starting laptop processing...")
+        print("Total laptops:", len(df))  # Print the total number of laptops in the dataset
 
-    # Create output directory if it does not exist
-    if not os.path.exists(output_path):
-        os.makedirs(output_path)
+        # Create output directory if it does not exist
+        if not os.path.exists(output_path):
+            os.makedirs(output_path)
 
-    # Insert data for each laptop into the dictionary with a progress bar
-    for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops"):
-        insertLaptopInDict(row)
 
-    print("Finished processing laptops.")
+        # Insert data for each laptop into the dictionary with a progress bar
+        for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops"):
+            insertLaptopInDict(row)
 
-    # Generate and save category data
-    printCategoryDataWithScore()
-    print("Category prototypes saved in 'laptop_genres_prototypes/'.")
+        print("Finished processing laptops.")
 
+        # Generate and save category data
+        printCategoryDataWithScore()
+        print("Category prototypes saved in 'laptop_genres_prototypes/'.")
+
+    except Exception as e:
+        print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
     main()
