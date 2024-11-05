@@ -129,52 +129,37 @@ def insertLaptopInDict(row):
                 word = getLemma(word)  # Lemmatize the word
                 laptop_dict[category][column][word] += 1  # Increment word count
 
-def printCategoryDataWithScore():
-    """
-    Writes category data from laptop_dict into text files,
-    calculating and normalizing scores for each word based on their frequency.
+import json
 
-    Each file contains words associated with each laptop attribute
-    and their score, indicating the relative importance of each word
-    within the category.
-    """
+def printCategoryDataWithScore():
     for category, attributes in laptop_dict.items():
-        # Create a text file for each category
-        file_path = os.path.join(output_path, f"{category.capitalize()}.txt")
+        file_path = os.path.join(output_path, f"{category.capitalize()}.json")
+
+        data_to_write = {}
+        for attribute, word_freq in attributes.items():
+            total_words = sum(word_freq.values())
+            if total_words == 0:
+                continue
+
+            avg_freq = sum(count / total_words for count in word_freq.values()) / len(word_freq)
+            min_freq = min((count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
+            max_freq = max((count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
+            range_freq = max_freq - min_freq
+            range_score = MAX_SCORE - MIN_SCORE
+
+            attribute_data = {}
+            for word, count in sorted(word_freq.items(), key=lambda kv: kv[1], reverse=True):
+                freq = count / total_words
+                if freq >= avg_freq:
+                    score = (MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
+                             if range_freq > 0 else MAX_SCORE)
+                    attribute_data[word] = round(score, 2)
+
+            if attribute_data:
+                data_to_write[attribute] = attribute_data
 
         with open(file_path, "w", encoding="utf-8") as file:
-            file.write(f"{category.capitalize()}: {{\n")  # Start of category block
-
-            for attribute, word_freq in attributes.items():
-                total_words = sum(word_freq.values())  # Total word count for the attribute
-
-                # Skip attribute if there are no words
-                if total_words == 0:
-                    continue
-
-                # Calculate average frequency for words
-                avg_freq = sum(count / total_words for count in word_freq.values()) / len(word_freq)
-                min_freq = min(
-                    (count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
-                max_freq = max(
-                    (count / total_words) for count in word_freq.values() if (count / total_words) >= avg_freq)
-                range_freq = max_freq - min_freq
-                range_score = MAX_SCORE - MIN_SCORE
-
-                file.write(f"  {attribute}: {{\n")  # Start of attribute block
-
-                # Write words and their scores to the file
-                for word, count in sorted(word_freq.items(), key=lambda kv: kv[1], reverse=True):
-                    freq = count / total_words  # Calculate normalized frequency
-                    if freq >= avg_freq:  # Only consider words with frequency above average
-                        # Calculate score based on the range for the attribute
-                        score = (MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
-                                 if range_freq > 0 else MAX_SCORE)
-                        file.write(f"    {word}: {score:.2f}\n")  # Write score for each word
-
-                file.write("  }}\n")  # End of attribute block
-
-            file.write("}}\n")  # End of category block
+            json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
 
 def main():
