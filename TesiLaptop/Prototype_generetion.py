@@ -24,11 +24,9 @@ PUNCTUATION = set(string.punctuation + "...")
 REMOVE_WORDS = STOP_WORDS | PUNCTUATION | {
     'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra', 'catalina',
     'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd', 'fhd', 'uhd', 'qhd',
-    'wqhd', 'hybrid', 'no', 'yes', 'pcie', 'graphic', 'cpu', 'gma', '--'
+    'wqhd', 'hybrid', 'no', 'yes', 'pcie', 'graphic', 'cpu', 'gma', '--','see-more',
 }
 TITLE_REMOVE_PATTERNS = [
-    r'202[0-9]',  # Matches any year from 2020 to 2024
-    'ottimizzato', 'versione',
     r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',  # Combined CPU brands
     r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',  # Combined cores
     r'\b(8|16|32|64|128|256|512|1|2|4)\s*(gb|giga|tb|tera|terabyte)\b',  # Matches storage sizes
@@ -39,7 +37,9 @@ TITLE_REMOVE_PATTERNS = [
     r'm\d+',  # Matches M2, M1, etc.
     r'i[3579]',  # Matches i3, i5, i7, i9
     r'\b\d+\s*(g|gb|tb|th|th generation)\b'
-    ,'refurbished','acer','asus','dell','hp','lenovo','toshiba','gen','th','ti','old','new'  ]
+    , 'refurbished', 'acer', 'asus', 'dell', 'hp', 'lenovo', 'toshiba', 'gen', 'th', 'ti', 'old', 'new'
+    ,r'\b\d+(\.\d+)?-inch\b',
+]
 
 
 SYNONYM_MAPPING = {
@@ -62,7 +62,7 @@ def insert_laptop_in_dict(row):
     columns = ['title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
                'Graphics Card Ram Size', 'Brand', 'Series', 'Operating System',
                'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length',
-               'Width', 'Height', 'GraficDedication']
+               'Width', 'Height', 'GraficDedication','Screen Size (inch)']
 
     for column in columns:
         col_value = str(row[column]) if not pd.isnull(row[column]) else ""
@@ -73,7 +73,7 @@ def insert_laptop_in_dict(row):
             word = SYNONYM_MAPPING.get(word, word)
 
             if len(word) > 1 and word not in REMOVE_WORDS:
-                if column == 'title' and any(re.match(pattern, word) for pattern in TITLE_REMOVE_PATTERNS):
+                if column == 'title' and (any(re.match(pattern, word) for pattern in TITLE_REMOVE_PATTERNS) or word.isdigit()):
                     continue
                 word = get_lemma(word)
                 laptop_dict[category][column][word] += 1
