@@ -67,7 +67,7 @@ class Config:
         }
 
     # Pattern regex per la pulizia dei titoli
-    TITLE_PATTERNS = [
+    TITLE_IGNORE_WORD = [
         r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',
         r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',
         r'\b(8|16|32|64|128|256|512|1|2|4)\s*(gb|giga|tb|tera|terabyte)\b',
@@ -84,10 +84,11 @@ class Config:
     ]
 
     # Mapping sinonimi
-    SYNONYMS = {
-        'applem1': 'm1', 'm1': 'm1', 'macbook': 'macbook', 'mac': 'macbook',
+    MAPSYN = {
+        'applem1': 'm1',
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
         'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
+        'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
     }
 
 
@@ -95,7 +96,7 @@ class Config:
 def clean_word(word: str) -> str:
     """Pulisce e normalizza una singola parola."""
     word = word.split("'")[1] if "'" in word else word
-    return Config.SYNONYMS.get(word, word)
+    return Config.MAPSYN.get(word, word)
 
 '''
 TextProcessor è una classe che si occupa di preprocessare e pulire il testo. 
@@ -118,7 +119,7 @@ class TextProcessor:
         if is_title:
             # se é presente nel match di almeno uno dei pattern di TITLE_PATTERNS o e un numero restituisce False
             return not (
-                    any(re.match(pattern, word) for pattern in Config.TITLE_PATTERNS)
+                    any(re.match(pattern, word) for pattern in Config.TITLE_IGNORE_WORD)
                     or word.isdigit()
             )
         return True # restituisce True se la parola non é presente in ignore_word o se non e presente nelle ignore word del titolo
@@ -156,8 +157,10 @@ class LaptopAnalyzer:
     def save_results(self) -> None:
         """Salva i risultati dell'analisi in file JSON."""
         os.makedirs(Config.OUTPUT_PATH, exist_ok=True)
+        print(f"Numero di parole per categoria e per colonna: {len(self.laptop_dict['workstation']['title'])}")
 
         for category, attributes in self.laptop_dict.items():
+            print(f"Salvataggio prototipo per '{category}'...")
             data_to_write = {}
 
             # Gestione speciale per il titolo
@@ -172,9 +175,11 @@ class LaptopAnalyzer:
             # Calcolo punteggi per ogni attributo
             for attribute, word_freq in attributes.items():
                 total_words = sum(word_freq.values())
+
                 if total_words > 0:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
+                        print(f"Scores: {attribute} {scores}")
                         data_to_write[attribute] = scores
 
             # Salvataggio file
