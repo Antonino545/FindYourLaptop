@@ -1,208 +1,772 @@
 {
   "Education": {
     "title": {
-      "lightweight": 0.6,
-      "spill": 0.6,
-      "fingerprint": 0.6,
-      "computer": 0.63,
-      "inch": 0.67,
-      "touchscreen": 0.6,
-      "resistant": 0.6,
-      "light": 0.65,
-      "student": 0.79,
-      "ram": 0.9,
-      "type-c": 0.6,
-      "keyboard": 0.61,
-      "micro-edge": 0.6,
-      "pavilion": 0.6,
-      "wi-fi": 0.61,
-      "ddr4": 0.65,
-      "edition": 0.61,
-      "ready": 0.6,
-      "space": 0.6,
-      "mediatek": 0.6,
-      "use": 0.6,
-      "emmc+128gb": 0.6,
-      "meeting": 0.6,
-      "usb-a": 0.62,
-      "micro": 0.63,
-      "notebook": 0.63,
-      "gray": 0.6,
-      "home": 0.65,
-      "charge": 0.62,
-      "s/legendary": 0.6,
-      "hdmi": 0.75,
-      "dark": 0.6,
-      "degree-hinge": 0.61,
-      "life": 0.62,
-      "ultra": 0.62,
-      "zoom": 0.71,
-      "usb": 0.6,
-      "classroom": 0.71,
-      "microsoft": 0.6,
-      "processor": 0.75,
-      "accessory": 0.7,
-      "education": 0.66,
-      "anti-glare": 0.61,
-      "nanoedge-display": 0.6,
-      "silver": 0.63,
-      "fast": 0.6,
-      "wifi": 0.77,
-      "slim": 0.6,
-      "google": 0.7,
-      "ethernet": 0.61,
-      "pro": 0.62,
-      "pc": 0.61,
-      "storage": 0.74,
-      "graphic": 0.62,
-      "year": 0.65,
-      "numpad": 0.6,
-      "type": 0.6,
-      "nanoedge": 0.6,
-      "nvme": 0.6,
-      "degree": 0.61,
-      "webcam": 0.79,
-      "renewed": 0.62,
-      "sd": 0.67,
-      "compatible": 0.67,
-      "reader": 0.6,
-      "chrome": 0.74,
-      "office": 0.65,
-      "card": 0.64
+      "total_words": 1481,
+      "word_frequencies": {
+        "computer": {
+          "count": 14,
+          "score": 0.63
+        },
+        "meeting": {
+          "count": 5,
+          "score": 0.6
+        },
+        "touchscreen": {
+          "count": 5,
+          "score": 0.6
+        },
+        "keyboard": {
+          "count": 8,
+          "score": 0.61
+        },
+        "accessory": {
+          "count": 30,
+          "score": 0.7
+        },
+        "edition": {
+          "count": 7,
+          "score": 0.61
+        },
+        "silver": {
+          "count": 12,
+          "score": 0.63
+        },
+        "resistant": {
+          "count": 6,
+          "score": 0.6
+        },
+        "student": {
+          "count": 54,
+          "score": 0.79
+        },
+        "ethernet": {
+          "count": 7,
+          "score": 0.61
+        },
+        "s/legendary": {
+          "count": 5,
+          "score": 0.6
+        },
+        "zoom": {
+          "count": 33,
+          "score": 0.71
+        },
+        "hdmi": {
+          "count": 45,
+          "score": 0.75
+        },
+        "google": {
+          "count": 32,
+          "score": 0.7
+        },
+        "usb": {
+          "count": 6,
+          "score": 0.6
+        },
+        "compatible": {
+          "count": 23,
+          "score": 0.67
+        },
+        "microsoft": {
+          "count": 6,
+          "score": 0.6
+        },
+        "pc": {
+          "count": 8,
+          "score": 0.61
+        },
+        "classroom": {
+          "count": 33,
+          "score": 0.71
+        },
+        "dark": {
+          "count": 5,
+          "score": 0.6
+        },
+        "card": {
+          "count": 16,
+          "score": 0.64
+        },
+        "notebook": {
+          "count": 13,
+          "score": 0.63
+        },
+        "mediatek": {
+          "count": 5,
+          "score": 0.6
+        },
+        "ddr4": {
+          "count": 18,
+          "score": 0.65
+        },
+        "nvme": {
+          "count": 5,
+          "score": 0.6
+        },
+        "sd": {
+          "count": 24,
+          "score": 0.67
+        },
+        "ready": {
+          "count": 5,
+          "score": 0.6
+        },
+        "numpad": {
+          "count": 5,
+          "score": 0.6
+        },
+        "spill": {
+          "count": 6,
+          "score": 0.6
+        },
+        "anti-glare": {
+          "count": 7,
+          "score": 0.61
+        },
+        "use": {
+          "count": 6,
+          "score": 0.6
+        },
+        "renewed": {
+          "count": 9,
+          "score": 0.62
+        },
+        "charge": {
+          "count": 9,
+          "score": 0.62
+        },
+        "reader": {
+          "count": 5,
+          "score": 0.6
+        },
+        "micro-edge": {
+          "count": 6,
+          "score": 0.6
+        },
+        "slim": {
+          "count": 6,
+          "score": 0.6
+        },
+        "nanoedge": {
+          "count": 5,
+          "score": 0.6
+        },
+        "office": {
+          "count": 18,
+          "score": 0.65
+        },
+        "gray": {
+          "count": 6,
+          "score": 0.6
+        },
+        "home": {
+          "count": 19,
+          "score": 0.65
+        },
+        "type": {
+          "count": 5,
+          "score": 0.6
+        },
+        "fingerprint": {
+          "count": 6,
+          "score": 0.6
+        },
+        "light": {
+          "count": 19,
+          "score": 0.65
+        },
+        "ultra": {
+          "count": 10,
+          "score": 0.62
+        },
+        "fast": {
+          "count": 6,
+          "score": 0.6
+        },
+        "wifi": {
+          "count": 49,
+          "score": 0.77
+        },
+        "education": {
+          "count": 21,
+          "score": 0.66
+        },
+        "inch": {
+          "count": 24,
+          "score": 0.67
+        },
+        "micro": {
+          "count": 13,
+          "score": 0.63
+        },
+        "lightweight": {
+          "count": 5,
+          "score": 0.6
+        },
+        "life": {
+          "count": 9,
+          "score": 0.62
+        },
+        "space": {
+          "count": 5,
+          "score": 0.6
+        },
+        "storage": {
+          "count": 42,
+          "score": 0.74
+        },
+        "degree": {
+          "count": 7,
+          "score": 0.61
+        },
+        "pavilion": {
+          "count": 5,
+          "score": 0.6
+        },
+        "wi-fi": {
+          "count": 8,
+          "score": 0.61
+        },
+        "degree-hinge": {
+          "count": 8,
+          "score": 0.61
+        },
+        "webcam": {
+          "count": 55,
+          "score": 0.79
+        },
+        "emmc+128gb": {
+          "count": 5,
+          "score": 0.6
+        },
+        "ram": {
+          "count": 83,
+          "score": 0.9
+        },
+        "processor": {
+          "count": 43,
+          "score": 0.75
+        },
+        "pro": {
+          "count": 10,
+          "score": 0.62
+        },
+        "chrome": {
+          "count": 41,
+          "score": 0.74
+        },
+        "nanoedge-display": {
+          "count": 6,
+          "score": 0.6
+        },
+        "year": {
+          "count": 18,
+          "score": 0.65
+        },
+        "graphic": {
+          "count": 10,
+          "score": 0.62
+        },
+        "usb-a": {
+          "count": 9,
+          "score": 0.62
+        },
+        "type-c": {
+          "count": 6,
+          "score": 0.6
+        }
+      }
     },
     "CPU Model": {
-      "celeron-n350": 0.9,
-      "i3-1115g": 0.6,
-      "i3-1215u": 0.6,
-      "celeron-n500": 0.6,
-      "celeron-n120": 0.62,
-      "celeron-n020": 0.82,
-      "celeron-n000": 0.68,
-      "n4020": 0.65,
-      "celeron": 0.62,
-      "pentium": 0.63
+      "total_words": 122,
+      "word_frequencies": {
+        "celeron-n350": {
+          "count": 22,
+          "score": 0.9
+        },
+        "i3-1115g": {
+          "count": 4,
+          "score": 0.6
+        },
+        "i3-1215u": {
+          "count": 4,
+          "score": 0.6
+        },
+        "celeron-n500": {
+          "count": 4,
+          "score": 0.6
+        },
+        "celeron-n120": {
+          "count": 5,
+          "score": 0.62
+        },
+        "celeron-n020": {
+          "count": 17,
+          "score": 0.82
+        },
+        "celeron-n000": {
+          "count": 9,
+          "score": 0.68
+        },
+        "n4020": {
+          "count": 7,
+          "score": 0.65
+        },
+        "celeron": {
+          "count": 5,
+          "score": 0.62
+        },
+        "pentium": {
+          "count": 6,
+          "score": 0.63
+        }
+      }
     },
     "Graphics Coprocessor": {
-      "intel-hd-graphics-500": 0.72,
-      "amd-radeon-graphics": 0.6,
-      "intel-uhd-graphics": 0.84,
-      "amd-radeon-r4": 0.6,
-      "intel-uhd-graphics-600": 0.9,
-      "intel-hd-graphics-400": 0.61,
-      "intel": 0.6,
-      "integrated": 0.61
+      "total_words": 123,
+      "word_frequencies": {
+        "intel-hd-graphics-500": {
+          "count": 14,
+          "score": 0.72
+        },
+        "amd-radeon-graphics": {
+          "count": 4,
+          "score": 0.6
+        },
+        "intel-uhd-graphics": {
+          "count": 24,
+          "score": 0.84
+        },
+        "amd-radeon-r4": {
+          "count": 4,
+          "score": 0.6
+        },
+        "intel-uhd-graphics-600": {
+          "count": 29,
+          "score": 0.9
+        },
+        "intel-hd-graphics-400": {
+          "count": 5,
+          "score": 0.61
+        },
+        "intel": {
+          "count": 4,
+          "score": 0.6
+        },
+        "integrated": {
+          "count": 5,
+          "score": 0.61
+        }
+      }
     },
     "Graphics Card Ram Size": {
-      "0gb": 0.9
+      "total_words": 122,
+      "word_frequencies": {
+        "0gb": {
+          "count": 108,
+          "score": 0.9
+        }
+      }
     },
     "Brand": {
-      "hp": 0.9,
-      "lenovo": 0.6,
-      "asus": 0.66
+      "total_words": 123,
+      "word_frequencies": {
+        "hp": {
+          "count": 54,
+          "score": 0.9
+        },
+        "lenovo": {
+          "count": 21,
+          "score": 0.6
+        },
+        "asus": {
+          "count": 28,
+          "score": 0.66
+        }
+      }
     },
     "Series": {
-      "3nu58ut": 0.6,
-      "hp": 0.86,
-      "hpchromebook": 0.9,
-      "lenovoideapad": 0.67,
-      "imaginebook": 0.6,
-      "hppavilion": 0.64,
-      "chromebook": 0.75,
-      "asus": 0.6,
-      "hp14laptop": 0.6,
-      "chromebookc523": 0.6,
-      "hp14": 0.6,
-      "8vul0086": 0.64,
-      "asuschromebookc523": 0.64,
-      "chromebookc423": 0.6,
-      "laptop": 0.6
+      "total_words": 98,
+      "word_frequencies": {
+        "3nu58ut": {
+          "count": 2,
+          "score": 0.6
+        },
+        "hp": {
+          "count": 9,
+          "score": 0.86
+        },
+        "hpchromebook": {
+          "count": 10,
+          "score": 0.9
+        },
+        "lenovoideapad": {
+          "count": 4,
+          "score": 0.67
+        },
+        "imaginebook": {
+          "count": 2,
+          "score": 0.6
+        },
+        "hppavilion": {
+          "count": 3,
+          "score": 0.64
+        },
+        "chromebook": {
+          "count": 6,
+          "score": 0.75
+        },
+        "asus": {
+          "count": 2,
+          "score": 0.6
+        },
+        "hp14laptop": {
+          "count": 2,
+          "score": 0.6
+        },
+        "chromebookc523": {
+          "count": 2,
+          "score": 0.6
+        },
+        "hp14": {
+          "count": 2,
+          "score": 0.6
+        },
+        "8vul0086": {
+          "count": 3,
+          "score": 0.64
+        },
+        "asuschromebookc523": {
+          "count": 3,
+          "score": 0.64
+        },
+        "chromebookc423": {
+          "count": 2,
+          "score": 0.6
+        },
+        "laptop": {
+          "count": 2,
+          "score": 0.6
+        }
+      }
     },
     "Operating System": {
-      "chrome-os": 0.9,
-      "windows-10": 0.72,
-      "windows-11-s": 0.6
+      "total_words": 122,
+      "word_frequencies": {
+        "chrome-os": {
+          "count": 50,
+          "score": 0.9
+        },
+        "windows-10": {
+          "count": 28,
+          "score": 0.72
+        },
+        "windows-11-s": {
+          "count": 13,
+          "score": 0.6
+        }
+      }
     },
     "Item Weight (kg)": {
-      "1.45": 0.83,
-      "1.7": 0.8,
-      "1.36": 0.63,
-      "1.81": 0.63,
-      "1.75": 0.63,
-      "1.46": 0.6,
-      "1.5": 0.6,
-      "1.47": 0.9,
-      "1.18": 0.6,
-      "1.43": 0.6,
-      "1.4": 0.73,
-      "1.3": 0.6,
-      "1.65": 0.6,
-      "1.32": 0.6
+      "total_words": 122,
+      "word_frequencies": {
+        "1.45": {
+          "count": 10,
+          "score": 0.83
+        },
+        "1.7": {
+          "count": 9,
+          "score": 0.8
+        },
+        "1.36": {
+          "count": 4,
+          "score": 0.63
+        },
+        "1.81": {
+          "count": 4,
+          "score": 0.63
+        },
+        "1.75": {
+          "count": 4,
+          "score": 0.63
+        },
+        "1.46": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.5": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.47": {
+          "count": 12,
+          "score": 0.9
+        },
+        "1.18": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.43": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.4": {
+          "count": 7,
+          "score": 0.73
+        },
+        "1.3": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.65": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.32": {
+          "count": 3,
+          "score": 0.6
+        }
+      }
     },
     "Screen Resolution": {
-      "1366x768": 0.9,
-      "unknown": 0.6
+      "total_words": 122,
+      "word_frequencies": {
+        "1366x768": {
+          "count": 75,
+          "score": 0.9
+        },
+        "unknown": {
+          "count": 27,
+          "score": 0.6
+        }
+      }
     },
     "Ram (GB)": {
-      "4.0": 0.9,
-      "8.0": 0.6
+      "total_words": 120,
+      "word_frequencies": {
+        "4.0": {
+          "count": 86,
+          "score": 0.9
+        },
+        "8.0": {
+          "count": 17,
+          "score": 0.6
+        }
+      }
     },
     "Length": {
-      "32.51": 0.66,
-      "36.22": 0.64,
-      "30.48": 0.62,
-      "29.46": 0.64,
-      "35.84": 0.64,
-      "32.41": 0.9,
-      "43.18": 0.6,
-      "32.26": 0.64,
-      "35.81": 0.6,
-      "32.54": 0.64,
-      "32.56": 0.6,
-      "38.1": 0.62,
-      "29.49": 0.6
+      "total_words": 122,
+      "word_frequencies": {
+        "32.51": {
+          "count": 6,
+          "score": 0.66
+        },
+        "36.22": {
+          "count": 5,
+          "score": 0.64
+        },
+        "30.48": {
+          "count": 4,
+          "score": 0.62
+        },
+        "29.46": {
+          "count": 5,
+          "score": 0.64
+        },
+        "35.84": {
+          "count": 5,
+          "score": 0.64
+        },
+        "32.41": {
+          "count": 19,
+          "score": 0.9
+        },
+        "43.18": {
+          "count": 3,
+          "score": 0.6
+        },
+        "32.26": {
+          "count": 5,
+          "score": 0.64
+        },
+        "35.81": {
+          "count": 3,
+          "score": 0.6
+        },
+        "32.54": {
+          "count": 5,
+          "score": 0.64
+        },
+        "32.56": {
+          "count": 3,
+          "score": 0.6
+        },
+        "38.1": {
+          "count": 4,
+          "score": 0.62
+        },
+        "29.49": {
+          "count": 3,
+          "score": 0.6
+        }
+      }
     },
     "Width": {
-      "2.54": 0.6,
-      "22.35": 0.64,
-      "22.68": 0.62,
-      "25.35": 0.64,
-      "22.61": 0.64,
-      "22.5": 0.9,
-      "20.83": 0.62,
-      "25.4": 0.6,
-      "22.86": 0.66,
-      "24.89": 0.6,
-      "21.64": 0.66,
-      "21.84": 0.6,
-      "1.98": 0.6,
-      "20.52": 0.6
+      "total_words": 122,
+      "word_frequencies": {
+        "2.54": {
+          "count": 3,
+          "score": 0.6
+        },
+        "22.35": {
+          "count": 5,
+          "score": 0.64
+        },
+        "22.68": {
+          "count": 4,
+          "score": 0.62
+        },
+        "25.35": {
+          "count": 5,
+          "score": 0.64
+        },
+        "22.61": {
+          "count": 5,
+          "score": 0.64
+        },
+        "22.5": {
+          "count": 18,
+          "score": 0.9
+        },
+        "20.83": {
+          "count": 4,
+          "score": 0.62
+        },
+        "25.4": {
+          "count": 3,
+          "score": 0.6
+        },
+        "22.86": {
+          "count": 6,
+          "score": 0.66
+        },
+        "24.89": {
+          "count": 3,
+          "score": 0.6
+        },
+        "21.64": {
+          "count": 6,
+          "score": 0.66
+        },
+        "21.84": {
+          "count": 3,
+          "score": 0.6
+        },
+        "1.98": {
+          "count": 3,
+          "score": 0.6
+        },
+        "20.52": {
+          "count": 3,
+          "score": 0.6
+        }
+      }
     },
     "Height": {
-      "2.54": 0.64,
-      "1.75": 0.6,
-      "1.8": 0.9,
-      "1.83": 0.62,
-      "1.52": 0.6,
-      "1.98": 0.8,
-      "1.78": 0.88
+      "total_words": 122,
+      "word_frequencies": {
+        "2.54": {
+          "count": 8,
+          "score": 0.64
+        },
+        "1.75": {
+          "count": 6,
+          "score": 0.6
+        },
+        "1.8": {
+          "count": 21,
+          "score": 0.9
+        },
+        "1.83": {
+          "count": 7,
+          "score": 0.62
+        },
+        "1.52": {
+          "count": 6,
+          "score": 0.6
+        },
+        "1.98": {
+          "count": 16,
+          "score": 0.8
+        },
+        "1.78": {
+          "count": 20,
+          "score": 0.88
+        }
+      }
     },
     "GraficDedication": {
-      "false": 0.9
+      "total_words": 122,
+      "word_frequencies": {
+        "false": {
+          "count": 109,
+          "score": 0.9
+        }
+      }
     },
     "Screen Size (inch)": {
-      "11.6": 0.9,
-      "15.6": 0.6
+      "total_words": 58,
+      "word_frequencies": {
+        "11.6": {
+          "count": 28,
+          "score": 0.9
+        },
+        "15.6": {
+          "count": 26,
+          "score": 0.6
+        }
+      }
     },
     "Hard Drive": {
-      "64-gb-ssd": 0.88,
-      "32-gb-ssd": 0.84,
-      "128gb-ssd": 0.68,
-      "256gb-ssd": 0.6,
-      "128gb": 0.9,
-      "256gb": 0.64,
-      "16-gb-ssd": 0.6,
-      "32-gb-emmc": 0.66,
-      "128gb-emmc": 0.6
+      "total_words": 118,
+      "word_frequencies": {
+        "64-gb-ssd": {
+          "count": 18,
+          "score": 0.88
+        },
+        "32-gb-ssd": {
+          "count": 16,
+          "score": 0.84
+        },
+        "128gb-ssd": {
+          "count": 8,
+          "score": 0.68
+        },
+        "256gb-ssd": {
+          "count": 4,
+          "score": 0.6
+        },
+        "128gb": {
+          "count": 19,
+          "score": 0.9
+        },
+        "256gb": {
+          "count": 6,
+          "score": 0.64
+        },
+        "16-gb-ssd": {
+          "count": 4,
+          "score": 0.6
+        },
+        "32-gb-emmc": {
+          "count": 7,
+          "score": 0.66
+        },
+        "128gb-emmc": {
+          "count": 4,
+          "score": 0.6
+        }
+      }
     }
   }
 }

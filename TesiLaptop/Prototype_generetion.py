@@ -80,7 +80,8 @@ class Config:
         r'\b\d+\s*(g|gb|tb|th|th generation)\b',
         'refurbished', 'acer', 'asus', 'dell', 'hp', 'lenovo', 'toshiba',
         'gen', 'th', 'ti', 'old', 'new',
-        r'\b\d+(\.\d+)?-inch\b','duo',r"\d+(\.\d+)?in",'n270','/d+.+/d+',r'(?i)\b\w*win\w*\b'
+        r'\b\d+(\.\d+)?-inch\b','duo',r"\d+(\.\d+)?in",'n270','/d+.+/d+',r'(?i)\b\w*win\w*\b',
+        r'\d{4}\s?mhz'
     ]
 
     # Mapping sinonimi
@@ -176,10 +177,17 @@ class LaptopAnalyzer:
             for attribute, word_freq in attributes.items():
                 total_words = sum(word_freq.values())
 
+                # Print total words for the column
+                print(f"Totale parole per l'attributo '{attribute}' nella categoria '{category}': {total_words}")
+
                 if total_words > 0:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
-                        data_to_write[attribute] = scores
+                        # Include total_words in the data_to_write
+                        data_to_write[attribute] = {
+                            "total_words": total_words,
+                            "word_frequencies": scores
+                        }
 
             # Salvataggio file
             file_path = os.path.join(
@@ -193,8 +201,8 @@ class LaptopAnalyzer:
     # Funzione principale
     # -----------------------------------------------------------------------------
 
-def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, float]:
-    """Calcola i punteggi per le parole basati sulla frequenza."""
+def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, str]:
+    """Calcola i punteggi per le parole basati sulla frequenza e li formatta come 'count / score'."""
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
 
@@ -214,7 +222,10 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
             score = (Config.MIN_SCORE +
                      (range_score * (freq - min_freq) / range_freq)
                      if range_freq > 0 else Config.MAX_SCORE)
-            scores[word] = round(score, 2)
+            scores[word] = {
+                "count": count,
+                "score": round(score, 2)
+            }
 
     return scores
 
