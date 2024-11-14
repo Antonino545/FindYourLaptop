@@ -179,7 +179,6 @@ class LaptopAnalyzer:
                 if total_words > 0:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
-                        print(f"Scores: {attribute} {scores}")
                         data_to_write[attribute] = scores
 
             # Salvataggio file
