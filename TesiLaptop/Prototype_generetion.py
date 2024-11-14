@@ -80,7 +80,7 @@ class Config:
         r'\b\d+\s*(g|gb|tb|th|th generation)\b',
         'refurbished', 'acer', 'asus', 'dell', 'hp', 'lenovo', 'toshiba',
         'gen', 'th', 'ti', 'old', 'new',
-        r'\b\d+(\.\d+)?-inch\b'
+        r'\b\d+(\.\d+)?-inch\b','duo',r"\d+(\.\d+)?in",'n270','/d+.+/d+',r'(?i)\b\w*win\w*\b'
     ]
 
     # Mapping sinonimi
