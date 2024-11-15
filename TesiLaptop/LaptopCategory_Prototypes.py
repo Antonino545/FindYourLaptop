@@ -48,7 +48,7 @@ class Config:
     MAX_SCORE = 0.9
 
     # Percorso output
-    OUTPUT_PATH = "laptop_genres_prototypes/"
+    OUTPUT_PATH = "Laptop_category/"
 
     # Parole da rimuovere
     @staticmethod
@@ -206,13 +206,14 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, s
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
 
-    valid_freqs = [f for f in frequencies if f >= avg_freq]
-    if not valid_freqs:
-        return {}
+    minFreq = 1
+    maxFreq = 0
+    for word in word_freq:
+        freq = word_freq[word] / total_words
+        minFreq = min(minFreq, freq)
+        maxFreq = max(maxFreq, freq)
 
-    min_freq = min(valid_freqs)
-    max_freq = max(valid_freqs)
-    range_freq = max_freq - min_freq
+    range_freq = maxFreq - minFreq
     range_score = Config.MAX_SCORE - Config.MIN_SCORE
 
     scores = {}
@@ -220,7 +221,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, s
         freq = count / total_words
         if freq >= avg_freq:
             score = (Config.MIN_SCORE +
-                     (range_score * (freq - min_freq) / range_freq)
+                     (range_score * (freq - minFreq) / range_freq)
                      if range_freq > 0 else Config.MAX_SCORE)
             scores[word] = {
                 "count": count,
