@@ -15,7 +15,7 @@ import os
 import re
 import string
 from collections import defaultdict
-from typing import Dict, Set
+from typing import Dict, Set, Any
 import nltk
 import pandas as pd
 from nltk.corpus import stopwords
@@ -30,35 +30,31 @@ from tqdm import tqdm
 
 
 
-class Config:
-    """Classe contenente tutte le configurazioni e costanti del programma."""
+class Configuration:
+    """Contains all the configurations and constants for the program."""
 
-    # Configurazione linguaggio
+    # Language configuration
     LANGUAGE = "english"
 
-    # Categorie di laptop considerate
+    # Considered laptop categories
     LAPTOP_CLASSES = [
         'workstation', 'convertible', 'ultrabook', 'professional',
         'education', 'gaming', 'chromebook', 'apple', 'netbook',
         'everyday computing'
     ]
 
-    # Configurazione punteggi
+    # Score configuration
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
 
-    # Percorso output
-    OUTPUT_PATH = "Laptop_category/"
+    # Output path
+    OUTPUT_PATH = "Laptop_category_prototypes/"
 
-    # Parole da rimuovere
     @staticmethod
     def get_ignore_characters() -> Set[str]:
-        """Inizializza e restituisce l'insieme delle stop words."""
-
-
-        stop_words = set(stopwords.words(Config.LANGUAGE))
+        """Initializes and returns the set of stop words."""
+        stop_words = set(stopwords.words(Configuration.LANGUAGE))
         punctuation = set(string.punctuation + "...")
-
         return stop_words | punctuation | {
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
@@ -66,7 +62,7 @@ class Config:
             'graphic', 'cpu', 'gma', '--', 'see-more'
         }
 
-    # Pattern regex per la pulizia dei titoli
+    # Regex patterns for title cleaning
     TITLE_IGNORE_WORD = [
         r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',
         r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',
@@ -84,7 +80,7 @@ class Config:
         r'\d{4}\s?mhz'
     ]
 
-    # Mapping sinonimi
+    # Synonym mapping
     MAPSYN = {
         'applem1': 'm1',
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
@@ -97,42 +93,40 @@ class Config:
 def clean_word(word: str) -> str:
     """Pulisce e normalizza una singola parola."""
     word = word.split("'")[1] if "'" in word else word
-    return Config.MAPSYN.get(word, word)
+    return Configuration.MAPSYN.get(word, word)
 
 '''
 TextProcessor è una classe che si occupa di preprocessare e pulire il testo. 
 '''
-class TextProcessor:
-    """Gestisce il preprocessing e la pulizia del testo."""
+class TextCleaner:
+    """Handles text preprocessing and cleaning."""
 
     def __init__(self):
         self.lemmatizer = WordNetLemmatizer()
-        self.ignore_word = Config.get_ignore_characters()
+        self.ignore_word = Configuration.get_ignore_characters()
 
     def lemmatize(self, word: str) -> str:
-        """Lemmatizza una parola se non è un numero."""
+        """Lemmatizes a word if it is not a number."""
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
     def should_keep_word(self, word: str, is_title: bool = False) -> bool:
-        """Determina se una parola deve essere mantenuta."""
+        """Determines if a word should be kept."""
         if len(word) <= 1 or word in self.ignore_word:
             return False
         if is_title:
-            # se é presente nel match di almeno uno dei pattern di TITLE_PATTERNS o e un numero restituisce False
             return not (
-                    any(re.match(pattern, word) for pattern in Config.TITLE_IGNORE_WORD)
-                    or word.isdigit()
+                any(re.match(pattern, word) for pattern in Configuration.TITLE_IGNORE_WORD)
+                or word.isdigit()
             )
-        return True # restituisce True se la parola non é presente in ignore_word o se non e presente nelle ignore word del titolo
+        return True
 
 
 
-
-class LaptopAnalyzer:
-    """Classe principale per l'analisi dei laptop."""
+class LaptopCategoryAnalyzer:
+    """Main class for analyzing laptop categories."""
 
     def __init__(self):
-        self.text_processor = TextProcessor()
+        self.text_cleaner = TextCleaner()
         self.laptop_dict = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
         self.columns = [
             'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
@@ -142,7 +136,7 @@ class LaptopAnalyzer:
         ]
 
     def process_laptop(self, row: pd.Series) -> None:
-        """Elabora un singolo record di laptop."""
+        """Processes a single laptop record."""
         category = row['Category'].lower()
 
         for column in self.columns:
@@ -151,20 +145,17 @@ class LaptopAnalyzer:
 
             for word in word_tokens:
                 word = clean_word(word)
-                if self.text_processor.should_keep_word(word, column == 'title'):
-                    word = self.text_processor.lemmatize(word)
+                if self.text_cleaner.should_keep_word(word, column == 'title'):
+                    word = self.text_cleaner.lemmatize(word)
                     self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
-        """Salva i risultati dell'analisi in file JSON."""
-        os.makedirs(Config.OUTPUT_PATH, exist_ok=True)
-        print(f"Numero di parole per categoria e per colonna: {len(self.laptop_dict['workstation']['title'])}")
+        """Saves the analysis results to JSON files."""
+        os.makedirs(Configuration.OUTPUT_PATH, exist_ok=True)
 
         for category, attributes in self.laptop_dict.items():
-            print(f"Salvataggio prototipo per '{category}'...")
             data_to_write = {}
 
-            # Gestione speciale per il titolo
             title_words = set(attributes.get('title', {}).keys())
             exclusion_words = {
                 word for attr, words in attributes.items()
@@ -173,91 +164,72 @@ class LaptopAnalyzer:
             title_words -= exclusion_words
             attributes['title'] = {word: attributes['title'][word] for word in title_words}
 
-            # Calcolo punteggi per ogni attributo
             for attribute, word_freq in attributes.items():
                 total_words = sum(word_freq.values())
-
-                # Print total words for the column
-                print(f"Totale parole per l'attributo '{attribute}' nella categoria '{category}': {total_words}")
 
                 if total_words > 0:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
-                        # Include total_words in the data_to_write
-                        data_to_write[attribute] = {
-                            "total_words": total_words,
-                            "word_frequencies": scores
-                        }
+                        # Add a newline after each score to separate it
+                        data_to_write[attribute] = scores
 
-            # Salvataggio file
             file_path = os.path.join(
-                Config.OUTPUT_PATH,
+                Configuration.OUTPUT_PATH,
                 f"{category.capitalize()}.json"
             )
             with open(file_path, "w", encoding="utf-8") as file:
                 json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
-    # -----------------------------------------------------------------------------
-    # Funzione principale
-    # -----------------------------------------------------------------------------
 
-def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, str]:
+def calculate_scores(word_freq: Dict[str, int], total_words: int) -> dict[Any, Any] | dict[str, dict[str, int | float]]:
     """Calcola i punteggi per le parole basati sulla frequenza e li formatta come 'count / score'."""
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
 
-    minFreq = 1
-    maxFreq = 0
-    for word in word_freq:
-        freq = word_freq[word] / total_words
-        minFreq = min(minFreq, freq)
-        maxFreq = max(maxFreq, freq)
+    valid_freqs = [f for f in frequencies if f >= avg_freq]
+    if not valid_freqs:
+        return {}
 
-    range_freq = maxFreq - minFreq
-    range_score = Config.MAX_SCORE - Config.MIN_SCORE
+    min_freq = min(valid_freqs)
+    max_freq = max(valid_freqs)
+    range_freq = max_freq - min_freq
+    range_score = Configuration.MAX_SCORE - Configuration.MIN_SCORE
 
     scores = {}
     for word, count in word_freq.items():
         freq = count / total_words
         if freq >= avg_freq:
-            score = (Config.MIN_SCORE +
-                     (range_score * (freq - minFreq) / range_freq)
-                     if range_freq > 0 else Config.MAX_SCORE)
-            scores[word] = {
-                "count": count,
-                "score": round(score, 2)
-            }
+            score = (Configuration.MIN_SCORE +
+                     (range_score * (freq - min_freq) / range_freq)
+                     if range_freq > 0 else Configuration.MAX_SCORE)
+            scores[word] = round(score, 2)
 
     return scores
 
-
 def main():
-    """Funzione principale del programma."""
+    """Main function of the program."""
     try:
-
-        print("Scarico risorse NLTK...")
+        print("Downloading NLTK resources...")
         nltk.download('stopwords')
         nltk.download('punkt')
         nltk.download('wordnet')
-        print("Risorse scaricate con successo!")
-        # Caricamento dati
-        print("Caricamento dati...")
-        df = pd.read_csv("../Data/laptop.csv")
-        print("Dati caricati con successo!")
-        print(f"Inizio elaborazione laptop... Totale: {len(df)}")
+        print("Resources downloaded successfully!")
 
-        # Analisi laptop
-        analyzer = LaptopAnalyzer()
-        for _, row in tqdm(df.iterrows(), total=len(df), desc="Elaborazione laptop in corso" , unit=" Laptop"):
+        print("Loading data...")
+        df = pd.read_csv("../Data/laptop.csv")
+        print("Data loaded successfully!")
+        print(f"Starting laptop processing... Total: {len(df)}")
+
+        analyzer = LaptopCategoryAnalyzer()
+        for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops", unit=" Laptop"):
             analyzer.process_laptop(row)
 
-        # Salvataggio risultati
-        print("Salvataggio prototipi delle Classi dei Laptop...")
+        print("Saving laptop category prototypes...")
         analyzer.save_results()
-        print(f"Prototipi delle categorie salvati in '{Config.OUTPUT_PATH}'")
+        print(f"Category prototypes saved in '{Configuration.OUTPUT_PATH}'")
 
     except Exception as e:
-        print(f"Si è verificato un errore: {e}")
+        print(f"An error occurred: {e}")
 
 
 if __name__ == "__main__":
