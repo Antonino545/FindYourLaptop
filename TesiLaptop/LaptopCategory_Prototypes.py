@@ -16,6 +16,7 @@ import re
 import string
 from collections import defaultdict
 from typing import Dict, Set, Any
+
 import nltk
 import pandas as pd
 from nltk.corpus import stopwords
@@ -29,8 +30,7 @@ from tqdm import tqdm
 # -----------------------------------------------------------------------------
 
 
-
-class Configuration:
+class Conf:
     """Contains all the configurations and constants for the program."""
 
     # Language configuration
@@ -53,7 +53,7 @@ class Configuration:
     @staticmethod
     def get_ignore_characters() -> Set[str]:
         """Initializes and returns the set of stop words."""
-        stop_words = set(stopwords.words(Configuration.LANGUAGE))
+        stop_words = set(stopwords.words(Conf.LANGUAGE))
         punctuation = set(string.punctuation + "...")
         return stop_words | punctuation | {
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
@@ -94,7 +94,7 @@ class Configuration:
 def clean_word(word: str) -> str:
     """Pulisce e normalizza una singola parola."""
     word = word.split("'")[1] if "'" in word else word
-    return Configuration.MAPSYN.get(word, word)
+    return Conf.MAPSYN.get(word, word)
 
 '''
 TextProcessor è una classe che si occupa di preprocessare e pulire il testo. 
@@ -104,19 +104,19 @@ class TextCleaner:
 
     def __init__(self):
         self.lemmatizer = WordNetLemmatizer()
-        self.ignore_word = Configuration.get_ignore_characters()
+        self.ignore_word = Conf.get_ignore_characters()
 
     def lemmatize(self, word: str) -> str:
-        """Lemmatizes a word if it is not a number."""
+        """Lemmatizes a word if it is not a number. Because the lemmatizer does not work with numbers."""
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
     def should_keep_word(self, word: str, is_title: bool = False) -> bool:
         """Determines if a word should be kept."""
         if len(word) <= 1 or word in self.ignore_word:
             return False
-        if is_title:
+        if is_title:  # if the word is the title column of the dataset
             return not (
-                any(re.match(pattern, word) for pattern in Configuration.TITLE_IGNORE_WORD)
+                    any(re.match(pattern, word) for pattern in Conf.TITLE_IGNORE_WORD)
                 or word.isdigit()
             )
         return True
@@ -128,7 +128,8 @@ class LaptopCategoryAnalyzer:
 
     def __init__(self):
         self.text_cleaner = TextCleaner()
-        self.laptop_dict = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+        self.laptop_dict = defaultdict(
+            lambda: defaultdict(lambda: defaultdict(int)))  # create a dictionary with default values
         self.columns = [
             'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
             'Graphics Card Ram Size', 'Brand', 'Series', 'Operating System',
@@ -138,7 +139,7 @@ class LaptopCategoryAnalyzer:
 
     def process_laptop(self, row: pd.Series) -> None:
         """Processes a single laptop record."""
-        category = row['Category'].lower()
+        category = row['Category'].lower()  #Take the category of each laptop
 
         for column in self.columns:
             col_value = str(row[column]) if not pd.isnull(row[column]) else ""
@@ -148,11 +149,11 @@ class LaptopCategoryAnalyzer:
                 word = clean_word(word)
                 if self.text_cleaner.should_keep_word(word, column == 'title'):
                     word = self.text_cleaner.lemmatize(word)
-                    self.laptop_dict[category][column][word] += 1
+                    self.laptop_dict[category][column][word] += 1  #Count the frequency of each word in each category
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
-        os.makedirs(Configuration.OUTPUT_PATH, exist_ok=True)
+        os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
 
         for category, attributes in self.laptop_dict.items():
             data_to_write = {}
@@ -175,7 +176,7 @@ class LaptopCategoryAnalyzer:
                         data_to_write[attribute] = scores
 
             file_path = os.path.join(
-                Configuration.OUTPUT_PATH,
+                Conf.OUTPUT_PATH,
                 f"{category.capitalize()}.json"
             )
             with open(file_path, "w", encoding="utf-8") as file:
@@ -194,18 +195,19 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> dict[Any, A
     min_freq = min(valid_freqs)
     max_freq = max(valid_freqs)
     range_freq = max_freq - min_freq
-    range_score = Configuration.MAX_SCORE - Configuration.MIN_SCORE
+    range_score = Conf.MAX_SCORE - Conf.MIN_SCORE
 
     scores = {}
     for word, count in word_freq.items():
         freq = count / total_words
         if freq >= avg_freq:
-            score = (Configuration.MIN_SCORE +
+            score = (Conf.MIN_SCORE +
                      (range_score * (freq - min_freq) / range_freq)
-                     if range_freq > 0 else Configuration.MAX_SCORE)
+                     if range_freq > 0 else Conf.MAX_SCORE)
             scores[word] = round(score, 2)
 
     return scores
+
 
 def main():
     """Main function of the program."""
@@ -215,11 +217,10 @@ def main():
         nltk.download('punkt')
         nltk.download('wordnet')
         print("Resources downloaded successfully!")
-
-        print("Loading data...")
+        print("Loading Laptop data...")
         df = pd.read_csv("../Data/laptop.csv")
-        print("Data loaded successfully!")
-        print(f"Starting laptop processing... Total: {len(df)}")
+        print("Data loaded or Updated successfully!")
+        print(f"Starting processing... Total: {len(df)} Laptops")
 
         analyzer = LaptopCategoryAnalyzer()
         for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops", unit=" Laptop"):
@@ -227,7 +228,7 @@ def main():
 
         print("Saving laptop category prototypes...")
         analyzer.save_results()
-        print(f"Category prototypes saved in '{Configuration.OUTPUT_PATH}'")
+        print(f"Category prototypes saved in '{Conf.OUTPUT_PATH}'")
 
     except Exception as e:
         print(f"An error occurred: {e}")

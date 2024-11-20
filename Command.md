@@ -16,3 +16,8 @@ conda env create -f environment.yml
 ```bash
 conda activate <env_name>
 ```
+
+## Per salvare i paccchetti installati :
+```bash
+pipreqs ./TesiLaptop && pipreqs ./Data\ Analytics
+```
