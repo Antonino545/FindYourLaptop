@@ -48,7 +48,7 @@ class Configuration:
     MAX_SCORE = 0.9
 
     # Output path
-    OUTPUT_PATH = "Laptop_category_prototypes/"
+    OUTPUT_PATH = "../Laptop_category_prototypes/"
 
     @staticmethod
     def get_ignore_characters() -> Set[str]:
@@ -86,6 +86,7 @@ class Configuration:
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
         'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
         'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
+
     }
 
 
@@ -216,7 +217,7 @@ def main():
         print("Resources downloaded successfully!")
 
         print("Loading data...")
-        df = pd.read_csv("../Data/laptop.csv")
+        df = pd.read_csv("../../Data/laptop.csv")
         print("Data loaded successfully!")
         print(f"Starting laptop processing... Total: {len(df)}")
 
