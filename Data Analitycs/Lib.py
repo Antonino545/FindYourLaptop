@@ -130,8 +130,11 @@ def extract_ram_from_title(title):
     return None
 
 # Funzione per estrarre il modello della CPU dal titolo senza sovrascrivere i valori esistenti
-def extract_cpu_from_title(title, current_cpu_model,brand):
-    # Regex aggiornata per catturare varianti di modelli di CPU
+import re
+
+
+def extract_cpu_from_title(title, current_cpu_model, brand):
+    # Regex aggiornata per catturare varianti di modelli di CPU, inclusi Intel Pentium Silver
     match = re.search(
         r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12)?\s*\d+\s*\d{4}[U]?|"
         r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
@@ -140,17 +143,20 @@ def extract_cpu_from_title(title, current_cpu_model,brand):
         r"i[3579][- ]?\d{4}[A-Z]?|"
         r"Ryzen\s*\d+\s*\d{4}[U]?|"
         r"Celeron\s*N\d{4}|"
-        r"M[1-9Y](\s*Pro|\s*Max)?)",  # Aggiunta per processori Apple M1, M1 Pro, M1 Max
-        title, re.IGNORECASE  # Ignora maiuscole/minuscole
+        r"Intel Core m\d|"
+        r"M[1-9Y](\s*Pro|\s*Max)?"  # Aggiunta per processori Apple M1, M1 Pro, M1 Max
+        r"|Intel\s*Pentium\s*Silver\s*N\d{4})"
+        ,
+    title, flags=re.IGNORECASE  # Ignora maiuscole/minuscole
     )
+
     if match:
-        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", title, re.IGNORECASE):
-            if brand.lower()== "apple":
+        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", title, flags=re.IGNORECASE):
+            if brand.lower() == "apple":
                 return match.group(0).upper().replace(" ", "")
             else:
                 return current_cpu_model
         cpu_model = match.group(0).upper().replace(" ", "")
-
         return cpu_model
     else:
         return current_cpu_model
