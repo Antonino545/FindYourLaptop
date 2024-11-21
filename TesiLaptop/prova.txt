@@ -1,6 +1,4 @@
-Titolo: onto.owl#57
-Head Concept Name: head
-Modifier Concept Name: modifier
+Title: Workstation
 
 Attributes for modifier:
 

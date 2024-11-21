@@ -242,7 +242,7 @@ def main():
         nltk.download('wordnet')
         print("Resources downloaded successfully!")
         print("Loading Laptop data...")
-        df = pd.read_csv("../Data/laptop.csv")
+        df = pd.read_csv('laptops.csv')
         print("Data loaded or Updated successfully!")
         print(f"Starting processing... Total: {len(df)} Laptops")
 
