@@ -1,16 +1,16 @@
 {
   "Workstation": {
     "title": {
-      "inch": 0.6,
-      "ram": 0.9,
-      "led": 0.65,
-      "notebook": 0.74,
-      "pro": 0.85,
-      "screen": 0.6,
       "cam": 0.63,
+      "pro": 0.85,
+      "inch": 0.6,
       "64bit": 0.74,
-      "renewed": 0.79,
       "p51": 0.6,
+      "notebook": 0.74,
+      "ram": 0.9,
+      "screen": 0.6,
+      "led": 0.65,
+      "renewed": 0.79,
       "precision": 0.85,
       "laptop": 0.71
     },

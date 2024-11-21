@@ -7,16 +7,16 @@ T(head),-i3 -,True
 T(head),-i5 -,True
 
 Typical Attributes:
-T(modifier),title:inch,0.6000000000000001
-T(head),title:ram,0.9
-T(modifier),title:led,0.65
-T(head),title:notebook,0.74
-T(head),title:pro,0.85
-T(modifier),title:screen,0.6000000000000001
 T(modifier),title:cam,0.63
+T(head),title:pro,0.85
+T(modifier),title:inch,0.6000000000000001
 T(head),title:64bit,0.74
-T(head),title:renewed,0.79
 T(modifier),title:p51,0.6000000000000001
+T(head),title:notebook,0.74
+T(head),title:ram,0.9
+T(modifier),title:screen,0.6000000000000001
+T(modifier),title:led,0.65
+T(head),title:renewed,0.79
 T(head),title:precision,0.85
 T(head),title:laptop,0.71
 T(modifier),Hard_Drive:512gb,0.6000000000000001
