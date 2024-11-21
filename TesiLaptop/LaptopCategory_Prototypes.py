@@ -1,13 +1,13 @@
 """
-Analizzatore di Categorie Laptop
--------------------------------
+Laptop Category Analyzer
+------------------------
 
-Questo script analizza un dataset di laptop per generare prototipi di categorie
-basati sulle caratteristiche più comuni in ogni categoria. Il processo include:
-1. Pulizia e preprocessing del testo
-2. Calcolo delle frequenze delle parole per categoria
-3. Generazione di punteggi di rilevanza
-4. Salvataggio dei prototipi in file JSON
+This script analyzes a dataset of laptops to generate category prototypes
+based on the most common characteristics in each category. The process includes:
+1. Text cleaning and preprocessing
+2. Calculating word frequencies per category
+3. Generating relevance scores
+4. Saving prototypes to JSON files
 """
 
 import json
@@ -25,34 +25,26 @@ from nltk.tokenize import word_tokenize
 from tqdm import tqdm
 
 
-# -----------------------------------------------------------------------------
-# Configurazione e Costanti
-# -----------------------------------------------------------------------------
-
-
 class Conf:
     """Contains all the configurations and constants for the program."""
 
-    # Language configuration
     LANGUAGE = "english"
-
-    # Considered laptop categories
     LAPTOP_CLASSES = [
         'workstation', 'convertible', 'ultrabook', 'professional',
         'education', 'gaming', 'chromebook', 'apple', 'netbook',
         'everyday computing'
     ]
-
-    # Score configuration
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
-
-    # Output path
     OUTPUT_PATH = "Laptop_category_prototypes/"
 
     @staticmethod
     def get_ignore_characters() -> Set[str]:
-        """Initializes and returns the set of stop words."""
+        """Initializes and returns the set of stop words and punctuation.
+
+        Returns:
+            Set[str]: A set of characters and words to ignore.
+        """
         stop_words = set(stopwords.words(Conf.LANGUAGE))
         punctuation = set(string.punctuation + "...")
         return stop_words | punctuation | {
@@ -62,7 +54,6 @@ class Conf:
             'graphic', 'cpu', 'gma', '--', 'see-more'
         }
 
-    # Regex patterns for title cleaning
     TITLE_IGNORE_WORD = [
         r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',
         r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',
@@ -80,56 +71,75 @@ class Conf:
         r'\d{4}\s?mhz'
     ]
 
-    # Synonym mapping
     MAPSYN = {
         'applem1': 'm1',
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
         'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
         'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
-
     }
 
 
-
 def clean_word(word: str) -> str:
-    """Pulisce e normalizza una singola parola."""
+    """Cleans and normalizes a single word.
+
+    Args:
+        word (str): The word to clean.
+
+    Returns:
+        str: The cleaned word.
+    """
     word = word.split("'")[1] if "'" in word else word
     return Conf.MAPSYN.get(word, word)
 
-'''
-TextProcessor è una classe che si occupa di preprocessare e pulire il testo. 
-'''
+
 class TextCleaner:
     """Handles text preprocessing and cleaning."""
 
     def __init__(self):
+        """Initializes the TextCleaner with a lemmatizer and ignore words."""
         self.lemmatizer = WordNetLemmatizer()
         self.ignore_word = Conf.get_ignore_characters()
 
     def lemmatize(self, word: str) -> str:
-        """Lemmatizes a word if it is not a number. Because the lemmatizer does not work with numbers."""
+        """Lemmatizes a word if it is not a number.
+
+        Args:
+            word (str): The word to lemmatize.
+
+        Returns:
+            str: The lemmatized word.
+        """
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
     def should_keep_word(self, word: str, is_title: bool = False) -> bool:
-        """Determines if a word should be kept."""
+        """Determines if a word should be kept.
+
+        Args:
+            word (str): The word to check.
+            is_title (bool): Whether the word is from the title column.
+
+        Returns:
+            bool: True if the word should be kept, False otherwise.
+        """
         if len(word) <= 1 or word in self.ignore_word:
             return False
-        if is_title:  # if the word is the title column of the dataset
+        if is_title:
             return not (
-                    any(re.match(pattern, word) for pattern in Conf.TITLE_IGNORE_WORD)
+                any(re.match(pattern, word) for pattern in Conf.TITLE_IGNORE_WORD)
                 or word.isdigit()
             )
         return True
-
 
 
 class LaptopCategoryAnalyzer:
     """Main class for analyzing laptop categories."""
 
     def __init__(self):
+        """Initializes the analyzer with a text cleaner and a default dictionary."""
         self.text_cleaner = TextCleaner()
         self.laptop_dict = defaultdict(
-            lambda: defaultdict(lambda: defaultdict(int)))  # create a dictionary with default values
+            lambda: defaultdict(lambda: defaultdict(int))
+        )
         self.columns = [
             'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
             'Graphics Card Ram Size', 'Brand', 'Series', 'Operating System',
@@ -138,8 +148,12 @@ class LaptopCategoryAnalyzer:
         ]
 
     def process_laptop(self, row: pd.Series) -> None:
-        """Processes a single laptop record."""
-        category = row['Category'].lower()  #Take the category of each laptop
+        """Processes a single laptop record.
+
+        Args:
+            row (pd.Series): A row from the dataset representing a laptop.
+        """
+        category = row['Category'].lower()
 
         for column in self.columns:
             col_value = str(row[column]) if not pd.isnull(row[column]) else ""
@@ -149,7 +163,7 @@ class LaptopCategoryAnalyzer:
                 word = clean_word(word)
                 if self.text_cleaner.should_keep_word(word, column == 'title'):
                     word = self.text_cleaner.lemmatize(word)
-                    self.laptop_dict[category][column][word] += 1  #Count the frequency of each word in each category
+                    self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
@@ -172,7 +186,6 @@ class LaptopCategoryAnalyzer:
                 if total_words > 0:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
-                        # Add a newline after each score to separate it
                         data_to_write[attribute] = scores
 
             file_path = os.path.join(
@@ -183,8 +196,19 @@ class LaptopCategoryAnalyzer:
                 json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
 
-def calculate_scores(word_freq: Dict[str, int], total_words: int) -> dict[Any, Any] | dict[str, dict[str, int | float]]:
-    """Calcola i punteggi per le parole basati sulla frequenza e li formatta come 'count / score'."""
+def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, float]:
+    """
+    Calculates the scores for words based on their frequency.
+   \[
+    \text{score} = \text{Conf.MIN\_SCORE} + \left( \frac{(\text{range\_score}) \times (f_{\text{word}} - \text{min\_freq})}{\text{range\_freq}} \right)
+    \]
+    Args:
+        word_freq (Dict[str, int]): A dictionary where keys are words and values are their frequencies.
+        total_words (int): Total number of words in the category.
+
+    Returns:
+        Dict[str, float]: A dictionary with words as keys and their scores as values. word->score
+    """
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
 
