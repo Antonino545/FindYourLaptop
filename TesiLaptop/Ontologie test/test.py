@@ -20,9 +20,9 @@ if __name__ == '__main__':
             # Aggiungi un nuovo tuple con l'attributo e il punteggio
             # Determina se l'attributo è negativo (qui si può aggiungere una logica per decidere se lo è)
             if score > 0.7:
-                tipical_attrs.append((f"{column_name}:{attributes}", score, True))
+                tipical_attrs.append((f"{column_name}:{attributes}", round(score, 2), True))
             else:
-                tipical_attrs.append((f"{column_name}:{attributes}", score, False))
+                tipical_attrs.append((f"{column_name}:{attributes}", round(score, 2), False))
 
     print(tipical_attrs)
     ontologia = ManageOntology("Workstation",tipical_attrs, ex_not_t, [ '1' for i in range(len(tipical_attrs))])
