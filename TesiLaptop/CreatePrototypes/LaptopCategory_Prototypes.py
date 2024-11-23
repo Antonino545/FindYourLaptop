@@ -15,7 +15,7 @@ import os
 import re
 import string
 from collections import defaultdict
-from typing import Dict, Set, Any
+from typing import Dict, Set
 
 import nltk
 import pandas as pd
@@ -141,10 +141,8 @@ class LaptopCategoryAnalyzer:
             lambda: defaultdict(lambda: defaultdict(int))
         )
         self.columns = [
-            'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor',
-            'Graphics Card Ram Size', 'Brand', 'Series', 'Operating System',
-            'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length',
-            'Width', 'Height', 'GraficDedication', 'Screen Size (inch)'
+            'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Brand', 'Series', 'Operating System',
+            'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length (cm)', 'Width (cm)', 'Height (cm)', 'GraficDedication', 'Screen Size (inch)'
         ]
 
     def process_laptop(self, row: pd.Series) -> None:

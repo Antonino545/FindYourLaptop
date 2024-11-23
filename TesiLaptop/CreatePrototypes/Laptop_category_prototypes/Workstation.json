@@ -1,18 +1,18 @@
 {
   "Workstation": {
     "title": {
-      "cam": 0.63,
-      "pro": 0.85,
-      "inch": 0.6,
-      "64bit": 0.74,
-      "p51": 0.6,
-      "notebook": 0.74,
-      "ram": 0.9,
-      "screen": 0.6,
       "led": 0.65,
+      "pro": 0.85,
       "renewed": 0.79,
       "precision": 0.85,
-      "laptop": 0.71
+      "cam": 0.63,
+      "notebook": 0.74,
+      "laptop": 0.71,
+      "p51": 0.6,
+      "inch": 0.6,
+      "screen": 0.6,
+      "ram": 0.9,
+      "64bit": 0.74
     },
     "Hard Drive": {
       "512gb": 0.6,
@@ -29,9 +29,6 @@
       "intel-integrated-graphics": 0.9,
       "nvidia-quadro-k2100m": 0.6,
       "nvidia-quadro-m1000m": 0.6
-    },
-    "Graphics Card Ram Size": {
-      "0gb": 0.9
     },
     "Brand": {
       "lenovo": 0.6,
@@ -58,18 +55,18 @@
       "32.0": 0.6,
       "16.0": 0.9
     },
-    "Length": {
+    "Length (cm)": {
       "22.86": 0.9,
       "26.37": 0.9,
       "37.85": 0.9,
       "55.88": 0.9
     },
-    "Width": {
+    "Width (cm)": {
       "22.86": 0.9,
       "34.29": 0.9,
       "25.65": 0.9
     },
-    "Height": {
+    "Height (cm)": {
       "3.05": 0.9,
       "3.3": 0.6,
       "2.77": 0.6,

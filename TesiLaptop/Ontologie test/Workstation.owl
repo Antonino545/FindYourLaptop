@@ -6,18 +6,18 @@ Modifier Concept Name: modifier
 
 
 Tipical Attributes:
-T(modifier),title:cam,0.63
-T(head),title:pro,0.85
-T(modifier),title:inch,0.6
-T(head),title:64bit,0.74
-T(modifier),title:p51,0.6
-T(head),title:notebook,0.74
-T(head),title:ram,0.9
-T(modifier),title:screen,0.6
 T(modifier),title:led,0.65
+T(head),title:pro,0.85
 T(head),title:renewed,0.79
 T(head),title:precision,0.85
+T(modifier),title:cam,0.63
+T(head),title:notebook,0.74
 T(head),title:laptop,0.71
+T(modifier),title:p51,0.6
+T(modifier),title:inch,0.6
+T(modifier),title:screen,0.6
+T(head),title:ram,0.9
+T(head),title:64bit,0.74
 T(modifier),Hard Drive:512gb,0.6
 T(head),Hard Drive:512gb-ssd,0.9
 T(modifier),CPU Model:intel-xeon,0.65
@@ -28,7 +28,6 @@ T(head),Graphics Coprocessor:nvidia-quadro-m2200,0.75
 T(head),Graphics Coprocessor:intel-integrated-graphics,0.9
 T(modifier),Graphics Coprocessor:nvidia-quadro-k2100m,0.6
 T(modifier),Graphics Coprocessor:nvidia-quadro-m1000m,0.6
-T(head),Graphics Card Ram Size:0gb,0.9
 T(modifier),Brand:lenovo,0.6
 T(head),Brand:dell,0.9
 T(modifier),Series:lenovothinkpad,0.6
@@ -42,21 +41,21 @@ T(head),Screen Resolution:1920x1080,0.9
 T(modifier),Screen Resolution:unknown,0.6
 T(modifier),Ram (GB):32.0,0.6
 T(head),Ram (GB):16.0,0.9
-T(head),Length:22.86,0.9
-T(head),Length:26.37,0.9
-T(head),Length:37.85,0.9
-T(head),Length:55.88,0.9
-T(head),Width:22.86,0.9
-T(head),Width:34.29,0.9
-T(head),Width:25.65,0.9
-T(head),Height:3.05,0.9
-T(modifier),Height:3.3,0.6
-T(modifier),Height:2.77,0.6
-T(modifier),Height:7.62,0.6
-T(modifier),Height:10.16,0.6
+T(head),Length (cm):22.86,0.9
+T(head),Length (cm):26.37,0.9
+T(head),Length (cm):37.85,0.9
+T(head),Length (cm):55.88,0.9
+T(head),Width (cm):22.86,0.9
+T(head),Width (cm):34.29,0.9
+T(head),Width (cm):25.65,0.9
+T(head),Height (cm):3.05,0.9
+T(modifier),Height (cm):3.3,0.6
+T(modifier),Height (cm):2.77,0.6
+T(modifier),Height (cm):7.62,0.6
+T(modifier),Height (cm):10.16,0.6
 T(head),GraficDedication:false,0.9
 T(head),Screen Size (inch):15.6,0.9
 
 Attributes:
-head, -i3
-head, -i5
+head, CPU Model:-i3
+head, CPU Model:-i5
