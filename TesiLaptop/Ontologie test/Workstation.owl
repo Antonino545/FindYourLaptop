@@ -4,6 +4,12 @@ Head Concept Name: head
 
 Modifier Concept Name: modifier
 
+# if start with '-' is a negation
+
+Attributes:
+head, -CPU Model:i3
+head, -CPU Model:i5
+head, CPU Model:i7
 
 Tipical Attributes:
 T(modifier),title:led,0.65
@@ -55,7 +61,3 @@ T(modifier),Height (cm):7.62,0.6
 T(modifier),Height (cm):10.16,0.6
 T(head),GraficDedication:false,0.9
 T(head),Screen Size (inch):15.6,0.9
-
-Attributes:
-head, CPU Model:-i3
-head, CPU Model:-i5
