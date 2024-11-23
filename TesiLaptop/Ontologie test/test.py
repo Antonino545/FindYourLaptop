@@ -14,7 +14,7 @@ if __name__ == '__main__':
     # Crea una lista per gli attributi tipici con la struttura dei tuple
     tipical_attrs = []
     line = []
-    ex_not_t = [("-i3", True) ,("-i5",True)]
+    ex_not_t = [("CPU Model:-i3", True) ,("CPU Model:-i5",True)]
     for column_name, Col in Workstation.items():  # Iterate through each column and its name
         for attributes, score in Col.items():
             # Aggiungi un nuovo tuple con l'attributo e il punteggio

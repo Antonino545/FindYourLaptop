@@ -1,33 +1,33 @@
 {
   "Apple": {
     "title": {
-      "white": 0.6,
-      "x2": 0.6,
-      "retina": 0.71,
-      "superdrive": 0.61,
-      "gold": 0.61,
-      "version": 0.63,
-      "space": 0.71,
-      "gray": 0.71,
-      "mid": 0.63,
-      "storage": 0.65,
-      "memory": 0.61,
-      "drive": 0.64,
-      "silver": 0.7,
-      "hard": 0.62,
-      "renewed": 0.9,
-      "laptop": 0.76,
       "pro": 0.85,
-      "state": 0.6,
-      "touch": 0.63,
-      "processor": 0.62,
-      "early": 0.6,
-      "chip": 0.61,
-      "solid": 0.6,
+      "mid": 0.63,
       "inch": 0.68,
+      "state": 0.6,
+      "chip": 0.61,
       "ram": 0.87,
       "late": 0.61,
-      "air": 0.7
+      "renewed": 0.9,
+      "gray": 0.71,
+      "laptop": 0.76,
+      "space": 0.71,
+      "air": 0.7,
+      "retina": 0.71,
+      "hard": 0.62,
+      "drive": 0.64,
+      "superdrive": 0.61,
+      "white": 0.6,
+      "processor": 0.62,
+      "early": 0.6,
+      "x2": 0.6,
+      "version": 0.63,
+      "silver": 0.7,
+      "storage": 0.65,
+      "memory": 0.61,
+      "solid": 0.6,
+      "gold": 0.61,
+      "touch": 0.63
     },
     "Hard Drive": {
       "256gb": 0.75,
@@ -78,9 +78,6 @@
       "apple-inegrated-graphics": 0.62,
       "geforce-gt": 0.62
     },
-    "Graphics Card Ram Size": {
-      "0gb": 0.9
-    },
     "Brand": {
       "apple": 0.9
     },
@@ -121,7 +118,7 @@
       "16.0": 0.73,
       "4.0": 0.6
     },
-    "Length": {
+    "Length (cm)": {
       "30.48": 0.65,
       "21.23": 0.65,
       "35.89": 0.72,
@@ -155,7 +152,7 @@
       "24.94": 0.6,
       "32.38": 0.6
     },
-    "Width": {
+    "Width (cm)": {
       "22.86": 0.65,
       "21.23": 0.74,
       "24.71": 0.69,
@@ -183,7 +180,7 @@
       "1.73": 0.62,
       "24.94": 0.6
     },
-    "Height": {
+    "Height (cm)": {
       "1.52": 0.69,
       "1.8": 0.81,
       "2.74": 0.6,
