@@ -13,14 +13,20 @@ class ManageOntology:
     """Class to manage ontologies by creating and manipulating classes and properties."""
 
     def __init__(self, name, tipical_attrs, attrs, line):
-        """
-        Initializes the ManageOntology class.
+        """Initializes a new ontology with the specified concepts.
 
         Args:
-            name (str): The name of the ontology.
-            tipical_attrs (list): List of typical attributes es: [(name, value, head or modifier)].
-            attrs (list): List of strong attributes. es:[(name, head or modifier)].
-            line (list): List representing ???. es:[1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+        name (str): The name of the ontology.
+        tipical_attrs (list): List of tuples (name, value, is_head) where:
+            - name (str): Name of the attribute (can start with '-' for negation)
+            - value (float): Weight of the typical attribute between 0 and 1
+            - is_head (bool): True if the attribute is of head, False if of modifier
+        attrs (list): List of tuples (name, is_head) where:
+            - name (str): Name of the attribute (can start with '-' for negation)
+            - is_head (bool): True if the attribute is of head, False if of modifier
+        line (list): List of '1' and '0' where:
+            - '1': includes the corresponding typical attribute in combined
+            - '0': excludes the corresponding typical attribute from combined
         """
         self.attrs = attrs
         self.tipical_attrs = tipical_attrs
@@ -197,31 +203,31 @@ class ManageOntology:
 
     def __str__(self):
         """
-        Returns a string representation of the ontology.
+        Returns a string representation of the ontology in the specified format.
+
+        Format:
+        Titolo: [ontology name]
+        Head Concept Name: [head name]
+        Modifier Concept Name: [modifier name]
+        [typical and strong attributes with weights]
 
         Returns:
-            str: A string representation of the ontology.
+            str: Formatted string representation of the ontology
         """
-        output = [f"Title: {self.onto.name}", "\nAttributes for modifier:"]
-
-        # Add attributes for modifier
-        for x, y in self.attrs:
-            if not y:
-                negation = " -" if x[0] == '-' else ""
-                output.append(f"T(modifier),{x.replace(' ', '_')}{negation},{y}")
-
-        # Add attributes for head
-        output.append("\nAttributes for head:")
-        for x, y in self.attrs:
-            if y:
-                negation = " -" if x[0] == '-' else ""
-                output.append(f"T(head),{x.replace(' ', '_')}{negation},{y}")
+        # Start with the title and concept names
+        result = [f"Title: {self.onto.name}\n", f"Head Concept Name: {self.head.name}\n",
+                  f"Modifier Concept Name: {self.modifier.name}\n", "\nTipical Attributes:"]
 
         # Add typical attributes
-        output.append("\nTypical Attributes:")
-        for x, y, z in self.tipical_attrs:
-            negation = " -" if x[0] == '-' else ""
-            concept_type = "head" if z else "modifier"
-            output.append(f"T({concept_type}),{x.replace(' ', '_')}{negation},{y}")
+        for attr, weight, is_head in self.tipical_attrs:
+            concept = "head" if is_head else "modifier"
+            result.append(f"T({concept}),{attr},{weight}")
 
-        return "\n".join(output)
+        # Add strong attributes
+        result.append("\nAttributes:")
+        for attr, is_head in self.attrs:
+            concept = "head" if is_head else "modifier"
+            result.append(f"{concept}, {attr}")
+
+        return "\n".join(result)
+

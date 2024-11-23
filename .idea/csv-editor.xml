@@ -10,7 +10,7 @@
             </Attribute>
           </value>
         </entry>
-        <entry key="/Data/laptop.csv">
+        <entry key="/TesiLaptop/CreatePrototypes/laptops.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
