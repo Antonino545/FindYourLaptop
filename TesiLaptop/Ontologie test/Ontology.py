@@ -206,28 +206,34 @@ class ManageOntology:
         Returns a string representation of the ontology in the specified format.
 
         Format:
-        Titolo: [ontology name]
+        Title: [ontology name]
         Head Concept Name: [head name]
         Modifier Concept Name: [modifier name]
-        [typical and strong attributes with weights]
+        Attributes:
+            [concept, attribute]
+        Tipical Attributes:
+            [T(concept), attribute, weight]
 
         Returns:
             str: Formatted string representation of the ontology
         """
-        # Start with the title and concept names
-        result = [f"Title: {self.onto.name}\n", f"Head Concept Name: {self.head.name}\n",
-                  f"Modifier Concept Name: {self.modifier.name}\n", "\nTipical Attributes:"]
+        result = [
+            f"Title: {self.onto.name}\n",
+            f"Head Concept Name: {self.head.name}\n",
+            f"Modifier Concept Name: {self.modifier.name}\n",
+            "# if start with '-' is a negation",
+            "\nAttributes:"
+        ]
 
-        # Add typical attributes
-        for attr, weight, is_head in self.tipical_attrs:
-            concept = "head" if is_head else "modifier"
-            result.append(f"T({concept}),{attr},{weight}")
+        head = [f"head, {attr}" for attr, is_head in self.attrs if is_head]
+        modifier = [f"modifier, {attr}" for attr, is_head in self.attrs if not is_head]
+        result.extend(head + modifier)
 
-        # Add strong attributes
-        result.append("\nAttributes:")
-        for attr, is_head in self.attrs:
-            concept = "head" if is_head else "modifier"
-            result.append(f"{concept}, {attr}")
+        result.append("\nTipical Attributes:")
+        typical_attrs = [
+            f"T({'head' if is_head else 'modifier'}),{attr},{weight}"
+            for attr, weight, is_head in self.tipical_attrs
+        ]
+        result.extend(typical_attrs)
 
         return "\n".join(result)
-
