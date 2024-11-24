@@ -1,17 +1,17 @@
 {
   "Workstation": {
     "title": {
-      "led": 0.65,
-      "pro": 0.85,
-      "renewed": 0.79,
-      "precision": 0.85,
-      "cam": 0.63,
       "notebook": 0.74,
-      "laptop": 0.71,
-      "p51": 0.6,
-      "inch": 0.6,
-      "screen": 0.6,
+      "pro": 0.85,
       "ram": 0.9,
+      "inch": 0.6,
+      "precision": 0.85,
+      "led": 0.65,
+      "cam": 0.63,
+      "p51": 0.6,
+      "renewed": 0.79,
+      "laptop": 0.71,
+      "screen": 0.6,
       "64bit": 0.74
     },
     "Hard Drive": {
