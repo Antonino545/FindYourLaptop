@@ -2034,7 +2034,7 @@
    },
    "cell_type": "code",
    "source": [
-    "from Lib import process_laptop_dimensions\n",
+    "from DataCleanandAnalytics.Lib import process_laptop_dimensions\n",
     "laptop_withdimension = process_laptop_dimensions(laptop)\n",
     "laptop=laptop_withdimension.copy()\n",
     "laptop\n"
@@ -3791,7 +3791,7 @@
    "cell_type": "code",
    "source": [
     "\n",
-    "from Lib import extract_cpu_from_title\n",
+    "from DataCleanandAnalytics.Lib import extract_cpu_from_title\n",
     "laptop['title'] = laptop['title'].dropna()\n",
     "\n",
     "# Applicazione della funzione al DataFrame\n",
@@ -4190,7 +4190,7 @@
    "cell_type": "code",
    "source": [
     "\n",
-    "from Lib import extract_harddrive_from_title\n",
+    "from DataCleanandAnalytics.Lib import extract_harddrive_from_title\n",
     "# Applicazione della funzione al DataFrame\n",
     "laptop['Hard Drive'] = laptop.apply(lambda row: extract_harddrive_from_title(row['title'], row['Hard Drive']), axis=1)\n",
     "\n",
@@ -5719,7 +5719,7 @@
    },
    "cell_type": "code",
    "source": [
-    "from Lib import convert_to_gb\n",
+    "from DataCleanandAnalytics.Lib import convert_to_gb\n",
     "laptop['Ram (GB)'] = laptop['Ram (GB)'].apply(convert_to_gb)\n"
    ],
    "id": "70318a0ae66e1ee",
@@ -7682,7 +7682,7 @@
    },
    "cell_type": "code",
    "source": [
-    "from Lib import extract_ram_from_title\n",
+    "from DataCleanandAnalytics.Lib import extract_ram_from_title\n",
     "# Applica solo ai laptop con RAM > 64GB\n",
     "mask_ram_anomala = laptop['Ram (GB)'] > 16\n",
     "\n",
