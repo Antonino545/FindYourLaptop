@@ -3,14 +3,7 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
-        <entry key="/Data Analitycs/laptopCleaned.csv">
-          <value>
-            <Attribute>
-              <option name="separator" value="," />
-            </Attribute>
-          </value>
-        </entry>
-        <entry key="/TesiLaptop/CreatePrototypes/laptops.csv">
+        <entry key="/src/TesiLaptop/prototype_laptop/laptops.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
