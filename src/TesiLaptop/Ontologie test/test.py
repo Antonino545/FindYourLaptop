@@ -5,7 +5,7 @@ from pandas.core.interchange.dataframe_protocol import Column
 from Ontology import *
 if __name__ == '__main__':
     # Carica il file JSON in un DataFrame
-    prototype_path =  '../CreatePrototypes/Laptop_category_prototypes/Workstation.json'
+    prototype_path = '../prototype_laptop/Laptop_category_prototypes/Workstation.json'
 
     # Load the JSON file using the relative path
     df = pd.read_json(prototype_path)
