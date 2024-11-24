@@ -194,18 +194,30 @@ class LaptopCategoryAnalyzer:
                 json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
 
+
 def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, float]:
     """
-    Calculates the scores for words based on their frequency.
-   \[
-    \text{score} = \text{Conf.MIN\_SCORE} + \left( \frac{(\text{range\_score}) \times (f_{\text{word}} - \text{min\_freq})}{\text{range\_freq}} \right)
-    \]
+    Calculates normalized scores for words based on their frequency in a category.
+    The function implements a scoring system where:
+    1. Words with frequencies below average are filtered out
+    2. Remaining words are scored on a scale from MIN_SCORE to MAX_SCORE
+    3. Scores are calculated using min-max normalization: score = MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
+
     Args:
-        word_freq (Dict[str, int]): A dictionary where keys are words and values are their frequencies.
-        total_words (int): Total number of words in the category.
+        word_freq (Dict[str, int]): Dictionary mapping words to their frequency counts
+            Example: {'laptop': 10, 'computer': 5, 'device': 2}
+        total_words (int): Total number of words in the category, used for frequency normalization
+            Examples: 17
 
     Returns:
-        Dict[str, float]: A dictionary with words as keys and their scores as values. word->score
+        Dict[str, float]: Dictionary mapping words to their normalized scores (rounded to 2 decimals)
+
+
+    Example:
+        >>> word_freq = {'laptop': 10, 'computer': 5, 'device': 2}
+        >>> total_words = 17
+        >>> calculate_scores(word_freq, total_words)
+        {'laptop': 0.9}
     """
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
