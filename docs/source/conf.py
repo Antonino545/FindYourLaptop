@@ -26,7 +26,7 @@ html_theme = 'pydata_sphinx_theme'
 html_static_path = ['_static']
 
 # Definisci il percorso della cartella src e docs/_examples
-src_dir = os.path.abspath('../../src/DataCleanandAnalytics')
+src_dir = os.path.abspath('../../DataCleanandAnalytics')
 dest_dir = os.path.join(os.path.abspath('.'), '_examples')
 
 # Pulisci la cartella _examples prima di copiare i nuovi file
