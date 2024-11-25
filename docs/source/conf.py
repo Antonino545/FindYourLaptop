@@ -24,6 +24,11 @@ exclude_patterns = []
 # In conf.py
 html_theme = 'pydata_sphinx_theme'
 html_static_path = ['_static']
+html_theme_options = {
+    "navigation_depth": 2,
+
+    "show_prev_next": False
+}
 
 # Definisci il percorso della cartella src e docs/_examples
 src_dir = os.path.abspath('../../DataCleanandAnalytics')

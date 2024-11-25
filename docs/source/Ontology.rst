@@ -1,4 +1,4 @@
-Ontology Management
+Ontology
 ====================
 
 Questo modulo contiene le funzioni per la gestione e manipolazione dell'ontologia.
