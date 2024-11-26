@@ -1,27 +1,26 @@
 {
   "Workstation": {
     "title": {
-      "notebook": 0.74,
-      "pro": 0.85,
-      "ram": 0.9,
-      "inch": 0.6,
       "precision": 0.85,
-      "led": 0.65,
-      "cam": 0.63,
-      "p51": 0.6,
-      "renewed": 0.79,
-      "laptop": 0.71,
       "screen": 0.6,
-      "64bit": 0.74
+      "renewed": 0.79,
+      "64bit": 0.74,
+      "led": 0.65,
+      "laptop": 0.71,
+      "ram": 0.9,
+      "cam": 0.63,
+      "inch": 0.6,
+      "notebook": 0.74,
+      "p51": 0.6,
+      "pro": 0.85
     },
     "Hard Drive": {
       "512gb": 0.6,
       "512gb-ssd": 0.9
     },
     "CPU Model": {
-      "intel-xeon": 0.65,
-      "i7-6820h": 0.6,
-      "i76820h": 0.6,
+      "intel-xeon": 0.6,
+      "i7-6820h": 0.66,
       "i7": 0.9
     },
     "Graphics Coprocessor": {
