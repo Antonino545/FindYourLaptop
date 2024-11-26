@@ -161,7 +161,10 @@ class LaptopCategoryAnalyzer:
                 word = clean_word(word)
                 if self.text_cleaner.should_keep_word(word, column == 'title'):
                     word = self.text_cleaner.lemmatize(word)
-                    self.laptop_dict[category][column][word] += 1
+                    if word == '0.0':
+                        self.laptop_dict[category][column][word] += 0
+                    else:
+                        self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
