@@ -134,34 +134,72 @@ import re
 
 
 def extract_cpu_from_title(title, current_cpu_model, brand):
-    # Regex aggiornata per catturare varianti di modelli di CPU, inclusi Intel Pentium Silver
+    # Regex aggiornata per catturare varianti di CPU
     match = re.search(
-        r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12)?\s*\d+\s*\d{4}[U]?|"
-        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-        r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|i[3579][- ]?\d{3,4}[A-Z]?)|"
-        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen)\s*\d+\s*\d{4}[U]?|"
-        r"i[3579][- ]?\d{4}[A-Z]?|"
-        r"Ryzen\s*\d+\s*\d{4}[U]?|"
-        r"Celeron\s*N\d{4}|"
-        r"Intel Core m\d|"
-        r"M[1-9Y](\s*Pro|\s*Max)?"  # Aggiunta per processori Apple M1, M1 Pro, M1 Max
-        r"|Intel\s*Pentium\s*Silver\s*N\d{4})"
-        ,
-    title, flags=re.IGNORECASE  # Ignora maiuscole/minuscole
+    r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12|Threadripper|Epyc) ?\s*\d+\s*\d{4}[UHX]?|"
+    r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+    r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|m[3579]-\d{4}[A-Z]?)|"
+    r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+\s*\d{4}[A-Z]?|"
+    r"i[3579][- ]?\d{4}[A-Z]?|"
+    r"Ryzen\s*\d+\s*\d{4}[UHX]?|"
+    r"Celeron\s*\d{4}[A-Z]?|"
+    r"Celeron\s*N\d{4}|"
+    r"Intel Core m\d|"
+    r"M[1-9Y](\s*Pro|\s*Max|Ultra)?|"
+    r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
+    r"(Snapdragon\s*\d+(cx|Gen)?\s*\d?|Exynos\s*\d+|Kompanio\s*\d+))"
+    ,
+        title,
+        flags=re.IGNORECASE  # Ignora maiuscole/minuscole
     )
 
     if match:
-        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", title, flags=re.IGNORECASE):
+        # Controllo specifico per processori Apple M1/M2
+        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", match.group(0), flags=re.IGNORECASE):
             if brand.lower() == "apple":
                 return match.group(0).upper().replace(" ", "")
             else:
                 return current_cpu_model
-        cpu_model = match.group(0).upper().replace(" ", "")
+
+        # Normalizzazione per evitare spazi e maiuscole
+        cpu_model = match.group(0).strip().upper().replace(" ", "")
         return cpu_model
     else:
         return current_cpu_model
 
+import re
 
+def extract_gpu_from_title(title, current_gpu_model, brand):
+    # Regex per catturare varianti di GPU
+    match = re.search(
+        r"(NVIDIA\\s*(GeForce|Quadro|Titan|RTX|GTX|MX|Tesla|Quadro RTX)\\s*\\d{3,4}(Ti|Super|Mobile|A|X|M)?[A-Z]?)|"
+        r"(AMD\\s*(Radeon|Radeon\\s*Pro|RX|R9|R7|R5|Vega|RX Vega)\\s*\\d{3,4}[A-Z]?)|"
+        r"(Intel\\s*(Iris\\s*Xe|UHD\\s*Graphics|HD\\s*Graphics|Arc)\\s*\\d{3,4}[A-Z]?)|"
+        r"(Apple\\s*(M1\\s*Pro|M1\\s*Max|M2\\s*Pro|M2\\s*Max|M1|M2)\\s*Graphics?)|"
+        r"(GeForce\\s*GT|Radeon\\s*Pro|Iris\\s*Plus|Arc\\s*Pro|GeForce\\s*MX)\\s*\\d{3,4}|"
+        r"(Quadro\\s*P\\d{3,4}|Quadro\\s*RTX\\s*\\d{3,4})|"
+        r"(Tesla\\s*\\d{3,4})"
+        ,
+        title,
+        flags=re.IGNORECASE  # Ignora maiuscole/minuscole
+    )
+
+    if match:
+        # Controllo specifico per GPU Apple M1/M2
+        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", match.group(0), flags=re.IGNORECASE):
+            if brand.lower() == "apple":
+                return match.group(0).upper().replace(" ", "")
+            else:
+                return current_gpu_model
+
+        # Normalizzazione per evitare spazi e maiuscole
+        gpu_model = match.group(0).strip().upper().replace(" ", "")
+        return gpu_model
+    else:
+        return current_gpu_model
+
+# Esempio di test della funzione
+print(extract_gpu_from_title("Acer Nitro 5 AN515-55 Gaming Laptop Intel Core i5-10300H NVIDIA GeForce RTX 3050Ti Laptop GPU 15.6in FHD 144Hz IPS Display 16GB DDR4 512GB NVMe SSD Intel Wi-Fi 6 Backlit Keyboard Win 11 (Renewed)", "N/A", "Acer"))  # Output atteso: RTX3050TI
 def extract_harddrive_from_title(title, current_harddisk):
     # Regex to capture specific capacities in GB or TB and the type of disk
     matches = re.findall(
