@@ -9,13 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Netbook
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Screen resolution
-  T(modifier), -1024x600, 0.9, 0
-  T(modifier), -1366x768, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), green, 0.6, 4
   T(modifier), usb, 0.6, 4
@@ -59,10 +59,73 @@ Col: Brand
   T(modifier), hp, 0.62, 15
   T(modifier), lenovo, 0.64, 19
   T(modifier), dell, 0.62, 14
-
+  T(modifier), samsung, 0.64, 19
+Col: Series
+  T(modifier), aspireone, 0.9, 42
+  T(modifier), aspire, 0.64, 8
+  T(modifier), eeepc, 0.88, 39
+  T(modifier), dellinspiron, 0.62, 6
+  T(modifier), e431, 0.6, 3
+  T(modifier), mini210, 0.6, 3
+  T(modifier), inspiron, 0.6, 3
+  T(modifier), lenovoideapad, 0.62, 5
+Col: Operating system
+  T(modifier), windows-xp-home-edition, 0.63, 13
+  T(modifier), windows-7-starter-edition-32-bit, 0.61, 9
+  T(modifier), 32-bit, 0.6, 5
+  T(modifier), windows-8, 0.6, 5
+  T(modifier), windows-7-starter, 0.9, 87
+  T(modifier), windows-7-home-premium, 0.66, 21
+  T(modifier), windows-7-pro, 0.63, 14
+  T(modifier), microsoft-windows-7-starter, 0.6, 5
+Col: Item weight (kg)
+  T(modifier), 1.35, 0.6, 4
+  T(modifier), 1.41, 0.64, 8
+  T(modifier), 1.33, 0.65, 9
+  T(modifier), 1.46, 0.7, 14
+  T(modifier), 2.72, 0.61, 5
+  T(modifier), 1.22, 0.65, 9
+  T(modifier), 1.27, 0.9, 35
+  T(modifier), 1.45, 0.63, 7
+Col: Ram (gb)
+  T(modifier), 1.0, 0.9, 157
+  T(modifier), 2.0, 0.6, 37
+Col: Length (cm)
+  T(modifier), 21.69, 0.61, 4
+  T(modifier), 18.39, 0.6, 3
+  T(modifier), 27.99, 0.6, 3
+  T(modifier), 19.3, 0.68, 14
+  T(modifier), 29.59, 0.64, 9
+  T(modifier), 26.8, 0.66, 11
+  T(modifier), 26.19, 0.9, 44
+  T(modifier), 18.49, 0.68, 14
+Col: Width (cm)
+  T(modifier), 21.69, 0.62, 5
+  T(modifier), 18.39, 0.6, 3
+  T(modifier), 18.49, 0.71, 17
+  T(modifier), 19.3, 0.68, 14
+  T(modifier), 20.29, 0.65, 9
+  T(modifier), 19.08, 0.63, 7
+  T(modifier), 17.53, 0.61, 4
+  T(modifier), 17.81, 0.9, 42
+Col: Height (cm)
+  T(modifier), 2.54, 0.89, 23
+  T(modifier), 3.23, 0.68, 9
+  T(modifier), 3.71, 0.66, 8
+  T(modifier), 7.62, 0.6, 4
+  T(modifier), 3.2, 0.65, 7
+  T(modifier), 2.82, 0.61, 5
+  T(modifier), 3.66, 0.9, 24
+  T(modifier), 2.41, 0.69, 10
+Col: Grafic dedication
+  T(modifier), false, 0.9, 145
 Col: Screen size (inch)
-  T(head), -15.4, 0.9, 0
-  T(head), -13.3, 0.9, 0
+  T(modifier), 10.1, 0.9, 164
+Col: Screen resolution
+  T(modifier), 1366x768, 0.6, 31
+  T(modifier), 1024x600, 0.9, 84
+
+#Head Typical Properties
 Col: Title
   T(head), gray, 0.71, 72
   T(head), white, 0.6, 11
@@ -109,4 +172,50 @@ Col: Item weight (kg)
   T(head), 2.02, 0.73, 9
   T(head), 2.27, 0.84, 14
   T(head), 1.08, 0.73, 9
+  T(head), 1.36, 0.9, 17
+  T(head), 1.34, 0.81, 13
+  T(head), 2.54, 0.66, 6
+  T(head), 0.92, 0.71, 8
+Col: Ram (gb)
+  T(head), 8.0, 0.9, 105
+  T(head), 16.0, 0.73, 67
+  T(head), 4.0, 0.6, 37
+Col: Length (cm)
+  T(head), 30.48, 0.65, 6
+  T(head), 21.23, 0.65, 6
+  T(head), 35.89, 0.72, 10
+  T(head), 32.0, 0.6, 3
+  T(head), 32.51, 0.77, 13
+  T(head), 33.02, 0.68, 8
+  T(head), 35.05, 0.62, 4
+  T(head), 37.34, 0.6, 3
+Col: Width (cm)
+  T(head), 22.86, 0.65, 7
+  T(head), 21.23, 0.74, 12
+  T(head), 24.71, 0.69, 9
+  T(head), 22.71, 0.9, 21
+  T(head), 1.52, 0.65, 7
+  T(head), 19.2, 0.6, 4
+  T(head), 5.59, 0.65, 7
+  T(head), 10.16, 0.6, 4
+Col: Height (cm)
+  T(head), 1.52, 0.69, 13
+  T(head), 1.8, 0.81, 20
+  T(head), 2.74, 0.6, 7
+  T(head), 2.54, 0.69, 13
+  T(head), 1.73, 0.84, 22
+  T(head), 5.59, 0.63, 9
+  T(head), 10.16, 0.65, 10
+  T(head), 1.55, 0.73, 15
+Col: Grafic dedication
+  T(head), false, 0.9, 191
+Col: Screen resolution
+  T(head), 2560x1600, 0.9, 28
+  T(head), 2736x1824, 0.6, 8
+  T(head), 1280x800, 0.7, 15
+  T(head), 1920x1080, 0.63, 10
+  T(head), 1440x900, 0.73, 17
+Col: Screen size (inch)
+  T(head), 13.3, 0.9, 118
+  T(head), 15.4, 0.6, 29
 

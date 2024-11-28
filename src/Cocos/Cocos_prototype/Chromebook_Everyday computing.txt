@@ -9,13 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Everyday computing
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Screen size (inch)
-  T(modifier), -13.3, 0.9, 0
-  T(modifier), -17.3, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), vista, 0.6, 61
   T(modifier), non-touch, 0.61, 67
@@ -59,10 +59,81 @@ Col: Brand
   T(modifier), dell, 0.7, 633
   T(modifier), asus, 0.69, 575
   T(modifier), lenovo, 0.77, 1016
-
+  T(modifier), toshiba, 0.61, 144
+  T(modifier), sony, 0.64, 268
+Col: Series
+  T(modifier), hplaptop, 0.69, 60
+  T(modifier), travelmateb, 0.6, 5
+  T(modifier), dell, 0.61, 12
+  T(modifier), asus, 0.66, 38
+  T(modifier), vivobook, 0.68, 52
+  T(modifier), toshibasatellite, 0.69, 62
+  T(modifier), hpnotebook, 0.7, 65
+  T(modifier), hpstream, 0.66, 41
+Col: Operating system
+  T(modifier), windows-10, 0.9, 2334
+  T(modifier), windows-11-home, 0.66, 490
+  T(modifier), windows-7-pro, 0.6, 51
+  T(modifier), windows-11, 0.63, 303
+  T(modifier), windows-8.1, 0.6, 68
+  T(modifier), windows-10-s, 0.62, 216
+  T(modifier), windows-8, 0.67, 574
+  T(modifier), windows-10-pro, 0.62, 200
+Col: Item weight (kg)
+  T(modifier), 1.91, 0.62, 35
+  T(modifier), 1.32, 0.61, 22
+  T(modifier), 1.85, 0.7, 107
+  T(modifier), 1.45, 0.65, 57
+  T(modifier), 1.69, 0.62, 33
+  T(modifier), 2.72, 0.71, 120
+  T(modifier), 2.1, 0.63, 40
+  T(modifier), 1.75, 0.66, 73
+Col: Screen resolution
+  T(modifier), 1920x1080, 0.82, 1234
+  T(modifier), 1366x768, 0.9, 1582
+  T(modifier), 1600x900, 0.6, 351
+Col: Ram (gb)
+  T(modifier), 4.0, 0.9, 1672
+  T(modifier), 16.0, 0.67, 624
+  T(modifier), 8.0, 0.86, 1498
+  T(modifier), 12.0, 0.62, 404
+  T(modifier), 6.0, 0.6, 313
+Col: Length (cm)
+  T(modifier), 37.59, 0.67, 85
+  T(modifier), 29.21, 0.62, 29
+  T(modifier), 35.81, 0.68, 105
+  T(modifier), 34.04, 0.6, 12
+  T(modifier), 36.02, 0.62, 32
+  T(modifier), 38.15, 0.64, 56
+  T(modifier), 36.22, 0.68, 105
+  T(modifier), 35.84, 0.9, 349
+Col: Width (cm)
+  T(modifier), 24.38, 0.71, 114
+  T(modifier), 21.08, 0.62, 29
+  T(modifier), 25.65, 0.63, 38
+  T(modifier), 23.62, 0.62, 30
+  T(modifier), 23.5, 0.64, 50
+  T(modifier), 25.6, 0.64, 49
+  T(modifier), 25.35, 0.73, 130
+  T(modifier), 24.21, 0.9, 289
+Col: Height (cm)
+  T(modifier), 2.03, 0.69, 261
+  T(modifier), 2.79, 0.62, 72
+  T(modifier), 1.98, 0.9, 791
+  T(modifier), 2.54, 0.74, 390
+  T(modifier), 3.81, 0.62, 65
+  T(modifier), 2.29, 0.69, 267
+  T(modifier), 1.78, 0.74, 385
+  T(modifier), 7.62, 0.66, 183
+Col: Grafic dedication
+  T(modifier), false, 0.9, 4752
 Col: Screen size (inch)
-  T(head), -13.3, 0.9, 0
-  T(head), -15.6, 0.9, 0
+  T(modifier), 15.6, 0.9, 2607
+  T(modifier), 11.6, 0.61, 268
+  T(modifier), 17.3, 0.67, 745
+  T(modifier), 13.3, 0.6, 180
+
+#Head Typical Properties
 Col: Title
   T(head), non-touch, 0.61, 29
   T(head), emmc+128gb, 0.6, 9
@@ -106,4 +177,62 @@ Col: Brand
   T(head), dell, 0.6, 41
   T(head), samsung, 0.67, 120
   T(head), lenovo, 0.74, 195
+Col: Series
+  T(head), chromebook, 0.9, 232
+  T(head), hp, 0.65, 41
+  T(head), hpchromebook, 0.73, 100
+  T(head), laptop, 0.6, 4
+  T(head), samsung, 0.63, 25
+  T(head), chromebook4+, 0.6, 6
+  T(head), chromebooks330, 0.6, 5
+  T(head), hp14inchchromebook, 0.6, 5
+Col: Operating system
+  T(head), chrome-os, 0.9, 1206
+Col: Item weight (kg)
+  T(head), 2.42, 0.61, 9
+  T(head), 1.7, 0.77, 36
+  T(head), 1.0, 0.63, 13
+  T(head), 1.81, 0.74, 31
+  T(head), 1.18, 0.75, 32
+  T(head), 1.68, 0.6, 8
+  T(head), 1.32, 0.62, 12
+  T(head), 1.9, 0.65, 16
+Col: Screen resolution
+  T(head), 1366x768, 0.9, 517
+  T(head), 1920x1080, 0.6, 209
+Col: Ram (gb)
+  T(head), 4.0, 0.9, 921
+Col: Length (cm)
+  T(head), 29.46, 0.67, 18
+  T(head), 35.81, 0.62, 10
+  T(head), 48.26, 0.9, 65
+  T(head), 36.58, 0.63, 11
+  T(head), 36.27, 0.6, 5
+  T(head), 28.96, 0.73, 30
+  T(head), 43.18, 0.66, 16
+  T(head), 33.02, 0.67, 18
+Col: Width (cm)
+  T(head), 20.32, 0.81, 58
+  T(head), 24.38, 0.62, 11
+  T(head), 30.48, 0.75, 43
+  T(head), 25.15, 0.63, 15
+  T(head), 20.57, 0.74, 41
+  T(head), 7.62, 0.6, 7
+  T(head), 22.86, 0.73, 39
+  T(head), 20.5, 0.6, 8
+Col: Height (cm)
+  T(head), 2.03, 0.77, 144
+  T(head), 1.9, 0.6, 16
+  T(head), 1.98, 0.71, 93
+  T(head), 7.62, 0.68, 74
+  T(head), 1.8, 0.63, 35
+  T(head), 1.88, 0.63, 33
+  T(head), 1.52, 0.62, 26
+  T(head), 1.65, 0.61, 25
+Col: Grafic dedication
+  T(head), false, 0.9, 1107
+Col: Screen size (inch)
+  T(head), 11.6, 0.9, 461
+  T(head), 15.6, 0.67, 163
+  T(head), 13.3, 0.6, 72
 

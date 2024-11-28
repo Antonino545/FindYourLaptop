@@ -9,13 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Professional
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Screen resolution
-  T(modifier), -1366x768, 0.9, 0
-  T(modifier), -1600x900, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), emmc, 0.6, 25
   T(modifier), wifi_, 0.6, 16
@@ -59,11 +59,78 @@ Col: Brand
   T(modifier), lenovo, 0.77, 639
   T(modifier), asus, 0.61, 100
   T(modifier), msi, 0.6, 54
-
-Col: Screen size (inch)
-  T(head), -15.6, 0.9, 0
+Col: Series
+  T(modifier), hp, 0.73, 60
+  T(modifier), hpelitebook, 0.9, 136
+  T(modifier), microsoftsurface, 0.65, 24
+  T(modifier), latitude, 0.69, 41
+  T(modifier), hp17, 0.62, 14
+  T(modifier), thinkpade15, 0.62, 12
+  T(modifier), elitebook8530p, 0.6, 3
+  T(modifier), surfacelaptopgo, 0.6, 5
+Col: Operating system
+  T(modifier), windows-10, 0.8, 706
+  T(modifier), windows-10-pro, 0.9, 1005
+  T(modifier), windows-11-home, 0.61, 105
+  T(modifier), windows-11-pro, 0.69, 348
+  T(modifier), windows-7-pro, 0.61, 111
+  T(modifier), windows-11, 0.6, 65
+  T(modifier), windows-7, 0.61, 105
+Col: Item weight (kg)
+  T(modifier), 2.4, 0.61, 16
+  T(modifier), 1.65, 0.67, 40
+  T(modifier), 2.1, 0.65, 31
+  T(modifier), 2.27, 0.77, 89
+  T(modifier), 1.7, 0.9, 146
+  T(modifier), 1.28, 0.61, 16
+  T(modifier), 2.38, 0.71, 58
+  T(modifier), 1.59, 0.67, 41
+Col: Ram (gb)
+  T(modifier), 16.0, 0.85, 776
+  T(modifier), 8.0, 0.9, 893
+  T(modifier), 12.0, 0.6, 171
+  T(modifier), 4.0, 0.69, 387
+  T(modifier), 32.0, 0.6, 168
+Col: Length (cm)
+  T(modifier), 27.94, 0.62, 15
+  T(modifier), 35.89, 0.62, 13
+  T(modifier), 27.3, 0.6, 7
+  T(modifier), 24.21, 0.63, 17
+  T(modifier), 41.91, 0.61, 9
+  T(modifier), 34.29, 0.63, 17
+  T(modifier), 41.48, 0.72, 47
+  T(modifier), 35.56, 0.72, 49
+Col: Width (cm)
+  T(modifier), 26.92, 0.63, 19
+  T(modifier), 20.32, 0.64, 23
+  T(modifier), 25.91, 0.7, 43
+  T(modifier), 24.21, 0.88, 101
+  T(modifier), 27.18, 0.63, 20
+  T(modifier), 24.64, 0.62, 16
+  T(modifier), 27.23, 0.72, 50
+  T(modifier), 24.1, 0.66, 30
+Col: Height (cm)
+  T(modifier), 2.54, 0.75, 204
+  T(modifier), 2.03, 0.71, 153
+  T(modifier), 2.49, 0.61, 25
+  T(modifier), 1.8, 0.67, 104
+  T(modifier), 2.29, 0.66, 91
+  T(modifier), 2.44, 0.65, 82
+  T(modifier), 1.98, 0.9, 380
+  T(modifier), 2.79, 0.61, 32
 Col: Grafic dedication
-  T(head), -false, 0.9, 0
+  T(modifier), false, 0.9, 2337
+Col: Screen size (inch)
+  T(modifier), 17.3, 0.68, 347
+  T(modifier), 15.6, 0.9, 1046
+  T(modifier), 13.3, 0.61, 106
+  T(modifier), 12.5, 0.6, 88
+Col: Screen resolution
+  T(modifier), 1920x1080, 0.9, 830
+  T(modifier), 1600x900, 0.6, 140
+  T(modifier), 1366x768, 0.73, 440
+
+#Head Typical Properties
 Col: Title
   T(head), 64bit, 0.74, 8
   T(head), renewed, 0.79, 10
@@ -115,4 +182,11 @@ Col: Width (cm)
 Col: Height (cm)
   T(head), 3.05, 0.9, 4
   T(head), 3.3, 0.6, 2
+  T(head), 2.77, 0.6, 2
+  T(head), 7.62, 0.6, 2
+  T(head), 10.16, 0.6, 2
+Col: Grafic dedication
+  T(head), false, 0.9, 13
+Col: Screen size (inch)
+  T(head), 15.6, 0.9, 19
 
