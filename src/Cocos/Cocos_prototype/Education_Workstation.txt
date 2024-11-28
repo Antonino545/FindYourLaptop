@@ -1,0 +1,119 @@
+#Title composizione
+Title : Education#Workstation
+
+#Concetto Principale
+Head Concept Name : Education
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Workstation
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -15.6, 0.9, 0
+Col: Grafic dedication
+  T(modifier), -false, 0.9, 0
+Col: Title
+  T(modifier), 64bit, 0.74, 8
+  T(modifier), renewed, 0.79, 10
+  T(modifier), p51, 0.6, 3
+  T(modifier), screen, 0.6, 3
+  T(modifier), notebook, 0.74, 8
+  T(modifier), inch, 0.6, 3
+  T(modifier), pro, 0.85, 12
+  T(modifier), precision, 0.85, 12
+Col: Hard drive
+  T(modifier), 512gb, 0.6, 5
+  T(modifier), 512gb-ssd, 0.9, 7
+Col: Cpu model
+  T(modifier), intel-xeon, 0.6, 3
+  T(modifier), i7-6820h, 0.66, 4
+  T(modifier), i7, 0.9, 8
+Col: Graphics coprocessor
+  T(modifier), nvidia-quadro-m2200, 0.75, 3
+  T(modifier), intel-integrated-graphics, 0.9, 4
+  T(modifier), nvidia-quadro-k2100m, 0.6, 2
+  T(modifier), nvidia-quadro-m1000m, 0.6, 2
+Col: Brand
+  T(modifier), lenovo, 0.6, 8
+  T(modifier), dell, 0.9, 12
+Col: Series
+  T(modifier), lenovothinkpad, 0.6, 3
+  T(modifier), dellprecision, 0.9, 7
+Col: Operating system
+  T(modifier), windows-10-pro, 0.9, 12
+  T(modifier), windows-10, 0.6, 4
+Col: Item weight (kg)
+  T(modifier), 2.67, 0.6, 2
+  T(modifier), 1.36, 0.9, 3
+  T(modifier), 2.79, 0.6, 2
+Col: Screen resolution
+  T(modifier), 1920x1080, 0.9, 12
+Col: Ram (gb)
+  T(modifier), 32.0, 0.6, 7
+  T(modifier), 16.0, 0.9, 11
+Col: Length (cm)
+  T(modifier), 22.86, 0.9, 2
+  T(modifier), 26.37, 0.9, 2
+  T(modifier), 37.85, 0.9, 2
+  T(modifier), 55.88, 0.9, 2
+Col: Width (cm)
+  T(modifier), 22.86, 0.9, 2
+  T(modifier), 34.29, 0.9, 2
+  T(modifier), 25.65, 0.9, 2
+Col: Height (cm)
+  T(modifier), 3.05, 0.9, 4
+  T(modifier), 3.3, 0.6, 2
+
+Col: Hard drive
+  T(head), -1tb-ssd, 0.9, 0
+  T(head), -128gb-ssd, 0.9, 0
+Col: Title
+  T(head), education, 0.64, 29
+  T(head), usb, 0.63, 27
+  T(head), office, 0.64, 31
+  T(head), mode, 0.6, 9
+  T(head), graphic, 0.62, 21
+  T(head), vega, 0.61, 11
+  T(head), storage, 0.64, 34
+  T(head), wi-fi, 0.62, 21
+Col: Cpu model
+  T(head), celeron-n3350, 0.63, 7
+  T(head), celeron5205u, 0.68, 10
+  T(head), amdeseries, 0.62, 6
+  T(head), r3-3250u, 0.83, 19
+  T(head), i5-7200u, 0.6, 5
+  T(head), i3-1005g, 0.62, 6
+  T(head), i3-1115g, 0.73, 13
+  T(head), celeron-n4020, 0.9, 23
+Col: Graphics coprocessor
+  T(head), intel-uhd-graphics, 0.9, 55
+  T(head), amd-radeon-graphics, 0.72, 27
+  T(head), intel-iris-xe-graphics, 0.61, 8
+  T(head), intel-uhd-graphics-600, 0.78, 36
+  T(head), amd-radeon-r4, 0.61, 9
+  T(head), amd-radeon-vega-8, 0.61, 8
+  T(head), intel-uhd-graphics-605, 0.6, 7
+  T(head), amd-radeon-vega-3, 0.64, 13
+Col: Brand
+  T(head), hp, 0.9, 95
+  T(head), toshiba, 0.6, 11
+  T(head), lenovo, 0.76, 55
+  T(head), dell, 0.6, 11
+  T(head), asus, 0.61, 14
+Col: Series
+  T(head), 3nu58ut, 0.6, 2
+  T(head), dynabook, 0.7, 8
+  T(head), hp, 0.83, 16
+  T(head), i3593, 0.6, 2
+  T(head), lenovoideapad, 0.9, 20
+  T(head), imaginebook, 0.6, 2
+  T(head), hppavilion, 0.62, 3
+  T(head), gateway, 0.6, 2
+Col: Operating system
+  T(head), windows-10-pro, 0.64, 30
+

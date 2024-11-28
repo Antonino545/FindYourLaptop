@@ -1,0 +1,110 @@
+#Title composizione
+Title : Gaming#Convertible
+
+#Concetto Principale
+Head Concept Name : Gaming
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Convertible
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -13.3, 0.9, 0
+  T(modifier), -15.6, 0.9, 0
+Col: Title
+  T(modifier), gray, 0.6, 7
+  T(modifier), convertible, 0.71, 64
+  T(modifier), usb, 0.65, 32
+  T(modifier), full, 0.63, 25
+  T(modifier), graphic, 0.66, 36
+  T(modifier), audio, 0.61, 14
+  T(modifier), storage, 0.61, 10
+  T(modifier), wi-fi, 0.64, 30
+Col: Hard drive
+  T(modifier), 1tb, 0.74, 22
+  T(modifier), 64-gb-ssd, 0.6, 7
+  T(modifier), 1tb-ssd, 0.73, 21
+  T(modifier), 256gb, 0.65, 12
+  T(modifier), 512gb-ssd, 0.9, 40
+  T(modifier), 256gb-ssd, 0.77, 26
+  T(modifier), 500-gb-hdd, 0.6, 7
+  T(modifier), 512gb, 0.7, 18
+Col: Cpu model
+  T(modifier), i5-1235u, 0.67, 9
+  T(modifier), i7-1165g, 0.74, 14
+  T(modifier), i5-7200u, 0.61, 5
+  T(modifier), i5-8265u, 0.67, 9
+  T(modifier), i5-1021, 0.74, 14
+  T(modifier), i7-8550u, 0.6, 4
+  T(modifier), i5-1135g, 0.9, 26
+  T(modifier), i7, 0.6, 4
+Col: Graphics coprocessor
+  T(modifier), intel-iris-xe-graphics, 0.9, 44
+  T(modifier), intel-integrated-graphics, 0.73, 22
+  T(modifier), intel-uhd-graphics-620, 0.8, 31
+  T(modifier), intel-uhd-graphics, 0.9, 44
+  T(modifier), intel-hd-graphics, 0.62, 8
+  T(modifier), amd-radeon-graphics, 0.62, 8
+  T(modifier), intel-hd-graphics-620, 0.63, 9
+  T(modifier), intel-uhd-graphics-605, 0.62, 8
+Col: Brand
+  T(modifier), hp, 0.9, 98
+  T(modifier), dell, 0.78, 68
+  T(modifier), asus, 0.62, 25
+  T(modifier), acer, 0.6, 20
+Col: Series
+  T(modifier), pavilion, 0.64, 5
+  T(modifier), inspiron, 0.9, 23
+
+Col: Screen resolution
+  T(head), -2560x1440, 0.9, 0
+  T(head), -3840x2160, 0.9, 0
+Col: Title
+  T(head), non-touch, 0.6, 14
+  T(head), made_by_asus, 0.6, 11
+  T(head), chassis, 0.6, 11
+  T(head), gp66, 0.6, 10
+  T(head), ddr6, 0.6, 36
+  T(head), vega, 0.6, 23
+  T(head), metal, 0.6, 16
+  T(head), edition, 0.61, 75
+Col: Hard drive
+  T(head), 512gb-ssd, 0.82, 312
+  T(head), 2tb-ssd, 0.64, 76
+  T(head), 512gb, 0.75, 224
+  T(head), 256gb-ssd, 0.69, 143
+  T(head), 512gb-nvme, 0.69, 136
+  T(head), 1tb-nvme, 0.75, 223
+  T(head), 2tb, 0.69, 144
+  T(head), 1tb-hdd, 0.72, 177
+Col: Cpu model
+  T(head), i7-1270, 0.69, 97
+  T(head), r7-4800h, 0.68, 91
+  T(head), r5-5600h, 0.65, 60
+  T(head), i5-1030, 0.67, 82
+  T(head), i7-7700h, 0.71, 116
+  T(head), i7-1075, 0.8, 194
+  T(head), r5-4600h, 0.63, 40
+  T(head), r9, 0.6, 19
+Col: Graphics coprocessor
+  T(head), amd-radeon-rx-vega-10, 0.61, 17
+  T(head), nvidia-geforce-rtx-3070, 0.71, 114
+  T(head), nvidia-geforce-gtx-1650, 0.9, 291
+  T(head), intel-integrated-graphics, 0.66, 66
+  T(head), nvidia-geforce-gtx-1070, 0.69, 91
+  T(head), nvidia, 0.62, 30
+  T(head), amd-radeon-rx-6800m, 0.61, 16
+  T(head), nvidia-geforce-rtx-2060, 0.78, 180
+Col: Brand
+  T(head), asus, 0.9, 681
+  T(head), gigabyte, 0.61, 78
+  T(head), lenovo, 0.81, 492
+  T(head), acer, 0.7, 265
+  T(head), alienware, 0.63, 118
+  T(head), dell, 0.69, 250
+

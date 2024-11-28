@@ -1,0 +1,118 @@
+#Title composizione
+Title : Gaming#Workstation
+
+#Concetto Principale
+Head Concept Name : Gaming
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Workstation
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -15.6, 0.9, 0
+Col: Grafic dedication
+  T(modifier), -false, 0.9, 0
+Col: Title
+  T(modifier), 64bit, 0.74, 8
+  T(modifier), renewed, 0.79, 10
+  T(modifier), p51, 0.6, 3
+  T(modifier), screen, 0.6, 3
+  T(modifier), notebook, 0.74, 8
+  T(modifier), inch, 0.6, 3
+  T(modifier), pro, 0.85, 12
+  T(modifier), precision, 0.85, 12
+Col: Hard drive
+  T(modifier), 512gb, 0.6, 5
+  T(modifier), 512gb-ssd, 0.9, 7
+Col: Cpu model
+  T(modifier), intel-xeon, 0.6, 3
+  T(modifier), i7-6820h, 0.66, 4
+  T(modifier), i7, 0.9, 8
+Col: Graphics coprocessor
+  T(modifier), nvidia-quadro-m2200, 0.75, 3
+  T(modifier), intel-integrated-graphics, 0.9, 4
+  T(modifier), nvidia-quadro-k2100m, 0.6, 2
+  T(modifier), nvidia-quadro-m1000m, 0.6, 2
+Col: Brand
+  T(modifier), lenovo, 0.6, 8
+  T(modifier), dell, 0.9, 12
+Col: Series
+  T(modifier), lenovothinkpad, 0.6, 3
+  T(modifier), dellprecision, 0.9, 7
+Col: Operating system
+  T(modifier), windows-10-pro, 0.9, 12
+  T(modifier), windows-10, 0.6, 4
+Col: Item weight (kg)
+  T(modifier), 2.67, 0.6, 2
+  T(modifier), 1.36, 0.9, 3
+  T(modifier), 2.79, 0.6, 2
+Col: Screen resolution
+  T(modifier), 1920x1080, 0.9, 12
+Col: Ram (gb)
+  T(modifier), 32.0, 0.6, 7
+  T(modifier), 16.0, 0.9, 11
+Col: Length (cm)
+  T(modifier), 22.86, 0.9, 2
+  T(modifier), 26.37, 0.9, 2
+  T(modifier), 37.85, 0.9, 2
+  T(modifier), 55.88, 0.9, 2
+Col: Width (cm)
+  T(modifier), 22.86, 0.9, 2
+  T(modifier), 34.29, 0.9, 2
+  T(modifier), 25.65, 0.9, 2
+Col: Height (cm)
+  T(modifier), 3.05, 0.9, 4
+  T(modifier), 3.3, 0.6, 2
+
+Col: Screen resolution
+  T(head), -2560x1440, 0.9, 0
+  T(head), -3840x2160, 0.9, 0
+Col: Title
+  T(head), non-touch, 0.6, 14
+  T(head), made_by_asus, 0.6, 11
+  T(head), chassis, 0.6, 11
+  T(head), gp66, 0.6, 10
+  T(head), ddr6, 0.6, 36
+  T(head), vega, 0.6, 23
+  T(head), metal, 0.6, 16
+  T(head), edition, 0.61, 75
+Col: Hard drive
+  T(head), 512gb-ssd, 0.82, 312
+  T(head), 2tb-ssd, 0.64, 76
+  T(head), 512gb, 0.75, 224
+  T(head), 256gb-ssd, 0.69, 143
+  T(head), 512gb-nvme, 0.69, 136
+  T(head), 1tb-nvme, 0.75, 223
+  T(head), 2tb, 0.69, 144
+  T(head), 1tb-hdd, 0.72, 177
+Col: Cpu model
+  T(head), i7-1270, 0.69, 97
+  T(head), r7-4800h, 0.68, 91
+  T(head), r5-5600h, 0.65, 60
+  T(head), i5-1030, 0.67, 82
+  T(head), i7-7700h, 0.71, 116
+  T(head), i7-1075, 0.8, 194
+  T(head), r5-4600h, 0.63, 40
+  T(head), r9, 0.6, 19
+Col: Graphics coprocessor
+  T(head), amd-radeon-rx-vega-10, 0.61, 17
+  T(head), nvidia-geforce-rtx-3070, 0.71, 114
+  T(head), nvidia-geforce-gtx-1650, 0.9, 291
+  T(head), intel-integrated-graphics, 0.66, 66
+  T(head), nvidia-geforce-gtx-1070, 0.69, 91
+  T(head), nvidia, 0.62, 30
+  T(head), amd-radeon-rx-6800m, 0.61, 16
+  T(head), nvidia-geforce-rtx-2060, 0.78, 180
+Col: Brand
+  T(head), asus, 0.9, 681
+  T(head), gigabyte, 0.61, 78
+  T(head), lenovo, 0.81, 492
+  T(head), acer, 0.7, 265
+  T(head), alienware, 0.63, 118
+  T(head), dell, 0.69, 250
+

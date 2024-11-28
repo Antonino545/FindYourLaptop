@@ -1,0 +1,111 @@
+#Title composizione
+Title : Convertible#Education
+
+#Concetto Principale
+Head Concept Name : Convertible
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Education
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Hard drive
+  T(modifier), -1tb-ssd, 0.9, 0
+  T(modifier), -128gb-ssd, 0.9, 0
+Col: Title
+  T(modifier), education, 0.64, 29
+  T(modifier), usb, 0.63, 27
+  T(modifier), office, 0.64, 31
+  T(modifier), mode, 0.6, 9
+  T(modifier), graphic, 0.62, 21
+  T(modifier), vega, 0.61, 11
+  T(modifier), storage, 0.64, 34
+  T(modifier), wi-fi, 0.62, 21
+Col: Cpu model
+  T(modifier), celeron-n3350, 0.63, 7
+  T(modifier), celeron5205u, 0.68, 10
+  T(modifier), amdeseries, 0.62, 6
+  T(modifier), r3-3250u, 0.83, 19
+  T(modifier), i5-7200u, 0.6, 5
+  T(modifier), i3-1005g, 0.62, 6
+  T(modifier), i3-1115g, 0.73, 13
+  T(modifier), celeron-n4020, 0.9, 23
+Col: Graphics coprocessor
+  T(modifier), intel-uhd-graphics, 0.9, 55
+  T(modifier), amd-radeon-graphics, 0.72, 27
+  T(modifier), intel-iris-xe-graphics, 0.61, 8
+  T(modifier), intel-uhd-graphics-600, 0.78, 36
+  T(modifier), amd-radeon-r4, 0.61, 9
+  T(modifier), amd-radeon-vega-8, 0.61, 8
+  T(modifier), intel-uhd-graphics-605, 0.6, 7
+  T(modifier), amd-radeon-vega-3, 0.64, 13
+Col: Brand
+  T(modifier), hp, 0.9, 95
+  T(modifier), toshiba, 0.6, 11
+  T(modifier), lenovo, 0.76, 55
+  T(modifier), dell, 0.6, 11
+  T(modifier), asus, 0.61, 14
+Col: Series
+  T(modifier), 3nu58ut, 0.6, 2
+  T(modifier), dynabook, 0.7, 8
+  T(modifier), hp, 0.83, 16
+  T(modifier), i3593, 0.6, 2
+  T(modifier), lenovoideapad, 0.9, 20
+  T(modifier), imaginebook, 0.6, 2
+  T(modifier), hppavilion, 0.62, 3
+  T(modifier), gateway, 0.6, 2
+Col: Operating system
+  T(modifier), windows-10-pro, 0.64, 30
+
+Col: Screen size (inch)
+  T(head), -13.3, 0.9, 0
+  T(head), -15.6, 0.9, 0
+Col: Title
+  T(head), gray, 0.6, 7
+  T(head), convertible, 0.71, 64
+  T(head), usb, 0.65, 32
+  T(head), full, 0.63, 25
+  T(head), graphic, 0.66, 36
+  T(head), audio, 0.61, 14
+  T(head), storage, 0.61, 10
+  T(head), wi-fi, 0.64, 30
+Col: Hard drive
+  T(head), 1tb, 0.74, 22
+  T(head), 64-gb-ssd, 0.6, 7
+  T(head), 1tb-ssd, 0.73, 21
+  T(head), 256gb, 0.65, 12
+  T(head), 512gb-ssd, 0.9, 40
+  T(head), 256gb-ssd, 0.77, 26
+  T(head), 500-gb-hdd, 0.6, 7
+  T(head), 512gb, 0.7, 18
+Col: Cpu model
+  T(head), i5-1235u, 0.67, 9
+  T(head), i7-1165g, 0.74, 14
+  T(head), i5-7200u, 0.61, 5
+  T(head), i5-8265u, 0.67, 9
+  T(head), i5-1021, 0.74, 14
+  T(head), i7-8550u, 0.6, 4
+  T(head), i5-1135g, 0.9, 26
+  T(head), i7, 0.6, 4
+Col: Graphics coprocessor
+  T(head), intel-iris-xe-graphics, 0.9, 44
+  T(head), intel-integrated-graphics, 0.73, 22
+  T(head), intel-uhd-graphics-620, 0.8, 31
+  T(head), intel-uhd-graphics, 0.9, 44
+  T(head), intel-hd-graphics, 0.62, 8
+  T(head), amd-radeon-graphics, 0.62, 8
+  T(head), intel-hd-graphics-620, 0.63, 9
+  T(head), intel-uhd-graphics-605, 0.62, 8
+Col: Brand
+  T(head), hp, 0.9, 98
+  T(head), dell, 0.78, 68
+  T(head), asus, 0.62, 25
+  T(head), acer, 0.6, 20
+Col: Series
+  T(head), pavilion, 0.64, 5
+  T(head), inspiron, 0.9, 23
+

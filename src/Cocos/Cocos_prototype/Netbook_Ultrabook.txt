@@ -1,0 +1,109 @@
+#Title composizione
+Title : Netbook#Ultrabook
+
+#Concetto Principale
+Head Concept Name : Netbook
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Ultrabook
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -11.6, 0.9, 0
+  T(modifier), -17.3, 0.9, 0
+Col: Title
+  T(modifier), non-touch, 0.6, 14
+  T(modifier), vega, 0.6, 17
+  T(modifier), edition, 0.6, 15
+  T(modifier), e6420, 0.6, 12
+  T(modifier), 5500u, 0.6, 13
+  T(modifier), 4700u, 0.61, 32
+  T(modifier), slate, 0.6, 8
+  T(modifier), flagship, 0.61, 28
+Col: Hard drive
+  T(modifier), 512-gb-ssd, 0.6, 15
+  T(modifier), 512gb-ssd, 0.85, 248
+  T(modifier), 256gb-ssd, 0.9, 300
+  T(modifier), 512gb, 0.74, 150
+  T(modifier), 500-gb, 0.61, 20
+  T(modifier), 1tb-ssd, 0.71, 115
+  T(modifier), 64-gb-ssd, 0.6, 15
+  T(modifier), 1tb, 0.71, 122
+Col: Cpu model
+  T(modifier), i7, 0.82, 125
+  T(modifier), i7-1165g, 0.78, 99
+  T(modifier), i7-1051, 0.67, 43
+  T(modifier), i7-8665u, 0.62, 16
+  T(modifier), i5, 0.9, 164
+  T(modifier), i7-1065g, 0.65, 32
+  T(modifier), celeron-n4000, 0.6, 9
+  T(modifier), i7-8650u, 0.65, 32
+Col: Graphics coprocessor
+  T(modifier), intel-uhd-graphics-620, 0.8, 165
+  T(modifier), intel-iris-xe-graphics, 0.9, 241
+  T(modifier), intel-uhd-graphics, 0.71, 97
+  T(modifier), intel-integrated-graphics, 0.9, 244
+  T(modifier), amd-radeon-graphics, 0.75, 125
+  T(modifier), intel-iris-plus, 0.63, 35
+  T(modifier), intel-uhd-graphics-600, 0.6, 12
+  T(modifier), intel-hd-graphics-3000, 0.62, 28
+Col: Brand
+  T(modifier), lenovo, 0.79, 375
+  T(modifier), lg, 0.6, 88
+  T(modifier), hp, 0.87, 495
+  T(modifier), dell, 0.9, 538
+  T(modifier), asus, 0.63, 128
+  T(modifier), acer, 0.62, 122
+
+Col: Screen resolution
+  T(head), -1024x600, 0.9, 0
+  T(head), -1366x768, 0.9, 0
+Col: Title
+  T(head), green, 0.6, 4
+  T(head), usb, 0.6, 4
+  T(head), seashell, 0.67, 18
+  T(head), xp, 0.61, 6
+  T(head), ruby, 0.6, 3
+  T(head), netflix, 0.6, 4
+  T(head), storage, 0.6, 4
+  T(head), starter, 0.64, 12
+Col: Hard drive
+  T(head), 250-gb, 0.9, 48
+  T(head), 160-gb, 0.85, 42
+  T(head), 160-gb-hdd, 0.63, 13
+  T(head), 250-gb-hdd, 0.69, 21
+  T(head), 320-gb, 0.64, 14
+  T(head), 250-gb-sata, 0.72, 25
+  T(head), 320-gb-sata, 0.65, 15
+  T(head), 500-gb-sata, 0.6, 9
+Col: Cpu model
+  T(head), atomz520, 0.61, 8
+  T(head), atomn270, 0.72, 30
+  T(head), atomn280, 0.64, 14
+  T(head), atom, 0.9, 66
+  T(head), amdcseries, 0.62, 11
+  T(head), atomn450, 0.76, 39
+  T(head), athlon, 0.63, 13
+  T(head), atomn2600, 0.6, 7
+Col: Graphics coprocessor
+  T(head), intel-integrated-graphics, 0.73, 26
+  T(head), intel-gma-950, 0.63, 9
+  T(head), intel-gma-3150, 0.9, 53
+  T(head), intel-hd-graphics-4000, 0.61, 6
+  T(head), ati-radeon-hd-4250, 0.61, 5
+  T(head), integrated, 0.65, 12
+  T(head), ati-radeon-hd-4225, 0.61, 5
+  T(head), amd-radeon-hd-6250, 0.61, 5
+Col: Brand
+  T(head), acer, 0.86, 60
+  T(head), toshiba, 0.6, 11
+  T(head), asus, 0.9, 67
+  T(head), hp, 0.62, 15
+  T(head), lenovo, 0.64, 19
+  T(head), dell, 0.62, 14
+

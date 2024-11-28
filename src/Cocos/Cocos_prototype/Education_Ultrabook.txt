@@ -1,0 +1,110 @@
+#Title composizione
+Title : Education#Ultrabook
+
+#Concetto Principale
+Head Concept Name : Education
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Ultrabook
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -11.6, 0.9, 0
+  T(modifier), -17.3, 0.9, 0
+Col: Title
+  T(modifier), non-touch, 0.6, 14
+  T(modifier), vega, 0.6, 17
+  T(modifier), edition, 0.6, 15
+  T(modifier), e6420, 0.6, 12
+  T(modifier), 5500u, 0.6, 13
+  T(modifier), 4700u, 0.61, 32
+  T(modifier), slate, 0.6, 8
+  T(modifier), flagship, 0.61, 28
+Col: Hard drive
+  T(modifier), 512-gb-ssd, 0.6, 15
+  T(modifier), 512gb-ssd, 0.85, 248
+  T(modifier), 256gb-ssd, 0.9, 300
+  T(modifier), 512gb, 0.74, 150
+  T(modifier), 500-gb, 0.61, 20
+  T(modifier), 1tb-ssd, 0.71, 115
+  T(modifier), 64-gb-ssd, 0.6, 15
+  T(modifier), 1tb, 0.71, 122
+Col: Cpu model
+  T(modifier), i7, 0.82, 125
+  T(modifier), i7-1165g, 0.78, 99
+  T(modifier), i7-1051, 0.67, 43
+  T(modifier), i7-8665u, 0.62, 16
+  T(modifier), i5, 0.9, 164
+  T(modifier), i7-1065g, 0.65, 32
+  T(modifier), celeron-n4000, 0.6, 9
+  T(modifier), i7-8650u, 0.65, 32
+Col: Graphics coprocessor
+  T(modifier), intel-uhd-graphics-620, 0.8, 165
+  T(modifier), intel-iris-xe-graphics, 0.9, 241
+  T(modifier), intel-uhd-graphics, 0.71, 97
+  T(modifier), intel-integrated-graphics, 0.9, 244
+  T(modifier), amd-radeon-graphics, 0.75, 125
+  T(modifier), intel-iris-plus, 0.63, 35
+  T(modifier), intel-uhd-graphics-600, 0.6, 12
+  T(modifier), intel-hd-graphics-3000, 0.62, 28
+Col: Brand
+  T(modifier), lenovo, 0.79, 375
+  T(modifier), lg, 0.6, 88
+  T(modifier), hp, 0.87, 495
+  T(modifier), dell, 0.9, 538
+  T(modifier), asus, 0.63, 128
+  T(modifier), acer, 0.62, 122
+
+Col: Hard drive
+  T(head), -1tb-ssd, 0.9, 0
+  T(head), -128gb-ssd, 0.9, 0
+Col: Title
+  T(head), education, 0.64, 29
+  T(head), usb, 0.63, 27
+  T(head), office, 0.64, 31
+  T(head), mode, 0.6, 9
+  T(head), graphic, 0.62, 21
+  T(head), vega, 0.61, 11
+  T(head), storage, 0.64, 34
+  T(head), wi-fi, 0.62, 21
+Col: Cpu model
+  T(head), celeron-n3350, 0.63, 7
+  T(head), celeron5205u, 0.68, 10
+  T(head), amdeseries, 0.62, 6
+  T(head), r3-3250u, 0.83, 19
+  T(head), i5-7200u, 0.6, 5
+  T(head), i3-1005g, 0.62, 6
+  T(head), i3-1115g, 0.73, 13
+  T(head), celeron-n4020, 0.9, 23
+Col: Graphics coprocessor
+  T(head), intel-uhd-graphics, 0.9, 55
+  T(head), amd-radeon-graphics, 0.72, 27
+  T(head), intel-iris-xe-graphics, 0.61, 8
+  T(head), intel-uhd-graphics-600, 0.78, 36
+  T(head), amd-radeon-r4, 0.61, 9
+  T(head), amd-radeon-vega-8, 0.61, 8
+  T(head), intel-uhd-graphics-605, 0.6, 7
+  T(head), amd-radeon-vega-3, 0.64, 13
+Col: Brand
+  T(head), hp, 0.9, 95
+  T(head), toshiba, 0.6, 11
+  T(head), lenovo, 0.76, 55
+  T(head), dell, 0.6, 11
+  T(head), asus, 0.61, 14
+Col: Series
+  T(head), 3nu58ut, 0.6, 2
+  T(head), dynabook, 0.7, 8
+  T(head), hp, 0.83, 16
+  T(head), i3593, 0.6, 2
+  T(head), lenovoideapad, 0.9, 20
+  T(head), imaginebook, 0.6, 2
+  T(head), hppavilion, 0.62, 3
+  T(head), gateway, 0.6, 2
+Col: Operating system
+  T(head), windows-10-pro, 0.64, 30
+

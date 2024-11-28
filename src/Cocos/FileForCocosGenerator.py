@@ -78,7 +78,7 @@ def createFileForCocos(head, modifier):
     modifier = modifier.replace(".json", "")
     print(f'Crea file per COCOS: {head}, {modifier}')
 
-    output_file = f"prototype/{head}_{modifier}.txt"
+    output_file = f"Cocos_prototype/{head}_{modifier}.txt"
 
     with open(output_file, "w") as f:
         f.write("#Title composizione\n")
