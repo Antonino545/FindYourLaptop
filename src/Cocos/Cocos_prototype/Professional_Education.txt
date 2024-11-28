@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), education, 0.64, 29
-  T(modifier), usb, 0.63, 27
-  T(modifier), office, 0.64, 31
+  T(modifier), use, 0.6, 7
+  T(modifier), 3050u, 0.6, 7
+  T(modifier), light-weight, 0.6, 7
+  T(modifier), a40-g, 0.6, 8
   T(modifier), mode, 0.6, 9
-  T(modifier), graphic, 0.62, 21
-  T(modifier), vega, 0.61, 11
-  T(modifier), storage, 0.64, 34
-  T(modifier), wi-fi, 0.62, 21
+  T(modifier), fingerprint, 0.6, 10
+  T(modifier), 3500u, 0.6, 10
+  T(modifier), notebook, 0.62, 22
 Col: Cpu model
   T(modifier), celeron-n3350, 0.63, 7
   T(modifier), celeron5205u, 0.68, 10
@@ -35,10 +35,10 @@ Col: Cpu model
   T(modifier), i3-1115g, 0.73, 13
   T(modifier), celeron-n4020, 0.9, 23
 Col: Graphics coprocessor
-  T(modifier), intel-uhd-graphics, 0.9, 55
-  T(modifier), amd-radeon-graphics, 0.72, 27
+  T(modifier), intel-uhd-graphics, 0.9, 54
+  T(modifier), amd-radeon-graphics, 0.7, 22
   T(modifier), intel-iris-xe-graphics, 0.61, 8
-  T(modifier), intel-uhd-graphics-600, 0.78, 36
+  T(modifier), intel-uhd-graphics-600, 0.77, 34
   T(modifier), amd-radeon-r4, 0.61, 9
   T(modifier), amd-radeon-vega-8, 0.61, 8
   T(modifier), intel-uhd-graphics-605, 0.6, 7
@@ -122,14 +122,14 @@ Col: Hard drive
 
 #Head Typical Properties
 Col: Title
-  T(head), emmc, 0.6, 25
-  T(head), wifi_, 0.6, 16
-  T(head), vista, 0.6, 29
-  T(head), g9, 0.6, 17
-  T(head), conference, 0.6, 27
-  T(head), english/french/spanish, 0.61, 47
-  T(head), vega, 0.6, 22
-  T(head), edition, 0.6, 16
+  T(head), state, 0.61, 87
+  T(head), computer_, 0.6, 22
+  T(head), 2xusb, 0.6, 40
+  T(head), 4k, 0.6, 31
+  T(head), t480, 0.6, 14
+  T(head), type, 0.6, 21
+  T(head), 6-core, 0.61, 62
+  T(head), pen, 0.6, 32
 Col: Hard drive
   T(head), 2tb-hdd, 0.6, 23
   T(head), 256gb, 0.77, 207
@@ -149,14 +149,14 @@ Col: Cpu model
   T(head), i7-8550u, 0.63, 27
   T(head), athlon, 0.62, 21
 Col: Graphics coprocessor
-  T(head), intel-hd-graphics-620, 0.69, 140
+  T(head), intel-hd-graphics-620, 0.69, 138
   T(head), intel-hd-graphics-5500, 0.61, 29
-  T(head), intel-uhd-graphics, 0.78, 275
-  T(head), intel-iris-xe-graphics, 0.9, 440
-  T(head), intel-uhd-graphics-620, 0.71, 162
+  T(head), intel-uhd-graphics, 0.79, 273
+  T(head), iris-xe-graphics, 0.61, 23
+  T(head), intel-uhd-graphics-620, 0.71, 161
   T(head), intel-hd-integrated-graphics, 0.61, 30
-  T(head), amd-radeon-graphics, 0.77, 247
-  T(head), intel-integrated-graphics, 0.78, 269
+  T(head), intel-iris-xe-graphics, 0.9, 423
+  T(head), amd-radeon-graphics, 0.76, 226
 Col: Brand
   T(head), hp, 0.9, 1111
   T(head), dell, 0.72, 478

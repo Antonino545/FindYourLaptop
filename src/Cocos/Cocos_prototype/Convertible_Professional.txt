@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), emmc, 0.6, 25
-  T(modifier), wifi_, 0.6, 16
-  T(modifier), vista, 0.6, 29
-  T(modifier), g9, 0.6, 17
-  T(modifier), conference, 0.6, 27
-  T(modifier), english/french/spanish, 0.61, 47
-  T(modifier), vega, 0.6, 22
-  T(modifier), edition, 0.6, 16
+  T(modifier), state, 0.61, 87
+  T(modifier), computer_, 0.6, 22
+  T(modifier), 2xusb, 0.6, 40
+  T(modifier), 4k, 0.6, 31
+  T(modifier), t480, 0.6, 14
+  T(modifier), type, 0.6, 21
+  T(modifier), 6-core, 0.61, 62
+  T(modifier), pen, 0.6, 32
 Col: Hard drive
   T(modifier), 2tb-hdd, 0.6, 23
   T(modifier), 256gb, 0.77, 207
@@ -44,14 +44,14 @@ Col: Cpu model
   T(modifier), i7-8550u, 0.63, 27
   T(modifier), athlon, 0.62, 21
 Col: Graphics coprocessor
-  T(modifier), intel-hd-graphics-620, 0.69, 140
+  T(modifier), intel-hd-graphics-620, 0.69, 138
   T(modifier), intel-hd-graphics-5500, 0.61, 29
-  T(modifier), intel-uhd-graphics, 0.78, 275
-  T(modifier), intel-iris-xe-graphics, 0.9, 440
-  T(modifier), intel-uhd-graphics-620, 0.71, 162
+  T(modifier), intel-uhd-graphics, 0.79, 273
+  T(modifier), iris-xe-graphics, 0.61, 23
+  T(modifier), intel-uhd-graphics-620, 0.71, 161
   T(modifier), intel-hd-integrated-graphics, 0.61, 30
-  T(modifier), amd-radeon-graphics, 0.77, 247
-  T(modifier), intel-integrated-graphics, 0.78, 269
+  T(modifier), intel-iris-xe-graphics, 0.9, 423
+  T(modifier), amd-radeon-graphics, 0.76, 226
 Col: Brand
   T(modifier), hp, 0.9, 1111
   T(modifier), dell, 0.72, 478
@@ -132,105 +132,100 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), gray, 0.6, 7
-  T(head), convertible, 0.71, 64
-  T(head), usb, 0.65, 32
-  T(head), full, 0.63, 25
-  T(head), graphic, 0.66, 36
-  T(head), audio, 0.61, 14
-  T(head), storage, 0.61, 10
-  T(head), wi-fi, 0.64, 30
+  T(head), home, 0.66, 20
+  T(head), pc, 0.6, 5
+  T(head), stylus, 0.6, 5
+  T(head), pro, 0.62, 9
+  T(head), computer, 0.67, 22
+  T(head), natural, 0.6, 5
+  T(head), memory, 0.61, 8
+  T(head), spin, 0.6, 6
 Col: Hard drive
-  T(head), 1tb, 0.74, 22
-  T(head), 64-gb-ssd, 0.6, 7
-  T(head), 1tb-ssd, 0.73, 21
-  T(head), 256gb, 0.65, 12
-  T(head), 512gb-ssd, 0.9, 40
-  T(head), 256gb-ssd, 0.77, 26
-  T(head), 500-gb-hdd, 0.6, 7
-  T(head), 512gb, 0.7, 18
+  T(head), 1tb-hdd, 0.6, 4
+  T(head), 512gb-ssd, 0.9, 17
+  T(head), 256gb-ssd, 0.83, 14
+  T(head), 500-gb-hdd, 0.65, 6
+  T(head), 256gb, 0.6, 4
+  T(head), 512gb, 0.76, 11
+  T(head), 1tb-ssd, 0.6, 4
+  T(head), 128gb-ssd, 0.69, 8
 Col: Cpu model
-  T(head), i5-1235u, 0.67, 9
-  T(head), i7-1165g, 0.74, 14
-  T(head), i5-7200u, 0.61, 5
-  T(head), i5-8265u, 0.67, 9
-  T(head), i5-1021, 0.74, 14
-  T(head), i7-8550u, 0.6, 4
-  T(head), i5-1135g, 0.9, 26
-  T(head), i7, 0.6, 4
+  T(head), i5-7200u, 0.7, 5
+  T(head), i5-1021, 0.9, 9
+  T(head), i5-1135g, 0.75, 6
+  T(head), pentium, 0.7, 5
+  T(head), i5-8265u, 0.85, 8
+  T(head), i3, 0.6, 3
+  T(head), i7-1165g, 0.65, 4
+  T(head), i3-1005g, 0.6, 3
 Col: Graphics coprocessor
-  T(head), intel-iris-xe-graphics, 0.9, 44
-  T(head), intel-integrated-graphics, 0.73, 22
-  T(head), intel-uhd-graphics-620, 0.8, 31
-  T(head), intel-uhd-graphics, 0.9, 44
-  T(head), intel-hd-graphics, 0.62, 8
-  T(head), amd-radeon-graphics, 0.62, 8
-  T(head), intel-hd-graphics-620, 0.63, 9
-  T(head), intel-uhd-graphics-605, 0.62, 8
+  T(head), intel-uhd-graphics, 0.9, 22
+  T(head), intel-hd-graphics, 0.6, 6
+  T(head), intel-iris-xe-graphics, 0.69, 11
+  T(head), intel-uhd-graphics-620, 0.88, 21
+  T(head), intel-hd-graphics-620, 0.6, 6
+  T(head), intel-integrated-graphics, 0.66, 9
 Col: Brand
-  T(head), hp, 0.9, 98
-  T(head), dell, 0.78, 68
-  T(head), asus, 0.62, 25
-  T(head), acer, 0.6, 20
+  T(head), hp, 0.9, 49
+  T(head), asus, 0.6, 11
+  T(head), acer, 0.61, 12
+  T(head), dell, 0.68, 21
 Col: Series
-  T(head), pavilion, 0.64, 5
-  T(head), inspiron, 0.9, 23
-  T(head), pavilionx360, 0.71, 10
-  T(head), lenovothinkpadl13, 0.6, 2
+  T(head), pavilionx360, 0.9, 8
   T(head), inspiron113000, 0.6, 2
-  T(head), asusvivobook, 0.64, 5
-  T(head), hppavilion, 0.77, 14
-  T(head), hppavilionx360112-in-1laptop, 0.6, 2
+  T(head), hppavilion, 0.85, 7
+  T(head), hppavilionx360, 0.65, 3
+  T(head), dell, 0.6, 2
+  T(head), asusvivobook, 0.6, 2
+  T(head), aspire, 0.6, 2
+  T(head), inspiron145482, 0.6, 2
 Col: Operating system
-  T(head), windows-10, 0.9, 157
-  T(head), windows-11-home, 0.6, 27
+  T(head), windows-10, 0.9, 75
 Col: Item weight (kg)
-  T(head), 2.27, 0.6, 3
-  T(head), 1.5, 0.78, 17
-  T(head), 1.72, 0.65, 7
-  T(head), 1.55, 0.68, 9
-  T(head), 1.7, 0.61, 4
-  T(head), 2.24, 0.64, 6
-  T(head), 1.29, 0.6, 3
-  T(head), 1.61, 0.9, 27
+  T(head), 1.5, 0.6, 2
+  T(head), 1.55, 0.73, 5
+  T(head), 1.7, 0.64, 3
+  T(head), 1.45, 0.6, 2
+  T(head), 1.39, 0.6, 2
+  T(head), 1.59, 0.9, 9
+  T(head), 1.58, 0.69, 4
+  T(head), 2.2, 0.64, 3
 Col: Ram (gb)
-  T(head), 8.0, 0.9, 82
-  T(head), 4.0, 0.6, 48
-  T(head), 16.0, 0.63, 51
+  T(head), 8.0, 0.9, 42
+  T(head), 16.0, 0.6, 18
+  T(head), 4.0, 0.6, 18
 Col: Length (cm)
-  T(head), 32.21, 0.68, 8
-  T(head), 32.16, 0.63, 5
-  T(head), 32.26, 0.74, 12
-  T(head), 35.81, 0.62, 4
-  T(head), 32.41, 0.74, 12
-  T(head), 31.24, 0.6, 3
-  T(head), 35.61, 0.66, 7
-  T(head), 36.32, 0.62, 4
+  T(head), 32.26, 0.9, 8
+  T(head), 35.81, 0.65, 3
+  T(head), 48.31, 0.6, 2
+  T(head), 29.46, 0.6, 2
+  T(head), 36.32, 0.65, 3
+  T(head), 35.89, 0.65, 3
+  T(head), 35.61, 0.6, 2
+  T(head), 53.34, 0.65, 3
 Col: Width (cm)
-  T(head), 21.01, 0.64, 6
-  T(head), 19.3, 0.6, 3
-  T(head), 21.13, 0.61, 4
-  T(head), 22.61, 0.67, 8
-  T(head), 22.35, 0.69, 10
-  T(head), 26.64, 0.64, 6
-  T(head), 22.1, 0.9, 26
-  T(head), 21.84, 0.61, 4
+  T(head), 22.61, 0.72, 4
+  T(head), 22.35, 0.9, 7
+  T(head), 2.03, 0.6, 2
+  T(head), 22.91, 0.72, 4
+  T(head), 20.07, 0.6, 2
+  T(head), 25.91, 0.66, 3
+  T(head), 30.48, 0.84, 6
+  T(head), 27.94, 0.6, 2
 Col: Height (cm)
-  T(head), 1.88, 0.62, 8
-  T(head), 1.78, 0.9, 42
-  T(head), 1.8, 0.72, 21
-  T(head), 2.03, 0.78, 27
-  T(head), 1.98, 0.66, 13
-  T(head), 1.93, 0.62, 9
-  T(head), 1.83, 0.6, 6
-  T(head), 1.52, 0.62, 9
+  T(head), 2.03, 0.9, 27
+  T(head), 2.08, 0.63, 6
+  T(head), 2.06, 0.73, 14
+  T(head), 7.62, 0.7, 12
+  T(head), 5.08, 0.6, 4
+  T(head), 2.01, 0.6, 4
+  T(head), 2.54, 0.64, 7
 Col: Grafic dedication
-  T(head), false, 0.9, 204
-Col: Screen resolution
-  T(head), 1366x768, 0.6, 47
-  T(head), 1920x1080, 0.9, 94
+  T(head), false, 0.9, 91
 Col: Screen size (inch)
-  T(head), 11.6, 0.82, 38
-  T(head), 15.6, 0.9, 42
-  T(head), 13.3, 0.6, 27
+  T(head), 15.6, 0.9, 27
+  T(head), 11.6, 0.6, 19
+Col: Screen resolution
+  T(head), 1920x1080, 0.9, 37
+  T(head), 1366x768, 0.6, 24
 

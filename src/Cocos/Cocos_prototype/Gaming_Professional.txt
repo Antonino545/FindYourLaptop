@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), emmc, 0.6, 25
-  T(modifier), wifi_, 0.6, 16
-  T(modifier), vista, 0.6, 29
-  T(modifier), g9, 0.6, 17
-  T(modifier), conference, 0.6, 27
-  T(modifier), english/french/spanish, 0.61, 47
-  T(modifier), vega, 0.6, 22
-  T(modifier), edition, 0.6, 16
+  T(modifier), state, 0.61, 87
+  T(modifier), computer_, 0.6, 22
+  T(modifier), 2xusb, 0.6, 40
+  T(modifier), 4k, 0.6, 31
+  T(modifier), t480, 0.6, 14
+  T(modifier), type, 0.6, 21
+  T(modifier), 6-core, 0.61, 62
+  T(modifier), pen, 0.6, 32
 Col: Hard drive
   T(modifier), 2tb-hdd, 0.6, 23
   T(modifier), 256gb, 0.77, 207
@@ -44,14 +44,14 @@ Col: Cpu model
   T(modifier), i7-8550u, 0.63, 27
   T(modifier), athlon, 0.62, 21
 Col: Graphics coprocessor
-  T(modifier), intel-hd-graphics-620, 0.69, 140
+  T(modifier), intel-hd-graphics-620, 0.69, 138
   T(modifier), intel-hd-graphics-5500, 0.61, 29
-  T(modifier), intel-uhd-graphics, 0.78, 275
-  T(modifier), intel-iris-xe-graphics, 0.9, 440
-  T(modifier), intel-uhd-graphics-620, 0.71, 162
+  T(modifier), intel-uhd-graphics, 0.79, 273
+  T(modifier), iris-xe-graphics, 0.61, 23
+  T(modifier), intel-uhd-graphics-620, 0.71, 161
   T(modifier), intel-hd-integrated-graphics, 0.61, 30
-  T(modifier), amd-radeon-graphics, 0.77, 247
-  T(modifier), intel-integrated-graphics, 0.78, 269
+  T(modifier), intel-iris-xe-graphics, 0.9, 423
+  T(modifier), amd-radeon-graphics, 0.76, 226
 Col: Brand
   T(modifier), hp, 0.9, 1111
   T(modifier), dell, 0.72, 478
@@ -132,14 +132,14 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), non-touch, 0.6, 14
-  T(head), made_by_asus, 0.6, 11
-  T(head), chassis, 0.6, 11
-  T(head), gp66, 0.6, 10
-  T(head), ddr6, 0.6, 36
-  T(head), vega, 0.6, 23
-  T(head), metal, 0.6, 16
-  T(head), edition, 0.61, 75
+  T(head), state, 0.6, 24
+  T(head), 4k, 0.63, 185
+  T(head), lighting, 0.6, 19
+  T(head), type, 0.61, 54
+  T(head), wqxga, 0.6, 31
+  T(head), firecuda, 0.6, 29
+  T(head), a17, 0.6, 12
+  T(head), 6-core, 0.62, 123
 Col: Hard drive
   T(head), 512gb-ssd, 0.82, 312
   T(head), 2tb-ssd, 0.64, 76

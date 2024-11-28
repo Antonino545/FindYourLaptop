@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), emmc, 0.6, 25
-  T(modifier), wifi_, 0.6, 16
-  T(modifier), vista, 0.6, 29
-  T(modifier), g9, 0.6, 17
-  T(modifier), conference, 0.6, 27
-  T(modifier), english/french/spanish, 0.61, 47
-  T(modifier), vega, 0.6, 22
-  T(modifier), edition, 0.6, 16
+  T(modifier), state, 0.61, 87
+  T(modifier), computer_, 0.6, 22
+  T(modifier), 2xusb, 0.6, 40
+  T(modifier), 4k, 0.6, 31
+  T(modifier), t480, 0.6, 14
+  T(modifier), type, 0.6, 21
+  T(modifier), 6-core, 0.61, 62
+  T(modifier), pen, 0.6, 32
 Col: Hard drive
   T(modifier), 2tb-hdd, 0.6, 23
   T(modifier), 256gb, 0.77, 207
@@ -44,14 +44,14 @@ Col: Cpu model
   T(modifier), i7-8550u, 0.63, 27
   T(modifier), athlon, 0.62, 21
 Col: Graphics coprocessor
-  T(modifier), intel-hd-graphics-620, 0.69, 140
+  T(modifier), intel-hd-graphics-620, 0.69, 138
   T(modifier), intel-hd-graphics-5500, 0.61, 29
-  T(modifier), intel-uhd-graphics, 0.78, 275
-  T(modifier), intel-iris-xe-graphics, 0.9, 440
-  T(modifier), intel-uhd-graphics-620, 0.71, 162
+  T(modifier), intel-uhd-graphics, 0.79, 273
+  T(modifier), iris-xe-graphics, 0.61, 23
+  T(modifier), intel-uhd-graphics-620, 0.71, 161
   T(modifier), intel-hd-integrated-graphics, 0.61, 30
-  T(modifier), amd-radeon-graphics, 0.77, 247
-  T(modifier), intel-integrated-graphics, 0.78, 269
+  T(modifier), intel-iris-xe-graphics, 0.9, 423
+  T(modifier), amd-radeon-graphics, 0.76, 226
 Col: Brand
   T(modifier), hp, 0.9, 1111
   T(modifier), dell, 0.72, 478
@@ -132,14 +132,14 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), non-touch, 0.61, 29
-  T(head), emmc+128gb, 0.6, 9
-  T(head), edition, 0.6, 8
-  T(head), lpddr4, 0.63, 82
-  T(head), webcam|, 0.6, 8
+  T(head), state, 0.6, 11
+  T(head), abyss, 0.6, 10
+  T(head), 4k, 0.6, 9
+  T(head), mics, 0.6, 9
+  T(head), type, 0.6, 18
   T(head), emmc+64gb, 0.6, 8
-  T(head), flagship, 0.62, 49
-  T(head), medium, 0.6, 11
+  T(head), pen, 0.6, 8
+  T(head), processor, 0.72, 303
 Col: Hard drive
   T(head), 16-gb-ssd, 0.84, 170
   T(head), 64-gb-emmc, 0.72, 93
@@ -159,14 +159,14 @@ Col: Cpu model
   T(head), celeron-n2840, 0.62, 21
   T(head), celeron-n3060, 0.73, 83
 Col: Graphics coprocessor
-  T(head), intel-hd-graphics, 0.82, 146
-  T(head), intel-integrated-graphics, 0.9, 197
-  T(head), intel-uhd-graphics-600, 0.77, 117
-  T(head), intel-uhd-graphics, 0.7, 72
-  T(head), intel-hd-graphics-400, 0.75, 102
-  T(head), intel-hd-graphics-500, 0.78, 120
-  T(head), intel-uhd-graphics-605, 0.61, 14
-  T(head), mediatek-integrated-graphics, 0.61, 18
+  T(head), intel-hd-graphics, 0.9, 164
+  T(head), intel-integrated-graphics, 0.82, 121
+  T(head), intel-uhd-graphics, 0.72, 71
+  T(head), intel-uhd-graphics-600, 0.82, 121
+  T(head), intel-hd-graphics-400, 0.76, 94
+  T(head), intel, 0.7, 61
+  T(head), intel-hd-graphics-500, 0.81, 116
+  T(head), intel-iris-xe-graphics, 0.6, 10
 Col: Brand
   T(head), acer, 0.83, 299
   T(head), asus, 0.69, 136

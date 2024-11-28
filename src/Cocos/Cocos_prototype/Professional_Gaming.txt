@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), non-touch, 0.6, 14
-  T(modifier), made_by_asus, 0.6, 11
-  T(modifier), chassis, 0.6, 11
-  T(modifier), gp66, 0.6, 10
-  T(modifier), ddr6, 0.6, 36
-  T(modifier), vega, 0.6, 23
-  T(modifier), metal, 0.6, 16
-  T(modifier), edition, 0.61, 75
+  T(modifier), state, 0.6, 24
+  T(modifier), 4k, 0.63, 185
+  T(modifier), lighting, 0.6, 19
+  T(modifier), type, 0.61, 54
+  T(modifier), wqxga, 0.6, 31
+  T(modifier), firecuda, 0.6, 29
+  T(modifier), a17, 0.6, 12
+  T(modifier), 6-core, 0.62, 123
 Col: Hard drive
   T(modifier), 512gb-ssd, 0.82, 312
   T(modifier), 2tb-ssd, 0.64, 76
@@ -130,14 +130,14 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), emmc, 0.6, 25
-  T(head), wifi_, 0.6, 16
-  T(head), vista, 0.6, 29
-  T(head), g9, 0.6, 17
-  T(head), conference, 0.6, 27
-  T(head), english/french/spanish, 0.61, 47
-  T(head), vega, 0.6, 22
-  T(head), edition, 0.6, 16
+  T(head), state, 0.61, 87
+  T(head), computer_, 0.6, 22
+  T(head), 2xusb, 0.6, 40
+  T(head), 4k, 0.6, 31
+  T(head), t480, 0.6, 14
+  T(head), type, 0.6, 21
+  T(head), 6-core, 0.61, 62
+  T(head), pen, 0.6, 32
 Col: Hard drive
   T(head), 2tb-hdd, 0.6, 23
   T(head), 256gb, 0.77, 207
@@ -157,14 +157,14 @@ Col: Cpu model
   T(head), i7-8550u, 0.63, 27
   T(head), athlon, 0.62, 21
 Col: Graphics coprocessor
-  T(head), intel-hd-graphics-620, 0.69, 140
+  T(head), intel-hd-graphics-620, 0.69, 138
   T(head), intel-hd-graphics-5500, 0.61, 29
-  T(head), intel-uhd-graphics, 0.78, 275
-  T(head), intel-iris-xe-graphics, 0.9, 440
-  T(head), intel-uhd-graphics-620, 0.71, 162
+  T(head), intel-uhd-graphics, 0.79, 273
+  T(head), iris-xe-graphics, 0.61, 23
+  T(head), intel-uhd-graphics-620, 0.71, 161
   T(head), intel-hd-integrated-graphics, 0.61, 30
-  T(head), amd-radeon-graphics, 0.77, 247
-  T(head), intel-integrated-graphics, 0.78, 269
+  T(head), intel-iris-xe-graphics, 0.9, 423
+  T(head), amd-radeon-graphics, 0.76, 226
 Col: Brand
   T(head), hp, 0.9, 1111
   T(head), dell, 0.72, 478

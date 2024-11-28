@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), non-touch, 0.6, 14
-  T(modifier), made_by_asus, 0.6, 11
-  T(modifier), chassis, 0.6, 11
-  T(modifier), gp66, 0.6, 10
-  T(modifier), ddr6, 0.6, 36
-  T(modifier), vega, 0.6, 23
-  T(modifier), metal, 0.6, 16
-  T(modifier), edition, 0.61, 75
+  T(modifier), state, 0.6, 24
+  T(modifier), 4k, 0.63, 185
+  T(modifier), lighting, 0.6, 19
+  T(modifier), type, 0.61, 54
+  T(modifier), wqxga, 0.6, 31
+  T(modifier), firecuda, 0.6, 29
+  T(modifier), a17, 0.6, 12
+  T(modifier), 6-core, 0.62, 123
 Col: Hard drive
   T(modifier), 512gb-ssd, 0.82, 312
   T(modifier), 2tb-ssd, 0.64, 76
@@ -130,14 +130,14 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), education, 0.64, 29
-  T(head), usb, 0.63, 27
-  T(head), office, 0.64, 31
+  T(head), use, 0.6, 7
+  T(head), 3050u, 0.6, 7
+  T(head), light-weight, 0.6, 7
+  T(head), a40-g, 0.6, 8
   T(head), mode, 0.6, 9
-  T(head), graphic, 0.62, 21
-  T(head), vega, 0.61, 11
-  T(head), storage, 0.64, 34
-  T(head), wi-fi, 0.62, 21
+  T(head), fingerprint, 0.6, 10
+  T(head), 3500u, 0.6, 10
+  T(head), notebook, 0.62, 22
 Col: Cpu model
   T(head), celeron-n3350, 0.63, 7
   T(head), celeron5205u, 0.68, 10
@@ -148,10 +148,10 @@ Col: Cpu model
   T(head), i3-1115g, 0.73, 13
   T(head), celeron-n4020, 0.9, 23
 Col: Graphics coprocessor
-  T(head), intel-uhd-graphics, 0.9, 55
-  T(head), amd-radeon-graphics, 0.72, 27
+  T(head), intel-uhd-graphics, 0.9, 54
+  T(head), amd-radeon-graphics, 0.7, 22
   T(head), intel-iris-xe-graphics, 0.61, 8
-  T(head), intel-uhd-graphics-600, 0.78, 36
+  T(head), intel-uhd-graphics-600, 0.77, 34
   T(head), amd-radeon-r4, 0.61, 9
   T(head), amd-radeon-vega-8, 0.61, 8
   T(head), intel-uhd-graphics-605, 0.6, 7

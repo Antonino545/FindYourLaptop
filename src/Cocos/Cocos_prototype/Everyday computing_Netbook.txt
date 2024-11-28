@@ -17,97 +17,94 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), green, 0.6, 4
-  T(modifier), usb, 0.6, 4
-  T(modifier), seashell, 0.67, 18
-  T(modifier), xp, 0.61, 6
-  T(modifier), ruby, 0.6, 3
-  T(modifier), netflix, 0.6, 4
-  T(modifier), storage, 0.6, 4
-  T(modifier), starter, 0.64, 12
+  T(modifier), s10-2, 0.62, 7
+  T(modifier), xp, 0.61, 5
+  T(modifier), premium, 0.6, 3
+  T(modifier), storage, 0.6, 3
+  T(modifier), processor, 0.62, 7
+  T(modifier), ash, 0.6, 3
+  T(modifier), hour, 0.85, 52
+  T(modifier), diamond, 0.6, 3
 Col: Hard drive
   T(modifier), 250-gb, 0.9, 48
-  T(modifier), 160-gb, 0.85, 42
-  T(modifier), 160-gb-hdd, 0.63, 13
-  T(modifier), 250-gb-hdd, 0.69, 21
-  T(modifier), 320-gb, 0.64, 14
-  T(modifier), 250-gb-sata, 0.72, 25
-  T(modifier), 320-gb-sata, 0.65, 15
-  T(modifier), 500-gb-sata, 0.6, 9
+  T(modifier), 160-gb, 0.84, 41
+  T(modifier), 160-gb-hdd, 0.6, 12
+  T(modifier), 250-gb-hdd, 0.68, 21
+  T(modifier), 320-gb, 0.61, 13
+  T(modifier), 250-gb-sata, 0.71, 25
+  T(modifier), 320-gb-sata, 0.62, 15
+  T(modifier), 160-gb-sata, 0.62, 15
 Col: Cpu model
-  T(modifier), atomz520, 0.61, 8
-  T(modifier), atomn270, 0.72, 30
-  T(modifier), atomn280, 0.64, 14
+  T(modifier), atomz520, 0.6, 8
+  T(modifier), atomn270, 0.71, 29
+  T(modifier), atomn280, 0.63, 14
   T(modifier), atom, 0.9, 66
   T(modifier), amdcseries, 0.62, 11
-  T(modifier), atomn450, 0.76, 39
+  T(modifier), atomn450, 0.73, 33
   T(modifier), athlon, 0.63, 13
-  T(modifier), atomn2600, 0.6, 7
 Col: Graphics coprocessor
-  T(modifier), intel-integrated-graphics, 0.73, 26
+  T(modifier), intel-integrated-graphics, 0.72, 22
   T(modifier), intel-gma-950, 0.63, 9
-  T(modifier), intel-gma-3150, 0.9, 53
+  T(modifier), intel-gma-3150, 0.9, 50
   T(modifier), intel-hd-graphics-4000, 0.61, 6
   T(modifier), ati-radeon-hd-4250, 0.61, 5
-  T(modifier), integrated, 0.65, 12
+  T(modifier), integrated-graphics, 0.61, 5
   T(modifier), ati-radeon-hd-4225, 0.61, 5
   T(modifier), amd-radeon-hd-6250, 0.61, 5
 Col: Brand
-  T(modifier), acer, 0.86, 60
-  T(modifier), toshiba, 0.6, 11
-  T(modifier), asus, 0.9, 67
-  T(modifier), hp, 0.62, 15
-  T(modifier), lenovo, 0.64, 19
-  T(modifier), dell, 0.62, 14
-  T(modifier), samsung, 0.64, 19
+  T(modifier), acer, 0.86, 59
+  T(modifier), asus, 0.9, 66
+  T(modifier), hp, 0.61, 14
+  T(modifier), lenovo, 0.63, 19
+  T(modifier), dell, 0.6, 13
+  T(modifier), samsung, 0.63, 18
 Col: Series
   T(modifier), aspireone, 0.9, 42
   T(modifier), aspire, 0.64, 8
   T(modifier), eeepc, 0.88, 39
-  T(modifier), dellinspiron, 0.62, 6
+  T(modifier), dellinspiron, 0.62, 5
   T(modifier), e431, 0.6, 3
   T(modifier), mini210, 0.6, 3
   T(modifier), inspiron, 0.6, 3
   T(modifier), lenovoideapad, 0.62, 5
 Col: Operating system
-  T(modifier), windows-xp-home-edition, 0.63, 13
+  T(modifier), windows-xp-home-edition, 0.62, 13
   T(modifier), windows-7-starter-edition-32-bit, 0.61, 9
-  T(modifier), 32-bit, 0.6, 5
-  T(modifier), windows-8, 0.6, 5
-  T(modifier), windows-7-starter, 0.9, 87
-  T(modifier), windows-7-home-premium, 0.66, 21
+  T(modifier), windows-7-starter, 0.9, 84
+  T(modifier), windows-7-home-premium, 0.65, 21
   T(modifier), windows-7-pro, 0.63, 14
-  T(modifier), microsoft-windows-7-starter, 0.6, 5
+  T(modifier), windows-xp-home, 0.62, 11
+  T(modifier), microsoft-windows-xp-home, 0.6, 7
+  T(modifier), windows-7-home-premium-64-bit, 0.6, 8
 Col: Item weight (kg)
-  T(modifier), 1.35, 0.6, 4
-  T(modifier), 1.41, 0.64, 8
-  T(modifier), 1.33, 0.65, 9
-  T(modifier), 1.46, 0.7, 14
-  T(modifier), 2.72, 0.61, 5
-  T(modifier), 1.22, 0.65, 9
+  T(modifier), 1.33, 0.63, 8
+  T(modifier), 1.46, 0.69, 14
+  T(modifier), 2.72, 0.6, 5
+  T(modifier), 1.41, 0.61, 6
+  T(modifier), 1.22, 0.64, 9
   T(modifier), 1.27, 0.9, 35
-  T(modifier), 1.45, 0.63, 7
+  T(modifier), 1.45, 0.62, 7
+  T(modifier), 1.25, 0.87, 32
 Col: Ram (gb)
-  T(modifier), 1.0, 0.9, 157
-  T(modifier), 2.0, 0.6, 37
+  T(modifier), 1.0, 0.9, 149
 Col: Length (cm)
   T(modifier), 21.69, 0.61, 4
   T(modifier), 18.39, 0.6, 3
-  T(modifier), 27.99, 0.6, 3
   T(modifier), 19.3, 0.68, 14
-  T(modifier), 29.59, 0.64, 9
+  T(modifier), 29.59, 0.65, 9
   T(modifier), 26.8, 0.66, 11
-  T(modifier), 26.19, 0.9, 44
+  T(modifier), 26.19, 0.9, 43
   T(modifier), 18.49, 0.68, 14
+  T(modifier), 26.16, 0.6, 3
 Col: Width (cm)
-  T(modifier), 21.69, 0.62, 5
-  T(modifier), 18.39, 0.6, 3
-  T(modifier), 18.49, 0.71, 17
+  T(modifier), 21.69, 0.6, 4
   T(modifier), 19.3, 0.68, 14
-  T(modifier), 20.29, 0.65, 9
-  T(modifier), 19.08, 0.63, 7
-  T(modifier), 17.53, 0.61, 4
+  T(modifier), 20.29, 0.64, 9
+  T(modifier), 19.08, 0.62, 7
+  T(modifier), 17.53, 0.6, 4
   T(modifier), 17.81, 0.9, 42
+  T(modifier), 18.49, 0.69, 15
+  T(modifier), 20.4, 0.62, 6
 Col: Height (cm)
   T(modifier), 2.54, 0.89, 23
   T(modifier), 3.23, 0.68, 9
@@ -118,128 +115,128 @@ Col: Height (cm)
   T(modifier), 3.66, 0.9, 24
   T(modifier), 2.41, 0.69, 10
 Col: Grafic dedication
-  T(modifier), false, 0.9, 145
+  T(modifier), false, 0.9, 129
 Col: Screen size (inch)
-  T(modifier), 10.1, 0.9, 164
+  T(modifier), 10.1, 0.9, 154
 Col: Screen resolution
-  T(modifier), 1366x768, 0.6, 31
-  T(modifier), 1024x600, 0.9, 84
+  T(modifier), 1366x768, 0.6, 28
+  T(modifier), 1024x600, 0.9, 83
 
 #Head Typical Properties
 Col: Title
-  T(head), vista, 0.6, 61
-  T(head), non-touch, 0.61, 67
-  T(head), vega, 0.61, 94
-  T(head), metal, 0.6, 19
-  T(head), edition, 0.6, 15
-  T(head), 5500u, 0.61, 106
-  T(head), lpddr4, 0.6, 15
-  T(head), trubrite, 0.6, 18
+  T(head), state, 0.61, 51
+  T(head), computer_, 0.6, 16
+  T(head), abyss, 0.6, 26
+  T(head), cobalt, 0.6, 8
+  T(head), mode, 0.61, 39
+  T(head), 6-core, 0.6, 16
+  T(head), tf, 0.6, 14
+  T(head), 2200u, 0.6, 9
 Col: Hard drive
-  T(head), 128gb, 0.67, 139
-  T(head), 512gb, 0.76, 274
-  T(head), 500-gb-ssd, 0.61, 33
-  T(head), 32-gb-ssd, 0.62, 60
-  T(head), 256gb-ssd, 0.9, 501
-  T(head), 1-tb-sata, 0.6, 23
-  T(head), 1tb, 0.82, 374
-  T(head), 80-gb, 0.6, 25
+  T(head), 128gb, 0.63, 48
+  T(head), 512gb, 0.65, 71
+  T(head), 500-gb-ssd, 0.61, 31
+  T(head), 32-gb-ssd, 0.61, 25
+  T(head), 1-tb-sata, 0.6, 20
+  T(head), 80-gb, 0.61, 25
+  T(head), 500-gb, 0.82, 271
+  T(head), 256gb-ssd, 0.77, 223
 Col: Cpu model
-  T(head), pentium, 0.88, 425
-  T(head), i3-1115g, 0.8, 300
-  T(head), celeron, 0.82, 328
-  T(head), celeronn, 0.61, 39
-  T(head), i3-1005g, 0.67, 127
-  T(head), i5, 0.9, 447
-  T(head), i5-1035g, 0.78, 271
-  T(head), r5-5500u, 0.66, 109
+  T(head), pentium, 0.87, 350
+  T(head), i3-1115g, 0.67, 97
+  T(head), celeron, 0.76, 218
+  T(head), i5, 0.9, 393
+  T(head), pentium4, 0.62, 38
+  T(head), i5-4210u, 0.61, 25
+  T(head), r5-3500u, 0.61, 30
+  T(head), i3, 0.77, 226
 Col: Graphics coprocessor
-  T(head), intel-uhd-graphics, 0.9, 885
-  T(head), intel-hd-graphics, 0.75, 456
-  T(head), intel-hd-graphics-600, 0.6, 15
-  T(head), intel-integrated-graphics, 0.84, 699
-  T(head), intel-hd-graphics-4400, 0.64, 130
-  T(head), amd-radeon-graphics, 0.71, 332
-  T(head), intel-iris-xe-graphics, 0.7, 309
-  T(head), amd-radeon-vega-8, 0.61, 51
+  T(head), intel-uhd-graphics, 0.8, 274
+  T(head), intel-hd-graphics, 0.88, 387
+  T(head), intel-uhd-graphics-600, 0.63, 57
+  T(head), intel-hd-graphics-4400, 0.68, 122
+  T(head), nvidia-geforce, 0.61, 31
+  T(head), amd-radeon-vega-8, 0.61, 26
+  T(head), intel-iris-xe-graphics, 0.65, 79
+  T(head), intel-hd-graphics-620, 0.73, 184
 Col: Brand
-  T(head), gateway, 0.61, 119
-  T(head), hp, 0.9, 1705
-  T(head), acer, 0.69, 543
-  T(head), dell, 0.7, 633
-  T(head), asus, 0.69, 575
-  T(head), lenovo, 0.77, 1016
-  T(head), toshiba, 0.61, 144
-  T(head), sony, 0.64, 268
+  T(head), gateway, 0.62, 105
+  T(head), hp, 0.9, 858
+  T(head), acer, 0.73, 391
+  T(head), dell, 0.75, 440
+  T(head), asus, 0.72, 370
+  T(head), toshiba, 0.63, 136
+  T(head), lenovo, 0.8, 583
+  T(head), sony, 0.68, 267
 Col: Series
-  T(head), hplaptop, 0.69, 60
+  T(head), hplaptop, 0.64, 21
   T(head), travelmateb, 0.6, 5
-  T(head), dell, 0.61, 12
-  T(head), asus, 0.66, 38
-  T(head), vivobook, 0.68, 52
-  T(head), toshibasatellite, 0.69, 62
-  T(head), hpnotebook, 0.7, 65
-  T(head), hpstream, 0.66, 41
+  T(head), dell, 0.61, 9
+  T(head), asus, 0.65, 26
+  T(head), toshibasatellite, 0.72, 60
+  T(head), hpnotebook, 0.65, 27
+  T(head), hp, 0.78, 86
+  T(head), inspiron, 0.84, 116
 Col: Operating system
-  T(head), windows-10, 0.9, 2334
-  T(head), windows-11-home, 0.66, 490
-  T(head), windows-7-pro, 0.6, 51
-  T(head), windows-11, 0.63, 303
-  T(head), windows-8.1, 0.6, 68
-  T(head), windows-10-s, 0.62, 216
-  T(head), windows-8, 0.67, 574
-  T(head), windows-10-pro, 0.62, 200
+  T(head), windows-10, 0.9, 1360
+  T(head), windows-11-home, 0.62, 132
+  T(head), windows-7-pro, 0.6, 49
+  T(head), windows-8.1, 0.6, 60
+  T(head), windows-8, 0.71, 548
+  T(head), windows-10-pro, 0.62, 126
+  T(head), windows-7-home-premium-64-bit, 0.6, 54
+  T(head), windows-11, 0.61, 93
 Col: Item weight (kg)
-  T(head), 1.91, 0.62, 35
-  T(head), 1.32, 0.61, 22
-  T(head), 1.85, 0.7, 107
-  T(head), 1.45, 0.65, 57
-  T(head), 1.69, 0.62, 33
-  T(head), 2.72, 0.71, 120
-  T(head), 2.1, 0.63, 40
-  T(head), 1.75, 0.66, 73
+  T(head), 1.91, 0.62, 20
+  T(head), 1.32, 0.6, 13
+  T(head), 1.85, 0.65, 33
+  T(head), 1.45, 0.62, 19
+  T(head), 2.55, 0.6, 11
+  T(head), 2.72, 0.8, 92
+  T(head), 2.15, 0.67, 41
+  T(head), 2.3, 0.84, 108
 Col: Screen resolution
-  T(head), 1920x1080, 0.82, 1234
-  T(head), 1366x768, 0.9, 1582
-  T(head), 1600x900, 0.6, 351
+  T(head), 1920x1080, 0.73, 434
+  T(head), 1366x768, 0.9, 959
+  T(head), 1280x800, 0.6, 68
+  T(head), 1600x900, 0.68, 290
+  T(head), 1336x768, 0.6, 55
 Col: Ram (gb)
-  T(head), 4.0, 0.9, 1672
-  T(head), 16.0, 0.67, 624
-  T(head), 8.0, 0.86, 1498
-  T(head), 12.0, 0.62, 404
-  T(head), 6.0, 0.6, 313
+  T(head), 4.0, 0.9, 1158
+  T(head), 16.0, 0.6, 258
+  T(head), 8.0, 0.8, 857
+  T(head), 6.0, 0.61, 296
 Col: Length (cm)
-  T(head), 37.59, 0.67, 85
-  T(head), 29.21, 0.62, 29
-  T(head), 35.81, 0.68, 105
-  T(head), 34.04, 0.6, 12
-  T(head), 36.02, 0.62, 32
-  T(head), 38.15, 0.64, 56
-  T(head), 36.22, 0.68, 105
-  T(head), 35.84, 0.9, 349
+  T(head), 37.59, 0.69, 81
+  T(head), 29.21, 0.61, 18
+  T(head), 35.81, 0.63, 34
+  T(head), 34.04, 0.6, 8
+  T(head), 38.15, 0.66, 55
+  T(head), 41.66, 0.61, 16
+  T(head), 26.42, 0.61, 14
+  T(head), 33.02, 0.65, 50
 Col: Width (cm)
-  T(head), 24.38, 0.71, 114
-  T(head), 21.08, 0.62, 29
-  T(head), 25.65, 0.63, 38
-  T(head), 23.62, 0.62, 30
-  T(head), 23.5, 0.64, 50
-  T(head), 25.6, 0.64, 49
-  T(head), 25.35, 0.73, 130
-  T(head), 24.21, 0.9, 289
+  T(head), 24.38, 0.72, 86
+  T(head), 21.08, 0.61, 18
+  T(head), 25.65, 0.64, 37
+  T(head), 23.62, 0.6, 10
+  T(head), 25.6, 0.65, 42
+  T(head), 29.21, 0.64, 37
+  T(head), 26.42, 0.63, 29
+  T(head), 24.13, 0.66, 50
 Col: Height (cm)
-  T(head), 2.03, 0.69, 261
-  T(head), 2.79, 0.62, 72
-  T(head), 1.98, 0.9, 791
-  T(head), 2.54, 0.74, 390
-  T(head), 3.81, 0.62, 65
-  T(head), 2.29, 0.69, 267
-  T(head), 1.78, 0.74, 385
-  T(head), 7.62, 0.66, 183
+  T(head), 2.03, 0.8, 261
+  T(head), 2.79, 0.64, 72
+  T(head), 2.54, 0.9, 390
+  T(head), 3.81, 0.64, 65
+  T(head), 2.29, 0.8, 267
+  T(head), 7.62, 0.73, 183
+  T(head), 2.26, 0.68, 112
+  T(head), 2.44, 0.78, 236
 Col: Grafic dedication
-  T(head), false, 0.9, 4752
+  T(head), false, 0.9, 2885
 Col: Screen size (inch)
-  T(head), 15.6, 0.9, 2607
-  T(head), 11.6, 0.61, 268
-  T(head), 17.3, 0.67, 745
-  T(head), 13.3, 0.6, 180
+  T(head), 15.6, 0.9, 1531
+  T(head), 11.6, 0.6, 156
+  T(head), 17.3, 0.7, 614
 
