@@ -12,11 +12,10 @@ from random import randint
 class ManageOntology:
     """Class to manage ontologies by creating and manipulating classes and properties."""
 
-    def __init__(self, name, tipical_attrs, attrs, line):
+    def __init__(self, tipical_attrs, attrs, line):
         """Initializes a new ontology with the specified concepts.
 
         Args:
-        name (str): The name of the ontology.
         tipical_attrs (list): List of tuples (name, value, is_head) where:
             - name (str): Name of the attribute (can start with '-' for negation)
             - value (float): Weight of the typical attribute between 0 and 1
@@ -35,7 +34,6 @@ class ManageOntology:
         onto_path.append(os.path.dirname(os.path.abspath(__file__)))
         self.my_world = World()
         self.onto = self.my_world.get_ontology("http://www.example.org/onto.owl#" + str(randint(0, 99)))
-        self.onto.name = name
         self.head = self.create_class('head')
         self.modifier = self.create_class('modifier')
 
@@ -201,39 +199,19 @@ class ManageOntology:
             new_prop = types.new_class(name, (ObjectProperty,))
         return new_prop
 
-    def __str__(self):
-        """
-        Returns a string representation of the ontology in the specified format.
 
-        Format:
-        Title: [ontology name]
-        Head Concept Name: [head name]
-        Modifier Concept Name: [modifier name]
-        Attributes:
-            [concept, attribute]
-        Tipical Attributes:
-            [T(concept), attribute, weight]
 
-        Returns:
-            str: Formatted string representation of the ontology
-        """
-        result = [
-            f"Title: {self.onto.name}\n",
-            f"Head Concept Name: {self.head.name}\n",
-            f"Modifier Concept Name: {self.modifier.name}\n",
-            "# if start with '-' is a negation",
-            "\nAttributes:"
-        ]
+if __name__ == "__main__":
+    ex_t = [("attr2", 0.5, False), ("attr1", 0.5, False), ('-attr3', 0.7, True)]
 
-        head = [f"head, {attr}" for attr, is_head in self.attrs if is_head]
-        modifier = [f"modifier, {attr}" for attr, is_head in self.attrs if not is_head]
-        result.extend(head + modifier)
+    ex_not_t = [("-attr1", True)]
 
-        result.append("\nTipical Attributes:")
-        typical_attrs = [
-            f"T({'head' if is_head else 'modifier'}),{attr},{weight}"
-            for attr, weight, is_head in self.tipical_attrs
-        ]
-        result.extend(typical_attrs)
+    x = ManageOntology(ex_t, ex_not_t, ['1', '0', '1'])
+    print(x.is_consistent())
 
-        return "\n".join(result)
+    j = ManageOntology(ex_t, ex_not_t, ['0', '0', '0'])
+    print(j.is_consistent())
+
+
+
+
