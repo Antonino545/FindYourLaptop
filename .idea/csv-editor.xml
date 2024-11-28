@@ -10,7 +10,21 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="/Data/LaptopDataCleaned.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="/Data/Laptops.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/src/prototype_laptop/laptops.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
