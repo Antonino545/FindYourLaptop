@@ -17,97 +17,94 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), green, 0.6, 4
-  T(modifier), usb, 0.6, 4
-  T(modifier), seashell, 0.67, 18
-  T(modifier), xp, 0.61, 6
-  T(modifier), ruby, 0.6, 3
-  T(modifier), netflix, 0.6, 4
-  T(modifier), storage, 0.6, 4
-  T(modifier), starter, 0.64, 12
+  T(modifier), s10-2, 0.62, 7
+  T(modifier), xp, 0.61, 5
+  T(modifier), premium, 0.6, 3
+  T(modifier), storage, 0.6, 3
+  T(modifier), processor, 0.62, 7
+  T(modifier), ash, 0.6, 3
+  T(modifier), hour, 0.85, 52
+  T(modifier), diamond, 0.6, 3
 Col: Hard drive
   T(modifier), 250-gb, 0.9, 48
-  T(modifier), 160-gb, 0.85, 42
-  T(modifier), 160-gb-hdd, 0.63, 13
-  T(modifier), 250-gb-hdd, 0.69, 21
-  T(modifier), 320-gb, 0.64, 14
-  T(modifier), 250-gb-sata, 0.72, 25
-  T(modifier), 320-gb-sata, 0.65, 15
-  T(modifier), 500-gb-sata, 0.6, 9
+  T(modifier), 160-gb, 0.84, 41
+  T(modifier), 160-gb-hdd, 0.6, 12
+  T(modifier), 250-gb-hdd, 0.68, 21
+  T(modifier), 320-gb, 0.61, 13
+  T(modifier), 250-gb-sata, 0.71, 25
+  T(modifier), 320-gb-sata, 0.62, 15
+  T(modifier), 160-gb-sata, 0.62, 15
 Col: Cpu model
-  T(modifier), atomz520, 0.61, 8
-  T(modifier), atomn270, 0.72, 30
-  T(modifier), atomn280, 0.64, 14
+  T(modifier), atomz520, 0.6, 8
+  T(modifier), atomn270, 0.71, 29
+  T(modifier), atomn280, 0.63, 14
   T(modifier), atom, 0.9, 66
   T(modifier), amdcseries, 0.62, 11
-  T(modifier), atomn450, 0.76, 39
+  T(modifier), atomn450, 0.73, 33
   T(modifier), athlon, 0.63, 13
-  T(modifier), atomn2600, 0.6, 7
 Col: Graphics coprocessor
-  T(modifier), intel-integrated-graphics, 0.73, 26
+  T(modifier), intel-integrated-graphics, 0.72, 22
   T(modifier), intel-gma-950, 0.63, 9
-  T(modifier), intel-gma-3150, 0.9, 53
+  T(modifier), intel-gma-3150, 0.9, 50
   T(modifier), intel-hd-graphics-4000, 0.61, 6
   T(modifier), ati-radeon-hd-4250, 0.61, 5
-  T(modifier), integrated, 0.65, 12
+  T(modifier), integrated-graphics, 0.61, 5
   T(modifier), ati-radeon-hd-4225, 0.61, 5
   T(modifier), amd-radeon-hd-6250, 0.61, 5
 Col: Brand
-  T(modifier), acer, 0.86, 60
-  T(modifier), toshiba, 0.6, 11
-  T(modifier), asus, 0.9, 67
-  T(modifier), hp, 0.62, 15
-  T(modifier), lenovo, 0.64, 19
-  T(modifier), dell, 0.62, 14
-  T(modifier), samsung, 0.64, 19
+  T(modifier), acer, 0.86, 59
+  T(modifier), asus, 0.9, 66
+  T(modifier), hp, 0.61, 14
+  T(modifier), lenovo, 0.63, 19
+  T(modifier), dell, 0.6, 13
+  T(modifier), samsung, 0.63, 18
 Col: Series
   T(modifier), aspireone, 0.9, 42
   T(modifier), aspire, 0.64, 8
   T(modifier), eeepc, 0.88, 39
-  T(modifier), dellinspiron, 0.62, 6
+  T(modifier), dellinspiron, 0.62, 5
   T(modifier), e431, 0.6, 3
   T(modifier), mini210, 0.6, 3
   T(modifier), inspiron, 0.6, 3
   T(modifier), lenovoideapad, 0.62, 5
 Col: Operating system
-  T(modifier), windows-xp-home-edition, 0.63, 13
+  T(modifier), windows-xp-home-edition, 0.62, 13
   T(modifier), windows-7-starter-edition-32-bit, 0.61, 9
-  T(modifier), 32-bit, 0.6, 5
-  T(modifier), windows-8, 0.6, 5
-  T(modifier), windows-7-starter, 0.9, 87
-  T(modifier), windows-7-home-premium, 0.66, 21
+  T(modifier), windows-7-starter, 0.9, 84
+  T(modifier), windows-7-home-premium, 0.65, 21
   T(modifier), windows-7-pro, 0.63, 14
-  T(modifier), microsoft-windows-7-starter, 0.6, 5
+  T(modifier), windows-xp-home, 0.62, 11
+  T(modifier), microsoft-windows-xp-home, 0.6, 7
+  T(modifier), windows-7-home-premium-64-bit, 0.6, 8
 Col: Item weight (kg)
-  T(modifier), 1.35, 0.6, 4
-  T(modifier), 1.41, 0.64, 8
-  T(modifier), 1.33, 0.65, 9
-  T(modifier), 1.46, 0.7, 14
-  T(modifier), 2.72, 0.61, 5
-  T(modifier), 1.22, 0.65, 9
+  T(modifier), 1.33, 0.63, 8
+  T(modifier), 1.46, 0.69, 14
+  T(modifier), 2.72, 0.6, 5
+  T(modifier), 1.41, 0.61, 6
+  T(modifier), 1.22, 0.64, 9
   T(modifier), 1.27, 0.9, 35
-  T(modifier), 1.45, 0.63, 7
+  T(modifier), 1.45, 0.62, 7
+  T(modifier), 1.25, 0.87, 32
 Col: Ram (gb)
-  T(modifier), 1.0, 0.9, 157
-  T(modifier), 2.0, 0.6, 37
+  T(modifier), 1.0, 0.9, 149
 Col: Length (cm)
   T(modifier), 21.69, 0.61, 4
   T(modifier), 18.39, 0.6, 3
-  T(modifier), 27.99, 0.6, 3
   T(modifier), 19.3, 0.68, 14
-  T(modifier), 29.59, 0.64, 9
+  T(modifier), 29.59, 0.65, 9
   T(modifier), 26.8, 0.66, 11
-  T(modifier), 26.19, 0.9, 44
+  T(modifier), 26.19, 0.9, 43
   T(modifier), 18.49, 0.68, 14
+  T(modifier), 26.16, 0.6, 3
 Col: Width (cm)
-  T(modifier), 21.69, 0.62, 5
-  T(modifier), 18.39, 0.6, 3
-  T(modifier), 18.49, 0.71, 17
+  T(modifier), 21.69, 0.6, 4
   T(modifier), 19.3, 0.68, 14
-  T(modifier), 20.29, 0.65, 9
-  T(modifier), 19.08, 0.63, 7
-  T(modifier), 17.53, 0.61, 4
+  T(modifier), 20.29, 0.64, 9
+  T(modifier), 19.08, 0.62, 7
+  T(modifier), 17.53, 0.6, 4
   T(modifier), 17.81, 0.9, 42
+  T(modifier), 18.49, 0.69, 15
+  T(modifier), 20.4, 0.62, 6
 Col: Height (cm)
   T(modifier), 2.54, 0.89, 23
   T(modifier), 3.23, 0.68, 9
@@ -118,53 +115,51 @@ Col: Height (cm)
   T(modifier), 3.66, 0.9, 24
   T(modifier), 2.41, 0.69, 10
 Col: Grafic dedication
-  T(modifier), false, 0.9, 145
+  T(modifier), false, 0.9, 129
 Col: Screen size (inch)
-  T(modifier), 10.1, 0.9, 164
+  T(modifier), 10.1, 0.9, 154
 Col: Screen resolution
-  T(modifier), 1366x768, 0.6, 31
-  T(modifier), 1024x600, 0.9, 84
+  T(modifier), 1366x768, 0.6, 28
+  T(modifier), 1024x600, 0.9, 83
 
 #Head Typical Properties
 Col: Title
-  T(head), 64bit, 0.74, 8
-  T(head), renewed, 0.79, 10
+  T(head), notebook, 0.77, 8
+  T(head), pro, 0.83, 10
+  T(head), cam, 0.63, 4
+  T(head), led, 0.67, 5
+  T(head), 64bit, 0.77, 8
+  T(head), precision, 0.87, 11
   T(head), p51, 0.6, 3
-  T(head), screen, 0.6, 3
-  T(head), notebook, 0.74, 8
-  T(head), inch, 0.6, 3
-  T(head), pro, 0.85, 12
-  T(head), precision, 0.85, 12
+  T(head), renewed, 0.8, 9
 Col: Hard drive
-  T(head), 512gb, 0.6, 5
+  T(head), 512gb, 0.6, 4
   T(head), 512gb-ssd, 0.9, 7
 Col: Cpu model
-  T(head), intel-xeon, 0.6, 3
-  T(head), i7-6820h, 0.66, 4
+  T(head), i7-6820h, 0.6, 4
   T(head), i7, 0.9, 8
 Col: Graphics coprocessor
   T(head), nvidia-quadro-m2200, 0.75, 3
-  T(head), intel-integrated-graphics, 0.9, 4
+  T(head), intel, 0.9, 4
   T(head), nvidia-quadro-k2100m, 0.6, 2
-  T(head), nvidia-quadro-m1000m, 0.6, 2
 Col: Brand
   T(head), lenovo, 0.6, 8
-  T(head), dell, 0.9, 12
+  T(head), dell, 0.9, 11
 Col: Series
   T(head), lenovothinkpad, 0.6, 3
   T(head), dellprecision, 0.9, 7
 Col: Operating system
-  T(head), windows-10-pro, 0.9, 12
+  T(head), windows-10-pro, 0.9, 10
   T(head), windows-10, 0.6, 4
 Col: Item weight (kg)
-  T(head), 2.67, 0.6, 2
-  T(head), 1.36, 0.9, 3
-  T(head), 2.79, 0.6, 2
+  T(head), 2.67, 0.9, 2
+  T(head), 1.36, 0.9, 2
+  T(head), 2.79, 0.9, 2
 Col: Screen resolution
-  T(head), 1920x1080, 0.9, 12
+  T(head), 1920x1080, 0.9, 10
 Col: Ram (gb)
-  T(head), 32.0, 0.6, 7
-  T(head), 16.0, 0.9, 11
+  T(head), 32.0, 0.6, 6
+  T(head), 16.0, 0.9, 10
 Col: Length (cm)
   T(head), 22.86, 0.9, 2
   T(head), 26.37, 0.9, 2
@@ -181,7 +176,7 @@ Col: Height (cm)
   T(head), 7.62, 0.6, 2
   T(head), 10.16, 0.6, 2
 Col: Grafic dedication
-  T(head), false, 0.9, 13
+  T(head), false, 0.9, 12
 Col: Screen size (inch)
-  T(head), 15.6, 0.9, 19
+  T(head), 15.6, 0.9, 18
 

@@ -17,14 +17,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), non-touch, 0.61, 29
-  T(modifier), emmc+128gb, 0.6, 9
-  T(modifier), edition, 0.6, 8
-  T(modifier), lpddr4, 0.63, 82
-  T(modifier), webcam|, 0.6, 8
+  T(modifier), state, 0.6, 11
+  T(modifier), abyss, 0.6, 10
+  T(modifier), 4k, 0.6, 9
+  T(modifier), mics, 0.6, 9
+  T(modifier), type, 0.6, 18
   T(modifier), emmc+64gb, 0.6, 8
-  T(modifier), flagship, 0.62, 49
-  T(modifier), medium, 0.6, 11
+  T(modifier), pen, 0.6, 8
+  T(modifier), processor, 0.72, 303
 Col: Hard drive
   T(modifier), 16-gb-ssd, 0.84, 170
   T(modifier), 64-gb-emmc, 0.72, 93
@@ -44,14 +44,14 @@ Col: Cpu model
   T(modifier), celeron-n2840, 0.62, 21
   T(modifier), celeron-n3060, 0.73, 83
 Col: Graphics coprocessor
-  T(modifier), intel-hd-graphics, 0.82, 146
-  T(modifier), intel-integrated-graphics, 0.9, 197
-  T(modifier), intel-uhd-graphics-600, 0.77, 117
-  T(modifier), intel-uhd-graphics, 0.7, 72
-  T(modifier), intel-hd-graphics-400, 0.75, 102
-  T(modifier), intel-hd-graphics-500, 0.78, 120
-  T(modifier), intel-uhd-graphics-605, 0.61, 14
-  T(modifier), mediatek-integrated-graphics, 0.61, 18
+  T(modifier), intel-hd-graphics, 0.9, 164
+  T(modifier), intel-integrated-graphics, 0.82, 121
+  T(modifier), intel-uhd-graphics, 0.72, 71
+  T(modifier), intel-uhd-graphics-600, 0.82, 121
+  T(modifier), intel-hd-graphics-400, 0.76, 94
+  T(modifier), intel, 0.7, 61
+  T(modifier), intel-hd-graphics-500, 0.81, 116
+  T(modifier), intel-iris-xe-graphics, 0.6, 10
 Col: Brand
   T(modifier), acer, 0.83, 299
   T(modifier), asus, 0.69, 136
@@ -120,14 +120,14 @@ Col: Screen size (inch)
 
 #Head Typical Properties
 Col: Title
-  T(head), non-touch, 0.6, 14
-  T(head), made_by_asus, 0.6, 11
-  T(head), chassis, 0.6, 11
-  T(head), gp66, 0.6, 10
-  T(head), ddr6, 0.6, 36
-  T(head), vega, 0.6, 23
-  T(head), metal, 0.6, 16
-  T(head), edition, 0.61, 75
+  T(head), state, 0.6, 24
+  T(head), 4k, 0.63, 185
+  T(head), lighting, 0.6, 19
+  T(head), type, 0.61, 54
+  T(head), wqxga, 0.6, 31
+  T(head), firecuda, 0.6, 29
+  T(head), a17, 0.6, 12
+  T(head), 6-core, 0.62, 123
 Col: Hard drive
   T(head), 512gb-ssd, 0.82, 312
   T(head), 2tb-ssd, 0.64, 76

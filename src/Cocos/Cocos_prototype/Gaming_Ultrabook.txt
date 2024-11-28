@@ -17,129 +17,132 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), non-touch, 0.6, 14
-  T(modifier), vega, 0.6, 17
-  T(modifier), edition, 0.6, 15
-  T(modifier), e6420, 0.6, 12
-  T(modifier), 5500u, 0.6, 13
-  T(modifier), 4700u, 0.61, 32
-  T(modifier), slate, 0.6, 8
-  T(modifier), flagship, 0.61, 28
+  T(modifier), state, 0.61, 101
+  T(modifier), abyss, 0.6, 46
+  T(modifier), 4k, 0.61, 100
+  T(modifier), mics, 0.6, 13
+  T(modifier), type, 0.6, 34
+  T(modifier), wqxga, 0.6, 15
+  T(modifier), infinityedge, 0.6, 26
+  T(modifier), mode, 0.61, 159
 Col: Hard drive
-  T(modifier), 512-gb-ssd, 0.6, 15
-  T(modifier), 512gb-ssd, 0.85, 248
-  T(modifier), 256gb-ssd, 0.9, 300
-  T(modifier), 512gb, 0.74, 150
-  T(modifier), 500-gb, 0.61, 20
-  T(modifier), 1tb-ssd, 0.71, 115
-  T(modifier), 64-gb-ssd, 0.6, 15
-  T(modifier), 1tb, 0.71, 122
+  T(modifier), 2tb, 0.64, 112
+  T(modifier), 512-gb-ssd, 0.6, 24
+  T(modifier), 256gb-ssd, 0.9, 675
+  T(modifier), 1tb, 0.77, 403
+  T(modifier), 512gb-ssd, 0.87, 602
+  T(modifier), 2tb-ssd, 0.62, 71
+  T(modifier), 64-gb-emmc, 0.63, 80
+  T(modifier), 256gb, 0.75, 339
 Col: Cpu model
-  T(modifier), i7, 0.82, 125
-  T(modifier), i7-1165g, 0.78, 99
-  T(modifier), i7-1051, 0.67, 43
-  T(modifier), i7-8665u, 0.62, 16
-  T(modifier), i5, 0.9, 164
-  T(modifier), i7-1065g, 0.65, 32
-  T(modifier), celeron-n4000, 0.6, 9
-  T(modifier), i7-8650u, 0.65, 32
+  T(modifier), i7, 0.83, 230
+  T(modifier), i3-1005g, 0.69, 102
+  T(modifier), i5-1235u, 0.62, 31
+  T(modifier), i5-1035g, 0.78, 186
+  T(modifier), r5-5500u, 0.68, 93
+  T(modifier), i7-1165g, 0.86, 259
+  T(modifier), celeron-n4000, 0.67, 76
+  T(modifier), i7-1051, 0.65, 57
 Col: Graphics coprocessor
-  T(modifier), intel-uhd-graphics-620, 0.8, 165
-  T(modifier), intel-iris-xe-graphics, 0.9, 241
-  T(modifier), intel-uhd-graphics, 0.71, 97
-  T(modifier), intel-integrated-graphics, 0.9, 244
-  T(modifier), amd-radeon-graphics, 0.75, 125
-  T(modifier), intel-iris-plus, 0.63, 35
-  T(modifier), intel-uhd-graphics-600, 0.6, 12
-  T(modifier), intel-hd-graphics-3000, 0.62, 28
+  T(modifier), amd-radeon-r5, 0.6, 18
+  T(modifier), intel-uhd-graphics-620, 0.7, 266
+  T(modifier), intel, 0.66, 167
+  T(modifier), intel-iris-xe-graphics, 0.84, 632
+  T(modifier), intel-uhd-graphics, 0.9, 781
+  T(modifier), amd-radeon-graphics, 0.78, 472
+  T(modifier), intel-integrated-graphics, 0.71, 295
+  T(modifier), iris-xe-graphics, 0.63, 88
 Col: Brand
-  T(modifier), lenovo, 0.79, 375
-  T(modifier), lg, 0.6, 88
-  T(modifier), hp, 0.87, 495
-  T(modifier), dell, 0.9, 538
-  T(modifier), asus, 0.63, 128
-  T(modifier), acer, 0.62, 122
+  T(modifier), dell, 0.74, 862
+  T(modifier), lenovo, 0.76, 966
+  T(modifier), asus, 0.66, 415
+  T(modifier), hp, 0.9, 1740
+  T(modifier), lg, 0.6, 92
+  T(modifier), apple, 0.61, 143
+  T(modifier), acer, 0.64, 323
+  T(modifier), samsung, 0.6, 101
 Col: Series
+  T(modifier), vivobook, 0.68, 40
+  T(modifier), pavilion, 0.77, 82
+  T(modifier), hpnotebook, 0.68, 42
+  T(modifier), hpstream, 0.7, 49
   T(modifier), hpenvy, 0.74, 68
   T(modifier), delllatitude, 0.9, 142
-  T(modifier), lggram, 0.64, 22
-  T(modifier), inspiron15z, 0.61, 8
-  T(modifier), xps13, 0.63, 18
-  T(modifier), lenovothinkpad, 0.68, 38
-  T(modifier), thinkpad, 0.63, 17
-  T(modifier), s3-391, 0.6, 5
+  T(modifier), asus, 0.63, 19
+  T(modifier), inspiron, 0.87, 128
 Col: Operating system
-  T(modifier), windows-10-pro, 0.75, 391
-  T(modifier), windows-10, 0.9, 750
-  T(modifier), windows-11-home, 0.64, 133
-  T(modifier), windows-8, 0.67, 205
-  T(modifier), windows-7, 0.62, 107
-  T(modifier), windows-11-pro, 0.61, 72
-  T(modifier), windows-7-pro, 0.6, 50
-  T(modifier), windows-11, 0.6, 60
+  T(modifier), windows-8, 0.63, 270
+  T(modifier), windows-10-pro, 0.67, 530
+  T(modifier), windows-11, 0.64, 362
+  T(modifier), windows-10-s, 0.62, 204
+  T(modifier), windows-10, 0.9, 2170
+  T(modifier), windows-11-home, 0.69, 699
+  T(modifier), mac-os, 0.6, 58
+  T(modifier), windows-11-s, 0.61, 125
 Col: Item weight (kg)
-  T(modifier), 1.12, 0.64, 17
-  T(modifier), 2.05, 0.71, 33
-  T(modifier), 2.29, 0.6, 7
-  T(modifier), 1.19, 0.65, 18
-  T(modifier), 1.27, 0.71, 31
-  T(modifier), 1.28, 0.6, 7
-  T(modifier), 1.44, 0.63, 13
-  T(modifier), 2.27, 0.75, 41
-Col: Ram (gb)
-  T(modifier), 16.0, 0.83, 572
-  T(modifier), 8.0, 0.9, 669
-  T(modifier), 4.0, 0.6, 280
-Col: Length (cm)
-  T(modifier), 35.81, 0.88, 64
-  T(modifier), 35.89, 0.81, 50
-  T(modifier), 32.41, 0.63, 11
-  T(modifier), 35.59, 0.63, 12
-  T(modifier), 49.0, 0.6, 5
-  T(modifier), 30.48, 0.9, 68
-  T(modifier), 30.73, 0.61, 8
-  T(modifier), 25.4, 0.61, 7
-Col: Width (cm)
-  T(modifier), 22.35, 0.67, 23
-  T(modifier), 24.61, 0.63, 14
-  T(modifier), 20.7, 0.6, 7
-  T(modifier), 1.88, 0.61, 8
-  T(modifier), 22.2, 0.6, 6
-  T(modifier), 24.33, 0.62, 10
-  T(modifier), 20.07, 0.61, 8
-  T(modifier), 21.08, 0.77, 46
-Col: Height (cm)
-  T(modifier), 1.78, 0.9, 225
-  T(modifier), 1.73, 0.62, 26
-  T(modifier), 1.7, 0.67, 60
-  T(modifier), 1.88, 0.65, 47
-  T(modifier), 1.68, 0.64, 39
-  T(modifier), 1.96, 0.61, 20
-  T(modifier), 1.52, 0.73, 108
-  T(modifier), 2.54, 0.7, 86
-Col: Grafic dedication
-  T(modifier), false, 0.9, 1557
+  T(modifier), 2.27, 0.64, 63
+  T(modifier), 1.85, 0.66, 81
+  T(modifier), 1.69, 0.62, 35
+  T(modifier), 1.12, 0.6, 18
+  T(modifier), 2.1, 0.61, 30
+  T(modifier), 1.36, 0.69, 115
+  T(modifier), 2.05, 0.62, 41
+  T(modifier), 0.45, 0.61, 27
 Col: Screen resolution
-  T(modifier), 1920x1080, 0.9, 646
-  T(modifier), 2560x1600, 0.6, 46
-  T(modifier), 3840x2160, 0.6, 50
-  T(modifier), 1366x768, 0.7, 239
+  T(modifier), 1600x900, 0.61, 145
+  T(modifier), 1366x768, 0.76, 1030
+  T(modifier), 1920x1080, 0.9, 1860
+  T(modifier), 2560x1600, 0.6, 79
+Col: Ram (gb)
+  T(modifier), 12.0, 0.6, 371
+  T(modifier), 16.0, 0.82, 1259
+  T(modifier), 8.0, 0.9, 1590
+  T(modifier), 4.0, 0.76, 1010
+Col: Length (cm)
+  T(modifier), 32.99, 0.6, 10
+  T(modifier), 36.02, 0.66, 93
+  T(modifier), 32.21, 0.61, 22
+  T(modifier), 36.22, 0.68, 108
+  T(modifier), 35.84, 0.9, 398
+  T(modifier), 35.81, 0.72, 169
+  T(modifier), 40.08, 0.69, 124
+  T(modifier), 22.61, 0.64, 67
+Col: Width (cm)
+  T(modifier), 22.2, 0.61, 20
+  T(modifier), 23.5, 0.64, 52
+  T(modifier), 21.01, 0.6, 17
+  T(modifier), 25.35, 0.7, 126
+  T(modifier), 24.21, 0.9, 343
+  T(modifier), 22.35, 0.64, 52
+  T(modifier), 25.78, 0.71, 133
+  T(modifier), 22.61, 0.78, 209
+Col: Height (cm)
+  T(modifier), 1.9, 0.62, 122
+  T(modifier), 1.98, 0.9, 1109
+  T(modifier), 1.88, 0.63, 162
+  T(modifier), 1.78, 0.83, 874
+  T(modifier), 1.73, 0.61, 55
+  T(modifier), 1.7, 0.62, 120
+  T(modifier), 1.52, 0.65, 202
+  T(modifier), 1.68, 0.61, 77
+Col: Grafic dedication
+  T(modifier), false, 0.9, 4387
 Col: Screen size (inch)
-  T(modifier), 15.6, 0.9, 445
-  T(modifier), 13.3, 0.85, 377
-  T(modifier), 17.3, 0.63, 99
-  T(modifier), 11.6, 0.6, 61
+  T(modifier), 17.3, 0.62, 329
+  T(modifier), 15.6, 0.9, 1941
+  T(modifier), 13.3, 0.67, 607
+  T(modifier), 11.6, 0.6, 231
 
 #Head Typical Properties
 Col: Title
-  T(head), non-touch, 0.6, 14
-  T(head), made_by_asus, 0.6, 11
-  T(head), chassis, 0.6, 11
-  T(head), gp66, 0.6, 10
-  T(head), ddr6, 0.6, 36
-  T(head), vega, 0.6, 23
-  T(head), metal, 0.6, 16
-  T(head), edition, 0.61, 75
+  T(head), state, 0.6, 24
+  T(head), 4k, 0.63, 185
+  T(head), lighting, 0.6, 19
+  T(head), type, 0.61, 54
+  T(head), wqxga, 0.6, 31
+  T(head), firecuda, 0.6, 29
+  T(head), a17, 0.6, 12
+  T(head), 6-core, 0.62, 123
 Col: Hard drive
   T(head), 512gb-ssd, 0.82, 312
   T(head), 2tb-ssd, 0.64, 76
