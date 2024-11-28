@@ -1,0 +1,118 @@
+#Title composizione
+Title : Workstation#Chromebook
+
+#Concetto Principale
+Head Concept Name : Workstation
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Chromebook
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -13.3, 0.9, 0
+  T(modifier), -15.6, 0.9, 0
+Col: Title
+  T(modifier), non-touch, 0.61, 29
+  T(modifier), emmc+128gb, 0.6, 9
+  T(modifier), edition, 0.6, 8
+  T(modifier), lpddr4, 0.63, 82
+  T(modifier), webcam|, 0.6, 8
+  T(modifier), emmc+64gb, 0.6, 8
+  T(modifier), flagship, 0.62, 49
+  T(modifier), medium, 0.6, 11
+Col: Hard drive
+  T(modifier), 16-gb-ssd, 0.84, 170
+  T(modifier), 64-gb-emmc, 0.72, 93
+  T(modifier), 32-gb-ssd, 0.9, 211
+  T(modifier), 32-gb-emmc, 0.81, 154
+  T(modifier), 64-gb-ssd, 0.74, 105
+  T(modifier), 16-gb, 0.6, 17
+  T(modifier), 128gb-ssd, 0.6, 18
+  T(modifier), 16-gb-emmc, 0.69, 76
+Col: Cpu model
+  T(modifier), celeron, 0.9, 174
+  T(modifier), pentium, 0.62, 22
+  T(modifier), celeron-n4500, 0.63, 26
+  T(modifier), celeron-n4000, 0.77, 105
+  T(modifier), mediatekmt8183, 0.68, 55
+  T(modifier), celeron-n4020, 0.71, 71
+  T(modifier), celeron-n2840, 0.62, 21
+  T(modifier), celeron-n3060, 0.73, 83
+Col: Graphics coprocessor
+  T(modifier), intel-hd-graphics, 0.82, 146
+  T(modifier), intel-integrated-graphics, 0.9, 197
+  T(modifier), intel-uhd-graphics-600, 0.77, 117
+  T(modifier), intel-uhd-graphics, 0.7, 72
+  T(modifier), intel-hd-graphics-400, 0.75, 102
+  T(modifier), intel-hd-graphics-500, 0.78, 120
+  T(modifier), intel-uhd-graphics-605, 0.61, 14
+  T(modifier), mediatek-integrated-graphics, 0.61, 18
+Col: Brand
+  T(modifier), acer, 0.83, 299
+  T(modifier), asus, 0.69, 136
+  T(modifier), hp, 0.9, 371
+  T(modifier), dell, 0.6, 41
+  T(modifier), samsung, 0.67, 120
+  T(modifier), lenovo, 0.74, 195
+
+Col: Screen size (inch)
+  T(head), -15.6, 0.9, 0
+Col: Grafic dedication
+  T(head), -false, 0.9, 0
+Col: Title
+  T(head), 64bit, 0.74, 8
+  T(head), renewed, 0.79, 10
+  T(head), p51, 0.6, 3
+  T(head), screen, 0.6, 3
+  T(head), notebook, 0.74, 8
+  T(head), inch, 0.6, 3
+  T(head), pro, 0.85, 12
+  T(head), precision, 0.85, 12
+Col: Hard drive
+  T(head), 512gb, 0.6, 5
+  T(head), 512gb-ssd, 0.9, 7
+Col: Cpu model
+  T(head), intel-xeon, 0.6, 3
+  T(head), i7-6820h, 0.66, 4
+  T(head), i7, 0.9, 8
+Col: Graphics coprocessor
+  T(head), nvidia-quadro-m2200, 0.75, 3
+  T(head), intel-integrated-graphics, 0.9, 4
+  T(head), nvidia-quadro-k2100m, 0.6, 2
+  T(head), nvidia-quadro-m1000m, 0.6, 2
+Col: Brand
+  T(head), lenovo, 0.6, 8
+  T(head), dell, 0.9, 12
+Col: Series
+  T(head), lenovothinkpad, 0.6, 3
+  T(head), dellprecision, 0.9, 7
+Col: Operating system
+  T(head), windows-10-pro, 0.9, 12
+  T(head), windows-10, 0.6, 4
+Col: Item weight (kg)
+  T(head), 2.67, 0.6, 2
+  T(head), 1.36, 0.9, 3
+  T(head), 2.79, 0.6, 2
+Col: Screen resolution
+  T(head), 1920x1080, 0.9, 12
+Col: Ram (gb)
+  T(head), 32.0, 0.6, 7
+  T(head), 16.0, 0.9, 11
+Col: Length (cm)
+  T(head), 22.86, 0.9, 2
+  T(head), 26.37, 0.9, 2
+  T(head), 37.85, 0.9, 2
+  T(head), 55.88, 0.9, 2
+Col: Width (cm)
+  T(head), 22.86, 0.9, 2
+  T(head), 34.29, 0.9, 2
+  T(head), 25.65, 0.9, 2
+Col: Height (cm)
+  T(head), 3.05, 0.9, 4
+  T(head), 3.3, 0.6, 2
+

@@ -1,0 +1,109 @@
+#Title composizione
+Title : Chromebook#Gaming
+
+#Concetto Principale
+Head Concept Name : Chromebook
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Gaming
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen resolution
+  T(modifier), -2560x1440, 0.9, 0
+  T(modifier), -3840x2160, 0.9, 0
+Col: Title
+  T(modifier), non-touch, 0.6, 14
+  T(modifier), made_by_asus, 0.6, 11
+  T(modifier), chassis, 0.6, 11
+  T(modifier), gp66, 0.6, 10
+  T(modifier), ddr6, 0.6, 36
+  T(modifier), vega, 0.6, 23
+  T(modifier), metal, 0.6, 16
+  T(modifier), edition, 0.61, 75
+Col: Hard drive
+  T(modifier), 512gb-ssd, 0.82, 312
+  T(modifier), 2tb-ssd, 0.64, 76
+  T(modifier), 512gb, 0.75, 224
+  T(modifier), 256gb-ssd, 0.69, 143
+  T(modifier), 512gb-nvme, 0.69, 136
+  T(modifier), 1tb-nvme, 0.75, 223
+  T(modifier), 2tb, 0.69, 144
+  T(modifier), 1tb-hdd, 0.72, 177
+Col: Cpu model
+  T(modifier), i7-1270, 0.69, 97
+  T(modifier), r7-4800h, 0.68, 91
+  T(modifier), r5-5600h, 0.65, 60
+  T(modifier), i5-1030, 0.67, 82
+  T(modifier), i7-7700h, 0.71, 116
+  T(modifier), i7-1075, 0.8, 194
+  T(modifier), r5-4600h, 0.63, 40
+  T(modifier), r9, 0.6, 19
+Col: Graphics coprocessor
+  T(modifier), amd-radeon-rx-vega-10, 0.61, 17
+  T(modifier), nvidia-geforce-rtx-3070, 0.71, 114
+  T(modifier), nvidia-geforce-gtx-1650, 0.9, 291
+  T(modifier), intel-integrated-graphics, 0.66, 66
+  T(modifier), nvidia-geforce-gtx-1070, 0.69, 91
+  T(modifier), nvidia, 0.62, 30
+  T(modifier), amd-radeon-rx-6800m, 0.61, 16
+  T(modifier), nvidia-geforce-rtx-2060, 0.78, 180
+Col: Brand
+  T(modifier), asus, 0.9, 681
+  T(modifier), gigabyte, 0.61, 78
+  T(modifier), lenovo, 0.81, 492
+  T(modifier), acer, 0.7, 265
+  T(modifier), alienware, 0.63, 118
+  T(modifier), dell, 0.69, 250
+
+Col: Screen size (inch)
+  T(head), -13.3, 0.9, 0
+  T(head), -15.6, 0.9, 0
+Col: Title
+  T(head), non-touch, 0.61, 29
+  T(head), emmc+128gb, 0.6, 9
+  T(head), edition, 0.6, 8
+  T(head), lpddr4, 0.63, 82
+  T(head), webcam|, 0.6, 8
+  T(head), emmc+64gb, 0.6, 8
+  T(head), flagship, 0.62, 49
+  T(head), medium, 0.6, 11
+Col: Hard drive
+  T(head), 16-gb-ssd, 0.84, 170
+  T(head), 64-gb-emmc, 0.72, 93
+  T(head), 32-gb-ssd, 0.9, 211
+  T(head), 32-gb-emmc, 0.81, 154
+  T(head), 64-gb-ssd, 0.74, 105
+  T(head), 16-gb, 0.6, 17
+  T(head), 128gb-ssd, 0.6, 18
+  T(head), 16-gb-emmc, 0.69, 76
+Col: Cpu model
+  T(head), celeron, 0.9, 174
+  T(head), pentium, 0.62, 22
+  T(head), celeron-n4500, 0.63, 26
+  T(head), celeron-n4000, 0.77, 105
+  T(head), mediatekmt8183, 0.68, 55
+  T(head), celeron-n4020, 0.71, 71
+  T(head), celeron-n2840, 0.62, 21
+  T(head), celeron-n3060, 0.73, 83
+Col: Graphics coprocessor
+  T(head), intel-hd-graphics, 0.82, 146
+  T(head), intel-integrated-graphics, 0.9, 197
+  T(head), intel-uhd-graphics-600, 0.77, 117
+  T(head), intel-uhd-graphics, 0.7, 72
+  T(head), intel-hd-graphics-400, 0.75, 102
+  T(head), intel-hd-graphics-500, 0.78, 120
+  T(head), intel-uhd-graphics-605, 0.61, 14
+  T(head), mediatek-integrated-graphics, 0.61, 18
+Col: Brand
+  T(head), acer, 0.83, 299
+  T(head), asus, 0.69, 136
+  T(head), hp, 0.9, 371
+  T(head), dell, 0.6, 41
+  T(head), samsung, 0.67, 120
+  T(head), lenovo, 0.74, 195
+

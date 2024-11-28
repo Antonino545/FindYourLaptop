@@ -1,0 +1,112 @@
+#Title composizione
+Title : Apple#Netbook
+
+#Concetto Principale
+Head Concept Name : Apple
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Netbook
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen resolution
+  T(modifier), -1024x600, 0.9, 0
+  T(modifier), -1366x768, 0.9, 0
+Col: Title
+  T(modifier), green, 0.6, 4
+  T(modifier), usb, 0.6, 4
+  T(modifier), seashell, 0.67, 18
+  T(modifier), xp, 0.61, 6
+  T(modifier), ruby, 0.6, 3
+  T(modifier), netflix, 0.6, 4
+  T(modifier), storage, 0.6, 4
+  T(modifier), starter, 0.64, 12
+Col: Hard drive
+  T(modifier), 250-gb, 0.9, 48
+  T(modifier), 160-gb, 0.85, 42
+  T(modifier), 160-gb-hdd, 0.63, 13
+  T(modifier), 250-gb-hdd, 0.69, 21
+  T(modifier), 320-gb, 0.64, 14
+  T(modifier), 250-gb-sata, 0.72, 25
+  T(modifier), 320-gb-sata, 0.65, 15
+  T(modifier), 500-gb-sata, 0.6, 9
+Col: Cpu model
+  T(modifier), atomz520, 0.61, 8
+  T(modifier), atomn270, 0.72, 30
+  T(modifier), atomn280, 0.64, 14
+  T(modifier), atom, 0.9, 66
+  T(modifier), amdcseries, 0.62, 11
+  T(modifier), atomn450, 0.76, 39
+  T(modifier), athlon, 0.63, 13
+  T(modifier), atomn2600, 0.6, 7
+Col: Graphics coprocessor
+  T(modifier), intel-integrated-graphics, 0.73, 26
+  T(modifier), intel-gma-950, 0.63, 9
+  T(modifier), intel-gma-3150, 0.9, 53
+  T(modifier), intel-hd-graphics-4000, 0.61, 6
+  T(modifier), ati-radeon-hd-4250, 0.61, 5
+  T(modifier), integrated, 0.65, 12
+  T(modifier), ati-radeon-hd-4225, 0.61, 5
+  T(modifier), amd-radeon-hd-6250, 0.61, 5
+Col: Brand
+  T(modifier), acer, 0.86, 60
+  T(modifier), toshiba, 0.6, 11
+  T(modifier), asus, 0.9, 67
+  T(modifier), hp, 0.62, 15
+  T(modifier), lenovo, 0.64, 19
+  T(modifier), dell, 0.62, 14
+
+Col: Screen size (inch)
+  T(head), -15.4, 0.9, 0
+  T(head), -13.3, 0.9, 0
+Col: Title
+  T(head), gray, 0.71, 72
+  T(head), white, 0.6, 11
+  T(head), renewed, 0.9, 179
+  T(head), touch, 0.63, 28
+  T(head), silver, 0.7, 66
+  T(head), drive, 0.64, 32
+  T(head), processor, 0.62, 21
+  T(head), gold, 0.61, 13
+Col: Hard drive
+  T(head), 256gb, 0.75, 26
+  T(head), 512gb, 0.77, 28
+  T(head), 1tb-ssd, 0.67, 15
+  T(head), 256gb-ssd, 0.9, 46
+  T(head), 512gb-ssd, 0.87, 42
+  T(head), 128gb-ssd, 0.69, 18
+  T(head), 1tb, 0.61, 7
+  T(head), 128gb, 0.6, 6
+Col: Cpu model
+  T(head), i5, 0.9, 67
+  T(head), i7, 0.86, 60
+  T(head), intel-core-2-duo, 0.74, 35
+  T(head), intel-core-m, 0.6, 8
+  T(head), m2, 0.6, 8
+Col: Graphics coprocessor
+  T(head), intel-uhd-graphics-617, 0.66, 7
+  T(head), intel-iris-plus-graphics-640, 0.64, 6
+  T(head), intel-integrated-graphics, 0.9, 20
+  T(head), intel-hd-graphics-6000, 0.82, 16
+  T(head), intel-iris-plus-graphics-655, 0.71, 10
+  T(head), integrated-graphics, 0.62, 5
+  T(head), intel-hd-graphics-4000, 0.77, 13
+  T(head), intel-iris-graphics, 0.62, 5
+Col: Brand
+  T(head), apple, 0.9, 258
+Col: Series
+  T(head), macbookair, 0.66, 51
+  T(head), macbookpro, 0.9, 102
+  T(head), macbook, 0.6, 38
+Col: Operating system
+  T(head), mac-os, 0.9, 258
+Col: Item weight (kg)
+  T(head), 2.2, 0.6, 3
+  T(head), 2.02, 0.73, 9
+  T(head), 2.27, 0.84, 14
+  T(head), 1.08, 0.73, 9
+

@@ -1,0 +1,110 @@
+#Title composizione
+Title : Gaming#Education
+
+#Concetto Principale
+Head Concept Name : Gaming
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Education
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Hard drive
+  T(modifier), -1tb-ssd, 0.9, 0
+  T(modifier), -128gb-ssd, 0.9, 0
+Col: Title
+  T(modifier), education, 0.64, 29
+  T(modifier), usb, 0.63, 27
+  T(modifier), office, 0.64, 31
+  T(modifier), mode, 0.6, 9
+  T(modifier), graphic, 0.62, 21
+  T(modifier), vega, 0.61, 11
+  T(modifier), storage, 0.64, 34
+  T(modifier), wi-fi, 0.62, 21
+Col: Cpu model
+  T(modifier), celeron-n3350, 0.63, 7
+  T(modifier), celeron5205u, 0.68, 10
+  T(modifier), amdeseries, 0.62, 6
+  T(modifier), r3-3250u, 0.83, 19
+  T(modifier), i5-7200u, 0.6, 5
+  T(modifier), i3-1005g, 0.62, 6
+  T(modifier), i3-1115g, 0.73, 13
+  T(modifier), celeron-n4020, 0.9, 23
+Col: Graphics coprocessor
+  T(modifier), intel-uhd-graphics, 0.9, 55
+  T(modifier), amd-radeon-graphics, 0.72, 27
+  T(modifier), intel-iris-xe-graphics, 0.61, 8
+  T(modifier), intel-uhd-graphics-600, 0.78, 36
+  T(modifier), amd-radeon-r4, 0.61, 9
+  T(modifier), amd-radeon-vega-8, 0.61, 8
+  T(modifier), intel-uhd-graphics-605, 0.6, 7
+  T(modifier), amd-radeon-vega-3, 0.64, 13
+Col: Brand
+  T(modifier), hp, 0.9, 95
+  T(modifier), toshiba, 0.6, 11
+  T(modifier), lenovo, 0.76, 55
+  T(modifier), dell, 0.6, 11
+  T(modifier), asus, 0.61, 14
+Col: Series
+  T(modifier), 3nu58ut, 0.6, 2
+  T(modifier), dynabook, 0.7, 8
+  T(modifier), hp, 0.83, 16
+  T(modifier), i3593, 0.6, 2
+  T(modifier), lenovoideapad, 0.9, 20
+  T(modifier), imaginebook, 0.6, 2
+  T(modifier), hppavilion, 0.62, 3
+  T(modifier), gateway, 0.6, 2
+Col: Operating system
+  T(modifier), windows-10-pro, 0.64, 30
+
+Col: Screen resolution
+  T(head), -2560x1440, 0.9, 0
+  T(head), -3840x2160, 0.9, 0
+Col: Title
+  T(head), non-touch, 0.6, 14
+  T(head), made_by_asus, 0.6, 11
+  T(head), chassis, 0.6, 11
+  T(head), gp66, 0.6, 10
+  T(head), ddr6, 0.6, 36
+  T(head), vega, 0.6, 23
+  T(head), metal, 0.6, 16
+  T(head), edition, 0.61, 75
+Col: Hard drive
+  T(head), 512gb-ssd, 0.82, 312
+  T(head), 2tb-ssd, 0.64, 76
+  T(head), 512gb, 0.75, 224
+  T(head), 256gb-ssd, 0.69, 143
+  T(head), 512gb-nvme, 0.69, 136
+  T(head), 1tb-nvme, 0.75, 223
+  T(head), 2tb, 0.69, 144
+  T(head), 1tb-hdd, 0.72, 177
+Col: Cpu model
+  T(head), i7-1270, 0.69, 97
+  T(head), r7-4800h, 0.68, 91
+  T(head), r5-5600h, 0.65, 60
+  T(head), i5-1030, 0.67, 82
+  T(head), i7-7700h, 0.71, 116
+  T(head), i7-1075, 0.8, 194
+  T(head), r5-4600h, 0.63, 40
+  T(head), r9, 0.6, 19
+Col: Graphics coprocessor
+  T(head), amd-radeon-rx-vega-10, 0.61, 17
+  T(head), nvidia-geforce-rtx-3070, 0.71, 114
+  T(head), nvidia-geforce-gtx-1650, 0.9, 291
+  T(head), intel-integrated-graphics, 0.66, 66
+  T(head), nvidia-geforce-gtx-1070, 0.69, 91
+  T(head), nvidia, 0.62, 30
+  T(head), amd-radeon-rx-6800m, 0.61, 16
+  T(head), nvidia-geforce-rtx-2060, 0.78, 180
+Col: Brand
+  T(head), asus, 0.9, 681
+  T(head), gigabyte, 0.61, 78
+  T(head), lenovo, 0.81, 492
+  T(head), acer, 0.7, 265
+  T(head), alienware, 0.63, 118
+  T(head), dell, 0.69, 250
+

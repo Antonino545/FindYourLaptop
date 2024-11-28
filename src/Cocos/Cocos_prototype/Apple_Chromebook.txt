@@ -1,0 +1,112 @@
+#Title composizione
+Title : Apple#Chromebook
+
+#Concetto Principale
+Head Concept Name : Apple
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Chromebook
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -13.3, 0.9, 0
+  T(modifier), -15.6, 0.9, 0
+Col: Title
+  T(modifier), non-touch, 0.61, 29
+  T(modifier), emmc+128gb, 0.6, 9
+  T(modifier), edition, 0.6, 8
+  T(modifier), lpddr4, 0.63, 82
+  T(modifier), webcam|, 0.6, 8
+  T(modifier), emmc+64gb, 0.6, 8
+  T(modifier), flagship, 0.62, 49
+  T(modifier), medium, 0.6, 11
+Col: Hard drive
+  T(modifier), 16-gb-ssd, 0.84, 170
+  T(modifier), 64-gb-emmc, 0.72, 93
+  T(modifier), 32-gb-ssd, 0.9, 211
+  T(modifier), 32-gb-emmc, 0.81, 154
+  T(modifier), 64-gb-ssd, 0.74, 105
+  T(modifier), 16-gb, 0.6, 17
+  T(modifier), 128gb-ssd, 0.6, 18
+  T(modifier), 16-gb-emmc, 0.69, 76
+Col: Cpu model
+  T(modifier), celeron, 0.9, 174
+  T(modifier), pentium, 0.62, 22
+  T(modifier), celeron-n4500, 0.63, 26
+  T(modifier), celeron-n4000, 0.77, 105
+  T(modifier), mediatekmt8183, 0.68, 55
+  T(modifier), celeron-n4020, 0.71, 71
+  T(modifier), celeron-n2840, 0.62, 21
+  T(modifier), celeron-n3060, 0.73, 83
+Col: Graphics coprocessor
+  T(modifier), intel-hd-graphics, 0.82, 146
+  T(modifier), intel-integrated-graphics, 0.9, 197
+  T(modifier), intel-uhd-graphics-600, 0.77, 117
+  T(modifier), intel-uhd-graphics, 0.7, 72
+  T(modifier), intel-hd-graphics-400, 0.75, 102
+  T(modifier), intel-hd-graphics-500, 0.78, 120
+  T(modifier), intel-uhd-graphics-605, 0.61, 14
+  T(modifier), mediatek-integrated-graphics, 0.61, 18
+Col: Brand
+  T(modifier), acer, 0.83, 299
+  T(modifier), asus, 0.69, 136
+  T(modifier), hp, 0.9, 371
+  T(modifier), dell, 0.6, 41
+  T(modifier), samsung, 0.67, 120
+  T(modifier), lenovo, 0.74, 195
+
+Col: Screen size (inch)
+  T(head), -15.4, 0.9, 0
+  T(head), -13.3, 0.9, 0
+Col: Title
+  T(head), gray, 0.71, 72
+  T(head), white, 0.6, 11
+  T(head), renewed, 0.9, 179
+  T(head), touch, 0.63, 28
+  T(head), silver, 0.7, 66
+  T(head), drive, 0.64, 32
+  T(head), processor, 0.62, 21
+  T(head), gold, 0.61, 13
+Col: Hard drive
+  T(head), 256gb, 0.75, 26
+  T(head), 512gb, 0.77, 28
+  T(head), 1tb-ssd, 0.67, 15
+  T(head), 256gb-ssd, 0.9, 46
+  T(head), 512gb-ssd, 0.87, 42
+  T(head), 128gb-ssd, 0.69, 18
+  T(head), 1tb, 0.61, 7
+  T(head), 128gb, 0.6, 6
+Col: Cpu model
+  T(head), i5, 0.9, 67
+  T(head), i7, 0.86, 60
+  T(head), intel-core-2-duo, 0.74, 35
+  T(head), intel-core-m, 0.6, 8
+  T(head), m2, 0.6, 8
+Col: Graphics coprocessor
+  T(head), intel-uhd-graphics-617, 0.66, 7
+  T(head), intel-iris-plus-graphics-640, 0.64, 6
+  T(head), intel-integrated-graphics, 0.9, 20
+  T(head), intel-hd-graphics-6000, 0.82, 16
+  T(head), intel-iris-plus-graphics-655, 0.71, 10
+  T(head), integrated-graphics, 0.62, 5
+  T(head), intel-hd-graphics-4000, 0.77, 13
+  T(head), intel-iris-graphics, 0.62, 5
+Col: Brand
+  T(head), apple, 0.9, 258
+Col: Series
+  T(head), macbookair, 0.66, 51
+  T(head), macbookpro, 0.9, 102
+  T(head), macbook, 0.6, 38
+Col: Operating system
+  T(head), mac-os, 0.9, 258
+Col: Item weight (kg)
+  T(head), 2.2, 0.6, 3
+  T(head), 2.02, 0.73, 9
+  T(head), 2.27, 0.84, 14
+  T(head), 1.08, 0.73, 9
+

@@ -1,0 +1,113 @@
+#Title composizione
+Title : Convertible#Apple
+
+#Concetto Principale
+Head Concept Name : Convertible
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Apple
+Modifier Concept Count : 1
+
+
+
+
+
+Col: Screen size (inch)
+  T(modifier), -15.4, 0.9, 0
+  T(modifier), -13.3, 0.9, 0
+Col: Title
+  T(modifier), gray, 0.71, 72
+  T(modifier), white, 0.6, 11
+  T(modifier), renewed, 0.9, 179
+  T(modifier), touch, 0.63, 28
+  T(modifier), silver, 0.7, 66
+  T(modifier), drive, 0.64, 32
+  T(modifier), processor, 0.62, 21
+  T(modifier), gold, 0.61, 13
+Col: Hard drive
+  T(modifier), 256gb, 0.75, 26
+  T(modifier), 512gb, 0.77, 28
+  T(modifier), 1tb-ssd, 0.67, 15
+  T(modifier), 256gb-ssd, 0.9, 46
+  T(modifier), 512gb-ssd, 0.87, 42
+  T(modifier), 128gb-ssd, 0.69, 18
+  T(modifier), 1tb, 0.61, 7
+  T(modifier), 128gb, 0.6, 6
+Col: Cpu model
+  T(modifier), i5, 0.9, 67
+  T(modifier), i7, 0.86, 60
+  T(modifier), intel-core-2-duo, 0.74, 35
+  T(modifier), intel-core-m, 0.6, 8
+  T(modifier), m2, 0.6, 8
+Col: Graphics coprocessor
+  T(modifier), intel-uhd-graphics-617, 0.66, 7
+  T(modifier), intel-iris-plus-graphics-640, 0.64, 6
+  T(modifier), intel-integrated-graphics, 0.9, 20
+  T(modifier), intel-hd-graphics-6000, 0.82, 16
+  T(modifier), intel-iris-plus-graphics-655, 0.71, 10
+  T(modifier), integrated-graphics, 0.62, 5
+  T(modifier), intel-hd-graphics-4000, 0.77, 13
+  T(modifier), intel-iris-graphics, 0.62, 5
+Col: Brand
+  T(modifier), apple, 0.9, 258
+Col: Series
+  T(modifier), macbookair, 0.66, 51
+  T(modifier), macbookpro, 0.9, 102
+  T(modifier), macbook, 0.6, 38
+Col: Operating system
+  T(modifier), mac-os, 0.9, 258
+Col: Item weight (kg)
+  T(modifier), 2.2, 0.6, 3
+  T(modifier), 2.02, 0.73, 9
+  T(modifier), 2.27, 0.84, 14
+  T(modifier), 1.08, 0.73, 9
+
+Col: Screen size (inch)
+  T(head), -13.3, 0.9, 0
+  T(head), -15.6, 0.9, 0
+Col: Title
+  T(head), gray, 0.6, 7
+  T(head), convertible, 0.71, 64
+  T(head), usb, 0.65, 32
+  T(head), full, 0.63, 25
+  T(head), graphic, 0.66, 36
+  T(head), audio, 0.61, 14
+  T(head), storage, 0.61, 10
+  T(head), wi-fi, 0.64, 30
+Col: Hard drive
+  T(head), 1tb, 0.74, 22
+  T(head), 64-gb-ssd, 0.6, 7
+  T(head), 1tb-ssd, 0.73, 21
+  T(head), 256gb, 0.65, 12
+  T(head), 512gb-ssd, 0.9, 40
+  T(head), 256gb-ssd, 0.77, 26
+  T(head), 500-gb-hdd, 0.6, 7
+  T(head), 512gb, 0.7, 18
+Col: Cpu model
+  T(head), i5-1235u, 0.67, 9
+  T(head), i7-1165g, 0.74, 14
+  T(head), i5-7200u, 0.61, 5
+  T(head), i5-8265u, 0.67, 9
+  T(head), i5-1021, 0.74, 14
+  T(head), i7-8550u, 0.6, 4
+  T(head), i5-1135g, 0.9, 26
+  T(head), i7, 0.6, 4
+Col: Graphics coprocessor
+  T(head), intel-iris-xe-graphics, 0.9, 44
+  T(head), intel-integrated-graphics, 0.73, 22
+  T(head), intel-uhd-graphics-620, 0.8, 31
+  T(head), intel-uhd-graphics, 0.9, 44
+  T(head), intel-hd-graphics, 0.62, 8
+  T(head), amd-radeon-graphics, 0.62, 8
+  T(head), intel-hd-graphics-620, 0.63, 9
+  T(head), intel-uhd-graphics-605, 0.62, 8
+Col: Brand
+  T(head), hp, 0.9, 98
+  T(head), dell, 0.78, 68
+  T(head), asus, 0.62, 25
+  T(head), acer, 0.6, 20
+Col: Series
+  T(head), pavilion, 0.64, 5
+  T(head), inspiron, 0.9, 23
+
