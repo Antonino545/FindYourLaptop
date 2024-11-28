@@ -1,258 +1,930 @@
 {
   "Convertible": {
     "title": {
-      "fingerprint": 0.68,
-      "renewed": 0.67,
-      "usb-c": 0.62,
-      "inch": 0.62,
-      "ram": 0.9,
-      "flagship": 0.62,
-      "spin": 0.61,
-      "iris": 0.62,
-      "flip": 0.62,
-      "pro": 0.63,
-      "usb": 0.65,
-      "hdmi": 0.74,
-      "reader": 0.67,
-      "light": 0.61,
-      "card": 0.65,
-      "sd": 0.61,
-      "storage": 0.61,
-      "fp": 0.62,
-      "pc": 0.61,
-      "qhd+": 0.6,
-      "14.0": 0.6,
-      "silver": 0.69,
-      "online": 0.6,
-      "webcam": 0.74,
-      "gray": 0.6,
-      "touchscreen": 0.88,
-      "graphic": 0.66,
-      "wifi": 0.67,
-      "natural": 0.6,
-      "wi-fi": 0.64,
-      "grey": 0.6,
-      "audio": 0.61,
-      "processor": 0.65,
-      "xe": 0.62,
-      "pen": 0.62,
-      "ddr4": 0.72,
-      "radeon": 0.6,
-      "keyboard": 0.66,
-      "802.11ac": 0.61,
-      "stylus": 0.62,
-      "1080p": 0.6,
-      "screen": 0.61,
-      "touch-screen": 0.62,
-      "gold": 0.61,
-      "full": 0.63,
-      "memory": 0.62,
-      "ip": 0.66,
-      "maxxaudio": 0.6,
-      "drive": 0.6,
-      "convertible": 0.71,
-      "premium": 0.6,
-      "home": 0.7,
-      "accessory": 0.63,
-      "computer": 0.66
+      "gray": {
+        "score": 0.6,
+        "count": 7
+      },
+      "convertible": {
+        "score": 0.71,
+        "count": 64
+      },
+      "usb": {
+        "score": 0.65,
+        "count": 32
+      },
+      "full": {
+        "score": 0.63,
+        "count": 25
+      },
+      "graphic": {
+        "score": 0.66,
+        "count": 36
+      },
+      "audio": {
+        "score": 0.61,
+        "count": 14
+      },
+      "storage": {
+        "score": 0.61,
+        "count": 10
+      },
+      "wi-fi": {
+        "score": 0.64,
+        "count": 30
+      },
+      "iris": {
+        "score": 0.62,
+        "count": 17
+      },
+      "memory": {
+        "score": 0.62,
+        "count": 16
+      },
+      "ddr4": {
+        "score": 0.72,
+        "count": 72
+      },
+      "hdmi": {
+        "score": 0.74,
+        "count": 81
+      },
+      "flagship": {
+        "score": 0.62,
+        "count": 15
+      },
+      "webcam": {
+        "score": 0.74,
+        "count": 79
+      },
+      "computer": {
+        "score": 0.66,
+        "count": 38
+      },
+      "ip": {
+        "score": 0.66,
+        "count": 36
+      },
+      "802.11ac": {
+        "score": 0.61,
+        "count": 10
+      },
+      "home": {
+        "score": 0.7,
+        "count": 62
+      },
+      "inch": {
+        "score": 0.62,
+        "count": 15
+      },
+      "1080p": {
+        "score": 0.6,
+        "count": 7
+      },
+      "pc": {
+        "score": 0.61,
+        "count": 10
+      },
+      "grey": {
+        "score": 0.6,
+        "count": 7
+      },
+      "silver": {
+        "score": 0.69,
+        "count": 56
+      },
+      "drive": {
+        "score": 0.6,
+        "count": 8
+      },
+      "processor": {
+        "score": 0.65,
+        "count": 32
+      },
+      "radeon": {
+        "score": 0.6,
+        "count": 8
+      },
+      "touch-screen": {
+        "score": 0.62,
+        "count": 20
+      },
+      "stylus": {
+        "score": 0.62,
+        "count": 17
+      },
+      "fp": {
+        "score": 0.62,
+        "count": 17
+      },
+      "light": {
+        "score": 0.61,
+        "count": 14
+      },
+      "card": {
+        "score": 0.65,
+        "count": 31
+      },
+      "wifi": {
+        "score": 0.67,
+        "count": 46
+      },
+      "sd": {
+        "score": 0.61,
+        "count": 12
+      },
+      "ram": {
+        "score": 0.9,
+        "count": 165
+      },
+      "screen": {
+        "score": 0.61,
+        "count": 13
+      },
+      "xe": {
+        "score": 0.62,
+        "count": 17
+      },
+      "fingerprint": {
+        "score": 0.68,
+        "count": 50
+      },
+      "online": {
+        "score": 0.6,
+        "count": 7
+      },
+      "natural": {
+        "score": 0.6,
+        "count": 7
+      },
+      "14.0": {
+        "score": 0.6,
+        "count": 7
+      },
+      "renewed": {
+        "score": 0.67,
+        "count": 46
+      },
+      "gold": {
+        "score": 0.61,
+        "count": 11
+      },
+      "spin": {
+        "score": 0.61,
+        "count": 11
+      },
+      "accessory": {
+        "score": 0.63,
+        "count": 22
+      },
+      "maxxaudio": {
+        "score": 0.6,
+        "count": 8
+      },
+      "premium": {
+        "score": 0.6,
+        "count": 7
+      },
+      "keyboard": {
+        "score": 0.66,
+        "count": 41
+      },
+      "pen": {
+        "score": 0.62,
+        "count": 20
+      },
+      "flip": {
+        "score": 0.62,
+        "count": 17
+      },
+      "pro": {
+        "score": 0.63,
+        "count": 23
+      },
+      "qhd+": {
+        "score": 0.6,
+        "count": 9
+      },
+      "touchscreen": {
+        "score": 0.88,
+        "count": 153
+      },
+      "reader": {
+        "score": 0.67,
+        "count": 46
+      },
+      "usb-c": {
+        "score": 0.62,
+        "count": 17
+      }
     },
     "Hard Drive": {
-      "1tb": 0.74,
-      "64-gb-ssd": 0.6,
-      "1tb-ssd": 0.73,
-      "256gb": 0.65,
-      "512gb-ssd": 0.9,
-      "256gb-ssd": 0.77,
-      "500-gb-hdd": 0.6,
-      "512gb": 0.7,
-      "128gb-ssd": 0.69,
-      "2tb": 0.65
+      "1tb": {
+        "score": 0.74,
+        "count": 22
+      },
+      "64-gb-ssd": {
+        "score": 0.6,
+        "count": 7
+      },
+      "1tb-ssd": {
+        "score": 0.73,
+        "count": 21
+      },
+      "256gb": {
+        "score": 0.65,
+        "count": 12
+      },
+      "512gb-ssd": {
+        "score": 0.9,
+        "count": 40
+      },
+      "256gb-ssd": {
+        "score": 0.77,
+        "count": 26
+      },
+      "500-gb-hdd": {
+        "score": 0.6,
+        "count": 7
+      },
+      "512gb": {
+        "score": 0.7,
+        "count": 18
+      },
+      "128gb-ssd": {
+        "score": 0.69,
+        "count": 17
+      },
+      "2tb": {
+        "score": 0.65,
+        "count": 12
+      }
     },
     "CPU Model": {
-      "i5-1235u": 0.67,
-      "i7-1165g": 0.74,
-      "i5-7200u": 0.61,
-      "i5-8265u": 0.67,
-      "i5-1021": 0.74,
-      "i7-8550u": 0.6,
-      "i5-1135g": 0.9,
-      "i7": 0.6,
-      "pentium": 0.67,
-      "i7-8565u": 0.7,
-      "i3": 0.61,
-      "celeron-n3350": 0.63,
-      "i5-1035g": 0.74,
-      "i3-1005g": 0.68,
-      "i3-1115g": 0.6,
-      "i5-8250u": 0.65,
-      "amdaseries": 0.65,
-      "atom": 0.6,
-      "r5-5500u": 0.6
+      "i5-1235u": {
+        "score": 0.67,
+        "count": 9
+      },
+      "i7-1165g": {
+        "score": 0.74,
+        "count": 14
+      },
+      "i5-7200u": {
+        "score": 0.61,
+        "count": 5
+      },
+      "i5-8265u": {
+        "score": 0.67,
+        "count": 9
+      },
+      "i5-1021": {
+        "score": 0.74,
+        "count": 14
+      },
+      "i7-8550u": {
+        "score": 0.6,
+        "count": 4
+      },
+      "i5-1135g": {
+        "score": 0.9,
+        "count": 26
+      },
+      "i7": {
+        "score": 0.6,
+        "count": 4
+      },
+      "pentium": {
+        "score": 0.67,
+        "count": 9
+      },
+      "i7-8565u": {
+        "score": 0.7,
+        "count": 11
+      },
+      "i3": {
+        "score": 0.61,
+        "count": 5
+      },
+      "celeron-n3350": {
+        "score": 0.63,
+        "count": 6
+      },
+      "i5-1035g": {
+        "score": 0.74,
+        "count": 14
+      },
+      "i3-1005g": {
+        "score": 0.68,
+        "count": 10
+      },
+      "i3-1115g": {
+        "score": 0.6,
+        "count": 4
+      },
+      "i5-8250u": {
+        "score": 0.65,
+        "count": 8
+      },
+      "amdaseries": {
+        "score": 0.65,
+        "count": 8
+      },
+      "atom": {
+        "score": 0.6,
+        "count": 4
+      },
+      "r5-5500u": {
+        "score": 0.6,
+        "count": 4
+      }
     },
     "Graphics Coprocessor": {
-      "intel-iris-xe-graphics": 0.9,
-      "intel-integrated-graphics": 0.73,
-      "intel-uhd-graphics-620": 0.8,
-      "intel-uhd-graphics": 0.9,
-      "intel-hd-graphics": 0.62,
-      "amd-radeon-graphics": 0.62,
-      "intel-hd-graphics-620": 0.63,
-      "intel-uhd-graphics-605": 0.62,
-      "intel-hd-graphics-500": 0.6,
-      "amd-radeon-r5": 0.61
+      "intel-iris-xe-graphics": {
+        "score": 0.9,
+        "count": 44
+      },
+      "intel-integrated-graphics": {
+        "score": 0.73,
+        "count": 22
+      },
+      "intel-uhd-graphics-620": {
+        "score": 0.8,
+        "count": 31
+      },
+      "intel-uhd-graphics": {
+        "score": 0.9,
+        "count": 44
+      },
+      "intel-hd-graphics": {
+        "score": 0.62,
+        "count": 8
+      },
+      "amd-radeon-graphics": {
+        "score": 0.62,
+        "count": 8
+      },
+      "intel-hd-graphics-620": {
+        "score": 0.63,
+        "count": 9
+      },
+      "intel-uhd-graphics-605": {
+        "score": 0.62,
+        "count": 8
+      },
+      "intel-hd-graphics-500": {
+        "score": 0.6,
+        "count": 5
+      },
+      "amd-radeon-r5": {
+        "score": 0.61,
+        "count": 6
+      }
     },
     "Brand": {
-      "hp": 0.9,
-      "dell": 0.78,
-      "asus": 0.62,
-      "acer": 0.6
+      "hp": {
+        "score": 0.9,
+        "count": 98
+      },
+      "dell": {
+        "score": 0.78,
+        "count": 68
+      },
+      "asus": {
+        "score": 0.62,
+        "count": 25
+      },
+      "acer": {
+        "score": 0.6,
+        "count": 20
+      }
     },
     "Series": {
-      "pavilion": 0.64,
-      "inspiron": 0.9,
-      "pavilionx360": 0.71,
-      "lenovothinkpadl13": 0.6,
-      "inspiron113000": 0.6,
-      "asusvivobook": 0.64,
-      "hppavilion": 0.77,
-      "hppavilionx360112-in-1laptop": 0.6,
-      "dellinspiron": 0.8,
-      "hppavilionx360": 0.71,
-      "dell": 0.66,
-      "asusvivobookflip2in1": 0.6,
-      "laptop": 0.61,
-      "aspire": 0.61,
-      "inspiron145482": 0.6,
-      "2in1": 0.6,
-      "pavilion14": 0.61,
-      "sp513-53n": 0.6,
-      "hp": 0.69,
-      "touch": 0.6,
-      "x360": 0.64,
-      "pavilionx36014t": 0.6
+      "pavilion": {
+        "score": 0.64,
+        "count": 5
+      },
+      "inspiron": {
+        "score": 0.9,
+        "count": 23
+      },
+      "pavilionx360": {
+        "score": 0.71,
+        "count": 10
+      },
+      "lenovothinkpadl13": {
+        "score": 0.6,
+        "count": 2
+      },
+      "inspiron113000": {
+        "score": 0.6,
+        "count": 2
+      },
+      "asusvivobook": {
+        "score": 0.64,
+        "count": 5
+      },
+      "hppavilion": {
+        "score": 0.77,
+        "count": 14
+      },
+      "hppavilionx360112-in-1laptop": {
+        "score": 0.6,
+        "count": 2
+      },
+      "dellinspiron": {
+        "score": 0.8,
+        "count": 16
+      },
+      "hppavilionx360": {
+        "score": 0.71,
+        "count": 10
+      },
+      "dell": {
+        "score": 0.66,
+        "count": 6
+      },
+      "asusvivobookflip2in1": {
+        "score": 0.6,
+        "count": 2
+      },
+      "laptop": {
+        "score": 0.61,
+        "count": 3
+      },
+      "aspire": {
+        "score": 0.61,
+        "count": 3
+      },
+      "inspiron145482": {
+        "score": 0.6,
+        "count": 2
+      },
+      "2in1": {
+        "score": 0.6,
+        "count": 2
+      },
+      "pavilion14": {
+        "score": 0.61,
+        "count": 3
+      },
+      "sp513-53n": {
+        "score": 0.6,
+        "count": 2
+      },
+      "hp": {
+        "score": 0.69,
+        "count": 8
+      },
+      "touch": {
+        "score": 0.6,
+        "count": 2
+      },
+      "x360": {
+        "score": 0.64,
+        "count": 5
+      },
+      "pavilionx36014t": {
+        "score": 0.6,
+        "count": 2
+      }
     },
     "Operating System": {
-      "windows-10": 0.9,
-      "windows-11-home": 0.6
+      "windows-10": {
+        "score": 0.9,
+        "count": 157
+      },
+      "windows-11-home": {
+        "score": 0.6,
+        "count": 27
+      }
     },
     "Item Weight (kg)": {
-      "2.27": 0.6,
-      "1.5": 0.78,
-      "1.72": 0.65,
-      "1.55": 0.68,
-      "1.7": 0.61,
-      "2.24": 0.64,
-      "1.29": 0.6,
-      "1.61": 0.9,
-      "1.86": 0.6,
-      "1.45": 0.64,
-      "1.21": 0.61,
-      "1.78": 0.61,
-      "1.59": 0.7,
-      "1.58": 0.61,
-      "2.2": 0.6,
-      "1.27": 0.61,
-      "2.0": 0.6,
-      "1.52": 0.68,
-      "2.08": 0.6,
-      "1.6": 0.64,
-      "1.2": 0.6,
-      "1.69": 0.6,
-      "1.8": 0.61,
-      "1.95": 0.6,
-      "1.92": 0.62,
-      "1.17": 0.6
+      "2.27": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.5": {
+        "score": 0.78,
+        "count": 17
+      },
+      "1.72": {
+        "score": 0.65,
+        "count": 7
+      },
+      "1.55": {
+        "score": 0.68,
+        "count": 9
+      },
+      "1.7": {
+        "score": 0.61,
+        "count": 4
+      },
+      "2.24": {
+        "score": 0.64,
+        "count": 6
+      },
+      "1.29": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.61": {
+        "score": 0.9,
+        "count": 27
+      },
+      "1.86": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.45": {
+        "score": 0.64,
+        "count": 6
+      },
+      "1.21": {
+        "score": 0.61,
+        "count": 4
+      },
+      "1.78": {
+        "score": 0.61,
+        "count": 4
+      },
+      "1.59": {
+        "score": 0.7,
+        "count": 11
+      },
+      "1.58": {
+        "score": 0.61,
+        "count": 4
+      },
+      "2.2": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.27": {
+        "score": 0.61,
+        "count": 4
+      },
+      "2.0": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.52": {
+        "score": 0.68,
+        "count": 9
+      },
+      "2.08": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.6": {
+        "score": 0.64,
+        "count": 6
+      },
+      "1.2": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.69": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.8": {
+        "score": 0.61,
+        "count": 4
+      },
+      "1.95": {
+        "score": 0.6,
+        "count": 3
+      },
+      "1.92": {
+        "score": 0.62,
+        "count": 5
+      },
+      "1.17": {
+        "score": 0.6,
+        "count": 3
+      }
     },
     "Ram (GB)": {
-      "8.0": 0.9,
-      "4.0": 0.6,
-      "16.0": 0.63
+      "8.0": {
+        "score": 0.9,
+        "count": 82
+      },
+      "4.0": {
+        "score": 0.6,
+        "count": 48
+      },
+      "16.0": {
+        "score": 0.63,
+        "count": 51
+      }
     },
     "Length (cm)": {
-      "32.21": 0.68,
-      "32.16": 0.63,
-      "32.26": 0.74,
-      "35.81": 0.62,
-      "32.41": 0.74,
-      "31.24": 0.6,
-      "35.61": 0.66,
-      "36.32": 0.62,
-      "29.46": 0.6,
-      "35.89": 0.6,
-      "27.94": 0.65,
-      "32.77": 0.68,
-      "53.34": 0.6,
-      "37.97": 0.62,
-      "35.69": 0.6,
-      "35.56": 0.68,
-      "43.18": 0.62,
-      "30.73": 0.62,
-      "48.26": 0.65,
-      "32.51": 0.9,
-      "29.72": 0.6,
-      "22.28": 0.6,
-      "23.29": 0.6,
-      "32.33": 0.6,
-      "22.3": 0.62,
-      "35.76": 0.6,
-      "22.2": 0.6
+      "32.21": {
+        "score": 0.68,
+        "count": 8
+      },
+      "32.16": {
+        "score": 0.63,
+        "count": 5
+      },
+      "32.26": {
+        "score": 0.74,
+        "count": 12
+      },
+      "35.81": {
+        "score": 0.62,
+        "count": 4
+      },
+      "32.41": {
+        "score": 0.74,
+        "count": 12
+      },
+      "31.24": {
+        "score": 0.6,
+        "count": 3
+      },
+      "35.61": {
+        "score": 0.66,
+        "count": 7
+      },
+      "36.32": {
+        "score": 0.62,
+        "count": 4
+      },
+      "29.46": {
+        "score": 0.6,
+        "count": 3
+      },
+      "35.89": {
+        "score": 0.6,
+        "count": 3
+      },
+      "27.94": {
+        "score": 0.65,
+        "count": 6
+      },
+      "32.77": {
+        "score": 0.68,
+        "count": 8
+      },
+      "53.34": {
+        "score": 0.6,
+        "count": 3
+      },
+      "37.97": {
+        "score": 0.62,
+        "count": 4
+      },
+      "35.69": {
+        "score": 0.6,
+        "count": 3
+      },
+      "35.56": {
+        "score": 0.68,
+        "count": 8
+      },
+      "43.18": {
+        "score": 0.62,
+        "count": 4
+      },
+      "30.73": {
+        "score": 0.62,
+        "count": 4
+      },
+      "48.26": {
+        "score": 0.65,
+        "count": 6
+      },
+      "32.51": {
+        "score": 0.9,
+        "count": 22
+      },
+      "29.72": {
+        "score": 0.6,
+        "count": 3
+      },
+      "22.28": {
+        "score": 0.6,
+        "count": 3
+      },
+      "23.29": {
+        "score": 0.6,
+        "count": 3
+      },
+      "32.33": {
+        "score": 0.6,
+        "count": 3
+      },
+      "22.3": {
+        "score": 0.62,
+        "count": 4
+      },
+      "35.76": {
+        "score": 0.6,
+        "count": 3
+      },
+      "22.2": {
+        "score": 0.6,
+        "count": 3
+      }
     },
     "Width (cm)": {
-      "21.01": 0.64,
-      "19.3": 0.6,
-      "21.13": 0.61,
-      "22.61": 0.67,
-      "22.35": 0.69,
-      "26.64": 0.64,
-      "22.1": 0.9,
-      "21.84": 0.61,
-      "22.0": 0.6,
-      "23.85": 0.65,
-      "22.91": 0.63,
-      "19.51": 0.6,
-      "21.59": 0.61,
-      "25.91": 0.6,
-      "30.48": 0.64,
-      "25.17": 0.6,
-      "19.99": 0.61,
-      "22.28": 0.61,
-      "19.79": 0.61,
-      "22.86": 0.64,
-      "22.2": 0.63,
-      "20.19": 0.61,
-      "23.29": 0.6,
-      "22.4": 0.6,
-      "22.3": 0.64,
-      "24.89": 0.6,
-      "24.28": 0.6,
-      "24.16": 0.61
+      "21.01": {
+        "score": 0.64,
+        "count": 6
+      },
+      "19.3": {
+        "score": 0.6,
+        "count": 3
+      },
+      "21.13": {
+        "score": 0.61,
+        "count": 4
+      },
+      "22.61": {
+        "score": 0.67,
+        "count": 8
+      },
+      "22.35": {
+        "score": 0.69,
+        "count": 10
+      },
+      "26.64": {
+        "score": 0.64,
+        "count": 6
+      },
+      "22.1": {
+        "score": 0.9,
+        "count": 26
+      },
+      "21.84": {
+        "score": 0.61,
+        "count": 4
+      },
+      "22.0": {
+        "score": 0.6,
+        "count": 3
+      },
+      "23.85": {
+        "score": 0.65,
+        "count": 7
+      },
+      "22.91": {
+        "score": 0.63,
+        "count": 5
+      },
+      "19.51": {
+        "score": 0.6,
+        "count": 3
+      },
+      "21.59": {
+        "score": 0.61,
+        "count": 4
+      },
+      "25.91": {
+        "score": 0.6,
+        "count": 3
+      },
+      "30.48": {
+        "score": 0.64,
+        "count": 6
+      },
+      "25.17": {
+        "score": 0.6,
+        "count": 3
+      },
+      "19.99": {
+        "score": 0.61,
+        "count": 4
+      },
+      "22.28": {
+        "score": 0.61,
+        "count": 4
+      },
+      "19.79": {
+        "score": 0.61,
+        "count": 4
+      },
+      "22.86": {
+        "score": 0.64,
+        "count": 6
+      },
+      "22.2": {
+        "score": 0.63,
+        "count": 5
+      },
+      "20.19": {
+        "score": 0.61,
+        "count": 4
+      },
+      "23.29": {
+        "score": 0.6,
+        "count": 3
+      },
+      "22.4": {
+        "score": 0.6,
+        "count": 3
+      },
+      "22.3": {
+        "score": 0.64,
+        "count": 6
+      },
+      "24.89": {
+        "score": 0.6,
+        "count": 3
+      },
+      "24.28": {
+        "score": 0.6,
+        "count": 3
+      },
+      "24.16": {
+        "score": 0.61,
+        "count": 4
+      }
     },
     "Height (cm)": {
-      "1.88": 0.62,
-      "1.78": 0.9,
-      "1.8": 0.72,
-      "2.03": 0.78,
-      "1.98": 0.66,
-      "1.93": 0.62,
-      "1.83": 0.6,
-      "1.52": 0.62,
-      "2.08": 0.6,
-      "2.06": 0.67,
-      "7.62": 0.65,
-      "1.9": 0.61,
-      "2.54": 0.61
+      "1.88": {
+        "score": 0.62,
+        "count": 8
+      },
+      "1.78": {
+        "score": 0.9,
+        "count": 42
+      },
+      "1.8": {
+        "score": 0.72,
+        "count": 21
+      },
+      "2.03": {
+        "score": 0.78,
+        "count": 27
+      },
+      "1.98": {
+        "score": 0.66,
+        "count": 13
+      },
+      "1.93": {
+        "score": 0.62,
+        "count": 9
+      },
+      "1.83": {
+        "score": 0.6,
+        "count": 6
+      },
+      "1.52": {
+        "score": 0.62,
+        "count": 9
+      },
+      "2.08": {
+        "score": 0.6,
+        "count": 6
+      },
+      "2.06": {
+        "score": 0.67,
+        "count": 14
+      },
+      "7.62": {
+        "score": 0.65,
+        "count": 12
+      },
+      "1.9": {
+        "score": 0.61,
+        "count": 7
+      },
+      "2.54": {
+        "score": 0.61,
+        "count": 7
+      }
     },
-    "GraficDedication": {
-      "false": 0.9
+    "Grafic Dedication": {
+      "false": {
+        "score": 0.9,
+        "count": 204
+      }
     },
     "Screen Resolution": {
-      "1366x768": 0.6,
-      "1920x1080": 0.9
+      "1366x768": {
+        "score": 0.6,
+        "count": 47
+      },
+      "1920x1080": {
+        "score": 0.9,
+        "count": 94
+      }
     },
     "Screen Size (inch)": {
-      "11.6": 0.82,
-      "15.6": 0.9,
-      "13.3": 0.6
+      "11.6": {
+        "score": 0.82,
+        "count": 38
+      },
+      "15.6": {
+        "score": 0.9,
+        "count": 42
+      },
+      "13.3": {
+        "score": 0.6,
+        "count": 27
+      }
     }
   }
 }

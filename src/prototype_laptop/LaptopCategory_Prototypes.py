@@ -142,7 +142,7 @@ class LaptopCategoryAnalyzer:
         )
         self.columns = [
             'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Brand', 'Series', 'Operating System',
-            'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length (cm)', 'Width (cm)', 'Height (cm)', 'GraficDedication', 'Screen Size (inch)'
+            'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length (cm)', 'Width (cm)', 'Height (cm)', 'Grafic Dedication', 'Screen Size (inch)'
         ]
 
     def process_laptop(self, row: pd.Series) -> None:
@@ -241,7 +241,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
             score = (Conf.MIN_SCORE +
                      (range_score * (freq - min_freq) / range_freq)
                      if range_freq > 0 else Conf.MAX_SCORE)
-            scores[word] = round(score, 2)
+            scores[word] = {"score": round(score, 2), "count": count}
 
     return scores
 
