@@ -9,13 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Education
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Hard drive
-  T(modifier), -1tb-ssd, 0.9, 0
-  T(modifier), -128gb-ssd, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), education, 0.64, 29
   T(modifier), usb, 0.63, 27
@@ -60,10 +60,67 @@ Col: Series
   T(modifier), gateway, 0.6, 2
 Col: Operating system
   T(modifier), windows-10-pro, 0.64, 30
-
+  T(modifier), windows-10, 0.9, 96
+  T(modifier), windows-10-s, 0.61, 24
+  T(modifier), windows-11-home, 0.6, 22
+  T(modifier), windows-11-s, 0.6, 21
+Col: Item weight (kg)
+  T(modifier), 1.47, 0.9, 29
+  T(modifier), 1.45, 0.67, 9
+  T(modifier), 1.81, 0.61, 4
+  T(modifier), 2.02, 0.6, 3
+  T(modifier), 1.7, 0.81, 21
+  T(modifier), 1.4, 0.69, 11
+  T(modifier), 2.2, 0.7, 12
+  T(modifier), 1.77, 0.6, 3
+Col: Screen resolution
+  T(modifier), 1920x1080, 0.6, 56
+  T(modifier), 1366x768, 0.9, 113
+Col: Ram (gb)
+  T(modifier), 4.0, 0.9, 96
+  T(modifier), 16.0, 0.6, 50
+  T(modifier), 8.0, 0.63, 54
+Col: Length (cm)
+  T(modifier), 33.02, 0.63, 7
+  T(modifier), 32.51, 0.72, 16
+  T(modifier), 35.84, 0.76, 21
+  T(modifier), 38.1, 0.63, 7
+  T(modifier), 36.22, 0.71, 15
+  T(modifier), 32.77, 0.62, 6
+  T(modifier), 32.72, 0.64, 8
+  T(modifier), 32.41, 0.9, 35
+Col: Width (cm)
+  T(modifier), 22.86, 0.65, 9
+  T(modifier), 22.35, 0.63, 7
+  T(modifier), 24.21, 0.7, 13
+  T(modifier), 24.13, 0.61, 5
+  T(modifier), 25.35, 0.72, 15
+  T(modifier), 23.62, 0.63, 7
+  T(modifier), 24.1, 0.62, 6
+  T(modifier), 22.61, 0.75, 18
+Col: Height (cm)
+  T(modifier), 2.54, 0.61, 10
+  T(modifier), 1.98, 0.9, 68
+  T(modifier), 1.78, 0.69, 26
+  T(modifier), 2.03, 0.71, 30
+  T(modifier), 1.8, 0.74, 35
+  T(modifier), 7.62, 0.6, 7
+Col: Grafic dedication
+  T(modifier), false, 0.9, 201
 Col: Screen size (inch)
-  T(head), -13.3, 0.9, 0
-  T(head), -15.6, 0.9, 0
+  T(modifier), 11.6, 0.6, 19
+  T(modifier), 15.6, 0.9, 74
+Col: Hard drive
+  T(modifier), 512gb, 0.71, 13
+  T(modifier), 64-gb-ssd, 0.85, 22
+  T(modifier), 256gb-ssd, 0.79, 18
+  T(modifier), 512gb-ssd, 0.9, 25
+  T(modifier), 64-gb-emmc, 0.66, 10
+  T(modifier), 512gb-nvme, 0.6, 6
+  T(modifier), 128gb-ssd, 0.84, 21
+  T(modifier), 1tb-ssd, 0.79, 18
+
+#Head Typical Properties
 Col: Title
   T(head), gray, 0.6, 7
   T(head), convertible, 0.71, 64
@@ -108,4 +165,62 @@ Col: Brand
 Col: Series
   T(head), pavilion, 0.64, 5
   T(head), inspiron, 0.9, 23
+  T(head), pavilionx360, 0.71, 10
+  T(head), lenovothinkpadl13, 0.6, 2
+  T(head), inspiron113000, 0.6, 2
+  T(head), asusvivobook, 0.64, 5
+  T(head), hppavilion, 0.77, 14
+  T(head), hppavilionx360112-in-1laptop, 0.6, 2
+Col: Operating system
+  T(head), windows-10, 0.9, 157
+  T(head), windows-11-home, 0.6, 27
+Col: Item weight (kg)
+  T(head), 2.27, 0.6, 3
+  T(head), 1.5, 0.78, 17
+  T(head), 1.72, 0.65, 7
+  T(head), 1.55, 0.68, 9
+  T(head), 1.7, 0.61, 4
+  T(head), 2.24, 0.64, 6
+  T(head), 1.29, 0.6, 3
+  T(head), 1.61, 0.9, 27
+Col: Ram (gb)
+  T(head), 8.0, 0.9, 82
+  T(head), 4.0, 0.6, 48
+  T(head), 16.0, 0.63, 51
+Col: Length (cm)
+  T(head), 32.21, 0.68, 8
+  T(head), 32.16, 0.63, 5
+  T(head), 32.26, 0.74, 12
+  T(head), 35.81, 0.62, 4
+  T(head), 32.41, 0.74, 12
+  T(head), 31.24, 0.6, 3
+  T(head), 35.61, 0.66, 7
+  T(head), 36.32, 0.62, 4
+Col: Width (cm)
+  T(head), 21.01, 0.64, 6
+  T(head), 19.3, 0.6, 3
+  T(head), 21.13, 0.61, 4
+  T(head), 22.61, 0.67, 8
+  T(head), 22.35, 0.69, 10
+  T(head), 26.64, 0.64, 6
+  T(head), 22.1, 0.9, 26
+  T(head), 21.84, 0.61, 4
+Col: Height (cm)
+  T(head), 1.88, 0.62, 8
+  T(head), 1.78, 0.9, 42
+  T(head), 1.8, 0.72, 21
+  T(head), 2.03, 0.78, 27
+  T(head), 1.98, 0.66, 13
+  T(head), 1.93, 0.62, 9
+  T(head), 1.83, 0.6, 6
+  T(head), 1.52, 0.62, 9
+Col: Grafic dedication
+  T(head), false, 0.9, 204
+Col: Screen resolution
+  T(head), 1366x768, 0.6, 47
+  T(head), 1920x1080, 0.9, 94
+Col: Screen size (inch)
+  T(head), 11.6, 0.82, 38
+  T(head), 15.6, 0.9, 42
+  T(head), 13.3, 0.6, 27
 

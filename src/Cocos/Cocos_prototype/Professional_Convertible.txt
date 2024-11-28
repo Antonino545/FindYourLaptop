@@ -9,13 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Convertible
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Screen size (inch)
-  T(modifier), -13.3, 0.9, 0
-  T(modifier), -15.6, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), gray, 0.6, 7
   T(modifier), convertible, 0.71, 64
@@ -60,10 +60,66 @@ Col: Brand
 Col: Series
   T(modifier), pavilion, 0.64, 5
   T(modifier), inspiron, 0.9, 23
-
+  T(modifier), pavilionx360, 0.71, 10
+  T(modifier), lenovothinkpadl13, 0.6, 2
+  T(modifier), inspiron113000, 0.6, 2
+  T(modifier), asusvivobook, 0.64, 5
+  T(modifier), hppavilion, 0.77, 14
+  T(modifier), hppavilionx360112-in-1laptop, 0.6, 2
+Col: Operating system
+  T(modifier), windows-10, 0.9, 157
+  T(modifier), windows-11-home, 0.6, 27
+Col: Item weight (kg)
+  T(modifier), 2.27, 0.6, 3
+  T(modifier), 1.5, 0.78, 17
+  T(modifier), 1.72, 0.65, 7
+  T(modifier), 1.55, 0.68, 9
+  T(modifier), 1.7, 0.61, 4
+  T(modifier), 2.24, 0.64, 6
+  T(modifier), 1.29, 0.6, 3
+  T(modifier), 1.61, 0.9, 27
+Col: Ram (gb)
+  T(modifier), 8.0, 0.9, 82
+  T(modifier), 4.0, 0.6, 48
+  T(modifier), 16.0, 0.63, 51
+Col: Length (cm)
+  T(modifier), 32.21, 0.68, 8
+  T(modifier), 32.16, 0.63, 5
+  T(modifier), 32.26, 0.74, 12
+  T(modifier), 35.81, 0.62, 4
+  T(modifier), 32.41, 0.74, 12
+  T(modifier), 31.24, 0.6, 3
+  T(modifier), 35.61, 0.66, 7
+  T(modifier), 36.32, 0.62, 4
+Col: Width (cm)
+  T(modifier), 21.01, 0.64, 6
+  T(modifier), 19.3, 0.6, 3
+  T(modifier), 21.13, 0.61, 4
+  T(modifier), 22.61, 0.67, 8
+  T(modifier), 22.35, 0.69, 10
+  T(modifier), 26.64, 0.64, 6
+  T(modifier), 22.1, 0.9, 26
+  T(modifier), 21.84, 0.61, 4
+Col: Height (cm)
+  T(modifier), 1.88, 0.62, 8
+  T(modifier), 1.78, 0.9, 42
+  T(modifier), 1.8, 0.72, 21
+  T(modifier), 2.03, 0.78, 27
+  T(modifier), 1.98, 0.66, 13
+  T(modifier), 1.93, 0.62, 9
+  T(modifier), 1.83, 0.6, 6
+  T(modifier), 1.52, 0.62, 9
+Col: Grafic dedication
+  T(modifier), false, 0.9, 204
 Col: Screen resolution
-  T(head), -1366x768, 0.9, 0
-  T(head), -1600x900, 0.9, 0
+  T(modifier), 1366x768, 0.6, 47
+  T(modifier), 1920x1080, 0.9, 94
+Col: Screen size (inch)
+  T(modifier), 11.6, 0.82, 38
+  T(modifier), 15.6, 0.9, 42
+  T(modifier), 13.3, 0.6, 27
+
+#Head Typical Properties
 Col: Title
   T(head), emmc, 0.6, 25
   T(head), wifi_, 0.6, 16
@@ -107,4 +163,74 @@ Col: Brand
   T(head), lenovo, 0.77, 639
   T(head), asus, 0.61, 100
   T(head), msi, 0.6, 54
+Col: Series
+  T(head), hp, 0.73, 60
+  T(head), hpelitebook, 0.9, 136
+  T(head), microsoftsurface, 0.65, 24
+  T(head), latitude, 0.69, 41
+  T(head), hp17, 0.62, 14
+  T(head), thinkpade15, 0.62, 12
+  T(head), elitebook8530p, 0.6, 3
+  T(head), surfacelaptopgo, 0.6, 5
+Col: Operating system
+  T(head), windows-10, 0.8, 706
+  T(head), windows-10-pro, 0.9, 1005
+  T(head), windows-11-home, 0.61, 105
+  T(head), windows-11-pro, 0.69, 348
+  T(head), windows-7-pro, 0.61, 111
+  T(head), windows-11, 0.6, 65
+  T(head), windows-7, 0.61, 105
+Col: Item weight (kg)
+  T(head), 2.4, 0.61, 16
+  T(head), 1.65, 0.67, 40
+  T(head), 2.1, 0.65, 31
+  T(head), 2.27, 0.77, 89
+  T(head), 1.7, 0.9, 146
+  T(head), 1.28, 0.61, 16
+  T(head), 2.38, 0.71, 58
+  T(head), 1.59, 0.67, 41
+Col: Ram (gb)
+  T(head), 16.0, 0.85, 776
+  T(head), 8.0, 0.9, 893
+  T(head), 12.0, 0.6, 171
+  T(head), 4.0, 0.69, 387
+  T(head), 32.0, 0.6, 168
+Col: Length (cm)
+  T(head), 27.94, 0.62, 15
+  T(head), 35.89, 0.62, 13
+  T(head), 27.3, 0.6, 7
+  T(head), 24.21, 0.63, 17
+  T(head), 41.91, 0.61, 9
+  T(head), 34.29, 0.63, 17
+  T(head), 41.48, 0.72, 47
+  T(head), 35.56, 0.72, 49
+Col: Width (cm)
+  T(head), 26.92, 0.63, 19
+  T(head), 20.32, 0.64, 23
+  T(head), 25.91, 0.7, 43
+  T(head), 24.21, 0.88, 101
+  T(head), 27.18, 0.63, 20
+  T(head), 24.64, 0.62, 16
+  T(head), 27.23, 0.72, 50
+  T(head), 24.1, 0.66, 30
+Col: Height (cm)
+  T(head), 2.54, 0.75, 204
+  T(head), 2.03, 0.71, 153
+  T(head), 2.49, 0.61, 25
+  T(head), 1.8, 0.67, 104
+  T(head), 2.29, 0.66, 91
+  T(head), 2.44, 0.65, 82
+  T(head), 1.98, 0.9, 380
+  T(head), 2.79, 0.61, 32
+Col: Grafic dedication
+  T(head), false, 0.9, 2337
+Col: Screen size (inch)
+  T(head), 17.3, 0.68, 347
+  T(head), 15.6, 0.9, 1046
+  T(head), 13.3, 0.61, 106
+  T(head), 12.5, 0.6, 88
+Col: Screen resolution
+  T(head), 1920x1080, 0.9, 830
+  T(head), 1600x900, 0.6, 140
+  T(head), 1366x768, 0.73, 440
 

@@ -9,14 +9,13 @@ Head Concept Count : 1
 Modifier Concept Name : Workstation
 Modifier Concept Count : 1
 
+#Head Rigid Properties
 
 
+#Modifier Rigid Properties
 
 
-Col: Screen size (inch)
-  T(modifier), -15.6, 0.9, 0
-Col: Grafic dedication
-  T(modifier), -false, 0.9, 0
+#Modifier Typical Properties
 Col: Title
   T(modifier), 64bit, 0.74, 8
   T(modifier), renewed, 0.79, 10
@@ -68,10 +67,15 @@ Col: Width (cm)
 Col: Height (cm)
   T(modifier), 3.05, 0.9, 4
   T(modifier), 3.3, 0.6, 2
-
+  T(modifier), 2.77, 0.6, 2
+  T(modifier), 7.62, 0.6, 2
+  T(modifier), 10.16, 0.6, 2
+Col: Grafic dedication
+  T(modifier), false, 0.9, 13
 Col: Screen size (inch)
-  T(head), -13.3, 0.9, 0
-  T(head), -17.3, 0.9, 0
+  T(modifier), 15.6, 0.9, 19
+
+#Head Typical Properties
 Col: Title
   T(head), vista, 0.6, 61
   T(head), non-touch, 0.61, 67
@@ -115,4 +119,77 @@ Col: Brand
   T(head), dell, 0.7, 633
   T(head), asus, 0.69, 575
   T(head), lenovo, 0.77, 1016
+  T(head), toshiba, 0.61, 144
+  T(head), sony, 0.64, 268
+Col: Series
+  T(head), hplaptop, 0.69, 60
+  T(head), travelmateb, 0.6, 5
+  T(head), dell, 0.61, 12
+  T(head), asus, 0.66, 38
+  T(head), vivobook, 0.68, 52
+  T(head), toshibasatellite, 0.69, 62
+  T(head), hpnotebook, 0.7, 65
+  T(head), hpstream, 0.66, 41
+Col: Operating system
+  T(head), windows-10, 0.9, 2334
+  T(head), windows-11-home, 0.66, 490
+  T(head), windows-7-pro, 0.6, 51
+  T(head), windows-11, 0.63, 303
+  T(head), windows-8.1, 0.6, 68
+  T(head), windows-10-s, 0.62, 216
+  T(head), windows-8, 0.67, 574
+  T(head), windows-10-pro, 0.62, 200
+Col: Item weight (kg)
+  T(head), 1.91, 0.62, 35
+  T(head), 1.32, 0.61, 22
+  T(head), 1.85, 0.7, 107
+  T(head), 1.45, 0.65, 57
+  T(head), 1.69, 0.62, 33
+  T(head), 2.72, 0.71, 120
+  T(head), 2.1, 0.63, 40
+  T(head), 1.75, 0.66, 73
+Col: Screen resolution
+  T(head), 1920x1080, 0.82, 1234
+  T(head), 1366x768, 0.9, 1582
+  T(head), 1600x900, 0.6, 351
+Col: Ram (gb)
+  T(head), 4.0, 0.9, 1672
+  T(head), 16.0, 0.67, 624
+  T(head), 8.0, 0.86, 1498
+  T(head), 12.0, 0.62, 404
+  T(head), 6.0, 0.6, 313
+Col: Length (cm)
+  T(head), 37.59, 0.67, 85
+  T(head), 29.21, 0.62, 29
+  T(head), 35.81, 0.68, 105
+  T(head), 34.04, 0.6, 12
+  T(head), 36.02, 0.62, 32
+  T(head), 38.15, 0.64, 56
+  T(head), 36.22, 0.68, 105
+  T(head), 35.84, 0.9, 349
+Col: Width (cm)
+  T(head), 24.38, 0.71, 114
+  T(head), 21.08, 0.62, 29
+  T(head), 25.65, 0.63, 38
+  T(head), 23.62, 0.62, 30
+  T(head), 23.5, 0.64, 50
+  T(head), 25.6, 0.64, 49
+  T(head), 25.35, 0.73, 130
+  T(head), 24.21, 0.9, 289
+Col: Height (cm)
+  T(head), 2.03, 0.69, 261
+  T(head), 2.79, 0.62, 72
+  T(head), 1.98, 0.9, 791
+  T(head), 2.54, 0.74, 390
+  T(head), 3.81, 0.62, 65
+  T(head), 2.29, 0.69, 267
+  T(head), 1.78, 0.74, 385
+  T(head), 7.62, 0.66, 183
+Col: Grafic dedication
+  T(head), false, 0.9, 4752
+Col: Screen size (inch)
+  T(head), 15.6, 0.9, 2607
+  T(head), 11.6, 0.61, 268
+  T(head), 17.3, 0.67, 745
+  T(head), 13.3, 0.6, 180
 

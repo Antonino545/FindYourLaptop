@@ -1,21 +1,11 @@
 import json
 import os
-
+from  Property import Property
 n_prop_negative = -2
-n_prop = 40
 n_prop_title=8
 all_attributes= []
-class Property:
-    def __init__(self, name, prob, nItem, Col):
-        self.name = name
-        self.prob = prob
-        self.nItem = nItem
-        self.Col = Col
 
-    def __str__(self):
-        return f'   Column: {self.Col}, Name: {self.name}, Prob: {self.prob}, Count: {self.nItem}'
-
-def getProperties(file, con_negative_rigide=False, con_negative_tipiche=False):
+def getProperties(file):
     l_t = []
     list_rigid = []
     list_typical = []
@@ -46,20 +36,6 @@ def getProperties(file, con_negative_rigide=False, con_negative_tipiche=False):
                     # Increment the counter for the current column
                     column_counts[Col] += 1
 
-    if con_negative_rigide:
-        list_negative_r = []
-        for n in all_attributes:
-            if (n[0] not in l_t) and (n[0] not in list_rigid):
-                list_negative_r.append(n)
-        for n_p in list_negative_r[:2]:
-            list_rigid.append("-" + n_p[0])
-
-    if con_negative_tipiche:
-        last = list_typical[n_prop_negative:]
-        list_typical = list_typical[:n_prop_negative]
-        for el in last:
-            p = Property("-" + el.name, 0.9, len(data) - 1, el.Col)
-            list_typical.insert(0, p)
 
     return list_rigid, list_typical, len(data)
 
@@ -68,11 +44,8 @@ def createFileForCocos(head, modifier):
     head_file = f'../prototype_laptop/Laptop_category_prototypes/{head}'
     modifier_file = f'../prototype_laptop/Laptop_category_prototypes/{modifier}'
 
-    list_head_rigid, list_head_typical, nCanzoniHead = getProperties(head_file, con_negative_tipiche=True)
-    list_modifier_rigid, list_modifier_typical, nCanzoniModifier = getProperties(modifier_file, con_negative_tipiche=True)
-
-    list_modifier_typical = list_modifier_typical[:n_prop]
-    list_head_typical = list_head_typical[:n_prop]
+    list_head_rigid, list_head_typical, nCanzoniHead = getProperties(head_file)
+    list_modifier_rigid, list_modifier_typical, nCanzoniModifier = getProperties(modifier_file)
 
     head = head.replace(".json", "")
     modifier = modifier.replace(".json", "")
@@ -92,6 +65,8 @@ def createFileForCocos(head, modifier):
         # Proprietà Dure -
         # Write the 'head' properties and include a single header for each column
         previous_col = None
+        f.write("#Head Rigid Properties\n")
+
         for p in list_head_rigid:
             if p.Col != previous_col:
 
@@ -102,6 +77,8 @@ def createFileForCocos(head, modifier):
 
         # Write the 'modifier' properties with column headers as needed
         previous_col = None
+        f.write("#Modifier Rigid Properties\n")
+
         for p in list_modifier_rigid:
             if p.Col != previous_col:
                 f.write(f"Col: {p.Col}\n")
@@ -111,6 +88,7 @@ def createFileForCocos(head, modifier):
 
         # Write 'T(modifier)' properties with column headers as needed
         previous_col = None
+        f.write("#Modifier Typical Properties\n")
         for prop in list_modifier_typical:
             if prop.Col != previous_col:
                 f.write(f"Col: {prop.Col}\n")
@@ -120,6 +98,7 @@ def createFileForCocos(head, modifier):
 
         # Write 'T(head)' properties with column headers as needed
         previous_col = None
+        f.write("#Head Typical Properties\n")
         for prop in list_head_typical:
             if prop.Col != previous_col:
                 f.write(f"Col: {prop.Col}\n")
@@ -130,6 +109,9 @@ def createFileForCocos(head, modifier):
 
 # Main : Lettura generi da associare creativamente tramite argomento di linea di comando, lettura proprietà dai file JSON, scrittura file per COCOS
 if __name__ == '__main__':
+    # Cocos_prototype directory is created in the same directory as the script
+    if not os.path.exists('Cocos_prototype'):
+        os.makedirs('Cocos_prototype')
     directory = '../prototype_laptop/Laptop_category_prototypes'
 
     # Ottieni la lista dei file JSON
