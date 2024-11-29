@@ -13,141 +13,137 @@ Modifier Concept Count : 1
 
 #Modifier Rigid Properties
 Col: Brand
-  modifier, Name: apple
+  modifier, apple
 Col: OS
-  modifier, Name: mac-os
+  modifier, mac-os
 
 #Modifier Typical Properties
 Col: Disk Capacity
-  T(modifier), Name: 256gb, Prob: 0.9
-  T(modifier), Name: 512gb, Prob: 0.86
-  T(modifier), Name: 1tb, Prob: 0.65
-  T(modifier), Name: 128gb, Prob: 0.69
-  T(modifier), Name: 80gb, Prob: 0.6
+  T(modifier), 256gb,0.9
+  T(modifier), 512gb,0.86
+  T(modifier), 1tb,0.65
+  T(modifier), 128gb,0.69
+  T(modifier), 80gb,0.6
 Col: CPU
-  T(modifier), Name: i5, Prob: 0.9
-  T(modifier), Name: i7, Prob: 0.86
-  T(modifier), Name: intel-core-2-duo, Prob: 0.74
-  T(modifier), Name: intel-core-m8, Prob: 0.6
-  T(modifier), Name: intel-core-m9, Prob: 0.64
+  T(modifier), i5,0.9
+  T(modifier), i7,0.86
+  T(modifier), intel-core-2-duo,0.74
+  T(modifier), intel-core-m8,0.6
+  T(modifier), intel-core-m9,0.64
 Col: GPU
-  T(modifier), Name: intel-uhd-graphics-617, Prob: 0.6
-  T(modifier), Name: integrated, Prob: 0.9
-  T(modifier), Name: intel-hd-graphics-6000, Prob: 0.76
-  T(modifier), Name: intel-iris-plus-graphics-655, Prob: 0.68
-  T(modifier), Name: integrated-graphics, Prob: 0.63
-  T(modifier), Name: intel-hd-graphics-4000, Prob: 0.72
-  T(modifier), Name: intel-iris-graphics, Prob: 0.61
-  T(modifier), Name: intel-uhd-graphics-630, Prob: 0.67
-Col: Brand
-  T(modifier), Name: apple
+  T(modifier), intel-uhd-graphics-617,0.6
+  T(modifier), integrated,0.9
+  T(modifier), intel-hd-graphics-6000,0.76
+  T(modifier), intel-iris-plus-graphics-655,0.68
+  T(modifier), integrated-graphics,0.63
+  T(modifier), intel-hd-graphics-4000,0.72
+  T(modifier), intel-iris-graphics,0.61
+  T(modifier), intel-uhd-graphics-630,0.67
 Col: Model
-  T(modifier), Name: macbookair, Prob: 0.74
-  T(modifier), Name: macbookpro, Prob: 0.9
-  T(modifier), Name: macbook, Prob: 0.68
-  T(modifier), Name: appleibook, Prob: 0.6
-  T(modifier), Name: applepowerbook, Prob: 0.62
-Col: OS
-  T(modifier), Name: mac-os
+  T(modifier), macbookair,0.74
+  T(modifier), macbookpro,0.9
+  T(modifier), macbook,0.68
+  T(modifier), appleibook,0.6
+  T(modifier), applepowerbook,0.62
 Col: Item Weight
-  T(modifier), Name: medium, Prob: 0.9
-  T(modifier), Name: light, Prob: 0.6
+  T(modifier), medium,0.9
+  T(modifier), light,0.6
 Col: RAM
-  T(modifier), Name: 8.0, Prob: 0.9
-  T(modifier), Name: 16.0, Prob: 0.74
-  T(modifier), Name: 4.0, Prob: 0.6
+  T(modifier), 8.0,0.9
+  T(modifier), 16.0,0.74
+  T(modifier), 4.0,0.6
 Col: Length
-  T(modifier), Name: compact, Prob: 0.6
-  T(modifier), Name: ultra-compact, Prob: 0.9
+  T(modifier), compact,0.6
+  T(modifier), ultra-compact,0.9
 Col: Width
-  T(modifier), Name: narrow, Prob: 0.9
+  T(modifier), narrow,0.9
 Col: Height
-  T(modifier), Name: thin, Prob: 0.6
-  T(modifier), Name: thick, Prob: 0.9
+  T(modifier), thin,0.6
+  T(modifier), thick,0.9
 Col: Grafic Dedication
-  T(modifier), Name: false, Prob: 0.9
+  T(modifier), false,0.9
 Col: Resolution
-  T(modifier), Name: 2560x1600, Prob: 0.9
-  T(modifier), Name: 2736x1824, Prob: 0.6
-  T(modifier), Name: 1280x800, Prob: 0.75
-  T(modifier), Name: 1920x1080, Prob: 0.64
-  T(modifier), Name: 1440x900, Prob: 0.79
+  T(modifier), 2560x1600,0.9
+  T(modifier), 2736x1824,0.6
+  T(modifier), 1280x800,0.75
+  T(modifier), 1920x1080,0.64
+  T(modifier), 1440x900,0.79
 Col: Screen Size (inch)
-  T(modifier), Name: 13.3, Prob: 0.9
-  T(modifier), Name: 15.4, Prob: 0.6
+  T(modifier), 13.3,0.9
+  T(modifier), 15.4,0.6
 
 #Head Typical Properties
 Col: Disk Capacity
-  T(head), Name: 2tb, Prob: 0.63
-  T(head), Name: 256gb, Prob: 0.87
-  T(head), Name: 128gb, Prob: 0.67
-  T(head), Name: 512gb, Prob: 0.88
-  T(head), Name: 500gb, Prob: 0.65
-  T(head), Name: 1tb, Prob: 0.9
-  T(head), Name: 320gb, Prob: 0.6
+  T(head), 2tb,0.63
+  T(head), 256gb,0.87
+  T(head), 128gb,0.67
+  T(head), 512gb,0.88
+  T(head), 500gb,0.65
+  T(head), 1tb,0.9
+  T(head), 320gb,0.6
 Col: CPU
-  T(head), Name: i7-7500u, Prob: 0.62
-  T(head), Name: i5-5300u, Prob: 0.63
-  T(head), Name: i5-5200u, Prob: 0.61
-  T(head), Name: i3-1115g, Prob: 0.74
-  T(head), Name: i5-1135g, Prob: 0.9
-  T(head), Name: i7-8650u, Prob: 0.62
-  T(head), Name: i7-8550u, Prob: 0.64
-  T(head), Name: athlon, Prob: 0.62
+  T(head), i7-7500u,0.62
+  T(head), i5-5300u,0.63
+  T(head), i5-5200u,0.61
+  T(head), i3-1115g,0.74
+  T(head), i5-1135g,0.9
+  T(head), i7-8650u,0.62
+  T(head), i7-8550u,0.64
+  T(head), athlon,0.62
 Col: GPU
-  T(head), Name: intel-hd-graphics-620, Prob: 0.69
-  T(head), Name: intel-hd-graphics-5500, Prob: 0.61
-  T(head), Name: intel-uhd-graphics, Prob: 0.79
-  T(head), Name: iris-xe-graphics, Prob: 0.61
-  T(head), Name: intel-uhd-graphics-620, Prob: 0.71
-  T(head), Name: intel-hd-integrated-graphics, Prob: 0.61
-  T(head), Name: intel-iris-xe-graphics, Prob: 0.9
-  T(head), Name: amd-radeon-graphics, Prob: 0.74
+  T(head), intel-hd-graphics-620,0.69
+  T(head), intel-hd-graphics-5500,0.61
+  T(head), intel-uhd-graphics,0.79
+  T(head), iris-xe-graphics,0.61
+  T(head), intel-uhd-graphics-620,0.71
+  T(head), intel-hd-integrated-graphics,0.61
+  T(head), intel-iris-xe-graphics,0.9
+  T(head), amd-radeon-graphics,0.74
 Col: Brand
-  T(head), Name: hp, Prob: 0.9
-  T(head), Name: dell, Prob: 0.72
-  T(head), Name: microsoft, Prob: 0.61
-  T(head), Name: lenovo, Prob: 0.77
-  T(head), Name: asus, Prob: 0.61
-  T(head), Name: msi, Prob: 0.6
+  T(head), hp,0.9
+  T(head), dell,0.72
+  T(head), microsoft,0.61
+  T(head), lenovo,0.77
+  T(head), asus,0.61
+  T(head), msi,0.6
 Col: Model
-  T(head), Name: hp, Prob: 0.73
-  T(head), Name: hpelitebook, Prob: 0.9
-  T(head), Name: microsoftsurface, Prob: 0.65
-  T(head), Name: latitude, Prob: 0.69
-  T(head), Name: hp17, Prob: 0.62
-  T(head), Name: thinkpade15, Prob: 0.62
-  T(head), Name: elitebook8530p, Prob: 0.6
-  T(head), Name: surfacelaptopgo, Prob: 0.6
+  T(head), hp,0.73
+  T(head), hpelitebook,0.9
+  T(head), microsoftsurface,0.65
+  T(head), latitude,0.69
+  T(head), hp17,0.62
+  T(head), thinkpade15,0.62
+  T(head), elitebook8530p,0.6
+  T(head), surfacelaptopgo,0.6
 Col: OS
-  T(head), Name: windows-10, Prob: 0.9
-  T(head), Name: windows-11, Prob: 0.66
-  T(head), Name: windows-7, Prob: 0.6
+  T(head), windows-10,0.9
+  T(head), windows-11,0.66
+  T(head), windows-7,0.6
 Col: Item Weight
-  T(head), Name: medium, Prob: 0.9
+  T(head), medium,0.9
 Col: RAM
-  T(head), Name: 16.0, Prob: 0.85
-  T(head), Name: 8.0, Prob: 0.9
-  T(head), Name: 12.0, Prob: 0.6
-  T(head), Name: 4.0, Prob: 0.69
-  T(head), Name: 32.0, Prob: 0.6
+  T(head), 16.0,0.85
+  T(head), 8.0,0.9
+  T(head), 12.0,0.6
+  T(head), 4.0,0.69
+  T(head), 32.0,0.6
 Col: Length
-  T(head), Name: ultra-compact, Prob: 0.6
-  T(head), Name: standard, Prob: 0.9
+  T(head), ultra-compact,0.6
+  T(head), standard,0.9
 Col: Width
-  T(head), Name: medium, Prob: 0.6
-  T(head), Name: narrow, Prob: 0.9
+  T(head), medium,0.6
+  T(head), narrow,0.9
 Col: Height
-  T(head), Name: thick, Prob: 0.6
-  T(head), Name: thin, Prob: 0.9
+  T(head), thick,0.6
+  T(head), thin,0.9
 Col: Grafic Dedication
-  T(head), Name: false, Prob: 0.9
+  T(head), false,0.9
 Col: Screen Size (inch)
-  T(head), Name: 17.3, Prob: 0.68
-  T(head), Name: 15.6, Prob: 0.9
-  T(head), Name: 13.3, Prob: 0.6
+  T(head), 17.3,0.68
+  T(head), 15.6,0.9
+  T(head), 13.3,0.6
 Col: Resolution
-  T(head), Name: 1920x1080, Prob: 0.9
-  T(head), Name: 1600x900, Prob: 0.6
-  T(head), Name: 1366x768, Prob: 0.73
+  T(head), 1920x1080,0.9
+  T(head), 1600x900,0.6
+  T(head), 1366x768,0.73
 

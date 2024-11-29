@@ -15,124 +15,124 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Disk Capacity
-  T(modifier), Name: 1tb, Prob: 0.6
-  T(modifier), Name: 512gb, Prob: 0.9
+  T(modifier), 1tb,0.6
+  T(modifier), 512gb,0.9
 Col: CPU
-  T(modifier), Name: intel-xeon, Prob: 0.8
-  T(modifier), Name: i7-6820h, Prob: 0.6
-  T(modifier), Name: i7, Prob: 0.9
+  T(modifier), intel-xeon,0.8
+  T(modifier), i7-6820h,0.6
+  T(modifier), i7,0.9
 Col: GPU
-  T(modifier), Name: nvidia-quadro-m2200, Prob: 0.75
-  T(modifier), Name: intel, Prob: 0.9
-  T(modifier), Name: nvidia-quadro-k2100m, Prob: 0.6
+  T(modifier), nvidia-quadro-m2200,0.75
+  T(modifier), intel,0.9
+  T(modifier), nvidia-quadro-k2100m,0.6
 Col: Brand
-  T(modifier), Name: lenovo, Prob: 0.9
-  T(modifier), Name: dell, Prob: 0.9
+  T(modifier), lenovo,0.9
+  T(modifier), dell,0.9
 Col: Model
-  T(modifier), Name: lenovothinkpad, Prob: 0.65
-  T(modifier), Name: thinkpadp51, Prob: 0.6
-  T(modifier), Name: dellprecision, Prob: 0.9
-  T(modifier), Name: lenovothinkpadp16, Prob: 0.6
+  T(modifier), lenovothinkpad,0.65
+  T(modifier), thinkpadp51,0.6
+  T(modifier), dellprecision,0.9
+  T(modifier), lenovothinkpadp16,0.6
 Col: OS
-  T(modifier), Name: windows-10, Prob: 0.9
+  T(modifier), windows-10,0.9
 Col: Item Weight
-  T(modifier), Name: heavy, Prob: 0.9
+  T(modifier), heavy,0.9
 Col: Resolution
-  T(modifier), Name: 1920x1080, Prob: 0.9
+  T(modifier), 1920x1080,0.9
 Col: RAM
-  T(modifier), Name: 32.0, Prob: 0.6
-  T(modifier), Name: 16.0, Prob: 0.9
+  T(modifier), 32.0,0.6
+  T(modifier), 16.0,0.9
 Col: Length
-  T(modifier), Name: ultra-compact, Prob: 0.6
-  T(modifier), Name: standard, Prob: 0.9
+  T(modifier), ultra-compact,0.6
+  T(modifier), standard,0.9
 Col: Width
-  T(modifier), Name: narrow, Prob: 0.6
-  T(modifier), Name: medium, Prob: 0.9
+  T(modifier), narrow,0.6
+  T(modifier), medium,0.9
 Col: Height
-  T(modifier), Name: thick, Prob: 0.9
+  T(modifier), thick,0.9
 Col: Grafic Dedication
-  T(modifier), Name: false, Prob: 0.9
+  T(modifier), false,0.9
 Col: Screen Size (inch)
-  T(modifier), Name: 15.6, Prob: 0.9
+  T(modifier), 15.6,0.9
 
 #Head Typical Properties
 Col: Disk Capacity
-  T(head), Name: 512gb, Prob: 0.87
-  T(head), Name: 256gb, Prob: 0.9
-  T(head), Name: 1tb, Prob: 0.78
-  T(head), Name: 500gb, Prob: 0.69
-  T(head), Name: 64gb, Prob: 0.6
-  T(head), Name: 128gb, Prob: 0.7
-  T(head), Name: 2tb, Prob: 0.62
-  T(head), Name: 750gb, Prob: 0.6
+  T(head), 512gb,0.87
+  T(head), 256gb,0.9
+  T(head), 1tb,0.78
+  T(head), 500gb,0.69
+  T(head), 64gb,0.6
+  T(head), 128gb,0.7
+  T(head), 2tb,0.62
+  T(head), 750gb,0.6
 Col: CPU
-  T(head), Name: i7, Prob: 0.83
-  T(head), Name: i7-1165g, Prob: 0.76
-  T(head), Name: i7-1051, Prob: 0.66
-  T(head), Name: i7-8665u, Prob: 0.61
-  T(head), Name: i5, Prob: 0.9
-  T(head), Name: i7-1065g, Prob: 0.64
-  T(head), Name: celeron-n4000, Prob: 0.6
-  T(head), Name: i7-8650u, Prob: 0.64
+  T(head), i7,0.83
+  T(head), i7-1165g,0.76
+  T(head), i7-1051,0.66
+  T(head), i7-8665u,0.61
+  T(head), i5,0.9
+  T(head), i7-1065g,0.64
+  T(head), celeron-n4000,0.6
+  T(head), i7-8650u,0.64
 Col: GPU
-  T(head), Name: intel-uhd-graphics-620, Prob: 0.83
-  T(head), Name: intel-iris-xe-graphics, Prob: 0.9
-  T(head), Name: intel-uhd-graphics, Prob: 0.75
-  T(head), Name: intel, Prob: 0.73
-  T(head), Name: amd-radeon-graphics, Prob: 0.68
-  T(head), Name: intel-xe-graphics, Prob: 0.6
-  T(head), Name: intel-uhd-graphics-600, Prob: 0.62
-  T(head), Name: intel-iris-plus, Prob: 0.63
+  T(head), intel-uhd-graphics-620,0.83
+  T(head), intel-iris-xe-graphics,0.9
+  T(head), intel-uhd-graphics,0.75
+  T(head), intel,0.73
+  T(head), amd-radeon-graphics,0.68
+  T(head), intel-xe-graphics,0.6
+  T(head), intel-uhd-graphics-600,0.62
+  T(head), intel-iris-plus,0.63
 Col: Brand
-  T(head), Name: lenovo, Prob: 0.81
-  T(head), Name: lg, Prob: 0.63
-  T(head), Name: hp, Prob: 0.88
-  T(head), Name: dell, Prob: 0.9
-  T(head), Name: asus, Prob: 0.66
-  T(head), Name: acer, Prob: 0.66
-  T(head), Name: samsung, Prob: 0.61
-  T(head), Name: sony, Prob: 0.6
+  T(head), lenovo,0.81
+  T(head), lg,0.63
+  T(head), hp,0.88
+  T(head), dell,0.9
+  T(head), asus,0.66
+  T(head), acer,0.66
+  T(head), samsung,0.61
+  T(head), sony,0.6
 Col: Model
-  T(head), Name: hpenvy, Prob: 0.74
-  T(head), Name: delllatitude, Prob: 0.9
-  T(head), Name: macbookpro, Prob: 0.6
-  T(head), Name: lggram, Prob: 0.64
-  T(head), Name: inspiron15z, Prob: 0.61
-  T(head), Name: xps13, Prob: 0.63
-  T(head), Name: lenovothinkpad, Prob: 0.68
-  T(head), Name: thinkpad, Prob: 0.63
+  T(head), hpenvy,0.74
+  T(head), delllatitude,0.9
+  T(head), macbookpro,0.6
+  T(head), lggram,0.64
+  T(head), inspiron15z,0.61
+  T(head), xps13,0.63
+  T(head), lenovothinkpad,0.68
+  T(head), thinkpad,0.63
 Col: OS
-  T(head), Name: windows-10, Prob: 0.9
-  T(head), Name: windows-11, Prob: 0.63
-  T(head), Name: windows-8, Prob: 0.61
-  T(head), Name: windows-7, Prob: 0.6
+  T(head), windows-10,0.9
+  T(head), windows-11,0.63
+  T(head), windows-8,0.61
+  T(head), windows-7,0.6
 Col: Item Weight
-  T(head), Name: light, Prob: 0.9
-  T(head), Name: medium, Prob: 0.6
+  T(head), light,0.9
+  T(head), medium,0.6
 Col: RAM
-  T(head), Name: 16.0, Prob: 0.79
-  T(head), Name: 8.0, Prob: 0.9
-  T(head), Name: 4.0, Prob: 0.6
+  T(head), 16.0,0.79
+  T(head), 8.0,0.9
+  T(head), 4.0,0.6
 Col: Length
-  T(head), Name: ultra-compact, Prob: 0.6
-  T(head), Name: compact, Prob: 0.9
+  T(head), ultra-compact,0.6
+  T(head), compact,0.9
 Col: Width
-  T(head), Name: narrow, Prob: 0.9
+  T(head), narrow,0.9
 Col: Height
-  T(head), Name: thick, Prob: 0.6
-  T(head), Name: thin, Prob: 0.9
+  T(head), thick,0.6
+  T(head), thin,0.9
 Col: Grafic Dedication
-  T(head), Name: false, Prob: 0.9
+  T(head), false,0.9
 Col: Resolution
-  T(head), Name: 1920x1080, Prob: 0.9
-  T(head), Name: 2560x1600, Prob: 0.61
-  T(head), Name: 3840x2160, Prob: 0.61
-  T(head), Name: 1366x768, Prob: 0.69
-  T(head), Name: 1920x1200, Prob: 0.6
+  T(head), 1920x1080,0.9
+  T(head), 2560x1600,0.61
+  T(head), 3840x2160,0.61
+  T(head), 1366x768,0.69
+  T(head), 1920x1200,0.6
 Col: Screen Size (inch)
-  T(head), Name: 15.6, Prob: 0.9
-  T(head), Name: 13.3, Prob: 0.85
-  T(head), Name: 17.3, Prob: 0.63
-  T(head), Name: 11.6, Prob: 0.61
-  T(head), Name: 12.5, Prob: 0.6
+  T(head), 15.6,0.9
+  T(head), 13.3,0.85
+  T(head), 17.3,0.63
+  T(head), 11.6,0.61
+  T(head), 12.5,0.6
 
