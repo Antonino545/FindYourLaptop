@@ -5,10 +5,10 @@
         "count": 1,
         "rigid_properties": {
             "Brand": [
-                "head, apple"
+                "apple"
             ],
             "OS": [
-                "head, mac-os"
+                "mac-os"
             ]
         },
         "typical_properties": {
@@ -207,7 +207,7 @@
         "count": 1,
         "rigid_properties": {
             "OS": [
-                "modifier, chrome-os"
+                "chrome-os"
             ]
         },
         "typical_properties": {
