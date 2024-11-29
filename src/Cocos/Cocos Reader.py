@@ -96,18 +96,24 @@ def readCocosFile(file_path):
                         prop = Property(parts[1], float(parts[2]), current_column)
                         if current_column not in data["modifier_concept"]["typical_properties"]:
                             data["modifier_concept"]["typical_properties"][current_column] = []
-                        data["modifier_concept"]["typical_properties"][current_column].append(prop.to_dict())
+                        data["modifier_concept"]["typical_properties"][current_column].append(prop.to_dictWithoutCoulmn())
                 elif current_section == "head_typical_properties":
                     if line.startswith("T(head), "):
                         parts = line.split(", ")
                         prop = Property(parts[1], float(parts[2]), current_column)
                         if current_column not in data["head_concept"]["typical_properties"]:
                             data["head_concept"]["typical_properties"][current_column] = []
-                        data["head_concept"]["typical_properties"][current_column].append(prop.to_dict())
+                        data["head_concept"]["typical_properties"][current_column].append(prop.to_dictWithoutCoulmn())
         return data
 
 if __name__ == '__main__':
     # Example Usage
     file_path = "Cocos_prototype/Apple_Chromebook.txt"
     cocos_data = readCocosFile(file_path)
-    print(json.dumps(cocos_data, indent=4))
+    file_pat = "cocos_data.json"
+
+    # Write JSON data to a file with indentation
+    with open(file_pat, 'w') as file:
+        json.dump(cocos_data, file, indent=4)
+
+    print(f"Data successfully written to {file_pat}")

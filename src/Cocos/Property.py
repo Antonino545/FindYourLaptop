@@ -10,11 +10,10 @@ class Property:
         return f'{self.name}, {self.prob}'
     def tostringNoColumnNOProb(self):
         return f'{self.name}'
-    def to_dict(self):
+    def to_dictWithoutCoulmn(self):
         return {
             "name": self.name,
-            "value": self.prob,
-            "Column": self.Column
+            "prob": self.prob,
         }
     def returnRigid(self):
         return {
