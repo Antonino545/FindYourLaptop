@@ -15,108 +15,108 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Disk Capacity
-  T(modifier), 1tb,0.6
-  T(modifier), 512gb,0.9
+  T(modifier), 1tb, 0.6
+  T(modifier), 512gb, 0.9
 Col: CPU
-  T(modifier), intel-xeon,0.8
-  T(modifier), i7-6820h,0.6
-  T(modifier), i7,0.9
+  T(modifier), intel-xeon, 0.8
+  T(modifier), i7-6820h, 0.6
+  T(modifier), i7, 0.9
 Col: GPU
-  T(modifier), nvidia-quadro-m2200,0.75
-  T(modifier), intel,0.9
-  T(modifier), nvidia-quadro-k2100m,0.6
+  T(modifier), nvidia-quadro-m2200, 0.75
+  T(modifier), intel, 0.9
+  T(modifier), nvidia-quadro-k2100m, 0.6
 Col: Brand
-  T(modifier), lenovo,0.9
-  T(modifier), dell,0.9
+  T(modifier), lenovo, 0.9
+  T(modifier), dell, 0.9
 Col: Model
-  T(modifier), lenovothinkpad,0.65
-  T(modifier), thinkpadp51,0.6
-  T(modifier), dellprecision,0.9
-  T(modifier), lenovothinkpadp16,0.6
+  T(modifier), lenovothinkpad, 0.65
+  T(modifier), thinkpadp51, 0.6
+  T(modifier), dellprecision, 0.9
+  T(modifier), lenovothinkpadp16, 0.6
 Col: OS
-  T(modifier), windows-10,0.9
+  T(modifier), windows-10, 0.9
 Col: Item Weight
-  T(modifier), heavy,0.9
+  T(modifier), heavy, 0.9
 Col: Resolution
-  T(modifier), 1920x1080,0.9
+  T(modifier), 1920x1080, 0.9
 Col: RAM
-  T(modifier), 32.0,0.6
-  T(modifier), 16.0,0.9
+  T(modifier), 32.0, 0.6
+  T(modifier), 16.0, 0.9
 Col: Length
-  T(modifier), ultra-compact,0.6
-  T(modifier), standard,0.9
+  T(modifier), ultra-compact, 0.6
+  T(modifier), standard, 0.9
 Col: Width
-  T(modifier), narrow,0.6
-  T(modifier), medium,0.9
+  T(modifier), narrow, 0.6
+  T(modifier), medium, 0.9
 Col: Height
-  T(modifier), thick,0.9
+  T(modifier), thick, 0.9
 Col: Grafic Dedication
-  T(modifier), false,0.9
+  T(modifier), false, 0.9
 Col: Screen Size (inch)
-  T(modifier), 15.6,0.9
+  T(modifier), 15.6, 0.9
 
 #Head Typical Properties
 Col: Disk Capacity
-  T(head), 1tb,0.84
-  T(head), 256gb,0.75
-  T(head), 512gb,0.9
-  T(head), 2tb,0.6
-  T(head), 128gb,0.64
+  T(head), 1tb, 0.84
+  T(head), 256gb, 0.75
+  T(head), 512gb, 0.9
+  T(head), 2tb, 0.6
+  T(head), 128gb, 0.64
 Col: CPU
-  T(head), i5-1235u,0.67
-  T(head), i7-1165g,0.74
-  T(head), i5-7200u,0.61
-  T(head), i5-8265u,0.67
-  T(head), i5-1021,0.74
-  T(head), i7-8550u,0.6
-  T(head), i5-1135g,0.9
-  T(head), i7,0.6
+  T(head), i5-1235u, 0.67
+  T(head), i7-1165g, 0.74
+  T(head), i5-7200u, 0.61
+  T(head), i5-8265u, 0.67
+  T(head), i5-1021, 0.74
+  T(head), i7-8550u, 0.6
+  T(head), i5-1135g, 0.9
+  T(head), i7, 0.6
 Col: GPU
-  T(head), intel-iris-xe-graphics,0.89
-  T(head), intel,0.63
-  T(head), intel-uhd-graphics-620,0.79
-  T(head), intel-uhd-graphics,0.9
-  T(head), intel-hd-graphics,0.62
-  T(head), intel-hd-graphics-620,0.63
-  T(head), intel-uhd-graphics-605,0.61
-  T(head), integrated,0.67
+  T(head), intel-iris-xe-graphics, 0.89
+  T(head), intel, 0.63
+  T(head), intel-uhd-graphics-620, 0.79
+  T(head), intel-uhd-graphics, 0.9
+  T(head), intel-hd-graphics, 0.62
+  T(head), intel-hd-graphics-620, 0.63
+  T(head), intel-uhd-graphics-605, 0.61
+  T(head), integrated, 0.67
 Col: Brand
-  T(head), hp,0.9
-  T(head), dell,0.79
-  T(head), asus,0.62
-  T(head), acer,0.6
+  T(head), hp, 0.9
+  T(head), dell, 0.79
+  T(head), asus, 0.62
+  T(head), acer, 0.6
 Col: Model
-  T(head), pavilion,0.64
-  T(head), inspiron,0.9
-  T(head), pavilionx360,0.71
-  T(head), lenovothinkpadl13,0.6
-  T(head), inspiron113000,0.6
-  T(head), asusvivobook,0.64
-  T(head), hppavilion,0.77
-  T(head), hppavilionx360112-in-1laptop,0.6
+  T(head), pavilion, 0.64
+  T(head), inspiron, 0.9
+  T(head), pavilionx360, 0.71
+  T(head), lenovothinkpadl13, 0.6
+  T(head), inspiron113000, 0.6
+  T(head), asusvivobook, 0.64
+  T(head), hppavilion, 0.77
+  T(head), hppavilionx360112-in-1laptop, 0.6
 Col: OS
-  T(head), windows-11,0.6
-  T(head), windows-10,0.9
+  T(head), windows-11, 0.6
+  T(head), windows-10, 0.9
 Col: Item Weight
-  T(head), medium,0.9
+  T(head), medium, 0.9
 Col: RAM
-  T(head), 8.0,0.9
-  T(head), 4.0,0.6
-  T(head), 16.0,0.63
+  T(head), 8.0, 0.9
+  T(head), 4.0, 0.6
+  T(head), 16.0, 0.63
 Col: Length
-  T(head), compact,0.9
-  T(head), ultra-compact,0.6
+  T(head), compact, 0.9
+  T(head), ultra-compact, 0.6
 Col: Width
-  T(head), narrow,0.9
+  T(head), narrow, 0.9
 Col: Height
-  T(head), thin,0.9
+  T(head), thin, 0.9
 Col: Grafic Dedication
-  T(head), false,0.9
+  T(head), false, 0.9
 Col: Resolution
-  T(head), 1366x768,0.6
-  T(head), 1920x1080,0.9
+  T(head), 1366x768, 0.6
+  T(head), 1920x1080, 0.9
 Col: Screen Size (inch)
-  T(head), 11.6,0.83
-  T(head), 15.6,0.9
-  T(head), 13.3,0.6
+  T(head), 11.6, 0.83
+  T(head), 15.6, 0.9
+  T(head), 13.3, 0.6
 

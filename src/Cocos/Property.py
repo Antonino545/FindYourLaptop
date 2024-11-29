@@ -7,7 +7,7 @@ class Property:
     def __str__(self):
         return f'Column: {self.Column}, Name: {self.name}, Prob: {self.prob}'
     def tostringNoColumn(self):
-        return f'{self.name},{self.prob}'
+        return f'{self.name}, {self.prob}'
     def tostringNoColumnNOProb(self):
         return f'{self.name}'
     def to_dict(self):
