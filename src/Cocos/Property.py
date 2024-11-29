@@ -1,17 +1,16 @@
 class Property:
-    def __init__(self, name, prob, nItem, Col):
+    def __init__(self, name, prob, Col):
         self.name = name
         self.prob = prob
-        self.nItem = nItem
-        self.Col = Col
+        self.Column = Col
 
     def __str__(self):
-        return f'   Column: {self.Col}, Name: {self.name}, Prob: {self.prob}, Count: {self.nItem}'
-
+        return f'Column: {self.Column}, Name: {self.name}, Prob: {self.prob}'
+    def tostringNoColumn(self):
+        return f'Name: {self.name}, Prob: {self.prob}'
     def to_dict(self):
         return {
             "name": self.name,
             "value": self.prob,
-            "count": self.nItem,
-            "column": self.Col
+            "column": self.Column
         }

@@ -11,230 +11,228 @@ Modifier Concept Count : 1
 
 #Head Rigid Properties
 
-
 #Modifier Rigid Properties
-
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), state, 0.61, 101
-  T(modifier), abyss, 0.6, 46
-  T(modifier), 4k, 0.61, 100
-  T(modifier), mics, 0.6, 13
-  T(modifier), type, 0.6, 34
-  T(modifier), wqxga, 0.6, 15
-  T(modifier), infinityedge, 0.6, 26
-  T(modifier), mode, 0.61, 159
+  T(modifier), Name: 15t, Prob: 0.6
+  T(modifier), Name: 4700u, Prob: 0.6
+  T(modifier), Name: ghost, Prob: 0.6
+  T(modifier), Name: widescreen, Prob: 0.6
+  T(modifier), Name: disk, Prob: 0.6
+  T(modifier), Name: amoled, Prob: 0.6
+  T(modifier), Name: microsd, Prob: 0.6
+  T(modifier), Name: lightweight, Prob: 0.6
 Col: Hard drive
-  T(modifier), 2tb, 0.64, 112
-  T(modifier), 512-gb-ssd, 0.6, 24
-  T(modifier), 256gb-ssd, 0.9, 675
-  T(modifier), 1tb, 0.77, 403
-  T(modifier), 512gb-ssd, 0.87, 602
-  T(modifier), 2tb-ssd, 0.62, 71
-  T(modifier), 64-gb-emmc, 0.63, 80
-  T(modifier), 256gb, 0.75, 339
+  T(modifier), Name: 2tb, Prob: 0.64
+  T(modifier), Name: 512-gb-ssd, Prob: 0.6
+  T(modifier), Name: 256gb-ssd, Prob: 0.9
+  T(modifier), Name: 1tb, Prob: 0.78
+  T(modifier), Name: 512gb-ssd, Prob: 0.87
+  T(modifier), Name: 2tb-ssd, Prob: 0.62
+  T(modifier), Name: 64-gb-emmc, Prob: 0.63
+  T(modifier), Name: 256gb, Prob: 0.75
 Col: Cpu model
-  T(modifier), i7, 0.83, 230
-  T(modifier), i3-1005g, 0.69, 102
-  T(modifier), i5-1235u, 0.62, 31
-  T(modifier), i5-1035g, 0.78, 186
-  T(modifier), r5-5500u, 0.68, 93
-  T(modifier), i7-1165g, 0.86, 259
-  T(modifier), celeron-n4000, 0.67, 76
-  T(modifier), i7-1051, 0.65, 57
+  T(modifier), Name: i7, Prob: 0.83
+  T(modifier), Name: i3-1005g, Prob: 0.69
+  T(modifier), Name: i5-1235u, Prob: 0.62
+  T(modifier), Name: i5-1035g, Prob: 0.78
+  T(modifier), Name: r5-5500u, Prob: 0.68
+  T(modifier), Name: i7-1165g, Prob: 0.87
+  T(modifier), Name: celeron-n4000, Prob: 0.67
+  T(modifier), Name: i7-1051, Prob: 0.65
 Col: Graphics coprocessor
-  T(modifier), amd-radeon-r5, 0.6, 18
-  T(modifier), intel-uhd-graphics-620, 0.7, 266
-  T(modifier), intel, 0.66, 167
-  T(modifier), intel-iris-xe-graphics, 0.84, 632
-  T(modifier), intel-uhd-graphics, 0.9, 781
-  T(modifier), amd-radeon-graphics, 0.78, 472
-  T(modifier), intel-integrated-graphics, 0.71, 295
-  T(modifier), iris-xe-graphics, 0.63, 88
+  T(modifier), Name: amd-radeon-r5, Prob: 0.6
+  T(modifier), Name: intel-uhd-graphics-620, Prob: 0.7
+  T(modifier), Name: intel, Prob: 0.66
+  T(modifier), Name: intel-iris-xe-graphics, Prob: 0.84
+  T(modifier), Name: intel-uhd-graphics, Prob: 0.9
+  T(modifier), Name: amd-radeon-graphics, Prob: 0.75
+  T(modifier), Name: integrated, Prob: 0.74
+  T(modifier), Name: iris-xe-graphics, Prob: 0.63
 Col: Brand
-  T(modifier), dell, 0.74, 862
-  T(modifier), lenovo, 0.76, 966
-  T(modifier), asus, 0.66, 415
-  T(modifier), hp, 0.9, 1740
-  T(modifier), lg, 0.6, 92
-  T(modifier), apple, 0.61, 143
-  T(modifier), acer, 0.64, 323
-  T(modifier), samsung, 0.6, 101
+  T(modifier), Name: dell, Prob: 0.74
+  T(modifier), Name: lenovo, Prob: 0.76
+  T(modifier), Name: asus, Prob: 0.66
+  T(modifier), Name: hp, Prob: 0.9
+  T(modifier), Name: lg, Prob: 0.6
+  T(modifier), Name: apple, Prob: 0.61
+  T(modifier), Name: acer, Prob: 0.64
+  T(modifier), Name: samsung, Prob: 0.6
 Col: Series
-  T(modifier), vivobook, 0.68, 40
-  T(modifier), pavilion, 0.77, 82
-  T(modifier), hpnotebook, 0.68, 42
-  T(modifier), hpstream, 0.7, 49
-  T(modifier), hpenvy, 0.74, 68
-  T(modifier), delllatitude, 0.9, 142
-  T(modifier), asus, 0.63, 19
-  T(modifier), inspiron, 0.87, 128
+  T(modifier), Name: vivobook, Prob: 0.68
+  T(modifier), Name: pavilion, Prob: 0.77
+  T(modifier), Name: hpnotebook, Prob: 0.68
+  T(modifier), Name: hpstream, Prob: 0.7
+  T(modifier), Name: hpenvy, Prob: 0.74
+  T(modifier), Name: delllatitude, Prob: 0.9
+  T(modifier), Name: asus, Prob: 0.64
+  T(modifier), Name: inspiron, Prob: 0.87
 Col: Operating system
-  T(modifier), windows-8, 0.63, 270
-  T(modifier), windows-10-pro, 0.67, 530
-  T(modifier), windows-11, 0.64, 362
-  T(modifier), windows-10-s, 0.62, 204
-  T(modifier), windows-10, 0.9, 2170
-  T(modifier), windows-11-home, 0.69, 699
-  T(modifier), mac-os, 0.6, 58
-  T(modifier), windows-11-s, 0.61, 125
+  T(modifier), Name: windows-8, Prob: 0.63
+  T(modifier), Name: windows-10-pro, Prob: 0.67
+  T(modifier), Name: windows-11, Prob: 0.64
+  T(modifier), Name: windows-10-s, Prob: 0.62
+  T(modifier), Name: windows-10, Prob: 0.9
+  T(modifier), Name: windows-11-home, Prob: 0.69
+  T(modifier), Name: mac-os, Prob: 0.6
+  T(modifier), Name: windows-11-s, Prob: 0.61
 Col: Item weight (kg)
-  T(modifier), 2.27, 0.64, 63
-  T(modifier), 1.85, 0.66, 81
-  T(modifier), 1.69, 0.62, 35
-  T(modifier), 1.12, 0.6, 18
-  T(modifier), 2.1, 0.61, 30
-  T(modifier), 1.36, 0.69, 115
-  T(modifier), 2.05, 0.62, 41
-  T(modifier), 0.45, 0.61, 27
+  T(modifier), Name: 2.27, Prob: 0.64
+  T(modifier), Name: 1.85, Prob: 0.66
+  T(modifier), Name: 1.69, Prob: 0.62
+  T(modifier), Name: 1.12, Prob: 0.6
+  T(modifier), Name: 2.1, Prob: 0.61
+  T(modifier), Name: 1.36, Prob: 0.69
+  T(modifier), Name: 2.05, Prob: 0.62
+  T(modifier), Name: 0.45, Prob: 0.61
 Col: Screen resolution
-  T(modifier), 1600x900, 0.61, 145
-  T(modifier), 1366x768, 0.76, 1030
-  T(modifier), 1920x1080, 0.9, 1860
-  T(modifier), 2560x1600, 0.6, 79
+  T(modifier), Name: 1600x900, Prob: 0.61
+  T(modifier), Name: 1366x768, Prob: 0.76
+  T(modifier), Name: 1920x1080, Prob: 0.9
+  T(modifier), Name: 2560x1600, Prob: 0.6
 Col: Ram (gb)
-  T(modifier), 12.0, 0.6, 371
-  T(modifier), 16.0, 0.82, 1259
-  T(modifier), 8.0, 0.9, 1590
-  T(modifier), 4.0, 0.76, 1010
+  T(modifier), Name: 12.0, Prob: 0.6
+  T(modifier), Name: 16.0, Prob: 0.82
+  T(modifier), Name: 8.0, Prob: 0.9
+  T(modifier), Name: 4.0, Prob: 0.75
 Col: Length (cm)
-  T(modifier), 32.99, 0.6, 10
-  T(modifier), 36.02, 0.66, 93
-  T(modifier), 32.21, 0.61, 22
-  T(modifier), 36.22, 0.68, 108
-  T(modifier), 35.84, 0.9, 398
-  T(modifier), 35.81, 0.72, 169
-  T(modifier), 40.08, 0.69, 124
-  T(modifier), 22.61, 0.64, 67
+  T(modifier), Name: 32.99, Prob: 0.6
+  T(modifier), Name: 36.02, Prob: 0.66
+  T(modifier), Name: 32.21, Prob: 0.61
+  T(modifier), Name: 36.22, Prob: 0.68
+  T(modifier), Name: 35.84, Prob: 0.9
+  T(modifier), Name: 35.81, Prob: 0.73
+  T(modifier), Name: 40.08, Prob: 0.69
+  T(modifier), Name: 22.61, Prob: 0.64
 Col: Width (cm)
-  T(modifier), 22.2, 0.61, 20
-  T(modifier), 23.5, 0.64, 52
-  T(modifier), 21.01, 0.6, 17
-  T(modifier), 25.35, 0.7, 126
-  T(modifier), 24.21, 0.9, 343
-  T(modifier), 22.35, 0.64, 52
-  T(modifier), 25.78, 0.71, 133
-  T(modifier), 22.61, 0.78, 209
+  T(modifier), Name: 22.2, Prob: 0.61
+  T(modifier), Name: 23.5, Prob: 0.64
+  T(modifier), Name: 21.01, Prob: 0.61
+  T(modifier), Name: 25.35, Prob: 0.7
+  T(modifier), Name: 24.21, Prob: 0.9
+  T(modifier), Name: 22.35, Prob: 0.64
+  T(modifier), Name: 25.78, Prob: 0.71
+  T(modifier), Name: 22.61, Prob: 0.78
 Col: Height (cm)
-  T(modifier), 1.9, 0.62, 122
-  T(modifier), 1.98, 0.9, 1109
-  T(modifier), 1.88, 0.63, 162
-  T(modifier), 1.78, 0.83, 874
-  T(modifier), 1.73, 0.61, 55
-  T(modifier), 1.7, 0.62, 120
-  T(modifier), 1.52, 0.65, 202
-  T(modifier), 1.68, 0.61, 77
+  T(modifier), Name: 1.9, Prob: 0.62
+  T(modifier), Name: 1.98, Prob: 0.9
+  T(modifier), Name: 1.88, Prob: 0.63
+  T(modifier), Name: 1.78, Prob: 0.83
+  T(modifier), Name: 1.73, Prob: 0.61
+  T(modifier), Name: 1.7, Prob: 0.62
+  T(modifier), Name: 1.52, Prob: 0.65
+  T(modifier), Name: 1.68, Prob: 0.61
 Col: Grafic dedication
-  T(modifier), false, 0.9, 4387
+  T(modifier), Name: false, Prob: 0.9
 Col: Screen size (inch)
-  T(modifier), 17.3, 0.62, 329
-  T(modifier), 15.6, 0.9, 1941
-  T(modifier), 13.3, 0.67, 607
-  T(modifier), 11.6, 0.6, 231
+  T(modifier), Name: 17.3, Prob: 0.62
+  T(modifier), Name: 15.6, Prob: 0.9
+  T(modifier), Name: 13.3, Prob: 0.66
+  T(modifier), Name: 11.6, Prob: 0.6
 
 #Head Typical Properties
 Col: Title
-  T(head), use, 0.6, 7
-  T(head), 3050u, 0.6, 7
-  T(head), light-weight, 0.6, 7
-  T(head), a40-g, 0.6, 8
-  T(head), mode, 0.6, 9
-  T(head), fingerprint, 0.6, 10
-  T(head), 3500u, 0.6, 10
-  T(head), notebook, 0.62, 22
+  T(head), Name: processor, Prob: 0.68
+  T(head), Name: pc, Prob: 0.61
+  T(head), Name: long, Prob: 0.6
+  T(head), Name: student, Prob: 0.86
+  T(head), Name: hdmi, Prob: 0.8
+  T(head), Name: 3500u, Prob: 0.6
+  T(head), Name: inch, Prob: 0.65
+  T(head), Name: reader, Prob: 0.61
 Col: Cpu model
-  T(head), celeron-n3350, 0.63, 7
-  T(head), celeron5205u, 0.68, 10
-  T(head), amdeseries, 0.62, 6
-  T(head), r3-3250u, 0.83, 19
-  T(head), i5-7200u, 0.6, 5
-  T(head), i3-1005g, 0.62, 6
-  T(head), i3-1115g, 0.73, 13
-  T(head), celeron-n4020, 0.9, 23
+  T(head), Name: celeron-n3350, Prob: 0.65
+  T(head), Name: celeron5205u, Prob: 0.68
+  T(head), Name: amdeseries, Prob: 0.62
+  T(head), Name: r3-3250u, Prob: 0.83
+  T(head), Name: i5-7200u, Prob: 0.6
+  T(head), Name: i3-1005g, Prob: 0.62
+  T(head), Name: i3-1115g, Prob: 0.73
+  T(head), Name: celeron-n4020, Prob: 0.9
 Col: Graphics coprocessor
-  T(head), intel-uhd-graphics, 0.9, 54
-  T(head), amd-radeon-graphics, 0.7, 22
-  T(head), intel-iris-xe-graphics, 0.61, 8
-  T(head), intel-uhd-graphics-600, 0.77, 34
-  T(head), amd-radeon-r4, 0.61, 9
-  T(head), amd-radeon-vega-8, 0.61, 8
-  T(head), intel-uhd-graphics-605, 0.6, 7
-  T(head), amd-radeon-vega-3, 0.64, 13
+  T(head), Name: intel-uhd-graphics, Prob: 0.9
+  T(head), Name: amd-radeon-graphics, Prob: 0.67
+  T(head), Name: intel-iris-xe-graphics, Prob: 0.62
+  T(head), Name: intel-uhd-graphics-600, Prob: 0.78
+  T(head), Name: amd-radeon-r4, Prob: 0.62
+  T(head), Name: amd-radeon-vega-8, Prob: 0.62
+  T(head), Name: intel-uhd-graphics-605, Prob: 0.61
+  T(head), Name: amd-radeon-vega-3, Prob: 0.65
 Col: Brand
-  T(head), hp, 0.9, 95
-  T(head), toshiba, 0.6, 11
-  T(head), lenovo, 0.76, 55
-  T(head), dell, 0.6, 11
-  T(head), asus, 0.61, 14
+  T(head), Name: hp, Prob: 0.9
+  T(head), Name: toshiba, Prob: 0.6
+  T(head), Name: lenovo, Prob: 0.76
+  T(head), Name: dell, Prob: 0.6
+  T(head), Name: asus, Prob: 0.61
 Col: Series
-  T(head), 3nu58ut, 0.6, 2
-  T(head), dynabook, 0.7, 8
-  T(head), hp, 0.83, 16
-  T(head), i3593, 0.6, 2
-  T(head), lenovoideapad, 0.9, 20
-  T(head), imaginebook, 0.6, 2
-  T(head), hppavilion, 0.62, 3
-  T(head), gateway, 0.6, 2
+  T(head), Name: 3nu58ut, Prob: 0.6
+  T(head), Name: dynabook, Prob: 0.7
+  T(head), Name: hp, Prob: 0.83
+  T(head), Name: i3593, Prob: 0.6
+  T(head), Name: lenovoideapad, Prob: 0.9
+  T(head), Name: imaginebook, Prob: 0.6
+  T(head), Name: hppavilion, Prob: 0.62
+  T(head), Name: gateway, Prob: 0.6
 Col: Operating system
-  T(head), windows-10-pro, 0.64, 30
-  T(head), windows-10, 0.9, 96
-  T(head), windows-10-s, 0.61, 24
-  T(head), windows-11-home, 0.6, 22
-  T(head), windows-11-s, 0.6, 21
+  T(head), Name: windows-10-pro, Prob: 0.64
+  T(head), Name: windows-10, Prob: 0.9
+  T(head), Name: windows-10-s, Prob: 0.61
+  T(head), Name: windows-11-home, Prob: 0.6
+  T(head), Name: windows-11-s, Prob: 0.6
 Col: Item weight (kg)
-  T(head), 1.47, 0.9, 29
-  T(head), 1.45, 0.67, 9
-  T(head), 1.81, 0.61, 4
-  T(head), 2.02, 0.6, 3
-  T(head), 1.7, 0.81, 21
-  T(head), 1.4, 0.69, 11
-  T(head), 2.2, 0.7, 12
-  T(head), 1.77, 0.6, 3
+  T(head), Name: 1.47, Prob: 0.9
+  T(head), Name: 1.45, Prob: 0.67
+  T(head), Name: 1.81, Prob: 0.61
+  T(head), Name: 2.02, Prob: 0.6
+  T(head), Name: 1.7, Prob: 0.81
+  T(head), Name: 1.4, Prob: 0.69
+  T(head), Name: 2.2, Prob: 0.7
+  T(head), Name: 1.77, Prob: 0.6
 Col: Screen resolution
-  T(head), 1920x1080, 0.6, 56
-  T(head), 1366x768, 0.9, 113
+  T(head), Name: 1920x1080, Prob: 0.6
+  T(head), Name: 1366x768, Prob: 0.9
 Col: Ram (gb)
-  T(head), 4.0, 0.9, 96
-  T(head), 16.0, 0.6, 50
-  T(head), 8.0, 0.63, 54
+  T(head), Name: 4.0, Prob: 0.9
+  T(head), Name: 16.0, Prob: 0.6
+  T(head), Name: 8.0, Prob: 0.63
 Col: Length (cm)
-  T(head), 33.02, 0.63, 7
-  T(head), 32.51, 0.72, 16
-  T(head), 35.84, 0.76, 21
-  T(head), 38.1, 0.63, 7
-  T(head), 36.22, 0.71, 15
-  T(head), 32.77, 0.62, 6
-  T(head), 32.72, 0.64, 8
-  T(head), 32.41, 0.9, 35
+  T(head), Name: 33.02, Prob: 0.63
+  T(head), Name: 32.51, Prob: 0.72
+  T(head), Name: 35.84, Prob: 0.76
+  T(head), Name: 38.1, Prob: 0.63
+  T(head), Name: 36.22, Prob: 0.71
+  T(head), Name: 32.77, Prob: 0.62
+  T(head), Name: 32.72, Prob: 0.64
+  T(head), Name: 32.41, Prob: 0.9
 Col: Width (cm)
-  T(head), 22.86, 0.65, 9
-  T(head), 22.35, 0.63, 7
-  T(head), 24.21, 0.7, 13
-  T(head), 24.13, 0.61, 5
-  T(head), 25.35, 0.72, 15
-  T(head), 23.62, 0.63, 7
-  T(head), 24.1, 0.62, 6
-  T(head), 22.61, 0.75, 18
+  T(head), Name: 22.86, Prob: 0.65
+  T(head), Name: 22.35, Prob: 0.63
+  T(head), Name: 24.21, Prob: 0.7
+  T(head), Name: 24.13, Prob: 0.61
+  T(head), Name: 25.35, Prob: 0.72
+  T(head), Name: 23.62, Prob: 0.63
+  T(head), Name: 24.1, Prob: 0.62
+  T(head), Name: 22.61, Prob: 0.75
 Col: Height (cm)
-  T(head), 2.54, 0.61, 10
-  T(head), 1.98, 0.9, 68
-  T(head), 1.78, 0.69, 26
-  T(head), 2.03, 0.71, 30
-  T(head), 1.8, 0.74, 35
-  T(head), 7.62, 0.6, 7
+  T(head), Name: 2.54, Prob: 0.61
+  T(head), Name: 1.98, Prob: 0.9
+  T(head), Name: 1.78, Prob: 0.7
+  T(head), Name: 2.03, Prob: 0.71
+  T(head), Name: 1.8, Prob: 0.74
+  T(head), Name: 7.62, Prob: 0.6
 Col: Grafic dedication
-  T(head), false, 0.9, 201
+  T(head), Name: false, Prob: 0.9
 Col: Screen size (inch)
-  T(head), 11.6, 0.6, 19
-  T(head), 15.6, 0.9, 74
+  T(head), Name: 11.6, Prob: 0.6
+  T(head), Name: 15.6, Prob: 0.9
 Col: Hard drive
-  T(head), 512gb, 0.71, 13
-  T(head), 64-gb-ssd, 0.85, 22
-  T(head), 256gb-ssd, 0.79, 18
-  T(head), 512gb-ssd, 0.9, 25
-  T(head), 64-gb-emmc, 0.66, 10
-  T(head), 512gb-nvme, 0.6, 6
-  T(head), 128gb-ssd, 0.84, 21
-  T(head), 1tb-ssd, 0.79, 18
+  T(head), Name: 512gb, Prob: 0.71
+  T(head), Name: 64-gb-ssd, Prob: 0.85
+  T(head), Name: 256gb-ssd, Prob: 0.79
+  T(head), Name: 512gb-ssd, Prob: 0.9
+  T(head), Name: 64-gb-emmc, Prob: 0.66
+  T(head), Name: 512gb-nvme, Prob: 0.6
+  T(head), Name: 128gb-ssd, Prob: 0.84
+  T(head), Name: 1tb-ssd, Prob: 0.79
 
