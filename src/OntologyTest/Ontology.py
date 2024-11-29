@@ -1,13 +1,6 @@
 from owlready2 import *
-import os,types
+import os, types
 from random import randint
-
-#Classe per la gestione delle ontologie
-# Inizialmente salva i dati e crea una nuova ontologia
-# in seguito crea due nuove classi nell'ontologia: head e modifier
-# aggiunge a head e modifier tutti gli attributi, distinguendo tra proprietà forti e tipiche
-# rende equivalenti head e modifier e in seguito crea un individuo di queste classi.
-# NB!! Questa classe mette anche a disposizione un metodo per controllare la consistenza dell'ontologia
 
 class ManageOntology:
     """Class to manage ontologies by creating and manipulating classes and properties."""
@@ -46,27 +39,29 @@ class ManageOntology:
         self.add_tipical_combined_attrs()
 
         self.ind = self.combined("ind")
-        # close_world(self.my_world)
 
     def add_attrs(self):
         """
         Adds strong properties to the ontology.
 
         For each attribute to be added:
-        - Creates a temporary attribute and negates it if it has a '-' in front.
+        - Creates a temporary attribute and negates it if the first character after ':' is '-'.
         - Adds it to the correct concept (head or modifier) based on the input.
         """
         for attr, is_head in self.attrs:
-            tmp_attr = self.create_class(
-                (attr.replace(' ', '_') if len(attr) > 0 and attr[0] != '-' else attr[1:].replace(' ', '_'))
-            )
-
-            if len(attr) > 0 and attr[0] == '-':
+            # Separate the attribute into name and value part after ':'
+            parts = attr.split(':')
+            if len(parts) == 2 and parts[1][0] == '-':
+                attr_name = parts[0] + ':' + parts[1][1:]  # Remove the '-' for the attribute name
+                tmp_attr = self.create_class(attr_name.replace(' ', '_'))
                 tmp_attr = Not(tmp_attr)
+            else:
+                tmp_attr = self.create_class(attr.replace(' ', '_'))
 
+            # Add the attribute to the appropriate class
             if is_head:
                 self.head.is_a.append(tmp_attr)
-            if not is_head:
+            else:
                 self.modifier.is_a.append(tmp_attr)
 
     def add_tipical_attrs(self):
@@ -75,17 +70,18 @@ class ManageOntology:
 
         For each attribute to be added:
         - Checks if the attribute is considered on the scenario line (== '1').
-        - Creates the attribute and negates it if the first character is '-'.
+        - Creates the attribute and negates it if the first character after ':' is '-'.
         - Adds the attribute to the head or modifier, creating all implicit relations.
         """
         for i in range(len(self.tipical_attrs)):
             attr, prob, is_head = self.tipical_attrs[i]
-            tmp_attr = self.create_class(
-                (attr.replace(' ', '_') if attr[0] != '-' else attr[1:].replace(' ', '_'))
-            )
-
-            if attr[0] == '-':
+            parts = attr.split(':')
+            if len(parts) == 2 and parts[1][0] == '-':
+                attr_name = parts[0] + ':' + parts[1][1:]  # Remove the '-' for the attribute name
+                tmp_attr = self.create_class(attr_name.replace(' ', '_'))
                 tmp_attr = Not(tmp_attr)
+            else:
+                tmp_attr = self.create_class(attr.replace(' ', '_'))
 
             if is_head:
                 head1 = self.create_class('head1')
@@ -119,18 +115,19 @@ class ManageOntology:
 
         For each attribute to be added:
         - Checks if the attribute is considered on the scenario line (== '1').
-        - Creates the attribute and negates it if the first character is '-'.
+        - Creates the attribute and negates it if the first character after ':' is '-'.
         - Adds the attribute to the combined class, creating all implicit relations.
         """
         for i in range(len(self.tipical_attrs)):
             if self.line[i] == '1':
                 x, y, z = self.tipical_attrs[i]
-                tmp_attr = self.create_class(
-                    (x.replace(' ', '_') if x[0] != '-' else x[1:].replace(' ', '_'))
-                )
-
-                if x[0] == '-':
+                parts = x.split(':')
+                if len(parts) == 2 and parts[1][0] == '-':
+                    attr_name = parts[0] + ':' + parts[1][1:]  # Remove the '-' for the attribute name
+                    tmp_attr = self.create_class(attr_name.replace(' ', '_'))
                     tmp_attr = Not(tmp_attr)
+                else:
+                    tmp_attr = self.create_class(x.replace(' ', '_'))
 
                 combined1 = self.create_class('combined1')
                 combineds = self.create_class('combineds')
@@ -199,19 +196,12 @@ class ManageOntology:
             new_prop = types.new_class(name, (ObjectProperty,))
         return new_prop
 
-
-
 if __name__ == "__main__":
-    ex_t = [("attr2", 0.5, False), ("attr1", 0.5, False), ('-attr3', 0.7, True)]
-
-    ex_not_t = [("-attr1", True)]
+    ex_t = [("CPU:i7", 0.9, True), ("RAM:16GB", 0.8, False), ("GPU:GTX1080", 0.7, True)]
+    ex_not_t = [("CPU:-i7", True)]
 
     x = ManageOntology(ex_t, ex_not_t, ['1', '0', '1'])
     print(x.is_consistent())
 
-    j = ManageOntology(ex_t, ex_not_t, ['0', '0', '0'])
+    j = ManageOntology(ex_t, ex_not_t, ['1', '1', '1'])
     print(j.is_consistent())
-
-
-
-
