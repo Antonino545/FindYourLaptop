@@ -11,148 +11,144 @@ Modifier Concept Count : 1
 
 #Head Rigid Properties
 Col: Grafic Dedication
-  head, Name: true
+  head, true
 
 #Modifier Rigid Properties
 Col: OS
-  modifier, Name: chrome-os
+  modifier, chrome-os
 
 #Modifier Typical Properties
 Col: Disk Capacity
-  T(modifier), Name: 16gb, Prob: 0.75
-  T(modifier), Name: 64gb, Prob: 0.69
-  T(modifier), Name: 32gb, Prob: 0.9
-  T(modifier), Name: 128gb, Prob: 0.6
+  T(modifier), 16gb,0.75
+  T(modifier), 64gb,0.69
+  T(modifier), 32gb,0.9
+  T(modifier), 128gb,0.6
 Col: CPU
-  T(modifier), Name: celeron, Prob: 0.9
-  T(modifier), Name: pentium, Prob: 0.62
-  T(modifier), Name: celeron-n4500, Prob: 0.63
-  T(modifier), Name: celeron-n4000, Prob: 0.75
-  T(modifier), Name: mediatekmt8183, Prob: 0.67
-  T(modifier), Name: celeron-n4020, Prob: 0.7
-  T(modifier), Name: celeron-n2840, Prob: 0.62
-  T(modifier), Name: celeron-n3060, Prob: 0.72
+  T(modifier), celeron,0.9
+  T(modifier), pentium,0.62
+  T(modifier), celeron-n4500,0.63
+  T(modifier), celeron-n4000,0.75
+  T(modifier), mediatekmt8183,0.67
+  T(modifier), celeron-n4020,0.7
+  T(modifier), celeron-n2840,0.62
+  T(modifier), celeron-n3060,0.72
 Col: GPU
-  T(modifier), Name: intel-hd-graphics, Prob: 0.9
-  T(modifier), Name: integrated, Prob: 0.84
-  T(modifier), Name: intel-uhd-graphics, Prob: 0.72
-  T(modifier), Name: intel-uhd-graphics-600, Prob: 0.82
-  T(modifier), Name: intel-hd-graphics-400, Prob: 0.76
-  T(modifier), Name: intel, Prob: 0.7
-  T(modifier), Name: intel-hd-graphics-500, Prob: 0.81
-  T(modifier), Name: intel-iris-xe-graphics, Prob: 0.6
+  T(modifier), intel-hd-graphics,0.9
+  T(modifier), integrated,0.84
+  T(modifier), intel-uhd-graphics,0.72
+  T(modifier), intel-uhd-graphics-600,0.82
+  T(modifier), intel-hd-graphics-400,0.76
+  T(modifier), intel,0.7
+  T(modifier), intel-hd-graphics-500,0.81
+  T(modifier), intel-iris-xe-graphics,0.6
 Col: Brand
-  T(modifier), Name: acer, Prob: 0.83
-  T(modifier), Name: asus, Prob: 0.69
-  T(modifier), Name: hp, Prob: 0.9
-  T(modifier), Name: dell, Prob: 0.6
-  T(modifier), Name: samsung, Prob: 0.67
-  T(modifier), Name: lenovo, Prob: 0.74
+  T(modifier), acer,0.83
+  T(modifier), asus,0.69
+  T(modifier), hp,0.9
+  T(modifier), dell,0.6
+  T(modifier), samsung,0.67
+  T(modifier), lenovo,0.74
 Col: Model
-  T(modifier), Name: chromebook, Prob: 0.9
-  T(modifier), Name: hp, Prob: 0.65
-  T(modifier), Name: hpchromebook, Prob: 0.73
-  T(modifier), Name: laptop, Prob: 0.6
-  T(modifier), Name: samsung, Prob: 0.63
-  T(modifier), Name: chromebook4+, Prob: 0.6
-  T(modifier), Name: chromebooks330, Prob: 0.6
-  T(modifier), Name: hp14inchchromebook, Prob: 0.6
-Col: OS
-  T(modifier), Name: chrome-os
+  T(modifier), chromebook,0.9
+  T(modifier), hp,0.65
+  T(modifier), hpchromebook,0.73
+  T(modifier), laptop,0.6
+  T(modifier), samsung,0.63
+  T(modifier), chromebook4+,0.6
+  T(modifier), chromebooks330,0.6
+  T(modifier), hp14inchchromebook,0.6
 Col: Item Weight
-  T(modifier), Name: medium, Prob: 0.6
-  T(modifier), Name: light, Prob: 0.9
+  T(modifier), medium,0.6
+  T(modifier), light,0.9
 Col: Resolution
-  T(modifier), Name: 1366x768, Prob: 0.9
-  T(modifier), Name: 1920x1080, Prob: 0.6
+  T(modifier), 1366x768,0.9
+  T(modifier), 1920x1080,0.6
 Col: RAM
-  T(modifier), Name: 4.0, Prob: 0.9
+  T(modifier), 4.0,0.9
 Col: Length
-  T(modifier), Name: ultra-compact, Prob: 0.9
-  T(modifier), Name: compact, Prob: 0.6
+  T(modifier), ultra-compact,0.9
+  T(modifier), compact,0.6
 Col: Width
-  T(modifier), Name: narrow, Prob: 0.9
+  T(modifier), narrow,0.9
 Col: Height
-  T(modifier), Name: thin, Prob: 0.9
+  T(modifier), thin,0.9
 Col: Grafic Dedication
-  T(modifier), Name: false, Prob: 0.9
+  T(modifier), false,0.9
 Col: Screen Size (inch)
-  T(modifier), Name: 11.6, Prob: 0.9
-  T(modifier), Name: 15.6, Prob: 0.67
-  T(modifier), Name: 13.3, Prob: 0.6
+  T(modifier), 11.6,0.9
+  T(modifier), 15.6,0.67
+  T(modifier), 13.3,0.6
 
 #Head Typical Properties
 Col: Disk Capacity
-  T(head), Name: 2tb, Prob: 0.66
-  T(head), Name: 512gb, Prob: 0.75
-  T(head), Name: 1tb, Prob: 0.9
-  T(head), Name: 256gb+1tb, Prob: 0.63
-  T(head), Name: 1tb+1tb, Prob: 0.6
-  T(head), Name: 512gb+1tb, Prob: 0.61
-  T(head), Name: 256gb, Prob: 0.62
-  T(head), Name: 128gb+1tb, Prob: 0.61
+  T(head), 2tb,0.66
+  T(head), 512gb,0.75
+  T(head), 1tb,0.9
+  T(head), 256gb+1tb,0.63
+  T(head), 1tb+1tb,0.6
+  T(head), 512gb+1tb,0.61
+  T(head), 256gb,0.62
+  T(head), 128gb+1tb,0.61
 Col: CPU
-  T(head), Name: i7-1270, Prob: 0.69
-  T(head), Name: r7-4800h, Prob: 0.68
-  T(head), Name: i7-7700h, Prob: 0.71
-  T(head), Name: i7-1075, Prob: 0.8
-  T(head), Name: i7-9750h, Prob: 0.88
-  T(head), Name: r7-5800h, Prob: 0.69
-  T(head), Name: i7-1180, Prob: 0.74
-  T(head), Name: i7, Prob: 0.9
+  T(head), i7-1270,0.69
+  T(head), r7-4800h,0.68
+  T(head), i7-7700h,0.71
+  T(head), i7-1075,0.8
+  T(head), i7-9750h,0.88
+  T(head), r7-5800h,0.69
+  T(head), i7-1180,0.74
+  T(head), i7,0.9
 Col: GPU
-  T(head), Name: nvidia-geforce-rtx-3070-ti, Prob: 0.64
-  T(head), Name: nvidia-geforce-gtx-1650, Prob: 0.79
-  T(head), Name: gtx-1070, Prob: 0.7
-  T(head), Name: geforce-gtx-1650-ti, Prob: 0.62
-  T(head), Name: rx-6800m, Prob: 0.62
-  T(head), Name: nvidia-geforce-gtx-860m, Prob: 0.66
-  T(head), Name: geforce-rtx-3050-ti, Prob: 0.71
-  T(head), Name: geforce-rtx-2070, Prob: 0.65
+  T(head), nvidia-geforce-rtx-3070-ti,0.64
+  T(head), nvidia-geforce-gtx-1650,0.79
+  T(head), gtx-1070,0.7
+  T(head), geforce-gtx-1650-ti,0.62
+  T(head), rx-6800m,0.62
+  T(head), nvidia-geforce-gtx-860m,0.66
+  T(head), geforce-rtx-3050-ti,0.71
+  T(head), geforce-rtx-2070,0.65
 Col: Brand
-  T(head), Name: gigabyte, Prob: 0.61
-  T(head), Name: asus, Prob: 0.9
-  T(head), Name: alienware, Prob: 0.63
-  T(head), Name: dell, Prob: 0.68
-  T(head), Name: msi, Prob: 0.86
-  T(head), Name: computer, Prob: 0.61
-  T(head), Name: upgrade, Prob: 0.6
-  T(head), Name: king, Prob: 0.6
+  T(head), gigabyte,0.61
+  T(head), asus,0.9
+  T(head), alienware,0.63
+  T(head), dell,0.68
+  T(head), msi,0.86
+  T(head), computer,0.61
+  T(head), upgrade,0.6
+  T(head), king,0.6
 Col: Model
-  T(head), Name: asusrogzephyrus, Prob: 0.79
-  T(head), Name: dellxps, Prob: 0.7
-  T(head), Name: asusrogstrix, Prob: 0.9
-  T(head), Name: laptop, Prob: 0.64
-  T(head), Name: legion5, Prob: 0.73
-  T(head), Name: rogstrixg15, Prob: 0.63
-  T(head), Name: g5, Prob: 0.61
-  T(head), Name: lenovoideapad, Prob: 0.67
+  T(head), asusrogzephyrus,0.79
+  T(head), dellxps,0.7
+  T(head), asusrogstrix,0.9
+  T(head), laptop,0.64
+  T(head), legion5,0.73
+  T(head), rogstrixg15,0.63
+  T(head), g5,0.61
+  T(head), lenovoideapad,0.67
 Col: OS
-  T(head), Name: windows-11, Prob: 0.6
-  T(head), Name: windows-10, Prob: 0.9
+  T(head), windows-11,0.6
+  T(head), windows-10,0.9
 Col: Item Weight
-  T(head), Name: heavy, Prob: 0.6
-  T(head), Name: medium, Prob: 0.9
+  T(head), heavy,0.6
+  T(head), medium,0.9
 Col: Resolution
-  T(head), Name: 1920x1080, Prob: 0.9
-  T(head), Name: 3840x2160, Prob: 0.6
-  T(head), Name: 2560x1440, Prob: 0.6
+  T(head), 1920x1080,0.9
+  T(head), 3840x2160,0.6
+  T(head), 2560x1440,0.6
 Col: RAM
-  T(head), Name: 16.0, Prob: 0.9
-  T(head), Name: 32.0, Prob: 0.65
-  T(head), Name: 8.0, Prob: 0.6
+  T(head), 16.0,0.9
+  T(head), 32.0,0.65
+  T(head), 8.0,0.6
 Col: Length
-  T(head), Name: ultra-compact, Prob: 0.6
-  T(head), Name: standard, Prob: 0.9
+  T(head), ultra-compact,0.6
+  T(head), standard,0.9
 Col: Width
-  T(head), Name: narrow, Prob: 0.6
-  T(head), Name: medium, Prob: 0.9
+  T(head), narrow,0.6
+  T(head), medium,0.9
 Col: Height
-  T(head), Name: medium, Prob: 0.6
-  T(head), Name: thick, Prob: 0.9
-Col: Grafic Dedication
-  T(head), Name: true
+  T(head), medium,0.6
+  T(head), thick,0.9
 Col: Screen Size (inch)
-  T(head), Name: 17.3, Prob: 0.6
-  T(head), Name: 15.6, Prob: 0.9
+  T(head), 17.3,0.6
+  T(head), 15.6,0.9
 

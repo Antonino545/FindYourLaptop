@@ -41,9 +41,10 @@ def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[
                         score,
                         column_str
                     )
-                    if(score == 1):
+                    if score == 1:
                         list_rigid.append(property_obj)
-                    list_typical.append(property_obj)
+                    else:
+                        list_typical.append(property_obj)
 
                     column_counts[column_str] += 1
 
