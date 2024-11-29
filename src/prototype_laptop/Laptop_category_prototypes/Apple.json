@@ -1,93 +1,84 @@
 {
   "Apple": {
-    "Hard Drive": {
+    "Disk Capacity": {
+      "512gb": 0.89,
       "256gb": 0.9,
-      "512gb": 0.86,
-      "1tb": 0.66,
-      "128gb": 0.68,
-      "80gb": 0.6
+      "160gb": 0.63,
+      "1tb": 0.64,
+      "80gb": 0.69,
+      "120gb": 0.6,
+      "250gb": 0.6
     },
-    "CPU Model": {
-      "i5": 0.9,
-      "i7": 0.87,
-      "intel-core-2-duo": 0.75,
-      "intel-core-m": 0.61,
-      "intel-core-m8": 0.6,
-      "m2": 0.61,
-      "intel-core-m9": 0.63
+    "CPU": {
+      "i7": 0.73,
+      "i5": 0.79,
+      "intel-core-2-duo": 0.9,
+      "intel-core-m8": 0.62,
+      "m1": 0.61,
+      "intel-core-m9": 0.7,
+      "intel-core-m": 0.6
     },
-    "Graphics Coprocessor": {
-      "intel-uhd-graphics-617": 0.64,
-      "intel-iris-plus-graphics-640": 0.62,
+    "GPU": {
+      "integrated-graphics": 0.6,
+      "intel-hd-graphics-4000": 0.65,
       "integrated": 0.9,
-      "intel-hd-graphics-6000": 0.76,
-      "intel-iris-plus-graphics-655": 0.67,
-      "integrated-graphics": 0.62,
-      "intel-hd-graphics-4000": 0.71,
-      "intel-iris-graphics": 0.61,
-      "nvidia-geforce-320m": 0.61,
-      "intel-uhd-graphics-630": 0.66,
-      "intel-hd-graphics-5300": 0.64,
-      "intel-hd-graphics-615": 0.61,
-      "radeon": 0.67,
-      "intel-iris-plus": 0.64,
-      "nvidia-geforce-gt-750m": 0.6,
-      "intel-iris-graphics-6100": 0.66,
-      "intel-gma-950": 0.6,
-      "intel-hd-graphics-3000": 0.61,
-      "intel": 0.62,
-      "intel-hd-graphics-5000": 0.77,
-      "geforce": 0.62,
-      "intel-hd-graphics-515": 0.65,
-      "intel-iris-plus-graphics-650": 0.62,
-      "intel-hd-graphics-530": 0.6,
-      "intel-iris-graphics-550": 0.61,
-      "intel-iris-plus-graphics-645": 0.61,
-      "intel-hd-graphics": 0.6,
-      "intel-gma-x3100": 0.6,
-      "geforce-gt": 0.61
+      "intel-iris-graphics": 0.6,
+      "intel-hd-graphics-5300": 0.62,
+      "intel-hd-graphics-615": 0.65,
+      "radeon": 0.78,
+      "intel-hd-graphics-6000": 0.62,
+      "intel-gma-950": 0.62,
+      "intel-iris-plus": 0.65,
+      "intel-hd-graphics-3000": 0.65,
+      "ati-rage": 0.6,
+      "geforce": 0.68,
+      "intel-hd-graphics-515": 0.68,
+      "intel-hd-graphics-5000": 0.62,
+      "intel-uhd-graphics-630": 0.62,
+      "intel-iris-plus-graphics-650": 0.6,
+      "intel-gma-x3100": 0.62,
+      "geforce-gt": 0.65
     },
     "Brand": {
       "apple": 0.9
     },
-    "Series": {
-      "macbookair": 0.75,
+    "Model": {
       "macbookpro": 0.9,
-      "macbook": 0.7,
+      "macbookair": 0.71,
+      "macbook": 0.81,
       "appleibook": 0.6,
-      "applepowerbook": 0.62
+      "applepowerbook": 0.65
     },
-    "Operating System": {
+    "OS": {
       "mac-os": 0.9
     },
-    "Item Weight (kg)": {
-      "heavy": 0.6,
+    "Item Weight": {
       "medium": 0.9
     },
-    "Ram (GB)": {
-      "8.0": 0.9,
-      "16.0": 0.73,
-      "4.0": 0.6
+    "Resolution": {
+      "2560x1600": 0.6,
+      "1280x800": 0.9,
+      "1440x900": 0.81,
+      "2736x1824": 0.6
     },
-    "Length (cm)": {
+    "RAM": {
+      "16.0": 0.6,
+      "8.0": 0.9,
+      "4.0": 0.61,
+      "2.0": 0.61
+    },
+    "Length": {
       "compact": 0.6,
       "ultra-compact": 0.9
     },
-    "Width (cm)": {
+    "Width": {
       "narrow": 0.9
     },
-    "Height (cm)": {
+    "Height": {
       "thin": 0.9
     },
     "Grafic Dedication": {
       "false": 0.9
-    },
-    "Screen Resolution": {
-      "2560x1600": 0.9,
-      "2736x1824": 0.6,
-      "1280x800": 0.7,
-      "1920x1080": 0.63,
-      "1440x900": 0.75
     },
     "Screen Size (inch)": {
       "13.3": 0.9,

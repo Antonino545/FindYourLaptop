@@ -1,12 +1,12 @@
 {
   "Chromebook": {
-    "Hard Drive": {
+    "Disk Capacity": {
       "16gb": 0.75,
       "64gb": 0.69,
       "32gb": 0.9,
       "128gb": 0.6
     },
-    "CPU Model": {
+    "CPU": {
       "celeron": 0.9,
       "pentium": 0.62,
       "celeron-n4500": 0.63,
@@ -29,7 +29,7 @@
       "i3-1011": 0.61,
       "8032": 0.6
     },
-    "Graphics Coprocessor": {
+    "GPU": {
       "intel-hd-graphics": 0.9,
       "integrated": 0.84,
       "intel-uhd-graphics": 0.72,
@@ -58,7 +58,7 @@
       "samsung": 0.67,
       "lenovo": 0.74
     },
-    "Series": {
+    "Model": {
       "chromebook": 0.9,
       "hp": 0.65,
       "hpchromebook": 0.73,
@@ -107,28 +107,30 @@
       "asuschromebookc523": 0.6,
       "11-g4": 0.6
     },
-    "Operating System": {
+    "OS": {
       "chrome-os": 0.9
     },
-    "Item Weight (kg)": {
-      "medium": 0.9
+    "Item Weight": {
+      "medium": 0.6,
+      "light": 0.9
     },
-    "Screen Resolution": {
+    "Resolution": {
       "1366x768": 0.9,
       "1920x1080": 0.6
     },
-    "Ram (GB)": {
+    "RAM": {
       "4.0": 0.9
     },
-    "Length (cm)": {
+    "Length": {
       "ultra-compact": 0.9,
       "compact": 0.6
     },
-    "Width (cm)": {
+    "Width": {
       "narrow": 0.9
     },
-    "Height (cm)": {
-      "thin": 0.9
+    "Height": {
+      "thin": 0.6,
+      "ultrathin": 0.9
     },
     "Grafic Dedication": {
       "false": 0.9
