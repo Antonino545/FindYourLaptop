@@ -14,15 +14,6 @@ Modifier Concept Count : 1
 #Modifier Rigid Properties
 
 #Modifier Typical Properties
-Col: Title
-  T(modifier), Name: version, Prob: 0.62
-  T(modifier), Name: drive, Prob: 0.76
-  T(modifier), Name: g3, Prob: 0.6
-  T(modifier), Name: g4, Prob: 0.63
-  T(modifier), Name: touch, Prob: 0.61
-  T(modifier), Name: pro, Prob: 0.77
-  T(modifier), Name: inch, Prob: 0.65
-  T(modifier), Name: air, Prob: 0.65
 Col: Hard drive
   T(modifier), Name: 512gb, Prob: 0.7
   T(modifier), Name: 256gb-ssd, Prob: 0.9
@@ -36,9 +27,9 @@ Col: Cpu model
   T(modifier), Name: i7, Prob: 0.73
   T(modifier), Name: i5, Prob: 0.79
   T(modifier), Name: intel-core-2-duo, Prob: 0.9
-  T(modifier), Name: m8, Prob: 0.62
+  T(modifier), Name: intel-core-m8, Prob: 0.62
   T(modifier), Name: m1, Prob: 0.61
-  T(modifier), Name: m9, Prob: 0.7
+  T(modifier), Name: intel-core-m9, Prob: 0.7
   T(modifier), Name: intel-core-m, Prob: 0.6
 Col: Graphics coprocessor
   T(modifier), Name: integrated-graphics, Prob: 0.6
@@ -112,15 +103,6 @@ Col: Screen size (inch)
   T(modifier), Name: 15.4, Prob: 0.6
 
 #Head Typical Properties
-Col: Title
-  T(head), Name: ip, Prob: 0.65
-  T(head), Name: webcam, Prob: 0.67
-  T(head), Name: reader, Prob: 0.61
-  T(head), Name: iris, Prob: 0.6
-  T(head), Name: grey, Prob: 0.6
-  T(head), Name: ddr4, Prob: 0.7
-  T(head), Name: xe, Prob: 0.6
-  T(head), Name: usb, Prob: 0.65
 Col: Hard drive
   T(head), Name: 1tb-hdd, Prob: 0.6
   T(head), Name: 512gb-ssd, Prob: 0.9

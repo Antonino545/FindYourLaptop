@@ -14,15 +14,6 @@ Modifier Concept Count : 1
 #Modifier Rigid Properties
 
 #Modifier Typical Properties
-Col: Title
-  T(modifier), Name: ready, Prob: 0.62
-  T(modifier), Name: raid, Prob: 0.6
-  T(modifier), Name: x1, Prob: 0.6
-  T(modifier), Name: 802.11ac, Prob: 0.6
-  T(modifier), Name: 16:10, Prob: 0.6
-  T(modifier), Name: professional, Prob: 0.61
-  T(modifier), Name: ddr6, Prob: 0.6
-  T(modifier), Name: high, Prob: 0.6
 Col: Hard drive
   T(modifier), Name: 2tb-ssd, Prob: 0.65
   T(modifier), Name: 512gb, Prob: 0.74
@@ -126,15 +117,6 @@ Col: Screen size (inch)
   T(modifier), Name: 15.6, Prob: 0.9
 
 #Head Typical Properties
-Col: Title
-  T(head), Name: 16c, Prob: 0.6
-  T(head), Name: ip, Prob: 0.68
-  T(head), Name: nvme, Prob: 0.65
-  T(head), Name: reader, Prob: 0.65
-  T(head), Name: screen, Prob: 0.62
-  T(head), Name: pro, Prob: 0.85
-  T(head), Name: kyb, Prob: 0.65
-  T(head), Name: notebook, Prob: 0.68
 Col: Hard drive
   T(head), Name: 1tb-ssd, Prob: 0.6
   T(head), Name: 512gb, Prob: 0.75
