@@ -14,15 +14,6 @@ Modifier Concept Count : 1
 #Modifier Rigid Properties
 
 #Modifier Typical Properties
-Col: Title
-  T(modifier), Name: ip, Prob: 0.65
-  T(modifier), Name: webcam, Prob: 0.67
-  T(modifier), Name: reader, Prob: 0.61
-  T(modifier), Name: iris, Prob: 0.6
-  T(modifier), Name: grey, Prob: 0.6
-  T(modifier), Name: ddr4, Prob: 0.7
-  T(modifier), Name: xe, Prob: 0.6
-  T(modifier), Name: usb, Prob: 0.65
 Col: Hard drive
   T(modifier), Name: 1tb-hdd, Prob: 0.6
   T(modifier), Name: 512gb-ssd, Prob: 0.9
@@ -113,15 +104,6 @@ Col: Screen resolution
   T(modifier), Name: 1366x768, Prob: 0.6
 
 #Head Typical Properties
-Col: Title
-  T(head), Name: 16c, Prob: 0.6
-  T(head), Name: ip, Prob: 0.68
-  T(head), Name: nvme, Prob: 0.65
-  T(head), Name: reader, Prob: 0.65
-  T(head), Name: screen, Prob: 0.62
-  T(head), Name: pro, Prob: 0.85
-  T(head), Name: kyb, Prob: 0.65
-  T(head), Name: notebook, Prob: 0.68
 Col: Hard drive
   T(head), Name: 1tb-ssd, Prob: 0.6
   T(head), Name: 512gb, Prob: 0.75

@@ -1,15 +1,3 @@
-"""
-Laptop Category Analyzer
-------------------------
-
-This script analyzes a dataset of laptops to generate category prototypes
-based on the most common characteristics in each category. The process includes:
-1. Text cleaning and preprocessing
-2. Calculating word frequencies per category
-3. Generating relevance scores
-4. Saving prototypes to JSON files
-"""
-
 import json
 import os
 import re
@@ -54,29 +42,11 @@ class Conf:
             'graphic', 'cpu', 'gma', '--', 'see-more','unknown','w/'
         }
 
-    TITLE_IGNORE_WORD = [
-        r'intel|amd|ryzen|nvidia|geforce|mx|rtx|gtx|core|pentium|celeron|atom|xeon|m1',
-        r'dual-core|quad-core|hexa-core|octa-core|dec-core|hexadeca-core|octadeca-core|decadeca-core',
-        r'\b(8|16|32|64|128|256|512|1|2|4)\s*(gb|giga|tb|tera|terabyte)\b',
-        r'\b([0-5](\.\d+)?|5\.5)ghz\b',
-        r'\b([0-5](\.\d+)?|5\.5)\b',
-        r'ghz|mhz|hz|tb|gb|mb|kb|b|tb/s|gb/s|mb/s|kb/s|b/s',
-        r'n\d\d\d\d+',
-        r'm\d+',
-        r'i[3579]',
-        r'\b\d+\s*(g|gb|tb|th|th generation)\b',
-        'refurbished', 'acer', 'asus', 'dell', 'hp', 'lenovo', 'toshiba',
-        'gen', 'th', 'ti', 'old', 'new',
-        r'\b\d+(\.\d+)?-inch\b','duo',r"\d+(\.\d+)?in",'n270','/d+.+/d+',r'(?i)\b\w*win\w*\b',
-        r'\d{4}\s?mhz'
-    ]
-
     MAPSYN = {
         'applem1': 'm1',
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
         'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
         'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
-
     }
 
 
@@ -112,23 +82,17 @@ class TextCleaner:
         """
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
-    def should_keep_word(self, word: str, is_title: bool = False) -> bool:
+    def should_keep_word(self, word: str) -> bool:
         """Determines if a word should be kept.
 
         Args:
             word (str): The word to check.
-            is_title (bool): Whether the word is from the title column.
 
         Returns:
             bool: True if the word should be kept, False otherwise.
         """
         if len(word) <= 1 or word in self.ignore_word:
             return False
-        if is_title:
-            return not (
-                any(re.match(pattern, word) for pattern in Conf.TITLE_IGNORE_WORD)
-                or word.isdigit()
-            )
         return True
 
 
@@ -142,7 +106,7 @@ class LaptopCategoryAnalyzer:
             lambda: defaultdict(lambda: defaultdict(int))
         )
         self.columns = [
-            'title', 'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Brand', 'Series', 'Operating System',
+            'Hard Drive', 'CPU Model', 'Graphics Coprocessor', 'Brand', 'Series', 'Operating System',
             'Item Weight (kg)', 'Screen Resolution', 'Ram (GB)', 'Length (cm)', 'Width (cm)', 'Height (cm)', 'Grafic Dedication', 'Screen Size (inch)'
         ]
 
@@ -160,7 +124,7 @@ class LaptopCategoryAnalyzer:
 
             for word in word_tokens:
                 word = clean_word(word)
-                if self.text_cleaner.should_keep_word(word, column == 'title'):
+                if self.text_cleaner.should_keep_word(word):
                     word = self.text_cleaner.lemmatize(word)
                     if word == '0.0':
                         self.laptop_dict[category][column][word] += 0
@@ -173,14 +137,6 @@ class LaptopCategoryAnalyzer:
 
         for category, attributes in self.laptop_dict.items():
             data_to_write = {}
-
-            title_words = set(attributes.get('title', {}).keys())
-            exclusion_words = {
-                word for attr, words in attributes.items()
-                if attr != 'title' for word in words
-            }
-            title_words -= exclusion_words
-            attributes['title'] = {word: attributes['title'][word] for word in title_words}
 
             for attribute, word_freq in attributes.items():
                 total_words = sum(word_freq.values())
@@ -196,7 +152,6 @@ class LaptopCategoryAnalyzer:
             )
             with open(file_path, "w", encoding="utf-8") as file:
                 json.dump({category.capitalize(): data_to_write}, file, indent=2)
-
 
 
 def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, float]:

@@ -14,15 +14,6 @@ Modifier Concept Count : 1
 #Modifier Rigid Properties
 
 #Modifier Typical Properties
-Col: Title
-  T(modifier), Name: ip, Prob: 0.65
-  T(modifier), Name: webcam, Prob: 0.67
-  T(modifier), Name: reader, Prob: 0.61
-  T(modifier), Name: iris, Prob: 0.6
-  T(modifier), Name: grey, Prob: 0.6
-  T(modifier), Name: ddr4, Prob: 0.7
-  T(modifier), Name: xe, Prob: 0.6
-  T(modifier), Name: usb, Prob: 0.65
 Col: Hard drive
   T(modifier), Name: 1tb-hdd, Prob: 0.6
   T(modifier), Name: 512gb-ssd, Prob: 0.9
@@ -113,15 +104,6 @@ Col: Screen resolution
   T(modifier), Name: 1366x768, Prob: 0.6
 
 #Head Typical Properties
-Col: Title
-  T(head), Name: type-c, Prob: 0.63
-  T(head), Name: micro-edge, Prob: 0.6
-  T(head), Name: 3050u, Prob: 0.6
-  T(head), Name: pro, Prob: 0.66
-  T(head), Name: keyboard, Prob: 0.6
-  T(head), Name: 802.11ac, Prob: 0.6
-  T(head), Name: inch, Prob: 0.65
-  T(head), Name: 3500u, Prob: 0.6
 Col: Cpu model
   T(head), Name: celeron-n3350, Prob: 0.65
   T(head), Name: celeron5205u, Prob: 0.68

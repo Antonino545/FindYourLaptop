@@ -167,29 +167,26 @@ def extract_cpu_from_title(title, current_cpu_model, brand):
         return current_cpu_model
 
 
+
 def extract_harddrive_from_title(title, current_harddisk):
-    # Regex to capture specific capacities in GB or TB and the type of disk
+    # Regex to capture specific capacities in GB or TB without disk type
     matches = re.findall(
-        r"((128|256|512)\s*GB|(1|2|3|4)\s*TB)\s*(SSD|HDD|SSHD|eMMC|NVMe)?",
+        r"((128|256|512)\s*GB|(1|2|3|4)\s*TB)",
         title,
         re.IGNORECASE
     )
 
     # If matches are found, format the results
     if matches:
-        drives = []
+        capacities = []
         for match in matches:
-            size = match[0].replace(" ", "")  # Remove spaces in "256 GB" to get "256GB"
-            disk_type = match[3].upper() if match[3] else ""
-            if disk_type:
-                drives.append(f"{size}-{disk_type}")
-            else:
-                drives.append(size)  # Only the capacity if no disk type is found
+            size = match[0].replace(" ", "")  # Remove spaces to get "256GB" or "1TB"
+            capacities.append(size)
 
-        return "+".join(drives).strip()  # Join multiple drives with '+'
+        return "+".join(capacities).strip()  # Join multiple capacities with '+'
 
     # Return current_harddisk if no match is found
-    return current_harddisk.replace(" ", "-").upper() if isinstance(current_harddisk, str) else current_harddisk
+    return current_harddisk.replace(" ", "").upper() if isinstance(current_harddisk, str) else current_harddisk
 
 
 

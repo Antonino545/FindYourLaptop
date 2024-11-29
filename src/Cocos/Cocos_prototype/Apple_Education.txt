@@ -14,15 +14,6 @@ Modifier Concept Count : 1
 #Modifier Rigid Properties
 
 #Modifier Typical Properties
-Col: Title
-  T(modifier), Name: type-c, Prob: 0.63
-  T(modifier), Name: micro-edge, Prob: 0.6
-  T(modifier), Name: 3050u, Prob: 0.6
-  T(modifier), Name: pro, Prob: 0.66
-  T(modifier), Name: keyboard, Prob: 0.6
-  T(modifier), Name: 802.11ac, Prob: 0.6
-  T(modifier), Name: inch, Prob: 0.65
-  T(modifier), Name: 3500u, Prob: 0.6
 Col: Cpu model
   T(modifier), Name: celeron-n3350, Prob: 0.65
   T(modifier), Name: celeron5205u, Prob: 0.68
@@ -119,15 +110,6 @@ Col: Hard drive
   T(modifier), Name: 1tb-ssd, Prob: 0.79
 
 #Head Typical Properties
-Col: Title
-  T(head), Name: version, Prob: 0.62
-  T(head), Name: drive, Prob: 0.76
-  T(head), Name: g3, Prob: 0.6
-  T(head), Name: g4, Prob: 0.63
-  T(head), Name: touch, Prob: 0.61
-  T(head), Name: pro, Prob: 0.77
-  T(head), Name: inch, Prob: 0.65
-  T(head), Name: air, Prob: 0.65
 Col: Hard drive
   T(head), Name: 512gb, Prob: 0.7
   T(head), Name: 256gb-ssd, Prob: 0.9
@@ -141,9 +123,9 @@ Col: Cpu model
   T(head), Name: i7, Prob: 0.73
   T(head), Name: i5, Prob: 0.79
   T(head), Name: intel-core-2-duo, Prob: 0.9
-  T(head), Name: m8, Prob: 0.62
+  T(head), Name: intel-core-m8, Prob: 0.62
   T(head), Name: m1, Prob: 0.61
-  T(head), Name: m9, Prob: 0.7
+  T(head), Name: intel-core-m9, Prob: 0.7
   T(head), Name: intel-core-m, Prob: 0.6
 Col: Graphics coprocessor
   T(head), Name: integrated-graphics, Prob: 0.6
