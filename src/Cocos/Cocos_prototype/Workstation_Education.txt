@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: processor, Prob: 0.68
-  T(modifier), Name: pc, Prob: 0.61
-  T(modifier), Name: long, Prob: 0.6
-  T(modifier), Name: student, Prob: 0.86
-  T(modifier), Name: hdmi, Prob: 0.8
-  T(modifier), Name: 3500u, Prob: 0.6
+  T(modifier), Name: type-c, Prob: 0.63
+  T(modifier), Name: micro-edge, Prob: 0.6
+  T(modifier), Name: 3050u, Prob: 0.6
+  T(modifier), Name: pro, Prob: 0.66
+  T(modifier), Name: keyboard, Prob: 0.6
+  T(modifier), Name: 802.11ac, Prob: 0.6
   T(modifier), Name: inch, Prob: 0.65
-  T(modifier), Name: reader, Prob: 0.61
+  T(modifier), Name: 3500u, Prob: 0.6
 Col: Cpu model
   T(modifier), Name: celeron-n3350, Prob: 0.65
   T(modifier), Name: celeron5205u, Prob: 0.68
@@ -120,14 +120,14 @@ Col: Hard drive
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: cam, Prob: 0.63
-  T(head), Name: ram, Prob: 0.9
-  T(head), Name: fingerprint, Prob: 0.67
-  T(head), Name: reader, Prob: 0.65
-  T(head), Name: kyb, Prob: 0.65
-  T(head), Name: nvme, Prob: 0.65
   T(head), Name: 16c, Prob: 0.6
-  T(head), Name: gddr6, Prob: 0.62
+  T(head), Name: ip, Prob: 0.68
+  T(head), Name: nvme, Prob: 0.65
+  T(head), Name: reader, Prob: 0.65
+  T(head), Name: screen, Prob: 0.62
+  T(head), Name: pro, Prob: 0.85
+  T(head), Name: kyb, Prob: 0.65
+  T(head), Name: notebook, Prob: 0.68
 Col: Hard drive
   T(head), Name: 1tb-ssd, Prob: 0.6
   T(head), Name: 512gb, Prob: 0.75

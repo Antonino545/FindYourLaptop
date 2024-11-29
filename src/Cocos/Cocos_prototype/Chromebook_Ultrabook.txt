@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: 15t, Prob: 0.6
-  T(modifier), Name: 4700u, Prob: 0.6
-  T(modifier), Name: ghost, Prob: 0.6
-  T(modifier), Name: widescreen, Prob: 0.6
-  T(modifier), Name: disk, Prob: 0.6
-  T(modifier), Name: amoled, Prob: 0.6
-  T(modifier), Name: microsd, Prob: 0.6
-  T(modifier), Name: lightweight, Prob: 0.6
+  T(modifier), Name: in-plane, Prob: 0.6
+  T(modifier), Name: ready, Prob: 0.61
+  T(modifier), Name: free, Prob: 0.6
+  T(modifier), Name: led-backlit, Prob: 0.6
+  T(modifier), Name: ativ, Prob: 0.6
+  T(modifier), Name: 802.11ac, Prob: 0.61
+  T(modifier), Name: air, Prob: 0.6
+  T(modifier), Name: mobile, Prob: 0.6
 Col: Hard drive
   T(modifier), Name: 2tb, Prob: 0.64
   T(modifier), Name: 512-gb-ssd, Prob: 0.6
@@ -133,14 +133,14 @@ Col: Screen size (inch)
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: onyx, Prob: 0.6
-  T(head), Name: ghost, Prob: 0.6
-  T(head), Name: student, Prob: 0.63
-  T(head), Name: widescreen, Prob: 0.6
-  T(head), Name: microsd, Prob: 0.63
-  T(head), Name: lightweight, Prob: 0.6
-  T(head), Name: wifi|, Prob: 0.6
-  T(head), Name: usb-a, Prob: 0.61
+  T(head), Name: ready, Prob: 0.6
+  T(head), Name: 802.11ac, Prob: 0.64
+  T(head), Name: laptop|, Prob: 0.6
+  T(head), Name: high, Prob: 0.61
+  T(head), Name: light, Prob: 0.61
+  T(head), Name: performance, Prob: 0.61
+  T(head), Name: spill, Prob: 0.6
+  T(head), Name: sdram, Prob: 0.61
 Col: Hard drive
   T(head), Name: 16-gb-ssd, Prob: 0.84
   T(head), Name: 64-gb-emmc, Prob: 0.72
@@ -154,11 +154,11 @@ Col: Cpu model
   T(head), Name: celeron, Prob: 0.9
   T(head), Name: pentium, Prob: 0.62
   T(head), Name: celeron-n4500, Prob: 0.63
-  T(head), Name: celeron-n4000, Prob: 0.77
-  T(head), Name: mediatekmt8183, Prob: 0.68
-  T(head), Name: celeron-n4020, Prob: 0.71
+  T(head), Name: celeron-n4000, Prob: 0.75
+  T(head), Name: mediatekmt8183, Prob: 0.67
+  T(head), Name: celeron-n4020, Prob: 0.7
   T(head), Name: celeron-n2840, Prob: 0.62
-  T(head), Name: celeron-n3060, Prob: 0.73
+  T(head), Name: celeron-n3060, Prob: 0.72
 Col: Graphics coprocessor
   T(head), Name: intel-hd-graphics, Prob: 0.9
   T(head), Name: integrated, Prob: 0.84

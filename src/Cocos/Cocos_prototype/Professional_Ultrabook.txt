@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: 15t, Prob: 0.6
-  T(modifier), Name: 4700u, Prob: 0.6
-  T(modifier), Name: ghost, Prob: 0.6
-  T(modifier), Name: widescreen, Prob: 0.6
-  T(modifier), Name: disk, Prob: 0.6
-  T(modifier), Name: amoled, Prob: 0.6
-  T(modifier), Name: microsd, Prob: 0.6
-  T(modifier), Name: lightweight, Prob: 0.6
+  T(modifier), Name: in-plane, Prob: 0.6
+  T(modifier), Name: ready, Prob: 0.61
+  T(modifier), Name: free, Prob: 0.6
+  T(modifier), Name: led-backlit, Prob: 0.6
+  T(modifier), Name: ativ, Prob: 0.6
+  T(modifier), Name: 802.11ac, Prob: 0.61
+  T(modifier), Name: air, Prob: 0.6
+  T(modifier), Name: mobile, Prob: 0.6
 Col: Hard drive
   T(modifier), Name: 2tb, Prob: 0.64
   T(modifier), Name: 512-gb-ssd, Prob: 0.6
@@ -133,14 +133,14 @@ Col: Screen size (inch)
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: 4700u, Prob: 0.6
-  T(head), Name: microsd, Prob: 0.6
-  T(head), Name: hd+, Prob: 0.62
-  T(head), Name: fp, Prob: 0.6
-  T(head), Name: led, Prob: 0.61
-  T(head), Name: model, Prob: 0.6
-  T(head), Name: wuxga, Prob: 0.6
-  T(head), Name: extension, Prob: 0.6
+  T(head), Name: english/spanish/french, Prob: 0.6
+  T(head), Name: led-backlit, Prob: 0.6
+  T(head), Name: x1, Prob: 0.6
+  T(head), Name: conference, Prob: 0.6
+  T(head), Name: 802.11ac, Prob: 0.63
+  T(head), Name: mobile, Prob: 0.61
+  T(head), Name: professional, Prob: 0.67
+  T(head), Name: 5700u, Prob: 0.6
 Col: Hard drive
   T(head), Name: 2tb-hdd, Prob: 0.6
   T(head), Name: 256gb, Prob: 0.77

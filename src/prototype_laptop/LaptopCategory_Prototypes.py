@@ -31,8 +31,8 @@ class Conf:
     LANGUAGE = "english"
     LAPTOP_CLASSES = [
         'workstation', 'convertible', 'ultrabook', 'professional',
-        'education', 'gaming', 'chromebook', 'apple', 'netbook',
-        'everyday computing'
+        'education', 'gaming', 'chromebook', 'Apple', 'netbook',
+        'Notebook'
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9

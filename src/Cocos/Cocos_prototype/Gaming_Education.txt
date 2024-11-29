@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: processor, Prob: 0.68
-  T(modifier), Name: pc, Prob: 0.61
-  T(modifier), Name: long, Prob: 0.6
-  T(modifier), Name: student, Prob: 0.86
-  T(modifier), Name: hdmi, Prob: 0.8
-  T(modifier), Name: 3500u, Prob: 0.6
+  T(modifier), Name: type-c, Prob: 0.63
+  T(modifier), Name: micro-edge, Prob: 0.6
+  T(modifier), Name: 3050u, Prob: 0.6
+  T(modifier), Name: pro, Prob: 0.66
+  T(modifier), Name: keyboard, Prob: 0.6
+  T(modifier), Name: 802.11ac, Prob: 0.6
   T(modifier), Name: inch, Prob: 0.65
-  T(modifier), Name: reader, Prob: 0.61
+  T(modifier), Name: 3500u, Prob: 0.6
 Col: Cpu model
   T(modifier), Name: celeron-n3350, Prob: 0.65
   T(modifier), Name: celeron5205u, Prob: 0.68
@@ -120,14 +120,14 @@ Col: Hard drive
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: 15t, Prob: 0.6
-  T(head), Name: 950m, Prob: 0.6
-  T(head), Name: microsd, Prob: 0.6
-  T(head), Name: 240hz, Prob: 0.62
-  T(head), Name: moonlight, Prob: 0.6
-  T(head), Name: gaming, Prob: 0.9
-  T(head), Name: 5i, Prob: 0.6
-  T(head), Name: 140w, Prob: 0.6
+  T(head), Name: ready, Prob: 0.62
+  T(head), Name: raid, Prob: 0.6
+  T(head), Name: x1, Prob: 0.6
+  T(head), Name: 802.11ac, Prob: 0.6
+  T(head), Name: 16:10, Prob: 0.6
+  T(head), Name: professional, Prob: 0.61
+  T(head), Name: ddr6, Prob: 0.6
+  T(head), Name: high, Prob: 0.6
 Col: Hard drive
   T(head), Name: 2tb-ssd, Prob: 0.65
   T(head), Name: 512gb, Prob: 0.74
