@@ -56,17 +56,17 @@ class ManageOntology:
         - Creates a temporary attribute and negates it if it has a '-' in front.
         - Adds it to the correct concept (head or modifier) based on the input.
         """
-        for x, y in self.attrs:
+        for attr, is_head in self.attrs:
             tmp_attr = self.create_class(
-                (x.replace(' ', '_') if len(x) > 0 and x[0] != '-' else x[1:].replace(' ', '_'))
+                (attr.replace(' ', '_') if len(attr) > 0 and attr[0] != '-' else attr[1:].replace(' ', '_'))
             )
 
-            if len(x) > 0 and x[0] == '-':
+            if len(attr) > 0 and attr[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
-            if y:
+            if is_head:
                 self.head.is_a.append(tmp_attr)
-            if not y:
+            if not is_head:
                 self.modifier.is_a.append(tmp_attr)
 
     def add_tipical_attrs(self):
@@ -79,15 +79,15 @@ class ManageOntology:
         - Adds the attribute to the head or modifier, creating all implicit relations.
         """
         for i in range(len(self.tipical_attrs)):
-            x, y, z = self.tipical_attrs[i]
+            attr, prob, is_head = self.tipical_attrs[i]
             tmp_attr = self.create_class(
-                (x.replace(' ', '_') if x[0] != '-' else x[1:].replace(' ', '_'))
+                (attr.replace(' ', '_') if attr[0] != '-' else attr[1:].replace(' ', '_'))
             )
 
-            if x[0] == '-':
+            if attr[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
-            if z:
+            if is_head:
                 head1 = self.create_class('head1')
                 heads = self.create_class('heads')
                 not_head1 = self.create_class('not_head1')
@@ -100,7 +100,7 @@ class ManageOntology:
                 head1.is_a.append(head_r.only(Not(self.head) & head1))
                 not_head1.is_a.append(head_r.some(self.head & head1))
 
-            if not z:
+            if not is_head:
                 modifier1 = self.create_class('modifier1')
                 modifiers = self.create_class('modifiers')
                 not_modifier1 = self.create_class('not_modifier1')
