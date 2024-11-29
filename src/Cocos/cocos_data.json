@@ -1,0 +1,430 @@
+{
+    "title": "Apple#Chromebook",
+    "head_concept": {
+        "name": "Apple",
+        "count": 1,
+        "rigid_properties": {
+            "Brand": [
+                "head, apple"
+            ],
+            "OS": [
+                "head, mac-os"
+            ]
+        },
+        "typical_properties": {
+            "Disk Capacity": [
+                {
+                    "name": "256gb",
+                    "prob": 0.9
+                },
+                {
+                    "name": "512gb",
+                    "prob": 0.86
+                },
+                {
+                    "name": "1tb",
+                    "prob": 0.65
+                },
+                {
+                    "name": "128gb",
+                    "prob": 0.69
+                },
+                {
+                    "name": "80gb",
+                    "prob": 0.6
+                }
+            ],
+            "CPU": [
+                {
+                    "name": "i5",
+                    "prob": 0.9
+                },
+                {
+                    "name": "i7",
+                    "prob": 0.86
+                },
+                {
+                    "name": "intel-core-2-duo",
+                    "prob": 0.74
+                },
+                {
+                    "name": "intel-core-m8",
+                    "prob": 0.6
+                },
+                {
+                    "name": "intel-core-m9",
+                    "prob": 0.64
+                }
+            ],
+            "GPU": [
+                {
+                    "name": "intel-uhd-graphics-617",
+                    "prob": 0.6
+                },
+                {
+                    "name": "integrated",
+                    "prob": 0.9
+                },
+                {
+                    "name": "intel-hd-graphics-6000",
+                    "prob": 0.76
+                },
+                {
+                    "name": "intel-iris-plus-graphics-655",
+                    "prob": 0.68
+                },
+                {
+                    "name": "integrated-graphics",
+                    "prob": 0.63
+                },
+                {
+                    "name": "intel-hd-graphics-4000",
+                    "prob": 0.72
+                },
+                {
+                    "name": "intel-iris-graphics",
+                    "prob": 0.61
+                },
+                {
+                    "name": "intel-uhd-graphics-630",
+                    "prob": 0.67
+                }
+            ],
+            "Model": [
+                {
+                    "name": "macbookair",
+                    "prob": 0.74
+                },
+                {
+                    "name": "macbookpro",
+                    "prob": 0.9
+                },
+                {
+                    "name": "macbook",
+                    "prob": 0.68
+                },
+                {
+                    "name": "appleibook",
+                    "prob": 0.6
+                },
+                {
+                    "name": "applepowerbook",
+                    "prob": 0.62
+                }
+            ],
+            "Item Weight": [
+                {
+                    "name": "medium",
+                    "prob": 0.9
+                },
+                {
+                    "name": "light",
+                    "prob": 0.6
+                }
+            ],
+            "RAM": [
+                {
+                    "name": "8.0",
+                    "prob": 0.9
+                },
+                {
+                    "name": "16.0",
+                    "prob": 0.74
+                },
+                {
+                    "name": "4.0",
+                    "prob": 0.6
+                }
+            ],
+            "Length": [
+                {
+                    "name": "compact",
+                    "prob": 0.6
+                },
+                {
+                    "name": "ultra-compact",
+                    "prob": 0.9
+                }
+            ],
+            "Width": [
+                {
+                    "name": "narrow",
+                    "prob": 0.9
+                }
+            ],
+            "Height": [
+                {
+                    "name": "thin",
+                    "prob": 0.6
+                },
+                {
+                    "name": "thick",
+                    "prob": 0.9
+                }
+            ],
+            "Grafic Dedication": [
+                {
+                    "name": "false",
+                    "prob": 0.9
+                }
+            ],
+            "Resolution": [
+                {
+                    "name": "2560x1600",
+                    "prob": 0.9
+                },
+                {
+                    "name": "2736x1824",
+                    "prob": 0.6
+                },
+                {
+                    "name": "1280x800",
+                    "prob": 0.75
+                },
+                {
+                    "name": "1920x1080",
+                    "prob": 0.64
+                },
+                {
+                    "name": "1440x900",
+                    "prob": 0.79
+                }
+            ],
+            "Screen Size (inch)": [
+                {
+                    "name": "13.3",
+                    "prob": 0.9
+                },
+                {
+                    "name": "15.4",
+                    "prob": 0.6
+                }
+            ]
+        }
+    },
+    "modifier_concept": {
+        "name": "Chromebook",
+        "count": 1,
+        "rigid_properties": {
+            "OS": [
+                "modifier, chrome-os"
+            ]
+        },
+        "typical_properties": {
+            "Disk Capacity": [
+                {
+                    "name": "16gb",
+                    "prob": 0.75
+                },
+                {
+                    "name": "64gb",
+                    "prob": 0.69
+                },
+                {
+                    "name": "32gb",
+                    "prob": 0.9
+                },
+                {
+                    "name": "128gb",
+                    "prob": 0.6
+                }
+            ],
+            "CPU": [
+                {
+                    "name": "celeron",
+                    "prob": 0.9
+                },
+                {
+                    "name": "pentium",
+                    "prob": 0.62
+                },
+                {
+                    "name": "celeron-n4500",
+                    "prob": 0.63
+                },
+                {
+                    "name": "celeron-n4000",
+                    "prob": 0.75
+                },
+                {
+                    "name": "mediatekmt8183",
+                    "prob": 0.67
+                },
+                {
+                    "name": "celeron-n4020",
+                    "prob": 0.7
+                },
+                {
+                    "name": "celeron-n2840",
+                    "prob": 0.62
+                },
+                {
+                    "name": "celeron-n3060",
+                    "prob": 0.72
+                }
+            ],
+            "GPU": [
+                {
+                    "name": "intel-hd-graphics",
+                    "prob": 0.9
+                },
+                {
+                    "name": "integrated",
+                    "prob": 0.84
+                },
+                {
+                    "name": "intel-uhd-graphics",
+                    "prob": 0.72
+                },
+                {
+                    "name": "intel-uhd-graphics-600",
+                    "prob": 0.82
+                },
+                {
+                    "name": "intel-hd-graphics-400",
+                    "prob": 0.76
+                },
+                {
+                    "name": "intel",
+                    "prob": 0.7
+                },
+                {
+                    "name": "intel-hd-graphics-500",
+                    "prob": 0.81
+                },
+                {
+                    "name": "intel-iris-xe-graphics",
+                    "prob": 0.6
+                }
+            ],
+            "Brand": [
+                {
+                    "name": "acer",
+                    "prob": 0.83
+                },
+                {
+                    "name": "asus",
+                    "prob": 0.69
+                },
+                {
+                    "name": "hp",
+                    "prob": 0.9
+                },
+                {
+                    "name": "dell",
+                    "prob": 0.6
+                },
+                {
+                    "name": "samsung",
+                    "prob": 0.67
+                },
+                {
+                    "name": "lenovo",
+                    "prob": 0.74
+                }
+            ],
+            "Model": [
+                {
+                    "name": "chromebook",
+                    "prob": 0.9
+                },
+                {
+                    "name": "hp",
+                    "prob": 0.65
+                },
+                {
+                    "name": "hpchromebook",
+                    "prob": 0.73
+                },
+                {
+                    "name": "laptop",
+                    "prob": 0.6
+                },
+                {
+                    "name": "samsung",
+                    "prob": 0.63
+                },
+                {
+                    "name": "chromebook4+",
+                    "prob": 0.6
+                },
+                {
+                    "name": "chromebooks330",
+                    "prob": 0.6
+                },
+                {
+                    "name": "hp14inchchromebook",
+                    "prob": 0.6
+                }
+            ],
+            "Item Weight": [
+                {
+                    "name": "medium",
+                    "prob": 0.6
+                },
+                {
+                    "name": "light",
+                    "prob": 0.9
+                }
+            ],
+            "Resolution": [
+                {
+                    "name": "1366x768",
+                    "prob": 0.9
+                },
+                {
+                    "name": "1920x1080",
+                    "prob": 0.6
+                }
+            ],
+            "RAM": [
+                {
+                    "name": "4.0",
+                    "prob": 0.9
+                }
+            ],
+            "Length": [
+                {
+                    "name": "ultra-compact",
+                    "prob": 0.9
+                },
+                {
+                    "name": "compact",
+                    "prob": 0.6
+                }
+            ],
+            "Width": [
+                {
+                    "name": "narrow",
+                    "prob": 0.9
+                }
+            ],
+            "Height": [
+                {
+                    "name": "thin",
+                    "prob": 0.9
+                }
+            ],
+            "Grafic Dedication": [
+                {
+                    "name": "false",
+                    "prob": 0.9
+                }
+            ],
+            "Screen Size (inch)": [
+                {
+                    "name": "11.6",
+                    "prob": 0.9
+                },
+                {
+                    "name": "15.6",
+                    "prob": 0.67
+                },
+                {
+                    "name": "13.3",
+                    "prob": 0.6
+                }
+            ]
+        }
+    }
+}
