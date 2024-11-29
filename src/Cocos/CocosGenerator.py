@@ -119,14 +119,15 @@ def main():
     Main function to process all JSON files in the prototype directory
     """
     prototype_dir = '../prototype_laptop/Laptop_category_prototypes'
-
+    print(f"Processing prototypes in directory: {prototype_dir}")
     # Find all JSON files
     json_files = [
         os.path.join(prototype_dir, file)
         for file in os.listdir(prototype_dir)
         if file.endswith('.json')
     ]
-
+    print(f"Found {len(json_files)} JSON files")
+    print('Creating COCOS prototype files...')
     # Generate COCOS prototype files for all combinations
     for file1 in json_files:
         for file2 in json_files:

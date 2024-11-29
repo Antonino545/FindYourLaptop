@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: onyx, Prob: 0.6
-  T(modifier), Name: ghost, Prob: 0.6
-  T(modifier), Name: student, Prob: 0.63
-  T(modifier), Name: widescreen, Prob: 0.6
-  T(modifier), Name: microsd, Prob: 0.63
-  T(modifier), Name: lightweight, Prob: 0.6
-  T(modifier), Name: wifi|, Prob: 0.6
-  T(modifier), Name: usb-a, Prob: 0.61
+  T(modifier), Name: ready, Prob: 0.6
+  T(modifier), Name: 802.11ac, Prob: 0.64
+  T(modifier), Name: laptop|, Prob: 0.6
+  T(modifier), Name: high, Prob: 0.61
+  T(modifier), Name: light, Prob: 0.61
+  T(modifier), Name: performance, Prob: 0.61
+  T(modifier), Name: spill, Prob: 0.6
+  T(modifier), Name: sdram, Prob: 0.61
 Col: Hard drive
   T(modifier), Name: 16-gb-ssd, Prob: 0.84
   T(modifier), Name: 64-gb-emmc, Prob: 0.72
@@ -36,11 +36,11 @@ Col: Cpu model
   T(modifier), Name: celeron, Prob: 0.9
   T(modifier), Name: pentium, Prob: 0.62
   T(modifier), Name: celeron-n4500, Prob: 0.63
-  T(modifier), Name: celeron-n4000, Prob: 0.77
-  T(modifier), Name: mediatekmt8183, Prob: 0.68
-  T(modifier), Name: celeron-n4020, Prob: 0.71
+  T(modifier), Name: celeron-n4000, Prob: 0.75
+  T(modifier), Name: mediatekmt8183, Prob: 0.67
+  T(modifier), Name: celeron-n4020, Prob: 0.7
   T(modifier), Name: celeron-n2840, Prob: 0.62
-  T(modifier), Name: celeron-n3060, Prob: 0.73
+  T(modifier), Name: celeron-n3060, Prob: 0.72
 Col: Graphics coprocessor
   T(modifier), Name: intel-hd-graphics, Prob: 0.9
   T(modifier), Name: integrated, Prob: 0.84
@@ -118,14 +118,14 @@ Col: Screen size (inch)
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: processor, Prob: 0.68
-  T(head), Name: pc, Prob: 0.61
-  T(head), Name: long, Prob: 0.6
-  T(head), Name: student, Prob: 0.86
-  T(head), Name: hdmi, Prob: 0.8
-  T(head), Name: 3500u, Prob: 0.6
+  T(head), Name: type-c, Prob: 0.63
+  T(head), Name: micro-edge, Prob: 0.6
+  T(head), Name: 3050u, Prob: 0.6
+  T(head), Name: pro, Prob: 0.66
+  T(head), Name: keyboard, Prob: 0.6
+  T(head), Name: 802.11ac, Prob: 0.6
   T(head), Name: inch, Prob: 0.65
-  T(head), Name: reader, Prob: 0.61
+  T(head), Name: 3500u, Prob: 0.6
 Col: Cpu model
   T(head), Name: celeron-n3350, Prob: 0.65
   T(head), Name: celeron5205u, Prob: 0.68

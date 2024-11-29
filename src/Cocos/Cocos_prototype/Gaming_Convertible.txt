@@ -15,14 +15,14 @@ Modifier Concept Count : 1
 
 #Modifier Typical Properties
 Col: Title
-  T(modifier), Name: processor, Prob: 0.64
+  T(modifier), Name: ip, Prob: 0.65
+  T(modifier), Name: webcam, Prob: 0.67
+  T(modifier), Name: reader, Prob: 0.61
+  T(modifier), Name: iris, Prob: 0.6
+  T(modifier), Name: grey, Prob: 0.6
+  T(modifier), Name: ddr4, Prob: 0.7
+  T(modifier), Name: xe, Prob: 0.6
   T(modifier), Name: usb, Prob: 0.65
-  T(modifier), Name: spin, Prob: 0.6
-  T(modifier), Name: pc, Prob: 0.6
-  T(modifier), Name: convertible, Prob: 0.71
-  T(modifier), Name: full, Prob: 0.62
-  T(modifier), Name: ram, Prob: 0.86
-  T(modifier), Name: card, Prob: 0.63
 Col: Hard drive
   T(modifier), Name: 1tb-hdd, Prob: 0.6
   T(modifier), Name: 512gb-ssd, Prob: 0.9
@@ -114,14 +114,14 @@ Col: Screen resolution
 
 #Head Typical Properties
 Col: Title
-  T(head), Name: 15t, Prob: 0.6
-  T(head), Name: 950m, Prob: 0.6
-  T(head), Name: microsd, Prob: 0.6
-  T(head), Name: 240hz, Prob: 0.62
-  T(head), Name: moonlight, Prob: 0.6
-  T(head), Name: gaming, Prob: 0.9
-  T(head), Name: 5i, Prob: 0.6
-  T(head), Name: 140w, Prob: 0.6
+  T(head), Name: ready, Prob: 0.62
+  T(head), Name: raid, Prob: 0.6
+  T(head), Name: x1, Prob: 0.6
+  T(head), Name: 802.11ac, Prob: 0.6
+  T(head), Name: 16:10, Prob: 0.6
+  T(head), Name: professional, Prob: 0.61
+  T(head), Name: ddr6, Prob: 0.6
+  T(head), Name: high, Prob: 0.6
 Col: Hard drive
   T(head), Name: 2tb-ssd, Prob: 0.65
   T(head), Name: 512gb, Prob: 0.74
