@@ -83,13 +83,13 @@ def readCocosFile(file_path):
                         parts = line.split(", ")
                         if current_column not in data["head_concept"]["rigid_properties"]:
                             data["head_concept"]["rigid_properties"][current_column] = []
-                        data["head_concept"]["rigid_properties"][current_column].append(f'head, {parts[1]}')
+                        data["head_concept"]["rigid_properties"][current_column].append(f'{parts[1]}')
                 elif current_section == "modifier_rigid_properties":
                     if line.startswith("modifier, "):
                         parts = line.split(", ")
                         if current_column not in data["modifier_concept"]["rigid_properties"]:
                             data["modifier_concept"]["rigid_properties"][current_column] = []
-                        data["modifier_concept"]["rigid_properties"][current_column].append(f'modifier, {parts[1]}')
+                        data["modifier_concept"]["rigid_properties"][current_column].append(f'{parts[1]}')
                 elif current_section == "modifier_typical_properties":
                     if line.startswith("T(modifier), "):
                         parts = line.split(", ")
