@@ -5,10 +5,8 @@
       "512gb": 0.9
     },
     "CPU": {
-      "intel-xeon": 0.7,
-      "i7-6820h": 0.75,
-      "i9-1290": 0.6,
-      "i7-7820h": 0.6,
+      "intel-xeon": 0.8,
+      "i7-6820h": 0.6,
       "i7": 0.9
     },
     "GPU": {
@@ -18,7 +16,7 @@
     },
     "Brand": {
       "lenovo": 0.9,
-      "dell": 0.6
+      "dell": 0.9
     },
     "Model": {
       "lenovothinkpad": 0.65,
@@ -40,6 +38,7 @@
       "16.0": 0.9
     },
     "Length": {
+      "ultra-compact": 0.6,
       "standard": 0.9
     },
     "Width": {
@@ -47,7 +46,7 @@
       "medium": 0.9
     },
     "Height": {
-      "thin": 1
+      "thick": 0.9
     },
     "Grafic Dedication": {
       "false": 0.9

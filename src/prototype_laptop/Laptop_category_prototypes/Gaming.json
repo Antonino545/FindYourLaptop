@@ -511,7 +511,8 @@
       "medium": 0.9
     },
     "Height": {
-      "thin": 0.9
+      "medium": 0.6,
+      "thick": 0.9
     },
     "Grafic Dedication": {
       "true": 1
