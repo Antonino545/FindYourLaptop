@@ -40,7 +40,7 @@
       "geforce-gt": 0.65
     },
     "Brand": {
-      "apple": 0.9
+      "apple": 1
     },
     "Model": {
       "macbookpro": 0.9,
@@ -50,7 +50,7 @@
       "applepowerbook": 0.65
     },
     "OS": {
-      "mac-os": 0.9
+      "mac-os": 1
     },
     "Item Weight": {
       "medium": 0.9

@@ -191,7 +191,10 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     range_score = Conf.MAX_SCORE - Conf.MIN_SCORE
 
     scores = {}
+
     for word, count in word_freq.items():
+        if len(word_freq) == 1:
+            return {word: 1}
         freq = count / total_words
         if freq >= avg_freq:
             score = (Conf.MIN_SCORE +
