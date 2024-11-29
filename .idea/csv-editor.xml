@@ -24,13 +24,6 @@
             </Attribute>
           </value>
         </entry>
-        <entry key="$USER_HOME$/Out_129.csv">
-          <value>
-            <Attribute>
-              <option name="separator" value="," />
-            </Attribute>
-          </value>
-        </entry>
       </map>
     </option>
   </component>
