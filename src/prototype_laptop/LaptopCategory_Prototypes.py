@@ -51,7 +51,7 @@ class Conf:
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
             'fhd', 'uhd', 'qhd', 'wqhd', 'hybrid', 'no', 'yes', 'pcie',
-            'graphic', 'cpu', 'gma', '--', 'see-more','unknown'
+            'graphic', 'cpu', 'gma', '--', 'see-more','unknown','w/'
         }
 
     TITLE_IGNORE_WORD = [
@@ -76,6 +76,7 @@ class Conf:
         'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
         'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
         'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
+
     }
 
 
@@ -241,7 +242,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
             score = (Conf.MIN_SCORE +
                      (range_score * (freq - min_freq) / range_freq)
                      if range_freq > 0 else Conf.MAX_SCORE)
-            scores[word] = {"score": round(score, 2), "count": count}
+            scores[word] = round(score, 2)
 
     return scores
 
