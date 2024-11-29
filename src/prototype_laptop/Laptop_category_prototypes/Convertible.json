@@ -1,63 +1,76 @@
 {
   "Convertible": {
     "Disk Capacity": {
-      "1tb": 0.69,
+      "1tb": 0.84,
+      "256gb": 0.75,
       "512gb": 0.9,
-      "256gb": 0.77,
-      "500gb": 0.6,
-      "128gb": 0.65
+      "2tb": 0.6,
+      "128gb": 0.64
     },
     "CPU": {
-      "i5-7200u": 0.7,
-      "i5-1021": 0.9,
-      "i5-1135g": 0.75,
-      "pentium": 0.7,
-      "i5-8265u": 0.85,
-      "i3": 0.6,
-      "i7-1165g": 0.65,
-      "i3-1005g": 0.6,
+      "i5-1235u": 0.67,
+      "i7-1165g": 0.74,
+      "i5-7200u": 0.61,
+      "i5-8265u": 0.67,
+      "i5-1021": 0.74,
+      "i7-8550u": 0.6,
+      "i5-1135g": 0.9,
+      "i7": 0.6,
+      "pentium": 0.67,
+      "i3": 0.61,
+      "celeron-n3350": 0.63,
+      "i5-1035g": 0.74,
+      "i3-1005g": 0.68,
+      "i3-1115g": 0.6,
       "i5-8250u": 0.65,
-      "atom": 0.6,
-      "celeron-n4000": 0.6,
       "amdaseries": 0.65,
-      "i7-8565u": 0.7,
-      "i5-1035g": 0.65,
-      "i3-8130u": 0.6
+      "r5-5500u": 0.6,
+      "i7-8565u": 0.68
     },
     "GPU": {
+      "intel-iris-xe-graphics": 0.89,
+      "intel": 0.63,
+      "intel-uhd-graphics-620": 0.79,
       "intel-uhd-graphics": 0.9,
-      "intel-hd-graphics": 0.6,
-      "intel-iris-xe-graphics": 0.69,
-      "intel-uhd-graphics-620": 0.88,
-      "intel-hd-graphics-620": 0.6,
-      "integrated": 0.68
+      "intel-hd-graphics": 0.62,
+      "intel-hd-graphics-620": 0.63,
+      "intel-uhd-graphics-605": 0.61,
+      "integrated": 0.67,
+      "intel-hd-graphics-500": 0.6,
+      "amd-radeon-r5": 0.61
     },
     "Brand": {
       "hp": 0.9,
-      "asus": 0.6,
-      "acer": 0.61,
-      "dell": 0.68
+      "dell": 0.79,
+      "asus": 0.62,
+      "acer": 0.6
     },
     "Model": {
-      "pavilionx360": 0.9,
+      "pavilion": 0.64,
+      "inspiron": 0.9,
+      "pavilionx360": 0.71,
+      "lenovothinkpadl13": 0.6,
       "inspiron113000": 0.6,
-      "hppavilion": 0.85,
-      "hppavilionx360": 0.65,
-      "dell": 0.6,
-      "asusvivobook": 0.6,
-      "aspire": 0.6,
+      "asusvivobook": 0.64,
+      "hppavilion": 0.77,
+      "hppavilionx360112-in-1laptop": 0.6,
+      "dellinspiron": 0.8,
+      "hppavilionx360": 0.71,
+      "dell": 0.66,
+      "asusvivobookflip2in1": 0.6,
+      "laptop": 0.61,
+      "aspire": 0.61,
       "inspiron145482": 0.6,
       "2in1": 0.6,
-      "pavilion14": 0.65,
-      "hp": 0.7,
-      "inspiron": 0.65,
-      "pavilion": 0.65,
+      "pavilion14": 0.61,
+      "sp513-53n": 0.6,
+      "hp": 0.69,
       "touch": 0.6,
-      "x360": 0.6,
-      "dellinspiron": 0.7,
+      "x360": 0.64,
       "pavilionx36014t": 0.6
     },
     "OS": {
+      "windows-11": 0.6,
       "windows-10": 0.9
     },
     "Item Weight": {
@@ -65,12 +78,12 @@
     },
     "RAM": {
       "8.0": 0.9,
-      "16.0": 0.6,
-      "4.0": 0.6
+      "4.0": 0.6,
+      "16.0": 0.63
     },
     "Length": {
-      "standard": 0.6,
-      "ultra-compact": 0.9
+      "compact": 0.9,
+      "ultra-compact": 0.6
     },
     "Width": {
       "narrow": 0.9
@@ -81,13 +94,14 @@
     "Grafic Dedication": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
-      "15.6": 0.9,
-      "11.6": 0.6
-    },
     "Resolution": {
-      "1920x1080": 0.9,
-      "1366x768": 0.6
+      "1366x768": 0.6,
+      "1920x1080": 0.9
+    },
+    "Screen Size (inch)": {
+      "11.6": 0.83,
+      "15.6": 0.9,
+      "13.3": 0.6
     }
   }
 }

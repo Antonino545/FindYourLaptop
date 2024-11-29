@@ -8,9 +8,16 @@ class Property:
         return f'Column: {self.Column}, Name: {self.name}, Prob: {self.prob}'
     def tostringNoColumn(self):
         return f'Name: {self.name}, Prob: {self.prob}'
+    def tostringNoColumnNOProb(self):
+        return f'Name: {self.name}'
     def to_dict(self):
         return {
             "name": self.name,
             "value": self.prob,
-            "column": self.Column
+            "Column": self.Column
+        }
+    def returnRigid(self):
+        return {
+            "name": self.name,
+            "Column": self.Column
         }
