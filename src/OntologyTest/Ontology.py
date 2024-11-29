@@ -1,3 +1,6 @@
+"""
+Adapted from DENOTER and adjusted for functionality with columns formatted as Colonne:Atributo
+"""
 from owlready2 import *
 import os, types
 from random import randint
