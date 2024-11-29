@@ -1,53 +1,52 @@
 {
   "Workstation": {
-    "Hard Drive": {
+    "Disk Capacity": {
       "1tb": 0.6,
       "512gb": 0.9
     },
-    "CPU Model": {
-      "intel-xeon": 0.8,
-      "i7-6820h": 0.6,
+    "CPU": {
+      "intel-xeon": 0.7,
+      "i7-6820h": 0.75,
+      "i9-1290": 0.6,
+      "i7-7820h": 0.6,
       "i7": 0.9
     },
-    "Graphics Coprocessor": {
+    "GPU": {
       "nvidia-quadro-m2200": 0.75,
       "intel": 0.9,
       "nvidia-quadro-k2100m": 0.6
     },
     "Brand": {
       "lenovo": 0.9,
-      "dell": 0.9
+      "dell": 0.6
     },
-    "Series": {
+    "Model": {
       "lenovothinkpad": 0.65,
       "thinkpadp51": 0.6,
       "dellprecision": 0.9,
       "lenovothinkpadp16": 0.6
     },
-    "Operating System": {
-      "windows-10-pro": 0.9,
-      "windows-11-pro": 0.6,
-      "windows-10": 0.62
+    "OS": {
+      "windows-10": 0.9
     },
-    "Item Weight (kg)": {
+    "Item Weight": {
       "heavy": 0.9
     },
-    "Screen Resolution": {
+    "Resolution": {
       "1920x1080": 0.9
     },
-    "Ram (GB)": {
+    "RAM": {
       "32.0": 0.6,
       "16.0": 0.9
     },
-    "Length (cm)": {
-      "ultra-compact": 0.6,
+    "Length": {
       "standard": 0.9
     },
-    "Width (cm)": {
+    "Width": {
       "narrow": 0.6,
       "medium": 0.9
     },
-    "Height (cm)": {
+    "Height": {
       "thin": 0.9
     },
     "Grafic Dedication": {
