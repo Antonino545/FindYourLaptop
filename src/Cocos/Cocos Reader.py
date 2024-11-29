@@ -79,29 +79,28 @@ def readCocosFile(file_path):
                         current_section = "modifier_rigid_properties"
 
                 elif current_section == "head_rigid_properties":
-                    print("perche non vai dio ")
-                    if line.startswith("    head, "):
+                    if line.startswith("head,"):
                         parts = line.split(", ")
                         if current_column not in data["head_concept"]["rigid_properties"]:
                             data["head_concept"]["rigid_properties"][current_column] = []
-                        data["head_concept"]["rigid_properties"][current_column].append(f' head, {parts[1]}, {float(parts[2])}')
+                        data["head_concept"]["rigid_properties"][current_column].append(f'head, {parts[1]}')
                 elif current_section == "modifier_rigid_properties":
-                    if line.startswith("  modifier, "):
+                    if line.startswith("modifier, "):
                         parts = line.split(", ")
                         if current_column not in data["modifier_concept"]["rigid_properties"]:
                             data["modifier_concept"]["rigid_properties"][current_column] = []
-                        data["modifier_concept"]["rigid_properties"][current_column].append(f' modifier, {parts[1]}, {float(parts[2])}')
+                        data["modifier_concept"]["rigid_properties"][current_column].append(f'modifier, {parts[1]}')
                 elif current_section == "modifier_typical_properties":
                     if line.startswith("T(modifier), "):
                         parts = line.split(", ")
-                        prop = Property(parts[1], float(parts[2]), int(parts[3]), current_column)
+                        prop = Property(parts[1], float(parts[2]), current_column)
                         if current_column not in data["modifier_concept"]["typical_properties"]:
                             data["modifier_concept"]["typical_properties"][current_column] = []
                         data["modifier_concept"]["typical_properties"][current_column].append(prop.to_dict())
                 elif current_section == "head_typical_properties":
                     if line.startswith("T(head), "):
                         parts = line.split(", ")
-                        prop = Property(parts[1], float(parts[2]), int(parts[3]), current_column)
+                        prop = Property(parts[1], float(parts[2]), current_column)
                         if current_column not in data["head_concept"]["typical_properties"]:
                             data["head_concept"]["typical_properties"][current_column] = []
                         data["head_concept"]["typical_properties"][current_column].append(prop.to_dict())
