@@ -35,43 +35,6 @@
       "integrated": 0.62,
       "amd-radeon": 0.6
     },
-    "Brand": {
-      "hp": 0.9,
-      "toshiba": 0.6,
-      "lenovo": 0.76,
-      "dell": 0.6,
-      "asus": 0.61
-    },
-    "Model": {
-      "3nu58ut": 0.6,
-      "dynabook": 0.7,
-      "hp": 0.83,
-      "i3593": 0.6,
-      "lenovoideapad": 0.9,
-      "imaginebook": 0.6,
-      "hppavilion": 0.62,
-      "gateway": 0.6,
-      "dellinspiron": 0.6,
-      "tecra": 0.62,
-      "ideapad3": 0.6,
-      "lenovo": 0.62,
-      "hp14laptop": 0.6,
-      "tecraa40-g": 0.6,
-      "ideapad": 0.65,
-      "vivobook": 0.6,
-      "thinkpad": 0.62,
-      "inspiron": 0.6,
-      "hp14": 0.6,
-      "asus": 0.67,
-      "8vul0086": 0.62,
-      "hyundaitechnology": 0.6,
-      "stream": 0.6,
-      "15": 0.6,
-      "hplaptop": 0.62,
-      "14-dq2013dx": 0.6,
-      "81w1009eus": 0.6,
-      "laptop": 0.62
-    },
     "OS": {
       "windows-10": 0.9,
       "windows-11": 0.6

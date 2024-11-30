@@ -44,16 +44,6 @@
       "geforce-gt": 0.61,
       "intel-iris-plus-graphics-640": 0.61
     },
-    "Brand": {
-      "apple": 1
-    },
-    "Model": {
-      "macbookair": 0.74,
-      "macbookpro": 0.9,
-      "macbook": 0.68,
-      "appleibook": 0.6,
-      "applepowerbook": 0.62
-    },
     "OS": {
       "mac-os": 1
     },

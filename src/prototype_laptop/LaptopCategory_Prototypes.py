@@ -106,7 +106,7 @@ class LaptopCategoryAnalyzer:
             lambda: defaultdict(lambda: defaultdict(int))
         )
         self.columns = [
-            'DiskCapacity', 'CPU', 'GPU', 'Brand', 'Model', 'OS',
+            'DiskCapacity', 'CPU', 'GPU', 'OS',
             'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize'
         ]
 
