@@ -1,11 +1,7 @@
 import logging
 import os
-from typing import List, Tuple, Any
-
-from owlready2 import Ontology
 
 from src.Cocos.CocosReader import read_cocos_file
-from src.OntologyTest.Ontology import ManageOntology
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger(__name__)
@@ -45,20 +41,37 @@ def LCD(Combined) :
                 rigid_attributes.append((f'{Col}:{atri}', False,'+'))
     return typical_attributes,rigid_attributes
 
+
 def checkConflic(typical_attributes, rigid_attributes):
-    # Check for conflicts between typical and rigid attributes
-    for t in typical_attributes:
-        for r in rigid_attributes:
-            if t[0].split(':')[1] == r[0].split(':')[1]:
-                if t[3] == r[3]:
-                    return True
+    Conflict = []
+    seen = set()  # Set to track added conflicts and avoid duplicates
+    for r in rigid_attributes:
+        for t in typical_attributes:
+            # Check if the attribute name matches and if values differ
+            Col1= t[0].split(':')[0]
+            Col2= r[0].split(':')[0]
+            if Col1 == Col2 and t[0].split(':')[1] != r[0].split(':')[1] :
+                # Create a sorted tuple of the attribute pair for uniqueness
+                conflict_pair = ([(r[0], 'R', r[1]), (t[0], 'T', t[1])])
+                Conflict.append(conflict_pair)
+
+    # Check for conflicts within rigid attributes
     for r1 in rigid_attributes:
         for r2 in rigid_attributes:
-            if r1[0].split(':')[1] == r2[0].split(':')[1]:
-                if r1[2] == r2[2]:
-                    return True
-    return False
+            if r1 != r2:  # Ensure we don't compare the same entry with itself
+                # Check if the attribute name matches and if values differ
+                    Col1= r1[0].split(':')[0]
+                    Col2= r2[0].split(':')[0]
+                    if Col1 == Col2 and r1[0].split(':')[1] != r2[0].split(':')[1] :
+                    # Create a sorted tuple of the attribute pair for uniqueness
+                        conflict_pair = tuple(sorted([(r1[0], 'R', r1[1]), (r2[0], 'R', r2[1])]))
 
+                    # Add to the result if not already seen
+                        if conflict_pair not in seen:
+                            Conflict.append(conflict_pair)
+                            seen.add(conflict_pair)
+
+    return Conflict
 def ReadAllJsonFiles(prototype_dir: str) :
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
@@ -75,4 +88,4 @@ if __name__ == '__main__':
     typical_attributes, rigid_attributes = LCD(read_cocos_file('Cocos_prototype/Apple_Chromebook.txt'))
     print(typical_attributes)
     print(rigid_attributes)
-    print(checkConflic(typical_attributes, rigid_attributes))
+    print("Conflict between typical and rigid attributes:", checkConflic(typical_attributes, rigid_attributes))
