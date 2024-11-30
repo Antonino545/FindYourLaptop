@@ -14,189 +14,189 @@
         "typical_properties": {
             "Disk Capacity": [
                 {
-                    "name": "256gb",
+                    "attribute": "256gb",
                     "prob": 0.9
                 },
                 {
-                    "name": "512gb",
+                    "attribute": "512gb",
                     "prob": 0.86
                 },
                 {
-                    "name": "1tb",
+                    "attribute": "1tb",
                     "prob": 0.65
                 },
                 {
-                    "name": "128gb",
+                    "attribute": "128gb",
                     "prob": 0.69
                 },
                 {
-                    "name": "80gb",
+                    "attribute": "80gb",
                     "prob": 0.6
                 }
             ],
             "CPU": [
                 {
-                    "name": "i5",
+                    "attribute": "i5",
                     "prob": 0.9
                 },
                 {
-                    "name": "i7",
+                    "attribute": "i7",
                     "prob": 0.86
                 },
                 {
-                    "name": "intel-core-2-duo",
+                    "attribute": "intel-core-2-duo",
                     "prob": 0.74
                 },
                 {
-                    "name": "intel-core-m8",
+                    "attribute": "intel-core-m8",
                     "prob": 0.6
                 },
                 {
-                    "name": "intel-core-m9",
+                    "attribute": "intel-core-m9",
                     "prob": 0.64
                 }
             ],
             "GPU": [
                 {
-                    "name": "intel-uhd-graphics-617",
+                    "attribute": "intel-uhd-graphics-617",
                     "prob": 0.6
                 },
                 {
-                    "name": "integrated",
+                    "attribute": "integrated",
                     "prob": 0.9
                 },
                 {
-                    "name": "intel-hd-graphics-6000",
+                    "attribute": "intel-hd-graphics-6000",
                     "prob": 0.76
                 },
                 {
-                    "name": "intel-iris-plus-graphics-655",
+                    "attribute": "intel-iris-plus-graphics-655",
                     "prob": 0.68
                 },
                 {
-                    "name": "integrated-graphics",
+                    "attribute": "integrated-graphics",
                     "prob": 0.63
                 },
                 {
-                    "name": "intel-hd-graphics-4000",
+                    "attribute": "intel-hd-graphics-4000",
                     "prob": 0.72
                 },
                 {
-                    "name": "intel-iris-graphics",
+                    "attribute": "intel-iris-graphics",
                     "prob": 0.61
                 },
                 {
-                    "name": "intel-uhd-graphics-630",
+                    "attribute": "intel-uhd-graphics-630",
                     "prob": 0.67
                 }
             ],
             "Model": [
                 {
-                    "name": "macbookair",
+                    "attribute": "macbookair",
                     "prob": 0.74
                 },
                 {
-                    "name": "macbookpro",
+                    "attribute": "macbookpro",
                     "prob": 0.9
                 },
                 {
-                    "name": "macbook",
+                    "attribute": "macbook",
                     "prob": 0.68
                 },
                 {
-                    "name": "appleibook",
+                    "attribute": "appleibook",
                     "prob": 0.6
                 },
                 {
-                    "name": "applepowerbook",
+                    "attribute": "applepowerbook",
                     "prob": 0.62
                 }
             ],
             "Item Weight": [
                 {
-                    "name": "medium",
+                    "attribute": "medium",
                     "prob": 0.9
                 },
                 {
-                    "name": "light",
+                    "attribute": "light",
                     "prob": 0.6
                 }
             ],
             "RAM": [
                 {
-                    "name": "8.0",
+                    "attribute": "8.0",
                     "prob": 0.9
                 },
                 {
-                    "name": "16.0",
+                    "attribute": "16.0",
                     "prob": 0.74
                 },
                 {
-                    "name": "4.0",
+                    "attribute": "4.0",
                     "prob": 0.6
                 }
             ],
             "Length": [
                 {
-                    "name": "compact",
+                    "attribute": "compact",
                     "prob": 0.6
                 },
                 {
-                    "name": "ultra-compact",
+                    "attribute": "ultra-compact",
                     "prob": 0.9
                 }
             ],
             "Width": [
                 {
-                    "name": "narrow",
+                    "attribute": "narrow",
                     "prob": 0.9
                 }
             ],
             "Height": [
                 {
-                    "name": "thin",
+                    "attribute": "thin",
                     "prob": 0.6
                 },
                 {
-                    "name": "thick",
+                    "attribute": "thick",
                     "prob": 0.9
                 }
             ],
             "Grafic Dedication": [
                 {
-                    "name": "false",
+                    "attribute": "false",
                     "prob": 0.9
                 }
             ],
             "Resolution": [
                 {
-                    "name": "2560x1600",
+                    "attribute": "2560x1600",
                     "prob": 0.9
                 },
                 {
-                    "name": "2736x1824",
+                    "attribute": "2736x1824",
                     "prob": 0.6
                 },
                 {
-                    "name": "1280x800",
+                    "attribute": "1280x800",
                     "prob": 0.75
                 },
                 {
-                    "name": "1920x1080",
+                    "attribute": "1920x1080",
                     "prob": 0.64
                 },
                 {
-                    "name": "1440x900",
+                    "attribute": "1440x900",
                     "prob": 0.79
                 }
             ],
             "Screen Size (inch)": [
                 {
-                    "name": "13.3",
+                    "attribute": "13.3",
                     "prob": 0.9
                 },
                 {
-                    "name": "15.4",
+                    "attribute": "15.4",
                     "prob": 0.6
                 }
             ]
@@ -213,215 +213,215 @@
         "typical_properties": {
             "Disk Capacity": [
                 {
-                    "name": "16gb",
+                    "attribute": "16gb",
                     "prob": 0.75
                 },
                 {
-                    "name": "64gb",
+                    "attribute": "64gb",
                     "prob": 0.69
                 },
                 {
-                    "name": "32gb",
+                    "attribute": "32gb",
                     "prob": 0.9
                 },
                 {
-                    "name": "128gb",
+                    "attribute": "128gb",
                     "prob": 0.6
                 }
             ],
             "CPU": [
                 {
-                    "name": "celeron",
+                    "attribute": "celeron",
                     "prob": 0.9
                 },
                 {
-                    "name": "pentium",
+                    "attribute": "pentium",
                     "prob": 0.62
                 },
                 {
-                    "name": "celeron-n4500",
+                    "attribute": "celeron-n4500",
                     "prob": 0.63
                 },
                 {
-                    "name": "celeron-n4000",
+                    "attribute": "celeron-n4000",
                     "prob": 0.75
                 },
                 {
-                    "name": "mediatekmt8183",
+                    "attribute": "mediatekmt8183",
                     "prob": 0.67
                 },
                 {
-                    "name": "celeron-n4020",
+                    "attribute": "celeron-n4020",
                     "prob": 0.7
                 },
                 {
-                    "name": "celeron-n2840",
+                    "attribute": "celeron-n2840",
                     "prob": 0.62
                 },
                 {
-                    "name": "celeron-n3060",
+                    "attribute": "celeron-n3060",
                     "prob": 0.72
                 }
             ],
             "GPU": [
                 {
-                    "name": "intel-hd-graphics",
+                    "attribute": "intel-hd-graphics",
                     "prob": 0.9
                 },
                 {
-                    "name": "integrated",
+                    "attribute": "integrated",
                     "prob": 0.84
                 },
                 {
-                    "name": "intel-uhd-graphics",
+                    "attribute": "intel-uhd-graphics",
                     "prob": 0.72
                 },
                 {
-                    "name": "intel-uhd-graphics-600",
+                    "attribute": "intel-uhd-graphics-600",
                     "prob": 0.82
                 },
                 {
-                    "name": "intel-hd-graphics-400",
+                    "attribute": "intel-hd-graphics-400",
                     "prob": 0.76
                 },
                 {
-                    "name": "intel",
+                    "attribute": "intel",
                     "prob": 0.7
                 },
                 {
-                    "name": "intel-hd-graphics-500",
+                    "attribute": "intel-hd-graphics-500",
                     "prob": 0.81
                 },
                 {
-                    "name": "intel-iris-xe-graphics",
+                    "attribute": "intel-iris-xe-graphics",
                     "prob": 0.6
                 }
             ],
             "Brand": [
                 {
-                    "name": "acer",
+                    "attribute": "acer",
                     "prob": 0.83
                 },
                 {
-                    "name": "asus",
+                    "attribute": "asus",
                     "prob": 0.69
                 },
                 {
-                    "name": "hp",
+                    "attribute": "hp",
                     "prob": 0.9
                 },
                 {
-                    "name": "dell",
+                    "attribute": "dell",
                     "prob": 0.6
                 },
                 {
-                    "name": "samsung",
+                    "attribute": "samsung",
                     "prob": 0.67
                 },
                 {
-                    "name": "lenovo",
+                    "attribute": "lenovo",
                     "prob": 0.74
                 }
             ],
             "Model": [
                 {
-                    "name": "chromebook",
+                    "attribute": "chromebook",
                     "prob": 0.9
                 },
                 {
-                    "name": "hp",
+                    "attribute": "hp",
                     "prob": 0.65
                 },
                 {
-                    "name": "hpchromebook",
+                    "attribute": "hpchromebook",
                     "prob": 0.73
                 },
                 {
-                    "name": "laptop",
+                    "attribute": "laptop",
                     "prob": 0.6
                 },
                 {
-                    "name": "samsung",
+                    "attribute": "samsung",
                     "prob": 0.63
                 },
                 {
-                    "name": "chromebook4+",
+                    "attribute": "chromebook4+",
                     "prob": 0.6
                 },
                 {
-                    "name": "chromebooks330",
+                    "attribute": "chromebooks330",
                     "prob": 0.6
                 },
                 {
-                    "name": "hp14inchchromebook",
+                    "attribute": "hp14inchchromebook",
                     "prob": 0.6
                 }
             ],
             "Item Weight": [
                 {
-                    "name": "medium",
+                    "attribute": "medium",
                     "prob": 0.6
                 },
                 {
-                    "name": "light",
+                    "attribute": "light",
                     "prob": 0.9
                 }
             ],
             "Resolution": [
                 {
-                    "name": "1366x768",
+                    "attribute": "1366x768",
                     "prob": 0.9
                 },
                 {
-                    "name": "1920x1080",
+                    "attribute": "1920x1080",
                     "prob": 0.6
                 }
             ],
             "RAM": [
                 {
-                    "name": "4.0",
+                    "attribute": "4.0",
                     "prob": 0.9
                 }
             ],
             "Length": [
                 {
-                    "name": "ultra-compact",
+                    "attribute": "ultra-compact",
                     "prob": 0.9
                 },
                 {
-                    "name": "compact",
+                    "attribute": "compact",
                     "prob": 0.6
                 }
             ],
             "Width": [
                 {
-                    "name": "narrow",
+                    "attribute": "narrow",
                     "prob": 0.9
                 }
             ],
             "Height": [
                 {
-                    "name": "thin",
+                    "attribute": "thin",
                     "prob": 0.9
                 }
             ],
             "Grafic Dedication": [
                 {
-                    "name": "false",
+                    "attribute": "false",
                     "prob": 0.9
                 }
             ],
             "Screen Size (inch)": [
                 {
-                    "name": "11.6",
+                    "attribute": "11.6",
                     "prob": 0.9
                 },
                 {
-                    "name": "15.6",
+                    "attribute": "15.6",
                     "prob": 0.67
                 },
                 {
-                    "name": "13.3",
+                    "attribute": "13.3",
                     "prob": 0.6
                 }
             ]
