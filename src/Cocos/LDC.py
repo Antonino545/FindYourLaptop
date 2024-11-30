@@ -49,19 +49,14 @@ def checkConflic(typical_attributes, rigid_attributes):
     # Check for conflicts between typical and rigid attributes
     for t in typical_attributes:
         for r in rigid_attributes:
-            if t[0] == r[0]:  # Match on the attribute name
-                if t[2] != r[1]:  # Conflict detected
-                    logger.warning(f"Conflict detected between typical and rigid attributes: {t[0]}")
-                    return t[0]
-
-    # Check for internal conflicts within rigid attributes
-    for i, r in enumerate(rigid_attributes):
-        for j, r1 in enumerate(rigid_attributes):
-            if i != j and r[0] == r1[0]:  # Avoid comparing the same element
-                if r[2] != r1[2]:  # Conflict detected
-                    logger.warning(f"Conflict detected between rigid attributes: {r[0]}")
-                    return r[0]
-
+            if t[0].split(':')[1] == r[0].split(':')[1]:
+                if t[3] == r[3]:
+                    return True
+    for r1 in rigid_attributes:
+        for r2 in rigid_attributes:
+            if r1[0].split(':')[1] == r2[0].split(':')[1]:
+                if r1[2] == r2[2]:
+                    return True
     return False
 
 def ReadAllJsonFiles(prototype_dir: str) :
