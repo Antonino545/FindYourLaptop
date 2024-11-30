@@ -60,7 +60,7 @@ def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[
 
 def create_cocos(head_file: str, modifier_file: str, output_dir: str = 'Cocos_prototype') -> None:
     """
-    Creates a COCOS prototype file by combining properties from two JSON files.
+    Creates a COCOS prototype JSON file by combining properties from two JSON files.
 
     Args:
         head_file (str): The path to the head JSON file.
@@ -74,42 +74,26 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = 'Cocos_pr
     modifier_rigid, modifier_typical, n_modifier = get_properties(modifier_file)
 
     os.makedirs(output_dir, exist_ok=True)
-    output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
+    output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.json")
+
+    cocos_data = {
+        "title": f"{head_name}-{modifier_name}",
+        "head_concept": {
+            "name": head_name,
+            "count": n_head,
+            "rigid_properties": {prop.column: [prop.attribute for prop in head_rigid if prop.column == prop.column] for prop in head_rigid},
+            "typical_properties": {prop.column: [{"attribute": prop.attribute, "prob": prop.prob} for prop in head_typical if prop.column == prop.column] for prop in head_typical}
+        },
+        "modifier_concept": {
+            "name": modifier_name,
+            "count": n_modifier,
+            "rigid_properties": {prop.column: [prop.attribute for prop in modifier_rigid if prop.column == prop.column] for prop in modifier_rigid},
+            "typical_properties": {prop.column: [{"attribute": prop.attribute, "prob": prop.prob} for prop in modifier_typical if prop.column == prop.column] for prop in modifier_typical}
+        }
+    }
 
     with open(output_file, "w", encoding='utf-8') as f:
-        def write_section(title: str, content: Dict[str, Any]):
-            """
-            Writes a section to the output file.
-
-            Args:
-                title (str): The title of the section.
-                content (Dict[str, Any]): The content of the section.
-            """
-            f.write(f"#{title}\n")
-            for key, value in content.items():
-                f.write(f"{key} : {value}\n")
-            f.write("\n")
-
-        write_section("Title composizione", {"Title": f"{head_name}#{modifier_name}"})
-        write_section("Concetto Principale", {"Head Concept Name": head_name, "Head Concept Count": n_head})
-        write_section("Concetto Modificatore", {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
-
-        property_sections = [
-            ("Head Rigid Properties", head_rigid, "head"),
-            ("Modifier Rigid Properties", modifier_rigid, "modifier"),
-            ("Modifier Typical Properties", modifier_typical, "T(modifier)"),
-            ("Head Typical Properties", head_typical, "T(head)")
-        ]
-
-        for section_name, properties, prop_type in property_sections:
-            f.write(f"#{section_name}\n")
-            current_col = None
-            for prop in properties:
-                if prop.column != current_col:
-                    f.write(f"Col: {prop.column}\n")
-                    current_col = prop.column
-                f.write(f"  {prop_type}, {prop.to_string(include_column=False, include_prob=prop.prob != 1)}\n")
-            f.write("\n")
+        json.dump(cocos_data, f, indent=4)
 
     logger.info(f"Created COCOS prototype: {output_file}")
 
