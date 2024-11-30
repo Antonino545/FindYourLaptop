@@ -1,6 +1,6 @@
 {
   "Chromebook": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "16gb": 0.75,
       "64gb": 0.69,
       "32gb": 0.9,
@@ -110,7 +110,7 @@
     "OS": {
       "chrome-os": 1
     },
-    "Item Weight": {
+    "ItemWeight": {
       "medium": 0.6,
       "light": 0.9
     },
@@ -131,10 +131,10 @@
     "Height": {
       "thin": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "11.6": 0.9,
       "15.6": 0.67,
       "13.3": 0.6

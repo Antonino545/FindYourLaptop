@@ -1,6 +1,6 @@
 {
   "Workstation": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "1tb": 0.6,
       "512gb": 0.9
     },
@@ -27,7 +27,7 @@
     "OS": {
       "windows-10": 0.9
     },
-    "Item Weight": {
+    "ItemWeight": {
       "heavy": 0.9
     },
     "Resolution": {
@@ -48,10 +48,10 @@
     "Height": {
       "thick": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "15.6": 0.9
     }
   }
