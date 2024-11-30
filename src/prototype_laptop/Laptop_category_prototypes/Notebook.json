@@ -1,6 +1,6 @@
 {
   "Notebook": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "512gb": 0.79,
       "256gb": 0.8,
       "1tb": 0.9,
@@ -349,7 +349,7 @@
       "windows-8": 0.6,
       "windows-7": 0.63
     },
-    "Item Weight": {
+    "ItemWeight": {
       "medium": 0.9
     },
     "RAM": {
@@ -369,10 +369,10 @@
     "Height": {
       "thick": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "15.6": 0.9,
       "17.3": 0.6
     },

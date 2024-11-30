@@ -106,8 +106,8 @@ class LaptopCategoryAnalyzer:
             lambda: defaultdict(lambda: defaultdict(int))
         )
         self.columns = [
-            'Disk Capacity', 'CPU', 'GPU', 'Brand', 'Model', 'OS',
-            'Item Weight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'Grafic Dedication', 'Screen Size (inch)'
+            'DiskCapacity', 'CPU', 'GPU', 'Brand', 'Model', 'OS',
+            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize'
         ]
 
     def process_laptop(self, row: pd.Series) -> None:

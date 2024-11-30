@@ -1,6 +1,6 @@
 {
   "Convertible": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "1tb": 0.84,
       "256gb": 0.75,
       "512gb": 0.9,
@@ -73,7 +73,7 @@
       "windows-11": 0.6,
       "windows-10": 0.9
     },
-    "Item Weight": {
+    "ItemWeight": {
       "medium": 0.9
     },
     "RAM": {
@@ -91,14 +91,14 @@
     "Height": {
       "thin": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
     "Resolution": {
       "1366x768": 0.6,
       "1920x1080": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "11.6": 0.83,
       "15.6": 0.9,
       "13.3": 0.6

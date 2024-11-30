@@ -1,6 +1,6 @@
 {
   "Ultrabook": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "512gb": 0.87,
       "256gb": 0.9,
       "1tb": 0.78,
@@ -246,7 +246,7 @@
       "windows-8": 0.61,
       "windows-7": 0.6
     },
-    "Item Weight": {
+    "ItemWeight": {
       "light": 0.9,
       "medium": 0.6
     },
@@ -266,7 +266,7 @@
       "thick": 0.6,
       "thin": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
     "Resolution": {
@@ -276,7 +276,7 @@
       "1366x768": 0.69,
       "1920x1200": 0.6
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "15.6": 0.9,
       "13.3": 0.85,
       "17.3": 0.63,

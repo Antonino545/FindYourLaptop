@@ -1,6 +1,6 @@
 {
   "Apple": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "256gb": 0.9,
       "512gb": 0.86,
       "1tb": 0.65,
@@ -57,7 +57,7 @@
     "OS": {
       "mac-os": 1
     },
-    "Item Weight": {
+    "ItemWeight": {
       "medium": 0.9,
       "light": 0.6
     },
@@ -77,7 +77,7 @@
       "thin": 0.6,
       "thick": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
     "Resolution": {
@@ -87,7 +87,7 @@
       "1920x1080": 0.64,
       "1440x900": 0.79
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "13.3": 0.9,
       "15.4": 0.6
     }

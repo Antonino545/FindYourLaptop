@@ -1,6 +1,6 @@
 {
   "Professional": {
-    "Disk Capacity": {
+    "DiskCapacity": {
       "2tb": 0.63,
       "256gb": 0.87,
       "128gb": 0.67,
@@ -282,7 +282,7 @@
       "windows-11": 0.66,
       "windows-7": 0.6
     },
-    "Item Weight": {
+    "ItemWeight": {
       "medium": 0.9
     },
     "RAM": {
@@ -304,10 +304,10 @@
       "thick": 0.6,
       "thin": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "17.3": 0.68,
       "15.6": 0.9,
       "13.3": 0.6

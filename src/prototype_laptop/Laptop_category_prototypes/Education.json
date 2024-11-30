@@ -76,7 +76,7 @@
       "windows-10": 0.9,
       "windows-11": 0.6
     },
-    "Item Weight": {
+    "ItemWeight": {
       "light": 0.6,
       "medium": 0.9
     },
@@ -99,14 +99,14 @@
     "Height": {
       "thin": 0.9
     },
-    "Grafic Dedication": {
+    "DedicatedGPU": {
       "false": 0.9
     },
-    "Screen Size (inch)": {
+    "ScreenSize": {
       "11.6": 0.6,
       "15.6": 0.9
     },
-    "Disk Capacity": {
+    "DiskCapacity": {
       "512gb": 0.9,
       "64gb": 0.63,
       "256gb": 0.68,
