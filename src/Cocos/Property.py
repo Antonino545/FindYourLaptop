@@ -39,6 +39,7 @@ class Property:
             "attribute": self.attribute,
             "prob": self.prob
         }
+
         if include_column:
             result["column"] = self.column
         return result
