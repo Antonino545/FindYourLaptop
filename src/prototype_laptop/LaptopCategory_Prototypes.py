@@ -39,7 +39,7 @@ class Conf:
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
             'fhd', 'uhd', 'qhd', 'wqhd', 'hybrid', 'no', 'yes', 'pcie',
-            'graphic', 'cpu', 'gma', '--', 'see-more','unknown','w/'
+            'graphic', 'cpu', 'gma', '--', 'see-more','unknown','no-information'
         }
 
     MAPSYN = {

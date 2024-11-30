@@ -32,23 +32,19 @@
     "GPU": {
       "intel-hd-graphics": 0.9,
       "integrated": 0.84,
-      "intel-uhd-graphics": 0.72,
-      "intel-uhd-graphics-600": 0.82,
-      "intel-hd-graphics-400": 0.76,
-      "intel": 0.7,
-      "intel-hd-graphics-500": 0.81,
-      "intel-iris-xe-graphics": 0.6,
+      "intel-uhd-graphics": 0.71,
+      "intel-uhd-graphics-600": 0.8,
+      "intel-hd-graphics-400": 0.75,
+      "intel-integrated-graphics": 0.71,
+      "intel-hd-graphics-500": 0.79,
       "intel-uhd-graphics-605": 0.61,
-      "mediatek-integrated-graphics": 0.62,
-      "amd-radeon-r5": 0.62,
+      "mediatek-integrated-graphics": 0.61,
+      "amd-radeon-r5": 0.61,
       "powervr-gx6250": 0.62,
-      "amd-radeon-r4": 0.64,
-      "intel-hd-graphics-615": 0.62,
-      "intel-integrated-graphics": 0.6,
-      "integrated-arm-g72-mp3-graphics": 0.6,
+      "amd-radeon-r4": 0.63,
+      "intel-hd-graphics-615": 0.61,
       "amd-radeon-graphics": 0.6,
-      "intel-uhd-graphics-620": 0.63,
-      "hd-graphics": 0.6
+      "intel-uhd-graphics-620": 0.63
     },
     "OS": {
       "chrome-os": 1

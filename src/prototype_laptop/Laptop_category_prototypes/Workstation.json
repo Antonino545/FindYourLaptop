@@ -11,7 +11,7 @@
     },
     "GPU": {
       "nvidia-quadro-m2200": 0.75,
-      "intel": 0.9,
+      "intel-integrated-graphics": 0.9,
       "nvidia-quadro-k2100m": 0.6
     },
     "OS": {
