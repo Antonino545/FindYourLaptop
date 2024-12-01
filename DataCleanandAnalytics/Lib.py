@@ -191,28 +191,16 @@ def extract_harddrive_from_title(title, current_harddisk):
 
 
 
-def extract_gpu_from_title(title, current_gpu_model, brand):
-    # Comprehensive GPU patterns with more inclusive matching
+import re
+
+def extract_gpu_from_title(title, current_gpu_model):
+    # Comprehensive patterns for dedicated GPUs
     gpu_patterns = [
-        # NVIDIA GPUs with comprehensive matching
+        # NVIDIA GPUs with detailed matching
         r"(NVIDIA\s*)?(GeForce\s*)?(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
         r"(Quadro\s*[A-Z]*\d{3,4}(\s*\((\d+)\s*GB\))?)",
-
-        # AMD GPUs
-        r"(AMD\s*)?(Radeon|RX|R[579])\s*\d{3,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
-
-        # Intel GPUs
-        r"(Intel\s*)?(Iris\s*Xe|UHD|HD|Arc)\s*Graphics?(\s*\d{3,4})?[A-Z]?(\s*\((\d+)\s*GB\))?",
-
-        # Apple GPUs
-        r"(Apple\s*)(M[12]\s*(Pro|Max)?)\s*Graphics?",
-
-        # Additional specific variations
-        r"(GeForce\s*GT|Radeon\s*Pro|Iris\s*Plus|Arc\s*Pro)",
-        r"(Radeon\s*VII)",
-
-        # Catch-all for GPU names with memory specification
-        r"\b(GTX|RTX|MX|Radeon|RX)\s*\d{2,4}[A-Z]?\s*\(\d+\s*GB\)"
+        r"(AMD\s*)?(Radeon|RX|R[579])\s*\d{3,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?"
+        r"(Radeon\s*VII|GeForce\s*GT|Radeon\s*Pro|Arc\s*Pro|Tesla|TITAN)"
     ]
 
     # Combine all patterns with OR
@@ -222,24 +210,9 @@ def extract_gpu_from_title(title, current_gpu_model, brand):
     match = re.search(full_pattern, title, flags=re.IGNORECASE)
 
     if match:
-        # Normalize by removing extra spaces, converting to uppercase, and replacing spaces with hyphens
+        # Normalize the GPU name
         gpu_model = re.sub(r'\s+', '-', match.group(0).strip().upper())
-
-        # Remove any standalone brackets
-        gpu_model = re.sub(r'\(|\)', '', gpu_model)
-
-        # Optional: Brand filtering
-        if brand:
-            brand_patterns = {
-                'NVIDIA': r'^(NVIDIA|GEFORCE|GTX|RTX|QUADRO|MX|GT|TITAN|TESLA)',
-                'AMD': r'^(AMD|RADEON|RX|R\d)',
-                'INTEL': r'^(INTEL|IRIS|UHD|HD|ARC)',
-                'APPLE': r'^(APPLE|M\d)'
-            }
-
-            if brand.upper() in brand_patterns:
-                if not re.match(brand_patterns[brand.upper()], gpu_model):
-                    return current_gpu_model
+        gpu_model = re.sub(r'[()]', '', gpu_model)  # Remove standalone brackets
 
         return gpu_model
 

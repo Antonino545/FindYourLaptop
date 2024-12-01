@@ -15,34 +15,8 @@
       "intel-core-m9": 0.64
     },
     "GPU": {
-      "intel-uhd-graphics-617": 0.6,
-      "integrated": 0.9,
-      "intel-hd-graphics-6000": 0.75,
-      "intel-iris-plus-graphics-655": 0.67,
-      "integrated-graphics": 0.62,
-      "intel-hd-graphics-4000": 0.71,
-      "intel-iris-graphics": 0.61,
-      "intel-uhd-graphics-630": 0.66,
-      "intel-hd-graphics-5300": 0.6,
-      "intel-hd-graphics-615": 0.61,
-      "amd-radeon": 0.67,
-      "intel-iris-plus": 0.64,
-      "nvidia-geforce-gt-750m": 0.6,
-      "intel-iris-graphics-6100": 0.66,
-      "intel-gma-950": 0.6,
-      "intel-hd-graphics-3000": 0.61,
-      "intel-integrated-graphics": 0.62,
-      "intel-hd-graphics-5000": 0.78,
-      "nvidia-geforce": 0.64,
-      "intel-hd-graphics-515": 0.62,
-      "intel-iris-plus-graphics-650": 0.62,
-      "intel-hd-graphics-530": 0.6,
-      "intel-iris-graphics-550": 0.61,
-      "intel-hd-graphics": 0.6,
-      "intel-iris-plus-graphics-645": 0.6,
-      "intel-gma-x3100": 0.6,
-      "geforce-gt": 0.61,
-      "intel-iris-plus-graphics-640": 0.61
+      "intel-integrated-graphics": 0.9,
+      "amd-integrated-graphics": 0.6
     },
     "OS": {
       "mac-os": 1

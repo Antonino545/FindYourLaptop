@@ -8,11 +8,10 @@
       "64gb": 0.6,
       "128gb": 0.7,
       "2tb": 0.62,
-      "750gb": 0.6,
       "320gb": 0.6
     },
     "CPU": {
-      "i7": 0.83,
+      "i7": 0.84,
       "i7-1165g": 0.76,
       "i7-1051": 0.66,
       "i7-8665u": 0.61,
@@ -36,7 +35,7 @@
       "i7-1255u": 0.62,
       "i5-8265u": 0.64,
       "i7-1260p": 0.64,
-      "amdaseries": 0.61,
+      "amd-a-series": 0.61,
       "intel-core-2-duo": 0.61,
       "i5-3337u": 0.62,
       "intel-core-m": 0.6,
@@ -75,34 +74,8 @@
       "i5-1031": 0.6
     },
     "GPU": {
-      "intel-uhd-graphics-620": 0.83,
-      "intel-iris-xe-graphics": 0.9,
-      "intel-uhd-graphics": 0.75,
-      "intel-integrated-graphics": 0.76,
-      "amd-radeon-graphics": 0.68,
-      "intel-xe-graphics": 0.6,
-      "intel-uhd-graphics-600": 0.62,
-      "intel-iris-plus": 0.63,
-      "intel-hd-graphics-3000": 0.63,
-      "intel-hd-graphics": 0.72,
-      "intel-hd-graphics-620": 0.72,
-      "intel-hd-graphics-4000": 0.77,
-      "integrated": 0.87,
-      "intel-hd-graphics-4400": 0.68,
-      "intel-hd-graphics-5500": 0.65,
-      "amd-radeon": 0.64,
-      "intel-hd-graphics-4600": 0.62,
-      "intel-iris": 0.6,
-      "integrated-amd-radeon-graphics": 0.62,
-      "amd-radeon-vega-8": 0.6,
-      "intel-hd": 0.6,
-      "intel-hd-graphics-520": 0.73,
-      "iris-xe-graphics": 0.63,
-      "geforce-mx250": 0.6,
-      "intel-hd-graphics-515": 0.6,
-      "intel-hd-graphics-615": 0.6,
-      "nvidia-geforce-gt-750m": 0.6,
-      "intel-hd-graphics-500": 0.6
+      "intel-integrated-graphics": 0.9,
+      "amd-integrated-graphics": 0.6
     },
     "OS": {
       "windows-10": 0.9,
@@ -115,7 +88,7 @@
       "medium": 0.6
     },
     "RAM": {
-      "16.0": 0.79,
+      "16.0": 0.8,
       "8.0": 0.9,
       "4.0": 0.6
     },
@@ -142,7 +115,7 @@
     },
     "ScreenSize": {
       "15.6": 0.9,
-      "13.3": 0.85,
+      "13.3": 0.86,
       "17.3": 0.63,
       "11.6": 0.61,
       "12.5": 0.6

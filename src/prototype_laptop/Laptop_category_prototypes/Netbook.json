@@ -37,27 +37,8 @@
       "celeron-n4120": 0.6
     },
     "GPU": {
-      "intel-uhd-graphics": 0.74,
-      "intel-hd-graphics": 0.88,
-      "intel-uhd-graphics-600": 0.74,
-      "nvidia-geforce": 0.61,
-      "integrated": 0.9,
-      "intel-gma-950": 0.61,
-      "intel-uhd-graphics-605": 0.65,
-      "intel-hd-graphics-500": 0.66,
-      "intel-gma-3150": 0.64,
-      "intel-hd-graphics-400": 0.62,
-      "intel-integrated-graphics": 0.65,
-      "ati-radeon-hd-4200": 0.6,
-      "intel-gma-4500m": 0.6,
-      "intel-hd-graphics-610": 0.62,
-      "intel-hd-graphics-520": 0.61,
-      "ati-radeon-hd-3200": 0.6,
-      "amd-radeon": 0.61,
-      "intel-hd-graphics-4000": 0.6,
-      "integrated-graphics": 0.6,
-      "intel-hd-graphics-3000": 0.6,
-      "intel-gma950": 0.6
+      "intel-integrated-graphics": 0.6,
+      "amd-integrated-graphics": 0.9
     },
     "OS": {
       "windows-10": 0.9,

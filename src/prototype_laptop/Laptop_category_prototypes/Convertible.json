@@ -23,21 +23,13 @@
       "i3-1005g": 0.68,
       "i3-1115g": 0.6,
       "i5-8250u": 0.65,
-      "amdaseries": 0.65,
+      "amd-a-series": 0.65,
       "r5-5500u": 0.6,
       "i7-8565u": 0.68
     },
     "GPU": {
-      "intel-iris-xe-graphics": 0.89,
-      "intel-integrated-graphics": 0.64,
-      "intel-uhd-graphics-620": 0.79,
-      "intel-uhd-graphics": 0.9,
-      "intel-hd-graphics": 0.62,
-      "intel-hd-graphics-620": 0.63,
-      "intel-uhd-graphics-605": 0.61,
-      "integrated": 0.67,
-      "intel-hd-graphics-500": 0.6,
-      "amd-radeon-r5": 0.61
+      "intel-integrated-graphics": 0.9,
+      "amd-integrated-graphics": 0.6
     },
     "OS": {
       "windows-10": 0.9
