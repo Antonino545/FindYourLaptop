@@ -18,22 +18,13 @@
       "pentium": 0.63,
       "i5-1135g": 0.62,
       "i5-1035g": 0.67,
-      "amdaseries": 0.68,
+      "amd-a-series": 0.68,
       "n4120": 0.6,
       "n4020": 0.68
     },
     "GPU": {
-      "intel-uhd-graphics": 0.9,
-      "amd-radeon-graphics": 0.66,
-      "intel-iris-xe-graphics": 0.61,
-      "intel-uhd-graphics-600": 0.77,
-      "amd-radeon-r4": 0.61,
-      "amd-radeon-vega-8": 0.61,
-      "intel-uhd-graphics-605": 0.6,
-      "amd-radeon-vega-3": 0.64,
-      "intel-integrated-graphics": 0.61,
-      "integrated": 0.61,
-      "amd-radeon": 0.61
+      "amd-integrated-graphics": 0.9,
+      "intel-integrated-graphics": 0.6
     },
     "OS": {
       "windows-10": 0.9,

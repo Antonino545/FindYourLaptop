@@ -10,9 +10,7 @@
       "i7": 0.9
     },
     "GPU": {
-      "nvidia-quadro-m2200": 0.75,
-      "intel-integrated-graphics": 0.9,
-      "nvidia-quadro-k2100m": 0.6
+      "intel-integrated-graphics": 0.9
     },
     "OS": {
       "windows-10": 0.9
