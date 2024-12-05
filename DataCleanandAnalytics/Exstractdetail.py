@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import ast
 
@@ -9,8 +11,18 @@ def clean_string(x):
     return x.encode('ascii', 'ignore').decode('ascii') if isinstance(x, str) else x
 
 def main():
+    file_input = "../Data/Cleaning/AmazonLaptopData.parquet"
     print("Loading data...")
-    df = pd.read_parquet("../Data/AmazonLaptopData.parquet")
+
+    if os.path.exists(file_input):
+        try:
+            df = pd.read_parquet(file_input)
+            print("Data loaded successfully.")
+        except Exception as e:
+            print(f"An error occurred while loading the data: {e}")
+    else:
+        print(f"File '{file_input}' not found. Please download it from the link in the README.")
+        return
     df = df[["title", "details", "store"]]
     df.loc[:, 'details'] = df['details'].apply(ast.literal_eval)
 
@@ -23,7 +35,15 @@ def main():
     # Remove or replace problematic characters
     laptop = laptop.map(clean_string)
 
-    laptop.to_csv("../Data/AmazonLaptopData.csv", index=False, encoding='utf-8')
+    laptop.to_csv("../Data/Cleaning/AmazonLaptopData.csv", index=False, encoding='utf-8')
+
+    try:
+        os.remove(file_input)
+        print(f"{file_input} has been deleted.")
+    except FileNotFoundError:
+        print(f"{file_input} does not exist.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
     print("Data saved to AmazonLaptopData.csv")
 
 if __name__ == "__main__":

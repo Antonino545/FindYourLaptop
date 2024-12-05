@@ -1,0 +1,301 @@
+{
+    "title": "Apple#Chromebook",
+    "head_concept": {
+        "name": "Apple",
+        "count": 1,
+        "rigid_properties": {
+            "OS": [
+                "mac-os"
+            ]
+        },
+        "typical_properties": {
+            "DiskCapacity": [
+                {
+                    "attribute": "256gb",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "512gb",
+                    "probability": 0.86
+                },
+                {
+                    "attribute": "1tb",
+                    "probability": 0.65
+                },
+                {
+                    "attribute": "128gb",
+                    "probability": 0.69
+                },
+                {
+                    "attribute": "80gb",
+                    "probability": 0.6
+                }
+            ],
+            "CPU": [
+                {
+                    "attribute": "i5",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "i7",
+                    "probability": 0.86
+                },
+                {
+                    "attribute": "intel-core-2-duo",
+                    "probability": 0.74
+                },
+                {
+                    "attribute": "intel-core-m8",
+                    "probability": 0.6
+                },
+                {
+                    "attribute": "intel-core-m9",
+                    "probability": 0.64
+                }
+            ],
+            "GPU": [
+                {
+                    "attribute": "intel-integrated-graphics",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "amd-integrated-graphics",
+                    "probability": 0.6
+                }
+            ],
+            "ItemWeight": [
+                {
+                    "attribute": "medium",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "light",
+                    "probability": 0.6
+                }
+            ],
+            "RAM": [
+                {
+                    "attribute": "8.0",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "16.0",
+                    "probability": 0.74
+                },
+                {
+                    "attribute": "4.0",
+                    "probability": 0.6
+                }
+            ],
+            "Length": [
+                {
+                    "attribute": "compact",
+                    "probability": 0.6
+                },
+                {
+                    "attribute": "ultra-compact",
+                    "probability": 0.9
+                }
+            ],
+            "Width": [
+                {
+                    "attribute": "narrow",
+                    "probability": 0.9
+                }
+            ],
+            "Height": [
+                {
+                    "attribute": "thin",
+                    "probability": 0.6
+                },
+                {
+                    "attribute": "thick",
+                    "probability": 0.9
+                }
+            ],
+            "DedicatedGPU": [
+                {
+                    "attribute": "false",
+                    "probability": 0.9
+                }
+            ],
+            "Resolution": [
+                {
+                    "attribute": "2560x1600",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "2736x1824",
+                    "probability": 0.6
+                },
+                {
+                    "attribute": "1280x800",
+                    "probability": 0.75
+                },
+                {
+                    "attribute": "1920x1080",
+                    "probability": 0.64
+                },
+                {
+                    "attribute": "1440x900",
+                    "probability": 0.79
+                }
+            ],
+            "ScreenSize": [
+                {
+                    "attribute": "13.3",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "15.4",
+                    "probability": 0.6
+                }
+            ]
+        }
+    },
+    "modifier_concept": {
+        "name": "Chromebook",
+        "count": 1,
+        "rigid_properties": {
+            "OS": [
+                "chrome-os"
+            ]
+        },
+        "typical_properties": {
+            "DiskCapacity": [
+                {
+                    "attribute": "16gb",
+                    "probability": 0.75
+                },
+                {
+                    "attribute": "64gb",
+                    "probability": 0.69
+                },
+                {
+                    "attribute": "32gb",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "128gb",
+                    "probability": 0.6
+                }
+            ],
+            "CPU": [
+                {
+                    "attribute": "celeron",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "pentium",
+                    "probability": 0.62
+                },
+                {
+                    "attribute": "celeron-n4500",
+                    "probability": 0.63
+                },
+                {
+                    "attribute": "celeron-n4000",
+                    "probability": 0.75
+                },
+                {
+                    "attribute": "mediatekmt8183",
+                    "probability": 0.67
+                },
+                {
+                    "attribute": "celeron-n4020",
+                    "probability": 0.7
+                },
+                {
+                    "attribute": "celeron-n2840",
+                    "probability": 0.62
+                },
+                {
+                    "attribute": "celeron-n3060",
+                    "probability": 0.72
+                }
+            ],
+            "GPU": [
+                {
+                    "attribute": "amd-integrated-graphics",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "intel-integrated-graphics",
+                    "probability": 0.66
+                },
+                {
+                    "attribute": "r4",
+                    "probability": 0.6
+                }
+            ],
+            "ItemWeight": [
+                {
+                    "attribute": "medium",
+                    "probability": 0.6
+                },
+                {
+                    "attribute": "light",
+                    "probability": 0.9
+                }
+            ],
+            "Resolution": [
+                {
+                    "attribute": "1366x768",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "1920x1080",
+                    "probability": 0.6
+                }
+            ],
+            "RAM": [
+                {
+                    "attribute": "4.0",
+                    "probability": 0.9
+                }
+            ],
+            "Length": [
+                {
+                    "attribute": "ultra-compact",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "compact",
+                    "probability": 0.6
+                }
+            ],
+            "Width": [
+                {
+                    "attribute": "narrow",
+                    "probability": 0.9
+                }
+            ],
+            "Height": [
+                {
+                    "attribute": "thin",
+                    "probability": 0.9
+                }
+            ],
+            "DedicatedGPU": [
+                {
+                    "attribute": "false",
+                    "probability": 0.9
+                }
+            ],
+            "ScreenSize": [
+                {
+                    "attribute": "11.6",
+                    "probability": 0.9
+                },
+                {
+                    "attribute": "15.6",
+                    "probability": 0.67
+                },
+                {
+                    "attribute": "13.3",
+                    "probability": 0.6
+                }
+            ]
+        }
+    }
+}

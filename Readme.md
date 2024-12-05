@@ -15,28 +15,27 @@ Using `pip`:
 pip install -r requirements.txt
 ```
 
-Using `conda`:
-```bash
-conda install --file requirements.txt
-```
 
 ### Step 3: Run the Data Processing Scripts
+
 Run the initial data cleaning and analysis scripts in the specified order:
 
-1. **Laptop_Data_Cleaning.py**: This script cleans and prepares the raw data.
-2. **Laptop_Data_Analysis.py**: This script performs the initial data analysis on the cleaned data to categorize the laptops.
+1. **Extractdetails.py**: This script extracts the details of the laptops from the raw data.  
+2. **Laptop_Data_Cleaning.py**: This script cleans the extracted laptop details.  
+3. **Laptop_Data_Analysis.py**: This script analyzes and categorizes the cleaned laptop data.
 
-Run each script from the command line:
+### Step 4: Create the Laptop Catalog Prototype
+
+Run the following script to create the Laptop Catalog Prototype:
+
 ```bash
-python Laptop_Data_Cleaning.py
-python Laptop_Data_Analysis.py
+python src/prototype/LaptopCatalogPrototype.py
 ```
 
-### Step 4: Generate Prototypes
-After completing the data preparation steps, run the prototype generation script to generate laptop prototypes based on the processed data:
+### Step 5 for create Cocos of the Prototype 
+
+Run the following script to create the Cocos of the Laptop Catalog Prototype:
+
 ```bash
-python Prototype_generation.py
+python src/Cocos/CocosGenerator.py
 ```
-
----
-

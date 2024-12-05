@@ -24,7 +24,7 @@ class Conf:
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
-    OUTPUT_PATH = "Laptop_category_prototypes/"
+    OUTPUT_PATH = "../../Data/Laptop_category_prototypes/"
 
     @staticmethod
     def get_ignore_characters() -> Set[str]:
