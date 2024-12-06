@@ -59,10 +59,13 @@ def check_conflicts(typical_attributes, rigid_attributes):
             if r1 != r2 and r1[0].split(':')[0] == r2[0].split(':')[0] and r1[0].split(':')[1] != r2[0].split(':')[1]:
                 conflict_pair = tuple(sorted([(r1[0], 'R', r1[1]), (r2[0], 'R', r2[1])]))
                 if conflict_pair not in seen:
-                    conflicts.append(conflict_pair)
+                    conflicts.append( conflict_pair)
                     seen.add(conflict_pair)
 
     return conflicts
+
+
+
 
 
 def read_all_json_files(prototype_dir):
@@ -76,9 +79,23 @@ def read_all_json_files(prototype_dir):
     for file in json_files:
         extract_attributes(read_cocos_file(file))
 
+def laptop(cocs):
+    typical_attributes, rigid_attributes = extract_attributes(cocs)
+    conflicts = check_conflicts(typical_attributes, rigid_attributes)
+    print("Typical Attributes: ", typical_attributes)
+    print("Rigid Attributes: ", rigid_attributes)
+    print("Conflicts: ", conflicts)
+    stop = 0  # Inizializzare stop a 0
+    for conflict in conflicts:
+        for item in conflict:  # Itera su entrambi gli elementi della tupla
+            if item[1] == 'R':  # Controlla se il secondo elemento è 'R'
+                stop += 1  # Incrementa stop di 1
+    print("Stop:", stop)
+    if stop == 0:
+        print("Ontology is consistent")
+    else:
+        print("Ontology is not consistent for rigid attributes")
+        return -1
 
 if __name__ == '__main__':
-    ta, ra = extract_attributes(read_cocos_file('../../Data/Cocos_prototype/Apple_Chromebook.txt'))
-    print('Typical Attributes:', ta)
-    print('Rigid Attributes:', ra)
-    print("Conflicts Found:", check_conflicts(ta, ra))
+    laptop(read_cocos_file("../../Data/Cocos_prototype/Apple_Chromebook.txt"))
