@@ -2,7 +2,7 @@ import logging
 import os
 
 from src.Cocos.CocosReader import read_cocos_file
-from src.OntologyTest.Ontology import ManageOntology
+from src.Ontology.Ontology import ManageOntology
 from src.common import logger
 
 
