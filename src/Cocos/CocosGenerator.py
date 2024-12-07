@@ -1,6 +1,5 @@
 import json
 import os
-import logging
 from typing import List, Tuple, Dict, Any
 from src.Cocos.Property import Property
 from src.common import logger
@@ -56,7 +55,7 @@ def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[
 
     return list_rigid, list_typical, len(data)
 
-def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Data/Cocos_prototype') -> None:
+def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Data/COCOS') -> None:
     """
     Creates a COCOS prototype file by combining properties from two JSON files.
 
