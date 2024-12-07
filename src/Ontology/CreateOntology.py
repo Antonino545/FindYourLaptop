@@ -77,10 +77,12 @@ class ManageOntology:
             # if self.line[i] == '1' :
 
             x, y, z = self.tipical_attrs[i]
-            tmp_attr = self.create_class(
-                (x.replace(' ', '_') if x[0] != '-'
-                 else x[1:].replace(' ', '_')))
+            col, attrs = x.split(':')
 
+            tmp_attr = self.create_class(
+                (attrs.replace(' ', '_') if attrs[0] != '-'
+                 else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
+            print(tmp_attr)
             if x[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
@@ -119,10 +121,11 @@ class ManageOntology:
             if self.line[i] == '1':
 
                 x, y, z = self.tipical_attrs[i]
-                tmp_attr = self.create_class(
-                    (x.replace(' ', '_') if x[0] != '-'
-                     else x[1:].replace(' ', '_')))
+                col, attrs = x.split(':')
 
+                tmp_attr = self.create_class(
+                    (attrs.replace(' ', '_') if attrs[0] != '-'
+                     else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
                 if x[0] == '-':
                     tmp_attr = Not(tmp_attr)
 
