@@ -24,7 +24,15 @@ class ManageOntology:
 
         self.head = self.create_class('head')
         self.modifier = self.create_class('modifier')
-
+        self.columns = [
+            'DiskCapacity', 'CPU', 'GPU', 'OS',
+            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize'
+        ]
+        self.ColumClass = []
+        for column in self.columns:
+            self.ColumClass.append((column, self.create_class(column)))
+            self.head.is_a.append(self.create_class(column))
+            self.modifier.is_a.append(self.create_class(column))
         self.add_attrs()
         self.add_tipical_attrs()
 
@@ -42,34 +50,21 @@ class ManageOntology:
     #   Dopo di che a seconda che sia dell'head o del modifier
     #    lo aggiunge al concetto corretto
     def add_attrs(self):
-        for attribute_definition, is_head_property in self.attrs:
-            # Dividi la definizione in colonna e attributo specifico
-            column_type, attribute_name = attribute_definition.split(':')
+        for x, y in self.attrs:
+            col, attrs = x.split(':')
 
-            # Crea una classe per il tipo di colonna
-            column_class = self.create_class(f'Category_{column_type}')
-            # Crea la classe per l'attributo specifico come sottoclasse della categoria
-            attribute_class = self.create_nested_class(column_class, attribute_name)
+            tmp_attr = self.create_class(
+                (attrs.replace(' ', '_') if attrs[0] != '-'
+                 else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
 
-            # Gestisci la negazione se l'attributo inizia con '-'
-            if attribute_definition[0] == '-':
-                attribute_class = Not(attribute_class)
+            if x[0] == '-':
+                tmp_attr = Not(tmp_attr)
 
-            # Aggiungi la classe alla gerarchia appropriata
-            if is_head_property:
-                self.head.is_a.append(attribute_class)
+            if y:
+                self.head.is_a.append(tmp_attr)
             else:
-                self.modifier.is_a.append(attribute_class)
+                self.modifier.is_a.append(tmp_attr)
 
-    def create_nested_class(self, parent_class, class_name):#!TODO: da rivedere
-        # Converti il nome in un identificatore Python valido
-        safe_name = class_name.replace(' ', '_')
-
-        with self.onto:
-            # Crea la nuova classe direttamente nell'ontologia
-            nested_class = type(safe_name, (parent_class, Thing), {})
-
-        return nested_class
     # Per ogni attributo da aggiungere :
     #   Controlla che sulla linea dello scenario, l'attributo sia davvero considerato (== '1')
     #   Crea l'attributo e lo nega in caso il primo carattere sia '-'
@@ -177,15 +172,14 @@ class ManageOntology:
 
 if __name__ == "__main__":
     # Example usage and test case
-    typical_attrs = [
-        (" ",0.0,True),
-    ]
+    typical_attrs = [("CPU:i7", 0.9, True), ("RAM:16GB", 0.8, False)]
+
     rigid_attrs = [("OS:mac-os", True)]
     print("Creating ontology...")
     print("Typical attributes:", typical_attrs)
     print("Rigid attributes:", rigid_attrs)
 
-    onto = ManageOntology(typical_attrs, rigid_attrs, ['1'])
+    onto = ManageOntology(typical_attrs, rigid_attrs, ['1, 1', '1, 1'])
     print("Consistent:", onto.is_consistent())
     print("Ontology created successfully!")
 
