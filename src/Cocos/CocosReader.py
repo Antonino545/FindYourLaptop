@@ -2,8 +2,7 @@ import json
 import logging
 import os
 import re
-
-from Property import Property
+from src.Property import Property
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,

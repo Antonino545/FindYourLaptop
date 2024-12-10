@@ -1,7 +1,7 @@
 import json
 import os
 from typing import List, Tuple, Dict, Any
-from src.Cocos.Property import Property
+from src.Property import Property
 from src.common import logger
 
 

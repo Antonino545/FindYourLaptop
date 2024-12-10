@@ -39,3 +39,7 @@ Run the following script to create the Cocos of the Laptop Catalog Prototype:
 ```bash
 python src/Cocos/CocosGenerator.py
 ```
+
+### PER visulozzare un ontology
+
+https://service.tib.eu/webvowl/

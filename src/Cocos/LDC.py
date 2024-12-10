@@ -2,7 +2,7 @@ import logging
 import os
 
 from src.Cocos.CocosReader import read_cocos_file
-from src.Ontology.Ontology import ManageOntology
+from src.Ontology.CreateOntology import ManageOntology
 from src.common import logger
 
 
@@ -97,5 +97,30 @@ def laptop(cocs):
         print("Ontology is not consistent for rigid attributes")
         return -1
 
+def convert_to_ontology(typical_attributes, rigid_attributes):
+    typicalont = []
+    rigidont = []
+    for typical in typical_attributes:
+        if typical[3] == '+':
+            typicalont.append((typical[0], typical[1], typical[2]))
+        else:
+            typicalont.append((typical[0], f'-{typical[1]}', typical[2]))
+    for rigid in rigid_attributes:
+        if rigid[2] == '+':
+            rigidont.append((rigid[0], rigid[1]))
+        else:
+            rigidont.append((rigid[0], f'-{rigid[1]}'))
+    return typicalont, rigidont
+
+
 if __name__ == '__main__':
-    laptop(read_cocos_file("../../Data/Cocos_prototype/Apple_Chromebook.txt"))
+    typical_attributes, rigid_attributes = extract_attributes((read_cocos_file("../../Data/COCOS/Apple_Chromebook.txt")))
+    typicalont,rigidont= convert_to_ontology(typical_attributes, rigid_attributes)
+    print(typicalont)
+    print(rigidont)
+    line=[]
+    for typica in typicalont:
+        line.append(1)
+    onto=ManageOntology(typicalont,rigidont,line)
+    print("Save Ontology")
+    onto.save("laptop.owl")
