@@ -2,6 +2,8 @@ from owlready2 import *
 import os, types
 from random import randint
 
+from src.Cocos.CocosReader import read_cocos_file
+
 
 # Classe per la gestione delle ontologie
 # Inizialmente salva i dati e crea una nuova ontologia
@@ -31,8 +33,6 @@ class ManageOntology:
         self.ColumClass = []
         for column in self.columns:
             self.ColumClass.append((column, self.create_class(column)))
-            self.head.is_a.append(self.create_class(column))
-            self.modifier.is_a.append(self.create_class(column))
         self.add_attrs()
         self.add_tipical_attrs()
 
@@ -57,7 +57,7 @@ class ManageOntology:
                 (attrs.replace(' ', '_') if attrs[0] != '-'
                  else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
 
-            if x[0] == '-':
+            if attrs[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
             if y:
@@ -78,12 +78,11 @@ class ManageOntology:
 
             x, y, z = self.tipical_attrs[i]
             col, attrs = x.split(':')
-
             tmp_attr = self.create_class(
                 (attrs.replace(' ', '_') if attrs[0] != '-'
                  else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
-            print(tmp_attr)
-            if x[0] == '-':
+
+            if attrs[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
             if z:
@@ -94,7 +93,6 @@ class ManageOntology:
                 heads.equivalent_to.append(self.head & head1)
                 not_head1.equivalent_to.append(Not(head1))
                 head_r = self.create_property('head_R')
-
                 heads.is_a.append(tmp_attr)
                 head1.is_a.append(head_r.only(Not(self.head) & head1))
                 not_head1.is_a.append(head_r.some(self.head & head1))
@@ -126,7 +124,7 @@ class ManageOntology:
                 tmp_attr = self.create_class(
                     (attrs.replace(' ', '_') if attrs[0] != '-'
                      else attrs[1:].replace(' ', '_')), parent=self.ColumClass[self.columns.index(col)][1])
-                if x[0] == '-':
+                if attrs[0] == '-':
                     tmp_attr = Not(tmp_attr)
 
                 combined1 = self.create_class('combined1')
@@ -171,19 +169,21 @@ class ManageOntology:
         with self.onto:
             new_prop = types.new_class(name, (ObjectProperty,))
         return new_prop
-
+    def save(self,path):
+        self.onto.save(file=path, format="rdfxml")
+        return True
 
 if __name__ == "__main__":
     # Example usage and test case
-    typical_attrs = [("CPU:i7", 0.9, True), ("RAM:16GB", 0.8, False)]
+    typical_attrs = [("CPU:i7", 0.9, True), ("RAM:16GB", 0.8, False), ("GPU:GTX1080", 0.7, True)]
 
-    rigid_attrs = [("OS:mac-os", True)]
-    print("Creating ontology...")
-    print("Typical attributes:", typical_attrs)
-    print("Rigid attributes:", rigid_attrs)
+    rigid_attrs = [("OS:-mac-os", True)]
 
-    onto = ManageOntology(typical_attrs, rigid_attrs, ['1, 1', '1, 1'])
+    onto = ManageOntology(typical_attrs, rigid_attrs, ['1, 1', '1, 1', '1, 1','1'])
+
     print("Consistent:", onto.is_consistent())
+    print("Ontology saved:", onto.save())
+    print("Se vuoi visualizzare l'ontologia, apri il file onto.owl con https://service.tib.eu/webvowl/")
     print("Ontology created successfully!")
 
 

@@ -1,0 +1,449 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.example.org/onto.owl#47"
+         xmlns="http://www.example.org/onto.owl#47#">
+
+<owl:Ontology rdf:about="http://www.example.org/onto.owl#47"/>
+
+<owl:ObjectProperty rdf:about="#head_R"/>
+
+<owl:ObjectProperty rdf:about="#modifier_R"/>
+
+<owl:Class rdf:about="#head">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#mac-os"/>
+</owl:Class>
+
+<owl:Class rdf:about="#modifier">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#chrome-os"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DiskCapacity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CPU">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GPU">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OS">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ItemWeight">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Resolution">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RAM">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Length">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Width">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Height">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DedicatedGPU">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ScreenSize">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#mac-os">
+  <rdfs:subClassOf rdf:resource="#OS"/>
+</owl:Class>
+
+<owl:Class rdf:about="#chrome-os">
+  <rdfs:subClassOf rdf:resource="#OS"/>
+</owl:Class>
+
+<owl:Class rdf:about="#256gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#head1">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#head_R"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <owl:Class>
+              <owl:complementOf rdf:resource="#head"/>
+            </owl:Class>
+            <rdf:Description rdf:about="#head1"/>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#heads">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#head"/>
+        <rdf:Description rdf:about="#head1"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#256gb"/>
+  <rdfs:subClassOf rdf:resource="#512gb"/>
+  <rdfs:subClassOf rdf:resource="#1tb"/>
+  <rdfs:subClassOf rdf:resource="#128gb"/>
+  <rdfs:subClassOf rdf:resource="#80gb"/>
+  <rdfs:subClassOf rdf:resource="#i5"/>
+  <rdfs:subClassOf rdf:resource="#i7"/>
+  <rdfs:subClassOf rdf:resource="#intel-core-2-duo"/>
+  <rdfs:subClassOf rdf:resource="#intel-core-m8"/>
+  <rdfs:subClassOf rdf:resource="#intel-core-m9"/>
+  <rdfs:subClassOf rdf:resource="#intel-integrated-graphics"/>
+  <rdfs:subClassOf rdf:resource="#amd-integrated-graphics"/>
+  <rdfs:subClassOf rdf:resource="#medium"/>
+  <rdfs:subClassOf rdf:resource="#light"/>
+  <rdfs:subClassOf rdf:resource="#8.0"/>
+  <rdfs:subClassOf rdf:resource="#16.0"/>
+  <rdfs:subClassOf rdf:resource="#4.0"/>
+  <rdfs:subClassOf rdf:resource="#compact"/>
+  <rdfs:subClassOf rdf:resource="#ultra-compact"/>
+  <rdfs:subClassOf rdf:resource="#narrow"/>
+  <rdfs:subClassOf rdf:resource="#thin"/>
+  <rdfs:subClassOf rdf:resource="#thick"/>
+  <rdfs:subClassOf rdf:resource="#false"/>
+  <rdfs:subClassOf rdf:resource="#2560x1600"/>
+  <rdfs:subClassOf rdf:resource="#2736x1824"/>
+  <rdfs:subClassOf rdf:resource="#1280x800"/>
+  <rdfs:subClassOf rdf:resource="#1920x1080"/>
+  <rdfs:subClassOf rdf:resource="#1440x900"/>
+  <rdfs:subClassOf rdf:resource="#13.3"/>
+  <rdfs:subClassOf rdf:resource="#15.4"/>
+  <rdfs:subClassOf rdf:resource="#head1"/>
+  <rdfs:subClassOf rdf:resource="#head"/>
+</owl:Class>
+
+<owl:Class rdf:about="#not_head1">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#head1"/>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#head_R"/>
+      <owl:someValuesFrom>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#head"/>
+            <rdf:Description rdf:about="#head1"/>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:someValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#512gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#128gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#80gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i5">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#intel-core-2-duo">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#intel-core-m8">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#intel-core-m9">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#intel-integrated-graphics">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#amd-integrated-graphics">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#medium">
+  <rdfs:subClassOf rdf:resource="#ItemWeight"/>
+</owl:Class>
+
+<owl:Class rdf:about="#light">
+  <rdfs:subClassOf rdf:resource="#ItemWeight"/>
+</owl:Class>
+
+<owl:Class rdf:about="#8.0">
+  <rdfs:subClassOf rdf:resource="#RAM"/>
+</owl:Class>
+
+<owl:Class rdf:about="#16.0">
+  <rdfs:subClassOf rdf:resource="#RAM"/>
+</owl:Class>
+
+<owl:Class rdf:about="#4.0">
+  <rdfs:subClassOf rdf:resource="#RAM"/>
+</owl:Class>
+
+<owl:Class rdf:about="#compact">
+  <rdfs:subClassOf rdf:resource="#Length"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ultra-compact">
+  <rdfs:subClassOf rdf:resource="#Length"/>
+</owl:Class>
+
+<owl:Class rdf:about="#narrow">
+  <rdfs:subClassOf rdf:resource="#Width"/>
+</owl:Class>
+
+<owl:Class rdf:about="#thin">
+  <rdfs:subClassOf rdf:resource="#Height"/>
+</owl:Class>
+
+<owl:Class rdf:about="#thick">
+  <rdfs:subClassOf rdf:resource="#Height"/>
+</owl:Class>
+
+<owl:Class rdf:about="#false">
+  <rdfs:subClassOf rdf:resource="#DedicatedGPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#2560x1600">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#2736x1824">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1280x800">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1920x1080">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1440x900">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#13.3">
+  <rdfs:subClassOf rdf:resource="#ScreenSize"/>
+</owl:Class>
+
+<owl:Class rdf:about="#15.4">
+  <rdfs:subClassOf rdf:resource="#ScreenSize"/>
+</owl:Class>
+
+<owl:Class rdf:about="#16gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#modifier1">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#modifier_R"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <owl:Class>
+              <owl:complementOf rdf:resource="#modifier"/>
+            </owl:Class>
+            <rdf:Description rdf:about="#modifier1"/>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#modifiers">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#modifier"/>
+        <rdf:Description rdf:about="#modifier1"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#16gb"/>
+  <rdfs:subClassOf rdf:resource="#64gb"/>
+  <rdfs:subClassOf rdf:resource="#32gb"/>
+  <rdfs:subClassOf rdf:resource="#128gb"/>
+  <rdfs:subClassOf rdf:resource="#celeron"/>
+  <rdfs:subClassOf rdf:resource="#pentium"/>
+  <rdfs:subClassOf rdf:resource="#celeron-n4500"/>
+  <rdfs:subClassOf rdf:resource="#celeron-n4000"/>
+  <rdfs:subClassOf rdf:resource="#mediatekmt8183"/>
+  <rdfs:subClassOf rdf:resource="#celeron-n4020"/>
+  <rdfs:subClassOf rdf:resource="#celeron-n2840"/>
+  <rdfs:subClassOf rdf:resource="#celeron-n3060"/>
+  <rdfs:subClassOf rdf:resource="#amd-integrated-graphics"/>
+  <rdfs:subClassOf rdf:resource="#intel-integrated-graphics"/>
+  <rdfs:subClassOf rdf:resource="#r4"/>
+  <rdfs:subClassOf rdf:resource="#medium"/>
+  <rdfs:subClassOf rdf:resource="#light"/>
+  <rdfs:subClassOf rdf:resource="#1366x768"/>
+  <rdfs:subClassOf rdf:resource="#1920x1080"/>
+  <rdfs:subClassOf rdf:resource="#4.0"/>
+  <rdfs:subClassOf rdf:resource="#ultra-compact"/>
+  <rdfs:subClassOf rdf:resource="#compact"/>
+  <rdfs:subClassOf rdf:resource="#narrow"/>
+  <rdfs:subClassOf rdf:resource="#thin"/>
+  <rdfs:subClassOf rdf:resource="#false"/>
+  <rdfs:subClassOf rdf:resource="#11.6"/>
+  <rdfs:subClassOf rdf:resource="#15.6"/>
+  <rdfs:subClassOf rdf:resource="#13.3"/>
+  <rdfs:subClassOf rdf:resource="#modifier"/>
+  <rdfs:subClassOf rdf:resource="#modifier1"/>
+</owl:Class>
+
+<owl:Class rdf:about="#not_modifier1">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#modifier1"/>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#modifier_R"/>
+      <owl:someValuesFrom>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#modifier"/>
+            <rdf:Description rdf:about="#modifier1"/>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:someValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#64gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#32gb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#pentium">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron-n4500">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron-n4000">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#mediatekmt8183">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron-n4020">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron-n2840">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#celeron-n3060">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#r4">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1366x768">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#11.6">
+  <rdfs:subClassOf rdf:resource="#ScreenSize"/>
+</owl:Class>
+
+<owl:Class rdf:about="#15.6">
+  <rdfs:subClassOf rdf:resource="#ScreenSize"/>
+</owl:Class>
+
+<owl:Class rdf:about="#combined">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#head"/>
+        <rdf:Description rdf:about="#modifier"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#modifier"/>
+  <rdfs:subClassOf rdf:resource="#head"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#ind">
+  <rdf:type rdf:resource="#combined"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
