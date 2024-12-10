@@ -82,20 +82,33 @@ def read_all_json_files(prototype_dir):
 def laptop(cocs):
     typical_attributes, rigid_attributes = extract_attributes(cocs)
     conflicts = check_conflicts(typical_attributes, rigid_attributes)
-    print("Typical Attributes: ", typical_attributes)
-    print("Rigid Attributes: ", rigid_attributes)
-    print("Conflicts: ", conflicts)
-    stop = 0  # Inizializzare stop a 0
+    print("Typical Attributes:", typical_attributes)
+    print("Rigid Attributes:", rigid_attributes)
+    print("Conflicts:", conflicts)
+
+    stop = 0  # Initialize stop to 0
     for conflict in conflicts:
-        for item in conflict:  # Itera su entrambi gli elementi della tupla
-            if item[1] == 'R':  # Controlla se il secondo elemento è 'R'
-                stop += 1  # Incrementa stop di 1
+        # Check if both items in the conflict are rigid attributes ('R')
+        if all(item[1] == 'R' for item in conflict):
+            # Extract the conflicting column and values
+            column = conflict[0][0].split(':')[0]  # Extract the column name
+            value1 = conflict[0][0].split(':')[1]  # First conflicting value
+            value2 = conflict[1][0].split(':')[1]  # Second conflicting value
+            print(f"Conflict found in column '{column}' between '{value1}' and '{value2}'")
+            stop += 1
+
+
     print("Stop:", stop)
     if stop == 0:
+        print("Ontology has conflicts between a rigid and a typical attribute")
+        print(conflicts)
+        print(f"Conflict number: {len(conflicts)}")
+
         print("Ontology is consistent")
     else:
-        print("Ontology is not consistent for rigid attributes")
+        print("Ontology has conflicts between rigid attributes")
         return -1
+
 
 def convert_to_ontology(typical_attributes, rigid_attributes):
     typicalont = []
@@ -114,13 +127,5 @@ def convert_to_ontology(typical_attributes, rigid_attributes):
 
 
 if __name__ == '__main__':
-    typical_attributes, rigid_attributes = extract_attributes((read_cocos_file("../../Data/COCOS/Apple_Chromebook.txt")))
-    typicalont,rigidont= convert_to_ontology(typical_attributes, rigid_attributes)
-    print(typicalont)
-    print(rigidont)
-    line=[]
-    for typica in typicalont:
-        line.append(1)
-    onto=ManageOntology(typicalont,rigidont,line)
-    print("Save Ontology")
-    onto.save("laptop.owl")
+    laptop((read_cocos_file("../../Data/COCOS/Apple_Gaming.txt")))
+
