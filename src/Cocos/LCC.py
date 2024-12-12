@@ -15,6 +15,7 @@ def check_consistency(typical, rigid, scene):
 def extract_attributes(combined):
     typical_attributes, rigid_attributes = [], []
     index = 0
+    indexrigid=0
     for concept in ['head_concept', 'modifier_concept']:
         for col, attrs in combined[concept]['typical_properties'].items():
             for attr in attrs:
@@ -25,8 +26,8 @@ def extract_attributes(combined):
         for col, attrs in combined[concept]['rigid_properties'].items():
             for attr in attrs:
                 prefix = '-' if attr.startswith('-') else '+'
-                rigid_attributes.append((index, f"{col}:{attr.lstrip('-')}", concept == 'head_concept', prefix))
-                index += 1
+                rigid_attributes.append((f"{indexrigid}r", f"{col}:{attr.lstrip('-')}", concept == 'head_concept', prefix))
+                indexrigid += 1
     return typical_attributes, rigid_attributes
 
 
@@ -68,6 +69,7 @@ def check_conflicts(typical_attributes, rigid_attributes):
 
                 conflicts.setdefault(attribute_name, {}).setdefault(rigid_pair, []).append(typical_pair)
 
+    """
     # Check conflicts between typical attributes
     for i, typical1 in enumerate(typical_attributes):
         for typical2 in typical_attributes[i + 1:]:
@@ -79,7 +81,7 @@ def check_conflicts(typical_attributes, rigid_attributes):
                 typical_pair2 = (typical2[0], 'T', typical2[1].split(':')[1], typical2[2], typical2[3])
 
                 conflicts.setdefault(attribute_name, {}).setdefault(typical_pair1, []).append(typical_pair2)
-
+    """
     return conflicts
 
 
@@ -97,47 +99,60 @@ def read_all_json_files(prototype_dir):
 
 def laptop_check_consisnty(cocs):
     typical_attributes, rigid_attributes = extract_attributes(cocs)
-    print("Typical Attributes:", typical_attributes)
-    print("Rigid Attributes:", rigid_attributes)
+    print("-" * 50)
+
+    print("Typical Attributes:")
+
+    colonnaprecedente = ''
+    for i in typical_attributes:
+        if(i[1].split(':')[0]!=colonnaprecedente):
+            colonnaprecedente = i[1].split(':')[0]
+            print("Colonna:", colonnaprecedente)
+        print(f"    {i[1].split(':')[1]}", i[2], i[3], i[4])
+    print("-" * 50)
+    print("Rigid Attributes:")
+    colonnaprecedente = ''
+    for i in rigid_attributes:
+        if (i[1].split(':')[0] != colonnaprecedente):
+            colonnaprecedente = i[1].split(':')[0]
+            print("Colonna:", colonnaprecedente)
+        print(f"    {i[1].split(':')[1]}", i[2], i[3])
     conflitti = check_conflicts(typical_attributes, rigid_attributes)
     print("Conflicts:", conflitti)
     stop=0
-    sempreZero = []
-    generaTutto = 0
+
     # se ci sono due proprietà rigide in conflitto tra loro aggiunge a stop 1
 
     for col in conflitti:
-        print("Controllo conflitti per la colonna",col)
+        print("-" * 50)
+        print("Controllo conflitti per la colonna:", col)
+
+        stop = 0  # Variabile per tracciare se interrompere
 
         for r1 in conflitti[col]:
-
+            if stop > 0:  # Verifica se interrompere il ciclo esterno
+                break
 
             for c2 in conflitti[col][r1]:
-                print(f"Conflitto tra {r1[2]} e {c2[2]}")
+                print(f"    Conflitto tra {r1[2]} e {c2[2]}")
 
                 if c2[1] == 'R':
-                    print("Conflitto tra due proprietà rigide!!")
-                    stop+=1
+                    stop += 1
 
 
-
-
-    print("Stop =",stop)
-
+    print("-" * 50)
+    print("Fine analisi conflitti")
     if stop == 0:
         print("Non ci sono conflitti tra proprietà rigide")
         # Convert attributes to ontology
         typical_attributes, rigid_attributes = convert_to_ontology(typical_attributes, rigid_attributes)
-
         # Initialize the scene with ones for each typical attribute
-        onto=ManageOntology(typical_attributes, rigid_attributes, ['1'] * len(typical_attributes))
-        print(onto.is_consistent())
-        # Check consistency
-        #check_consistency(typical_attributes, rigid_attributes, scene)
+        check_consistency(typical_attributes, rigid_attributes, ['1'] * len(typical_attributes))
 
     else:
         print("Ci sono conflitti tra proprietà rigide")
-        print("Cocos non valido")
+        print("Cocos non consistente")
+
 
 
 
@@ -160,4 +175,4 @@ def convert_to_ontology(typical_attributes, rigid_attributes):
 
 
 if __name__ == '__main__':
-    laptop_check_consisnty((read_cocos_file("../../Data/COCOS/Apple_Chromebook.txt")))
+    laptop_check_consisnty((read_cocos_file("../../Data/COCOS/Apple_Gaming.txt")))
