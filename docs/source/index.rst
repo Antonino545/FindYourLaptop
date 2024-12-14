@@ -6,8 +6,10 @@ Benvenuto nella documentazione del progetto Stage. Questo progetto si occupa del
 .. toctree::
    :maxdepth: 1
 
+
    Prototype
    Ontology
+   Cocos
    DataCleaning
    DataAnalytics
 

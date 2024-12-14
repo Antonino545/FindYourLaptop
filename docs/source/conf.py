@@ -4,7 +4,7 @@ import shutil
 import sphinx_rtd_theme
 
 # Aggiungi il percorso della cartella src per trovare TesiLaptop
-sys.path.insert(0, os.path.abspath('../../src'))
+sys.path.insert(0, os.path.abspath('../../'))
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information

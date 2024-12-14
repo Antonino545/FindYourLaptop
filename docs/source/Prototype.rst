@@ -1,15 +1,7 @@
-Prototypes
-================
-
-Questo modulo contiene le funzioni per la creazione e gestione dei prototipi di laptop.
-
 Laptop Category Prototypes
 ==========================
-.. automodule:: prototype_laptop.LaptopCategory_Prototypes
+.. automodule:: src.prototype.LaptopGenerateCategoryPrototype
    :members:
    :undoc-members:
    :show-inheritance:
 
-Laptop Prototypes
-=================
-(Sezione da completare.)
