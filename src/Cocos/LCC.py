@@ -1,78 +1,104 @@
+"""
+Ontology Consistency Checker for Concept Properties.
+
+This module provides functionality to analyze and check the consistency of
+ontological attributes across different concepts, with a focus on typical
+and rigid properties.
+
+The main functions include extracting attributes from COCOS (Conceptual
+Composition Space) files, checking for conflicts between attributes,
+and verifying ontological consistency.
+"""
+
 import os
+from typing import List, Dict, Tuple, Any
 
 from src.Cocos.CocosReader import read_cocos_file
 from src.Onto.ManageOntology import ManageOntology
 from src.common import logger
 
-def check_consistency(typical, rigid, scene):
+
+def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tuple]]:
     """
-    Check the consistency of the ontology.
+    Extract typical and rigid attributes from combined data.
 
     Args:
-    - typical (list): List of typical attributes.
-    - rigid (list): List of rigid attributes.
-    - scene (list): List representing the scene.
+        combined (dict): Dictionary containing combined data with typical
+                         and rigid properties for head and modifier concepts.
 
     Returns:
-    - bool: True if the ontology is consistent, False otherwise.
-    """
-    x = ManageOntology(typical, rigid, scene)
-    consistency = x.is_consistent()
-    x.save("Prova.owl")
-    return consistency
-
-def extract_attributes(combined):
-    """
-    Extract typical and rigid attributes from the combined data.
-
-    Args:
-    - combined (dict): Dictionary containing combined data with typical and rigid properties.
-
-    Returns:
-    - tuple: A tuple containing two lists:
-        1. List of typical attributes.
-        2. List of rigid attributes.
+        Tuple containing two lists:
+        - typical_attributes: List of typical attribute tuples with structure
+          (index, attribute_name, probability, is_head_concept, prefix)
+        - rigid_attributes: List of rigid attribute tuples with structure
+          (attribute_name, is_head_concept, prefix)
     """
     typical_attributes, rigid_attributes = [], []
     index = 0
+
+    # Process typical properties
     for concept in ['head_concept', 'modifier_concept']:
         for col, attrs in combined[concept]['typical_properties'].items():
             for attr in attrs:
+                # Determine prefix and probability
                 prefix = '-' if attr['attribute'].startswith('-') else '+'
                 prob = 1 - attr['prob'] if prefix == '-' else attr['prob']
-                typical_attributes.append((index, f"{col}:{attr['attribute'].lstrip('-')}", prob, concept == 'head_concept', prefix))
+
+                # Add typical attribute
+                typical_attributes.append((
+                    index,
+                    f"{col}:{attr['attribute'].lstrip('-')}",
+                    prob,
+                    concept == 'head_concept',
+                    prefix
+                ))
                 index += 1
+
+        # Process rigid properties
         for col, attrs in combined[concept]['rigid_properties'].items():
             for attr in attrs:
                 prefix = '-' if attr.startswith('-') else '+'
-                rigid_attributes.append((f"{col}:{attr.lstrip('-')}", concept == 'head_concept', prefix))
+
+                # Add rigid attribute
+                rigid_attributes.append((
+                    f"{col}:{attr.lstrip('-')}",
+                    concept == 'head_concept',
+                    prefix
+                ))
+
     return typical_attributes, rigid_attributes
 
-def check_conflicts(typical_attributes, rigid_attributes):
+
+def check_conflicts(
+        typical_attributes: List[Tuple],
+        rigid_attributes: List[Tuple]
+) -> Dict[str, Dict[Tuple, List[Tuple]]]:
     """
-    Check for conflicts between typical and rigid attributes,
-    and between typical attributes themselves.
+    Identify conflicts between typical and rigid attributes.
 
     Args:
-    - typical_attributes (list): List of typical attribute tuples.
-    - rigid_attributes (list): List of rigid attribute tuples.
+        typical_attributes (list): List of typical attribute tuples.
+        rigid_attributes (list): List of rigid attribute tuples.
 
     Returns:
-    - dict: Dictionary of conflicts by attribute name.
+        Dict of conflicts, organized by attribute name, with conflicting
+        attribute pairs.
     """
     conflicts = {}
 
-    # Check conflicts within rigid attributes (for duplicates)
+    # Check conflicts within rigid attributes
     for r1 in rigid_attributes:
         for r2 in rigid_attributes:
             if (r1[0].split(':')[0] == r2[0].split(':')[0] and
                     r1[0].split(':')[1] != r2[0].split(':')[1] and
                     r1[0] != r2[0]):
-                attribute_name = r1[1].split(':')[0]
-                rigid_pair1 = ( 'R', r1[0].split(':')[1], r1[2])
-                rigid_pair2 = ( 'R', r2[0].split(':')[1], r2[2])
+                attribute_name = r1[0].split(':')[0]
+                rigid_pair1 = ('R', r1[0].split(':')[1], r1[2])
+                rigid_pair2 = ('R', r2[0].split(':')[1], r2[2])
 
-                conflicts.setdefault(attribute_name, {}).setdefault(rigid_pair1, []).append(rigid_pair2)
+                conflicts.setdefault(attribute_name, {}).setdefault(
+                    rigid_pair1, []
+                ).append(rigid_pair2)
 
     # Check conflicts between rigid and typical attributes
     for typical1 in typical_attributes:
@@ -82,90 +108,160 @@ def check_conflicts(typical_attributes, rigid_attributes):
                     typical1[3] != rigid1[1]):
                 attribute_name = typical1[1].split(':')[0]
                 rigid_pair = ('R', rigid1[0].split(':')[1], rigid1[1], rigid1[2])
-                typical_pair = ('T',typical1[0], typical1[1].split(':')[1], typical1[2], typical1[3])
+                typical_pair = ('T', typical1[0], typical1[1].split(':')[1], typical1[2], typical1[3]
+                                )
 
                 conflicts.setdefault(attribute_name, {}).setdefault(rigid_pair, []).append(typical_pair)
 
     return conflicts
 
-def read_all_json_files(prototype_dir):
+
+def check_consistency(
+        typical: List[Tuple],
+        rigid: List[Tuple],
+        scene: List[str]
+) -> bool:
     """
-    Read all JSON files from the specified directory.
+    Check the consistency of the ontology.
 
     Args:
-    - prototype_dir (str): Path to the directory containing JSON files.
+        typical (list): List of typical attributes.
+        rigid (list): List of rigid attributes.
+        scene (list): List representing the scene.
 
     Returns:
-    - None
+        bool: True if the ontology is consistent, False otherwise.
+    """
+    ontology_manager = ManageOntology(typical, rigid, scene)
+    consistency = ontology_manager.is_consistent()
+    ontology_manager.save("Prova.owl")
+    return consistency
+
+
+def convert_to_ontology(typical_attributes: List[Tuple],
+                        rigid_attributes: List[Tuple]
+                        ) -> Tuple[List[Tuple], List[Tuple]]:
+    """
+    Convert attributes to ontology-compatible format.
+
+    Args:
+        typical_attributes (list): List of typical attributes.
+        rigid_attributes (list): List of rigid attributes.
+
+    Returns:
+        Tuple of converted typical and rigid attributes.
+    """
+    # Convert typical attributes
+    typical_ontology = []
+    for attr in typical_attributes:
+        if attr[3] == '+':
+            typical_ontology.append((attr[1], attr[2], attr[3]))
+        else:
+            col, name = attr[1].split(':')
+            typical_ontology.append((f'{col}:-{name}', attr[2], attr[3]))
+
+    # Convert rigid attributes
+    rigid_ontology = []
+    for attr in rigid_attributes:
+        if attr[2] == '+':
+            rigid_ontology.append((attr[0], attr[1]))
+        else:
+            col, name = attr[0].split(':')
+            rigid_ontology.append((f'{col}:-{name}', attr[1]))
+
+    return typical_ontology, rigid_ontology
+
+
+def laptop_check_consistency(cocs: Dict[str, Any]) -> None:
+    """
+    Perform consistency check on laptop concept attributes.
+
+    Args:
+        cocs (dict): Concept composition space data.
+    """
+    # Extract attributes
+    typical_attributes, rigid_attributes = extract_attributes(cocs)
+
+    # Check conflicts
+    conflicts = check_conflicts(typical_attributes, rigid_attributes)
+    print("Conflicts:", conflicts)
+
+    # Track attributes that need to be set to zero
+    zero_attributes = []
+    stop_processing = False
+
+    # Analyze conflicts
+    for col in conflicts:
+        print(f"Checking conflicts for column: {col}")
+
+        for r1 in conflicts[col]:
+            if stop_processing:
+                break
+
+            for c2 in conflicts[col][r1]:
+                if c2[0] == 'R':
+                    print(f"Conflict between rigid properties: {r1}, {c2}")
+                    stop_processing = True
+                elif c2[0] == 'T':
+                    print(f"Conflict between rigid and typical properties: {r1}, {c2}")
+                    zero_attributes.append(c2[1])
+
+    # Process if no rigid property conflicts
+    if not stop_processing:
+        print("No conflicts between rigid properties")
+
+        # Convert attributes
+        typical_ontology, rigid_ontology = convert_to_ontology(
+            typical_attributes,
+            rigid_attributes
+        )
+
+        # Print attributes to set to zero
+        print("Attributes to set to zero due to conflicts:", zero_attributes)
+
+        # Check overall consistency
+        check_consistency(
+            typical_ontology,
+            rigid_ontology,
+            ['1'] * len(typical_ontology)
+        )
+    else:
+        print("Conflicts exist between rigid properties")
+        print("COCOS is not consistent")
+
+
+def read_all_json_files(prototype_dir: str) -> None:
+    """
+    Read and process all JSON files in the specified directory.
+
+    Args:
+        prototype_dir (str): Path to the directory containing JSON files.
     """
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
 
-    json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.json')]
+    # Find all JSON files
+    json_files = [
+        os.path.join(prototype_dir, file)
+        for file in os.listdir(prototype_dir)
+        if file.endswith('.json')
+    ]
+
     logger.info(f"Found {len(json_files)} JSON files in {prototype_dir}")
 
+    # Process each JSON file
     for file in json_files:
         extract_attributes(read_cocos_file(file))
 
-def laptop_check_consisnty(cocs):
-    typical_attributes, rigid_attributes = extract_attributes(cocs)
-    conflitti = check_conflicts(typical_attributes, rigid_attributes)
-    print("Conflitti:", conflitti)
-    stop = 0
-    semprezero=[]
-    # se ci sono due proprietà rigide in conflitto tra loro aggiunge a stop 1
-    for col in conflitti:
-        print("Controllo conflitti per la colonna:", col)
-        stop = 0  # Variabile per tracciare se interrompere
 
-        for r1 in conflitti[col]:
-            if stop > 0:  # Verifica se interrompere il ciclo esterno
-                break
+def main():
+    """
+    Main entry point for the ontology consistency checker.
+    """
+    # Example usage with a specific COCOS file
+    laptop_check_consistency(read_cocos_file("../../Data/COCOS/Apple_Gaming.txt"))
 
-            for c2 in conflitti[col][r1]:
-
-                if c2[0] == 'R':
-                    print("Conflitto tra proprietà rigide:", r1, c2)
-                    stop += 1
-                if c2[0] == 'T':
-                    print("Conflitto tra proprietà rigide e tipiche:", r1, c2)
-                    semprezero.append(c2[1])
-
-
-    if stop == 0:
-        print("Non ci sono conflitti tra proprietà rigide")
-        # Convert attributes to ontology
-        typical_attributes, rigid_attributes = convert_to_ontology(typical_attributes, rigid_attributes)
-        # Initialize the scene with ones for each typical attribute
-        print("Proprieta che devono messere a 0 perche in conflitto con proprietà rigide", semprezero)
-        check_consistency(typical_attributes, rigid_attributes, ['1'] * len(typical_attributes))
-
-    else:
-        print("Ci sono conflitti tra proprietà rigide")
-        print("Cocos non consistente")
-
-def convert_to_ontology(typical_attributes, rigid_attributes):
-
-    # Convert typical attributes
-    typicalont = []
-    for attr in typical_attributes:
-        if attr[3] == '+':
-            typicalont.append((attr[1], attr[2], attr[3]))
-        else:
-            col, name = attr[1].split(':')
-            typicalont.append((f'{col}:-{name}', attr[2], attr[3]))
-    print(typicalont)
-    # Convert rigid attributes
-    rigidont = []
-    for attr in rigid_attributes:
-        if attr[2] == '+':
-            rigidont.append((attr[0], attr[1]))
-        else:
-            col, name = attr[0].split(':')
-            rigidont.append((f'{col}:-{name}', attr[1]))
-    print(rigidont)
-    return typicalont, rigidont
 
 if __name__ == '__main__':
-    laptop_check_consisnty((read_cocos_file("../../Data/COCOS/Apple_Gaming.txt")))
+    main()
