@@ -199,17 +199,18 @@ def laptop_check_consistency(cocs: Dict[str, Any]) -> None:
                 break
 
             for c2 in conflicts[col][r1]:
-                if c2[0] == 'R':
-                    print(f"Conflict between rigid properties: {r1}, {c2}")
-                    stop_processing = True
-                elif c2[0] == 'T':
-                    print(f"Conflict between rigid and typical properties: {r1}, {c2}")
-                    zero_attributes.append(c2[1])
+                match c2[0]:
+                    case 'R':
+                        print(f"Conflict between rigid properties: {r1}, {c2}")
+                        stop_processing = True
+                        break
+                    case 'T':
+                        print(f"Conflict between rigid and typical properties: {r1}, {c2}")
+                        zero_attributes.append(c2[1])
 
     # Process if no rigid property conflicts
     if not stop_processing:
         print("No conflicts between rigid properties")
-
         # Convert attributes
         typical_ontology, rigid_ontology = convert_to_ontology(
             typical_attributes,
@@ -218,13 +219,23 @@ def laptop_check_consistency(cocs: Dict[str, Any]) -> None:
 
         # Print attributes to set to zero
         print("Attributes to set to zero due to conflicts:", zero_attributes)
+        scene=[]
+        for t1 in typical_attributes:# mette a 0 gli attributi che sono in zero_attributes
+            if t1[0] in zero_attributes:
 
+                scene.append('0')
+            else:
+                scene.append('1')
+        print("Typical Properties:\n",typical_ontology)
+        print("Rigid Properties:\n",rigid_ontology)
+        print("Scene for Typical Properties:\n",scene)
         # Check overall consistency
-        check_consistency(
+
+        print(check_consistency(
             typical_ontology,
             rigid_ontology,
-            ['1'] * len(typical_ontology)
-        )
+            scene
+        ))
     else:
         print("Conflicts exist between rigid properties")
         print("COCOS is not consistent")
