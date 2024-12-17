@@ -273,7 +273,7 @@ def main():
     Main entry point for the ontology consistency checker.
     """
     # Example usage with a specific COCOS file
-    read_all_json_files("../../Data/COCOS/")
+    laptop_check_consistency(read_cocos_file("../../Data/COCOS/Apple_Gaming.txt"))
 
 
 if __name__ == '__main__':

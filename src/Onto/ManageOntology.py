@@ -18,7 +18,7 @@ class ManageOntology:
         columns (List[str]): Predefined columns for attribute classification.
     """
 
-    def __init__(self, tipical_attrs, attrs, line):
+    def __init__(self, tipical_attrs, attrs, scene):
         """Initialize a new ontology management instance.
 
         Args:
@@ -28,11 +28,11 @@ class ManageOntology:
             attrs (List[Tuple]): Rigid attributes with format:
                 [(column:attribute, is_head), ...]
                 Example: [("OS:-mac-os", True)]
-            line (List[str]): Scenario flags for attribute consideration.
+            scene (List[str]): Scenario flags for attribute consideration.
         """
         self.attrs = attrs
         self.tipical_attrs = tipical_attrs
-        self.line = line
+        self.line = scene
 
         # Set up ontology path and world
         onto_path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -149,34 +149,76 @@ class ManageOntology:
     def add_tipical_combined_attrs(self):
         """Add typical attributes to the combined class.
 
-        Processes typical attributes for the combined class,
-        creating complex ontological relationships.
+        This method processes typical attributes for the combined class, creating
+        complex ontological relationships by evaluating each typical attribute and
+        checking if it conflicts with any rigid attribute within the same column.
+
+        It then creates new classes and relationships based on these evaluations.
+        Attributes are added to the ontology, and the combined class relationships
+        are formed according to whether an attribute is negated or not.
+
+        The steps include:
+        1. Iterating over all typical attributes (`self.tipical_attrs`).
+        2. Checking if the corresponding scenario flag is '1' (enabled).
+        3. For each typical attribute, it checks if there is a conflicting rigid attribute in the same column.
+           If a conflict is found, the attribute is negated and added to either `ishead` or `modifier` classes.
+        4. If no conflict is found, the typical attribute is added to the combined class.
+        5. The ontology is updated with logical reasoning based on these relationships, ensuring that typical
+           attributes can co-exist with other attributes in the ontology.
+        6. Each new attribute relationship is created using equivalent class definitions and object properties.
+
+        Returns:
+            None
         """
         for i in range(len(self.tipical_attrs)):
+            # Check if the typical attribute is enabled (flag == '1')
             if self.line[i] == '1':
-                x, y, z = self.tipical_attrs[i]
-                col, attrs = x.split(':')
+                # Retrieve the current typical attribute and its details
+                name, prob, ishead = self.tipical_attrs[i]
+                print(name, prob, ishead)
+                col, attrs = name.split(':')  # Extract column and attribute name
 
-                # Create attribute class
+                # Iterate through rigid attributes to check for conflicts in the same column
+                for name in self.attrs:
+                    col2, attrs2 = name[0].split(':')  # Extract column and attribute name from rigid attributes
+                    if col == col2:  # Check if columns match
+                        # If the attributes conflict, negate the typical attribute
+                        if attrs != attrs2:
+                            print(f"Conflict found: {name}")
+                            not_tmp_attr = self.create_class(attrs,
+                                                             parent=self.ColumClass[self.columns.index(col2)][1])
+                            not_tmp_attrt = Not(not_tmp_attr)  # Negate the conflicting attribute
+
+                            # Add the negated attribute to the correct class (ishead or modifier)
+                            if name[1]:
+                                self.head.is_a.append(not_tmp_attrt)
+                            else:
+                                self.modifier.is_a.append(not_tmp_attrt)
+
+                # Create the class for the typical attribute
                 tmp_attr = self.create_class(
                     (attrs.replace(' ', '_') if attrs[0] != '-'
-                     else attrs[1:].replace(' ', '_')),
-                    parent=self.ColumClass[self.columns.index(col)][1]
+                     else attrs[1:].replace(' ', '_')),  # Handle negation by removing '-' prefix
+                    parent=self.ColumClass[self.columns.index(col)][1]  # Assign it to the correct column
                 )
 
-                # Handle negation
+                # Handle negation of the attribute if necessary
                 if attrs[0] == '-':
                     tmp_attr = Not(tmp_attr)
 
-                # Create combined class variants
+                # Create classes representing combined relationships
                 combined1 = self.create_class('combined1')
                 combineds = self.create_class('combineds')
                 not_combined1 = self.create_class('not_combined1')
 
+                # Define equivalences between the combined class and its variants
                 combineds.equivalent_to.append(self.combined & combined1)
                 not_combined1.equivalent_to.append(Not(combined1))
+
+                # Create a property for the combined relationship
                 combined_r = self.create_property('combined_R')
 
+                # Add the typical attribute to the combined class
                 combineds.is_a.append(tmp_attr)
                 combined1.is_a.append(combined_r.only(Not(self.combined) & combined1))
                 not_combined1.is_a.append(combined_r.some(self.combined & combined1))
@@ -190,20 +232,34 @@ class ManageOntology:
         return self.consistency()
 
     def consistency(self):
-        """Perform ontology consistency check using Hermit reasoner.
+        """
+        Perform consistency check using Owlready2's reasoning capabilities.
+
+        Checks for logical inconsistencies in the ontology classes.
 
         Returns:
-            bool: True if no inconsistencies are found, False otherwise.
+            bool: False if inconsistencies are found, True otherwise.
         """
         try:
             with self.onto:
-                sync_reasoner(self.my_world)
-        except subprocess.CalledProcessError:
-            return False
-        except Exception:
-            return False
+                # Sync reasoner to perform logical inference
+                sync_reasoner_hermit(self.my_world)
 
-        return True
+                # Check for explicitly inconsistent classes
+                inconsistent_classes = list(self.my_world.inconsistent_classes())
+
+                # If any inconsistent classes are found, print and return False
+                if inconsistent_classes:
+                    print("Inconsistent classes found:")
+                    for cls in inconsistent_classes:
+                        print(cls)
+                    return False
+
+                return True
+
+        except Exception as e:
+            print(f"Consistency check error: {e}")
+            return False
 
     def create_class(self, name, parent=Thing):
         """Dynamically create a new class in the ontology.
@@ -243,3 +299,30 @@ class ManageOntology:
         """
         self.onto.save(file=path, format="rdfxml")
         return True
+
+if __name__ == '__main__':
+    # Example usage
+    print("First example with consistent data")
+    typical = [
+        ("CPU:i7", 0.9, True),
+        ("GPU:GTX 1080", 0.8, False),
+        ("RAM:16GB", 0.7, True),
+        ("Resolution:1920x1080", 0.6, False),
+        ("ItemWeight:thisck", 0.6,False)
+
+    ]
+    rigid = [
+        ("OS:mac-os", True),
+        ("ItemWeight:thick", False)
+    ]
+    scene = ['1', '0', '1', '0', '0']
+
+    ontology_manager = ManageOntology(typical, rigid, scene)
+    consistency = ontology_manager.is_consistent()
+
+    print(f"Ontology consistency: {consistency}")
+    print("Second example now with inconsistent data")
+    scene2=['1', '1', '1', '1', '1']
+    onto2= ManageOntology(typical, rigid, scene2)
+    consistency2 = onto2.is_consistent()
+    print(f"Ontology consistency: {consistency2}")

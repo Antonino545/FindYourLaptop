@@ -3,10 +3,10 @@
          xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
          xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
          xmlns:owl="http://www.w3.org/2002/07/owl#"
-         xml:base="http://www.example.org/onto.owl#99"
-         xmlns="http://www.example.org/onto.owl#99#">
+         xml:base="http://www.example.org/onto.owl#81"
+         xmlns="http://www.example.org/onto.owl#81#">
 
-<owl:Ontology rdf:about="http://www.example.org/onto.owl#99"/>
+<owl:Ontology rdf:about="http://www.example.org/onto.owl#81"/>
 
 <owl:ObjectProperty rdf:about="#head_R"/>
 
@@ -21,6 +21,7 @@
 
 <owl:Class rdf:about="#modifier">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#true"/>
 </owl:Class>
 
 <owl:Class rdf:about="#DiskCapacity">
@@ -73,6 +74,10 @@
 
 <owl:Class rdf:about="#mac-os">
   <rdfs:subClassOf rdf:resource="#OS"/>
+</owl:Class>
+
+<owl:Class rdf:about="#true">
+  <rdfs:subClassOf rdf:resource="#DedicatedGPU"/>
 </owl:Class>
 
 <owl:Class rdf:about="#256gb">
@@ -220,7 +225,7 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#true"/>
+      <owl:complementOf rdf:resource="#false"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -258,8 +263,8 @@
       <owl:complementOf rdf:resource="#15.4"/>
     </owl:Class>
   </rdfs:subClassOf>
-  <rdfs:subClassOf rdf:resource="#head1"/>
   <rdfs:subClassOf rdf:resource="#head"/>
+  <rdfs:subClassOf rdf:resource="#head1"/>
 </owl:Class>
 
 <owl:Class rdf:about="#not_head1">
@@ -331,6 +336,7 @@
 <owl:Class rdf:about="#medium">
   <rdfs:subClassOf rdf:resource="#ItemWeight"/>
   <rdfs:subClassOf rdf:resource="#Width"/>
+  <rdfs:subClassOf rdf:resource="#Height"/>
 </owl:Class>
 
 <owl:Class rdf:about="#light">
@@ -369,7 +375,7 @@
   <rdfs:subClassOf rdf:resource="#Height"/>
 </owl:Class>
 
-<owl:Class rdf:about="#true">
+<owl:Class rdf:about="#false">
   <rdfs:subClassOf rdf:resource="#DedicatedGPU"/>
 </owl:Class>
 
@@ -399,6 +405,10 @@
 
 <owl:Class rdf:about="#15.4">
   <rdfs:subClassOf rdf:resource="#ScreenSize"/>
+</owl:Class>
+
+<owl:Class rdf:about="#2tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
 </owl:Class>
 
 <owl:Class rdf:about="#modifier1">
@@ -432,7 +442,7 @@
   </owl:equivalentClass>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#1tb"/>
+      <owl:complementOf rdf:resource="#2tb"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -442,12 +452,67 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#intel-xeon"/>
+      <owl:complementOf rdf:resource="#1tb"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#i7-6820h"/>
+      <owl:complementOf rdf:resource="#256gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#1tb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#512gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#256gb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#128gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1270"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#r7-4800h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-7700h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1075"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-9750h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#r7-5800h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1180"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -457,7 +522,47 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#intel-integrated-graphics"/>
+      <owl:complementOf rdf:resource="#rtx-3070-ti"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1650"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1070"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1650-ti"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rx-6800m"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rtx2060"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-860m"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rtx-3050-ti"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#windows-11"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -472,7 +577,27 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
+      <owl:complementOf rdf:resource="#medium"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
       <owl:complementOf rdf:resource="#1920x1080"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#3840x2160"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#2560x1440"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#16.0"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -482,7 +607,7 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#16.0"/>
+      <owl:complementOf rdf:resource="#8.0"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -502,17 +627,12 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#medium"/>
-    </owl:Class>
-  </rdfs:subClassOf>
-  <rdfs:subClassOf>
-    <owl:Class>
       <owl:complementOf rdf:resource="#thick"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#true"/>
+      <owl:complementOf rdf:resource="#17.3"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -520,8 +640,8 @@
       <owl:complementOf rdf:resource="#15.6"/>
     </owl:Class>
   </rdfs:subClassOf>
-  <rdfs:subClassOf rdf:resource="#modifier"/>
   <rdfs:subClassOf rdf:resource="#modifier1"/>
+  <rdfs:subClassOf rdf:resource="#modifier"/>
 </owl:Class>
 
 <owl:Class rdf:about="#not_modifier1">
@@ -546,12 +666,84 @@
   </rdfs:subClassOf>
 </owl:Class>
 
-<owl:Class rdf:about="#intel-xeon">
+<owl:Class rdf:about="#256gb+1tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#1tb+1tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#512gb+1tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#128gb+1tb">
+  <rdfs:subClassOf rdf:resource="#DiskCapacity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7-1270">
   <rdfs:subClassOf rdf:resource="#CPU"/>
 </owl:Class>
 
-<owl:Class rdf:about="#i7-6820h">
+<owl:Class rdf:about="#r7-4800h">
   <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7-7700h">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7-1075">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7-9750h">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#r7-5800h">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#i7-1180">
+  <rdfs:subClassOf rdf:resource="#CPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#rtx-3070-ti">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#gtx-1650">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#gtx-1070">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#gtx-1650-ti">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#rx-6800m">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#rtx2060">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#gtx-860m">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#rtx-3050-ti">
+  <rdfs:subClassOf rdf:resource="#GPU"/>
+</owl:Class>
+
+<owl:Class rdf:about="#windows-11">
+  <rdfs:subClassOf rdf:resource="#OS"/>
 </owl:Class>
 
 <owl:Class rdf:about="#windows-10">
@@ -562,12 +754,24 @@
   <rdfs:subClassOf rdf:resource="#ItemWeight"/>
 </owl:Class>
 
+<owl:Class rdf:about="#3840x2160">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
+<owl:Class rdf:about="#2560x1440">
+  <rdfs:subClassOf rdf:resource="#Resolution"/>
+</owl:Class>
+
 <owl:Class rdf:about="#32.0">
   <rdfs:subClassOf rdf:resource="#RAM"/>
 </owl:Class>
 
 <owl:Class rdf:about="#standard">
   <rdfs:subClassOf rdf:resource="#Length"/>
+</owl:Class>
+
+<owl:Class rdf:about="#17.3">
+  <rdfs:subClassOf rdf:resource="#ScreenSize"/>
 </owl:Class>
 
 <owl:Class rdf:about="#15.6">
@@ -584,8 +788,8 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:subClassOf rdf:resource="#modifier"/>
   <rdfs:subClassOf rdf:resource="#head"/>
+  <rdfs:subClassOf rdf:resource="#modifier"/>
 </owl:Class>
 
 <owl:Class rdf:about="#combined1">
@@ -729,11 +933,6 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#true"/>
-    </owl:Class>
-  </rdfs:subClassOf>
-  <rdfs:subClassOf>
-    <owl:Class>
       <owl:complementOf rdf:resource="#2560x1600"/>
     </owl:Class>
   </rdfs:subClassOf>
@@ -769,17 +968,117 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#intel-xeon"/>
+      <owl:complementOf rdf:resource="#2tb"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
-      <owl:complementOf rdf:resource="#i7-6820h"/>
+      <owl:complementOf rdf:resource="#256gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#1tb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#512gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#128gb+1tb"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1270"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#r7-4800h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-7700h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1075"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-9750h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#r7-5800h"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#i7-1180"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rtx-3070-ti"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1650"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1070"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-1650-ti"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rx-6800m"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rtx2060"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#gtx-860m"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#rtx-3050-ti"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Class>
       <owl:complementOf rdf:resource="#heavy"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#3840x2160"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#2560x1440"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -790,6 +1089,11 @@
   <rdfs:subClassOf>
     <owl:Class>
       <owl:complementOf rdf:resource="#standard"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#17.3"/>
     </owl:Class>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
