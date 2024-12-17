@@ -258,14 +258,14 @@ def read_all_json_files(prototype_dir: str) -> None:
     json_files = [
         os.path.join(prototype_dir, file)
         for file in os.listdir(prototype_dir)
-        if file.endswith('.json')
+        if file.endswith('.txt')
     ]
 
     logger.info(f"Found {len(json_files)} JSON files in {prototype_dir}")
 
     # Process each JSON file
     for file in json_files:
-        extract_attributes(read_cocos_file(file))
+        laptop_check_consistency(read_cocos_file(file))
 
 
 def main():
@@ -273,7 +273,7 @@ def main():
     Main entry point for the ontology consistency checker.
     """
     # Example usage with a specific COCOS file
-    laptop_check_consistency(read_cocos_file("../../Data/COCOS/Apple_Gaming.txt"))
+    read_all_json_files("../../Data/COCOS/")
 
 
 if __name__ == '__main__':
