@@ -24,6 +24,8 @@ class Property:
             str: Formatted property string
         """
         parts = []
+        if self.attribute== "false":
+            self.attribute = "-true"
         if include_column:
             parts.append(f"Col: {self.column}")
         parts.append(self.attribute)

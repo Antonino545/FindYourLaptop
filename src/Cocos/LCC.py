@@ -194,20 +194,22 @@ def laptop_check_consistency(cocs: Dict[str, Any]) -> None:
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
 
-        for r1 in conflicts[col]:
-            if stop_processing:
-                break
+        for p1 in conflicts[col]:
+            if p1[0] == 'R':
+                if stop_processing:
+                    break
 
-            for c2 in conflicts[col][r1]:
-                match c2[0]:
-                    case 'R':
-                        print(f"Conflict between rigid properties: {r1}, {c2}")
-                        stop_processing = True
-                        break
-                    case 'T':
-                        print(f"Conflict between rigid and typical properties: {r1}, {c2}")
-                        zero_attributes.append(c2[1])
-
+                for p2 in conflicts[col][p1]:
+                    match p2[0]:
+                        case 'R':
+                            print(f"    Conflict between rigid properties: {p1}, {p2}")
+                            stop_processing = True
+                            break
+                        case 'T':
+                            print(f"    Conflict between rigid and typical properties: {p1}, {p2}")
+                            zero_attributes.append(p2[1])
+            else:
+                print("The propertu is typical")
     # Process if no rigid property conflicts
     if not stop_processing:
         print("No conflicts between rigid properties")

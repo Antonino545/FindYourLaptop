@@ -3,10 +3,10 @@
          xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
          xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
          xmlns:owl="http://www.w3.org/2002/07/owl#"
-         xml:base="http://www.example.org/onto.owl#71"
-         xmlns="http://www.example.org/onto.owl#71#">
+         xml:base="http://www.example.org/onto.owl#50"
+         xmlns="http://www.example.org/onto.owl#50#">
 
-<owl:Ontology rdf:about="http://www.example.org/onto.owl#71"/>
+<owl:Ontology rdf:about="http://www.example.org/onto.owl#50"/>
 
 <owl:ObjectProperty rdf:about="#head_R"/>
 
@@ -263,8 +263,8 @@
       <owl:complementOf rdf:resource="#15.4"/>
     </owl:Class>
   </rdfs:subClassOf>
-  <rdfs:subClassOf rdf:resource="#head1"/>
   <rdfs:subClassOf rdf:resource="#head"/>
+  <rdfs:subClassOf rdf:resource="#head1"/>
 </owl:Class>
 
 <owl:Class rdf:about="#not_head1">
@@ -640,8 +640,8 @@
       <owl:complementOf rdf:resource="#15.6"/>
     </owl:Class>
   </rdfs:subClassOf>
-  <rdfs:subClassOf rdf:resource="#modifier1"/>
   <rdfs:subClassOf rdf:resource="#modifier"/>
+  <rdfs:subClassOf rdf:resource="#modifier1"/>
 </owl:Class>
 
 <owl:Class rdf:about="#not_modifier1">
@@ -788,8 +788,8 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-  <rdfs:subClassOf rdf:resource="#modifier"/>
   <rdfs:subClassOf rdf:resource="#head"/>
+  <rdfs:subClassOf rdf:resource="#modifier"/>
 </owl:Class>
 
 <owl:Class rdf:about="#combined1">
@@ -1101,8 +1101,8 @@
       <owl:complementOf rdf:resource="#15.6"/>
     </owl:Class>
   </rdfs:subClassOf>
-  <rdfs:subClassOf rdf:resource="#combined1"/>
   <rdfs:subClassOf rdf:resource="#combined"/>
+  <rdfs:subClassOf rdf:resource="#combined1"/>
 </owl:Class>
 
 <owl:Class rdf:about="#not_combined1">
