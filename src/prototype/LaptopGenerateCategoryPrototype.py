@@ -193,6 +193,8 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     scores = {}
 
     for word, count in word_freq.items():
+        if word == 'false':
+            word='-true'
         if len(word_freq) == 1:
             return {word: 1}
         freq = count / total_words
