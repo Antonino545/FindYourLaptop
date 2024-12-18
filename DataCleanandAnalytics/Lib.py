@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-import re
 
 
 def process_laptop_dimensions(df, dimension_column='Product Dimensions'):

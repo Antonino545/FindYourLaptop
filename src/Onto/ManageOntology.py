@@ -1,8 +1,8 @@
-from owlready2 import *
 import os
-import types
 from random import randint
-import subprocess
+
+from owlready2 import onto_path, World, types, sync_reasoner_hermit, Thing, ObjectProperty, Not
+
 
 
 class ManageOntology:
@@ -12,27 +12,28 @@ class ManageOntology:
     with support for adding typical and rigid attributes, consistency checking, and saving.
 
     Attributes:
-        attrs (List[Tuple]): List of rigid attributes for the ontology.
+        rigid_attrs (List[Tuple]): List of rigid attributes for the ontology.
         tipical_attrs (List[Tuple]): List of typical attributes with probabilities.
-        line (List[str]): Scenario flags for attribute consideration.
+        scene (List[str]): Scenario flags for attribute consideration.
         columns (List[str]): Predefined columns for attribute classification.
     """
 
-    def __init__(self, tipical_attrs, attrs, scene):
+    def __init__(self, tipical_attrs, rigid_attrs, scene):
         """Initialize a new ontology management instance.
 
         Args:
             tipical_attrs (List[Tuple]): Typical attributes with format:
                 [(column:attribute, probability, is_head), ...]
                 Example: [("CPU:i7", 0.9, True)]
-            attrs (List[Tuple]): Rigid attributes with format:
+            rigid_attrs (List[Tuple]): Rigid attributes with format:
                 [(column:attribute, is_head), ...]
                 Example: [("OS:-mac-os", True)]
             scene (List[str]): Scenario flags for attribute consideration.
         """
-        self.attrs = attrs
+
+        self.rigid_attrs = rigid_attrs
         self.tipical_attrs = tipical_attrs
-        self.line = scene
+        self.scene = scene
 
         # Set up ontology path and world
         onto_path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -52,7 +53,7 @@ class ManageOntology:
         ]
 
         # Create column classes
-        self.ColumClass = [
+        self.colum_class = [
             (column, self.create_class(column)) for column in self.columns
         ]
 
@@ -76,22 +77,22 @@ class ManageOntology:
         Processes and adds attributes to head or modifier classes,
         handling attribute negation and column-based classification.
         """
-        for x, y in self.attrs:
-            col, attrs = x.split(':')
+        for name, ishead in self.rigid_attrs:
+            _col, _attrs = name.split(':')
 
             # Create attribute class, handling negation and space replacement
             tmp_attr = self.create_class(
-                (attrs.replace(' ', '_') if attrs[0] != '-'
-                 else attrs[1:].replace(' ', '_')),
-                parent=self.ColumClass[self.columns.index(col)][1]
+                (_attrs.replace(' ', '_') if _attrs[0] != '-'
+                 else _attrs[1:].replace(' ', '_')),
+                parent=self.colum_class[self.columns.index(_col)][1]
             )
 
             # Handle negation
-            if attrs[0] == '-':
+            if _attrs[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
             # Assign to head or modifier
-            if y:
+            if ishead:
                 self.head.is_a.append(tmp_attr)
             else:
                 self.modifier.is_a.append(tmp_attr)
@@ -103,22 +104,22 @@ class ManageOntology:
         relationships using Owlready2's reasoning capabilities.
         """
         for i in range(len(self.tipical_attrs)):
-            x, y, z = self.tipical_attrs[i]
-            col, attrs = x.split(':')
+            _name, _prob, ishead = self.tipical_attrs[i]
+            _col, _attrs = _name.split(':')
 
             # Create attribute class
             tmp_attr = self.create_class(
-                (attrs.replace(' ', '_') if attrs[0] != '-'
-                 else attrs[1:].replace(' ', '_')),
-                parent=self.ColumClass[self.columns.index(col)][1]
+                (_attrs.replace(' ', '_') if _attrs[0] != '-'
+                 else _attrs[1:].replace(' ', '_')),
+                parent=self.colum_class[self.columns.index(_col)][1]
             )
 
             # Handle negation
-            if attrs[0] == '-':
+            if _attrs[0] == '-':
                 tmp_attr = Not(tmp_attr)
 
             # Head-specific typical attribute processing
-            if z:
+            if ishead:
                 head1 = self.create_class('head1')
                 heads = self.create_class('heads')
                 not_head1 = self.create_class('not_head1')
@@ -131,7 +132,7 @@ class ManageOntology:
                 not_head1.is_a.append(head_r.some(self.head & head1))
 
             # Modifier-specific typical attribute processing
-            if not z:
+            if not ishead:
                 modifier1 = self.create_class('modifier1')
                 modifiers = self.create_class('modifiers')
                 not_modifier1 = self.create_class('not_modifier1')
@@ -147,59 +148,37 @@ class ManageOntology:
                     self.modifier & modifier1))
 
     def add_tipical_combined_attrs(self):
-        """Add typical attributes to the combined class.
+        """
+        Add typical combined attributes with probabilistic reasoning.
+        And handle conflicts between typical attributes and rigid attributes in the same column.
 
-        This method processes typical attributes for the combined class, creating
-        complex ontological relationships by evaluating each typical attribute and
-        checking if it conflicts with any rigid attribute within the same column.
-
-        It then creates new classes and relationships based on these evaluations.
-        Attributes are added to the ontology, and the combined class relationships
-        are formed according to whether an attribute is negated or not.
-
-        The steps include:
-        1. Iterating over all typical attributes (`self.tipical_attrs`).
-        2. Checking if the corresponding scenario flag is '1' (enabled).
-        3. For each typical attribute, it checks if there is a conflicting rigid attribute in the same column.
-           If a conflict is found, the attribute is negated and added to either `ishead` or `modifier` classes.
-        4. If no conflict is found, the typical attribute is added to the combined class.
-        5. The ontology is updated with logical reasoning based on these relationships, ensuring that typical
-           attributes can co-exist with other attributes in the ontology.
-        6. Each new attribute relationship is created using equivalent class definitions and object properties.
-
-        Returns:
-            None
         """
         for i in range(len(self.tipical_attrs)):
             # Check if the typical attribute is enabled (flag == '1')
-            if self.line[i] == '1':
+            if self.scene[i] == '1':
                 # Retrieve the current typical attribute and its details
-                name, prob, ishead = self.tipical_attrs[i]
-                print(name, prob, ishead)
-                col, attrs = name.split(':')  # Extract column and attribute name
-
+                _atrs, _prob, _ishead = self.tipical_attrs[i]
+                col, attrs = _atrs.split(':')  # Extract column and attribute name
                 # Iterate through rigid attributes to check for conflicts in the same column
-                for name in self.attrs:
-                    col2, attrs2 = name[0].split(':')  # Extract column and attribute name from rigid attributes
+                for _atrs in self.rigid_attrs:
+                    col2, attrs2 = _atrs[0].split(':')  # Extract column and attribute name from rigid attributes
                     if col == col2:  # Check if columns match
                         # If the attributes conflict, negate the typical attribute
                         if attrs != attrs2:
-                            print(f"Conflict found: {name}")
-                            not_tmp_attr = self.create_class(attrs,
-                                                             parent=self.ColumClass[self.columns.index(col2)][1])
-                            not_tmp_attrt = Not(not_tmp_attr)  # Negate the conflicting attribute
-
+                            print(f"Conflict found in the  column: {col} ({attrs} vs {attrs2})")
+                            not_tmp_attr = self.create_class(attrs,parent=self.colum_class[self.columns.index(col2)][1])
+                            not_tmp_attr = Not(not_tmp_attr)  # Negate the conflicting attribute
                             # Add the negated attribute to the correct class (ishead or modifier)
-                            if name[1]:
-                                self.head.is_a.append(not_tmp_attrt)
+                            if _atrs[1]:
+                                self.head.is_a.append(not_tmp_attr)
                             else:
-                                self.modifier.is_a.append(not_tmp_attrt)
+                                self.modifier.is_a.append(not_tmp_attr)
 
                 # Create the class for the typical attribute
                 tmp_attr = self.create_class(
                     (attrs.replace(' ', '_') if attrs[0] != '-'
                      else attrs[1:].replace(' ', '_')),  # Handle negation by removing '-' prefix
-                    parent=self.ColumClass[self.columns.index(col)][1]  # Assign it to the correct column
+                    parent=self.colum_class[self.columns.index(col)][1]  # Assign it to the correct column
                 )
 
                 # Handle negation of the attribute if necessary
@@ -223,7 +202,7 @@ class ManageOntology:
                 combined1.is_a.append(combined_r.only(Not(self.combined) & combined1))
                 not_combined1.is_a.append(combined_r.some(self.combined & combined1))
 
-    def is_consistent(self):
+    def  is_consistent(self):
         """Check the consistency of the ontology.
 
         Returns:
@@ -260,6 +239,7 @@ class ManageOntology:
         except Exception as e:
             print(f"Consistency check error: {e}")
             return False
+
 
     def create_class(self, name, parent=Thing):
         """Dynamically create a new class in the ontology.
@@ -308,21 +288,22 @@ if __name__ == '__main__':
         ("GPU:GTX 1080", 0.8, False),
         ("RAM:16GB", 0.7, True),
         ("Resolution:1920x1080", 0.6, False),
-        ("ItemWeight:thisck", 0.6,False)
+        ("ItemWeight:thichk", 0.6,False)
 
     ]
     rigid = [
         ("OS:mac-os", True),
         ("ItemWeight:thick", False)
     ]
-    scene = ['1', '0', '1', '0', '0']
+    _scene = ['1', '0', '1', '0', '0']
 
-    ontology_manager = ManageOntology(typical, rigid, scene)
-    consistency = ontology_manager.is_consistent()
-
+    onto = ManageOntology(typical, rigid, _scene)
+    consistency = onto.is_consistent()
     print(f"Ontology consistency: {consistency}")
+    print("-"*50)
+
     print("Second example now with inconsistent data")
-    scene2=['1', '1', '1', '1', '1']
-    onto2= ManageOntology(typical, rigid, scene2)
+    _scene2=['1', '1', '1', '1', '1']
+    onto2= ManageOntology(typical, rigid, _scene2)
     consistency2 = onto2.is_consistent()
     print(f"Ontology consistency: {consistency2}")
