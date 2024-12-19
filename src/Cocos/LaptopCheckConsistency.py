@@ -181,7 +181,7 @@ def read_all_json_files(prototype_dir: str) -> None:
 
         with open(f"../../Data/COCOS/{file}", "a") as f:
             f.write("-" * 100)
-            f.write(f"Result of COCOS {file} consistency check:\n")
+            f.write(f"\nResult of COCOS {file.replace(".txt","")} consistency check:\n")
             f.write("Consistency check result:"+str(consistenci)+"\n")
             f.write("Scene:"+str(scene)+"\n")
     print("All files processed.")
