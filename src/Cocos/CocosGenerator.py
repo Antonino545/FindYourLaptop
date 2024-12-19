@@ -1,6 +1,8 @@
 import json
 import os
 from typing import List, Tuple, Dict, Any
+
+from src.Cocos.CocosReader import read_cocos_file
 from src.Property import Property
 from src.common import logger
 
@@ -137,5 +139,9 @@ def main():
     prototype_dir = '../../Data/Laptop_category_prototypes'
     process_prototypes(prototype_dir)
 
+def test():
+    process_prototypes(read_cocos_file("../../Data/COCOS/Apple_Chromebook.txt"))
+
 if __name__ == '__main__':
     main()
+

@@ -6,7 +6,6 @@ Handles typical (probabilistic) and rigid (definite) properties.
 import os
 from typing import List, Dict, Tuple, Any
 
-from src.Cocos.CocosGenerator import process_prototypes
 from src.Cocos.CocosReader import read_cocos_file
 from src.Onto.ManageOntology import ManageOntology
 from src.common import logger
