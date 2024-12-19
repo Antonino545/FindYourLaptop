@@ -12,6 +12,7 @@ class Property:
     prob: float
     column: str
 
+
     def to_string(self, include_column: bool = True, include_prob: bool = True) -> str:
         """
         Flexible string representation of the property.
