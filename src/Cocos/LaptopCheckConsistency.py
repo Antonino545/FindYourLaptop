@@ -48,7 +48,8 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
     return typical_attributes, rigid_attributes
 
 
-def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[str, Dict[Tuple, List[Tuple]]]:
+def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[
+    str, Dict[Tuple, List[Tuple]]]:
     """
     Identifies conflicts between typical and rigid attributes.
     Returns dictionary of conflicts by attribute name.
@@ -90,7 +91,8 @@ def check_consistency(typical: List[Tuple], rigid: List[Tuple], scene: List[str]
     return consistency
 
 
-def convert_to_ontology(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Tuple[List[Tuple], List[Tuple]]:
+def convert_to_ontology(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Tuple[
+    List[Tuple], List[Tuple]]:
     """
     Converts attributes to ontology format.
     Returns (typical_ontology, rigid_ontology) tuple.
@@ -148,7 +150,8 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
         scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
         print("-" * 100)
         print(f"Result of COCOS {name} consistency check:")
-        consistenza=check_consistency(typical_ontology, rigid_ontology, scene)
+        print("The result will be saved in the bottom ../../Data/COCOS of the respective class")
+        consistenza = check_consistency(typical_ontology, rigid_ontology, scene)
         print("Consistency check result:", consistenza)
         print("Typical Properties:")
         print(f"    {typical_attributes}")
@@ -159,10 +162,11 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
         print("Scene:")
         print(f"    {scene}")
         print("-" * 100)
-        return True,scene
+        return True, scene
     else:
         print("COCOS is not consistent - conflicts exist between rigid properties")
-        return False,[]
+        return False, []
+
 
 def read_all_json_files(prototype_dir: str) -> None:
     """
@@ -176,13 +180,13 @@ def read_all_json_files(prototype_dir: str) -> None:
     for file in json_files:
         file_path = os.path.join(prototype_dir, file)
         data = read_cocos_file(file_path)  # Assuming this function only takes the file path
-        consistenci,scene= laptop_check_consistency(data, file)  # Pass the file name directly here
+        consistency, scene = laptop_check_consistency(data, file)  # Pass the file name directly here
 
         with open(f"../../Data/COCOS/{file}", "a") as f:
             f.write("-" * 100)
-            f.write(f"\nResult of COCOS {file.replace(".txt","")} consistency check:\n")
-            f.write("Consistency check result:"+str(consistenci)+"\n")
-            f.write("Scene:"+str(scene)+"\n")
+            f.write(f"\nResult of COCOS {file.replace(".txt", "")} consistency check:\n")
+            f.write("Consistency check result:" + str(consistency) + "\n")
+            f.write("Scene:" + str(scene) + "\n")
     print("All files processed.")
     print("Results saved in ../../Data/Scene")
 
@@ -191,5 +195,7 @@ def main():
     """Entry point."""
 
     read_all_json_files('../../Data/COCOS')
+
+
 if __name__ == '__main__':
     main()
