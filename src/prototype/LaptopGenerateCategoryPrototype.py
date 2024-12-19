@@ -212,11 +212,16 @@ def main():
     try:
         print("Downloading NLTK resources...")
         nltk.download('stopwords')
-        nltk.download('punkt')
+        nltk.download('punkt_tab')
         nltk.download('wordnet')
         print("Resources downloaded successfully!")
         print("Loading Laptop data...")
-        df = pd.read_csv('../../Data/laptops.csv')
+        filepath="../../Data/Laptops.csv"
+
+
+
+        df = pd.read_csv( os.path.abspath(filepath))
+
         print("Data loaded or Updated successfully!")
         print(f"Starting processing... Total: {len(df)} Laptops")
 
