@@ -229,7 +229,7 @@ class ManageOntology:
 
                 # If any inconsistent classes are found, print and return False
                 if inconsistent_classes:
-                    print("Inconsistent classes found:")
+                    print("Inconsistent classes found")
                     for cls in inconsistent_classes:
                         print(cls)
                     return False
@@ -277,7 +277,7 @@ class ManageOntology:
         Returns:
             bool: True if save is successful.
         """
-        self.onto.save(file=path, format="rdfxml")
+        self.onto.save(file=path)
         return True
 
 if __name__ == '__main__':
@@ -306,4 +306,5 @@ if __name__ == '__main__':
     _scene2=['1', '1', '1', '1', '1']
     onto2= ManageOntology(typical, rigid, _scene2)
     consistency2 = onto2.is_consistent()
+
     print(f"Ontology consistency: {consistency2}")
