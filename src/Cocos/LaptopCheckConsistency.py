@@ -19,7 +19,6 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
     Returns (typical_attributes, rigid_attributes) tuple.
     """
     typical_attributes, rigid_attributes = [], []
-    index = 0
 
     for concept in ['head_concept', 'modifier_concept']:
         # Process typical properties
@@ -29,13 +28,13 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
                 prob = 1 - attr['prob'] if prefix == '-' else attr['prob']
 
                 typical_attributes.append((
-                    index,
+
+                    attr['index'],
                     f"{col}:{attr['attribute']}",
                     prob,
                     concept == 'head_concept',
                     prefix
                 ))
-                index += 1
 
         # Process rigid properties
         for col, attrs in combined[concept]['rigid_properties'].items():
@@ -118,7 +117,6 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     typical_attributes, rigid_attributes = extract_attributes(cocs)
     conflicts = check_conflicts(typical_attributes, rigid_attributes)
     zero_attributes = []
-    stop_processing = False
 
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
@@ -192,7 +190,6 @@ def read_all_json_files(prototype_dir: str) -> None:
 
 def main():
     """Entry point."""
-
     read_all_json_files('../../Data/COCOS')
 
 

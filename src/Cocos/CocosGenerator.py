@@ -81,8 +81,7 @@ def identify_common_properties(head_typical: List[Property], modifier_typical: L
         matched = False
         for modifier in unmatched_modifier:
             if head.column == modifier.column and head.attribute == modifier.attribute:
-                print(head.prob, modifier.prob)
-                
+
                 if head.prob == modifier.prob:
                     newprob = head.prob
                 elif head.prob == 0.9 and modifier.prob == 0.9:
@@ -91,7 +90,7 @@ def identify_common_properties(head_typical: List[Property], modifier_typical: L
                     newprob = (head.prob + modifier.prob) / 2
                 new_common = Property(
                     head.attribute,
-                    newprob,
+                    round(newprob, 2),
                     head.column
                 )
                 common_properties.append(new_common)
@@ -143,7 +142,7 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
         for m1 in modifier_typical:  # Remove properties with probability less than 0.65
             if m1.prob <= 0.65:
                 modifier_typical.remove(m1)
-
+        head_typical = head_typical + commonTypicalProperties
         property_sections = [
             ("Head Rigid Properties", head_rigid, "head"),
             ("Head Typical Properties", head_typical + commonTypicalProperties, "T(head)"),
@@ -152,6 +151,8 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
 
         ]
 
+        typical_index = 0  # Initialize the index for typical properties
+
         for section_name, properties, prop_type in property_sections:
             f.write(f"#{section_name}\n")
             current_col = None
@@ -159,7 +160,12 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
                 if prop.column != current_col:
                     f.write(f"Col: {prop.column}\n")
                     current_col = prop.column
-                f.write(f"  {prop_type}, {prop.to_string(include_column=False, include_prob=prop.prob != 1)}\n")
+                if "Typical" in section_name:
+                    f.write(
+                        f"  {prop_type},(index:{typical_index}), {prop.to_string(include_column=False, include_prob=prop.prob != 1)}\n")
+                    typical_index += 1
+                else:
+                    f.write(f"  {prop_type}, {prop.to_string(include_column=False, include_prob=prop.prob != 1)}\n")
             f.write("\n")
 
     logger.info(f"Created COCOS prototype: {output_file}")
