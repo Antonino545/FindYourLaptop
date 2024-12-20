@@ -2,7 +2,6 @@ import json
 import os
 from typing import List, Tuple, Dict, Any
 
-from src.Cocos.CocosReader import read_cocos_file
 from src.Property import Property
 from src.common import logger
 
@@ -23,6 +22,7 @@ def read_json(file_path: str) -> Dict[str, Any]:
     except (FileNotFoundError, json.JSONDecodeError, PermissionError) as e:
         logger.error(f"Error reading {file_path}: {e}")
     return {}
+
 
 def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[List[Property], List[Property], int]:
     """
@@ -57,6 +57,53 @@ def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[
 
     return list_rigid, list_typical, len(data)
 
+
+def identify_common_properties(head_typical: List[Property], modifier_typical: List[Property]) -> Tuple[
+    List[Property], List[Property], List[Property]]:
+    """
+    Identifies common properties between head and modifier typical properties.
+
+    Args:
+        head_typical (List[Property]): List of typical properties from the head concept.
+        modifier_typical (List[Property]): List of typical properties from the modifier concept.
+
+    Returns:
+        Tuple[List[Property], List[Property], List[Property]]:
+            - Updated head_typical without common properties.
+            - Updated modifier_typical without common properties.
+            - List of common properties.
+    """
+    common_properties = []
+    unmatched_head = []
+    unmatched_modifier = modifier_typical.copy()
+
+    for head in head_typical:
+        matched = False
+        for modifier in unmatched_modifier:
+            if head.column == modifier.column and head.attribute == modifier.attribute:
+                print(head.prob, modifier.prob)
+                
+                if head.prob == modifier.prob:
+                    newprob = head.prob
+                elif head.prob == 0.9 and modifier.prob == 0.9:
+                    newprob = 0.9
+                else:
+                    newprob = (head.prob + modifier.prob) / 2
+                new_common = Property(
+                    head.attribute,
+                    newprob,
+                    head.column
+                )
+                common_properties.append(new_common)
+                unmatched_modifier.remove(modifier)
+                matched = True
+                break
+        if not matched:
+            unmatched_head.append(head)
+
+    return unmatched_head, unmatched_modifier, common_properties
+
+
 def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Data/COCOS') -> None:
     """
     Creates a COCOS prototype file by combining properties from two JSON files.
@@ -71,7 +118,7 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
 
     head_rigid, head_typical, n_head = get_properties(head_file)
     modifier_rigid, modifier_typical, n_modifier = get_properties(modifier_file)
-
+    head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical)
     os.makedirs(output_dir, exist_ok=True)
     output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
 
@@ -91,13 +138,18 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
 
         write_section("Title composizione", {"Title": f"{head_name}#{modifier_name}"})
         write_section("Concetto Principale", {"Head Concept Name": head_name, "Head Concept Count": n_head})
-        write_section("Concetto Modificatore", {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
+        write_section("Concetto Modificatore",
+                      {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
+        for m1 in modifier_typical:  # Remove properties with probability less than 0.65
+            if m1.prob <= 0.65:
+                modifier_typical.remove(m1)
 
         property_sections = [
             ("Head Rigid Properties", head_rigid, "head"),
-            ("Modifier Rigid Properties", modifier_rigid, "modifier"),
+            ("Head Typical Properties", head_typical + commonTypicalProperties, "T(head)"),
             ("Modifier Typical Properties", modifier_typical, "T(modifier)"),
-            ("Head Typical Properties", head_typical, "T(head)")
+            ("Modifier Rigid Properties", modifier_rigid, "modifier"),
+
         ]
 
         for section_name, properties, prop_type in property_sections:
@@ -111,6 +163,7 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
             f.write("\n")
 
     logger.info(f"Created COCOS prototype: {output_file}")
+
 
 def process_prototypes(prototype_dir: str) -> None:
     """
@@ -132,6 +185,7 @@ def process_prototypes(prototype_dir: str) -> None:
                 create_cocos(file1, file2)
                 logger.info(f"Processing combination {i}-{j}")
 
+
 def main():
     """
     Main function to process prototypes.
@@ -139,9 +193,12 @@ def main():
     prototype_dir = '../../Data/Laptop_category_prototypes'
     process_prototypes(prototype_dir)
 
+
 def test():
-    process_prototypes(read_cocos_file("../../Data/COCOS/Apple_Chromebook.txt"))
+    create_cocos('../../Data/Laptop_category_prototypes/Apple.json',
+                 '../../Data/Laptop_category_prototypes/Chromebook.json')
+
 
 if __name__ == '__main__':
     main()
-
+    # test()
