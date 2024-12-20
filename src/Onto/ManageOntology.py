@@ -4,7 +4,6 @@ from random import randint
 from owlready2 import onto_path, World, types, sync_reasoner_hermit, Thing, ObjectProperty, Not
 
 
-
 class ManageOntology:
     """A comprehensive class for dynamic ontology management and reasoning.
 
@@ -93,6 +92,15 @@ class ManageOntology:
 
             # Assign to head or modifier
             if ishead:
+                for r in self.rigid_attrs:  # Check for conflicts in the same column from rigid attributes
+                    if _col == r[0].split(':')[0] and _attrs != r[0].split(':')[1] and r[1] == False:
+                        tmp_not_attr = self.create_class(r[0].split(':')[1],
+                                                         parent=self.colum_class[self.columns.index(_col)][1])
+                        tmp_not_attr = Not(tmp_not_attr)
+                        if r[1]:
+                            self.head.is_a.append(tmp_not_attr)
+                        else:
+                            self.modifier.is_a.append(tmp_not_attr)
                 self.head.is_a.append(tmp_attr)
             else:
                 self.modifier.is_a.append(tmp_attr)
@@ -165,8 +173,8 @@ class ManageOntology:
                     if col == col2:  # Check if columns match
                         # If the attributes conflict, negate the typical attribute
                         if attrs != attrs2:
-                            print(f"Conflict found in the  column: {col} ({attrs} vs {attrs2})")
-                            not_tmp_attr = self.create_class(attrs,parent=self.colum_class[self.columns.index(col2)][1])
+                            not_tmp_attr = self.create_class(attrs,
+                                                             parent=self.colum_class[self.columns.index(col2)][1])
                             not_tmp_attr = Not(not_tmp_attr)  # Negate the conflicting attribute
                             # Add the negated attribute to the correct class (ishead or modifier)
                             if _atrs[1]:
@@ -202,7 +210,7 @@ class ManageOntology:
                 combined1.is_a.append(combined_r.only(Not(self.combined) & combined1))
                 not_combined1.is_a.append(combined_r.some(self.combined & combined1))
 
-    def  is_consistent(self):
+    def is_consistent(self):
         """Check the consistency of the ontology.
 
         Returns:
@@ -239,7 +247,6 @@ class ManageOntology:
         except Exception as e:
             print(f"Consistency check error: {e}")
             return False
-
 
     def create_class(self, name, parent=Thing):
         """Dynamically create a new class in the ontology.
@@ -280,6 +287,7 @@ class ManageOntology:
         self.onto.save(file=path)
         return True
 
+
 if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
@@ -288,7 +296,7 @@ if __name__ == '__main__':
         ("GPU:GTX 1080", 0.8, False),
         ("RAM:16GB", 0.7, True),
         ("Resolution:1920x1080", 0.6, False),
-        ("ItemWeight:thichk", 0.6,False)
+        ("ItemWeight:thichk", 0.6, False)
 
     ]
     rigid = [
@@ -300,11 +308,16 @@ if __name__ == '__main__':
     onto = ManageOntology(typical, rigid, _scene)
     consistency = onto.is_consistent()
     print(f"Ontology consistency: {consistency}")
-    print("-"*50)
+    print("-" * 50)
 
     print("Second example now with inconsistent data")
-    _scene2=['1', '1', '1', '1', '1']
-    onto2= ManageOntology(typical, rigid, _scene2)
+    _scene2 = ['1', '1', '1', '1', '1']
+    onto2 = ManageOntology(typical, rigid, _scene2)
     consistency2 = onto2.is_consistent()
 
     print(f"Ontology consistency: {consistency2}")
+    print("-" * 50)
+    print("Third example with rigid attributes in the same column")
+    rigid2 = [("OS:mac-os", True), ("OS:windows", False)]
+    onto3 = ManageOntology([], rigid2, [])
+    print(onto3.is_consistent())
