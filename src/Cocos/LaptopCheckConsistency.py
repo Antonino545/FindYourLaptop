@@ -6,6 +6,8 @@ Handles typical (probabilistic) and rigid (definite) properties.
 import os
 from typing import List, Dict, Tuple, Any
 
+from tqdm import tqdm  # Import tqdm for the progress bar
+
 from src.Cocos.CocosReader import read_cocos_file
 from src.Onto.ManageOntology import ManageOntology
 from src.common import logger
@@ -80,17 +82,6 @@ def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tupl
     return conflicts
 
 
-def check_consistency(typical: List[Tuple], rigid: List[Tuple], scene: List[str]) -> bool:
-    """
-    Verifies ontology consistency using ManageOntology.
-    Returns True if consistent.
-    """
-    ontology_manager = ManageOntology(typical, rigid, scene)
-    consistency = ontology_manager.is_consistent()
-    ontology_manager.save("Prova.owl")
-    return consistency
-
-
 def convert_to_ontology(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Tuple[
     List[Tuple], List[Tuple]]:
     """
@@ -133,39 +124,43 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
         print(f"Checking conflicts for column: {col}")
         for p1 in conflicts[col]:
             if p1[0] == 'R':
-                if stop_processing:
-                    break
                 for p2 in conflicts[col][p1]:
                     if p2[0] == 'R':
                         print(f"    Conflict between rigid properties: {p1}, {p2}")
-                        stop_processing = True
-                        break
-                    print(f"    Conflict between rigid and typical properties: {p1}, {p2}")
-                    zero_attributes.append(p2[1])
+                    else:
+                        print(f"    Conflict between rigid and typical properties: {p1}, {p2}")
+                        zero_attributes.append(p2[1])
             else:
                 print("The property is typical")
 
-    if not stop_processing:
-        typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
-        scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
-        print("-" * 100)
-        print(f"Result of COCOS {name} consistency check:")
-        print("The result will be saved in the bottom ../../Data/COCOS of the respective class")
-        consistenza = check_consistency(typical_ontology, rigid_ontology, scene)
-        print("Consistency check result:", consistenza)
-        print("Typical Properties:")
-        print(f"    {typical_attributes}")
-        print("Rigid Properties:")
-        print(f"    {rigid_ontology}")
-        print("Set to zero:")
-        print(f"    {zero_attributes}")
+    typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
+    scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
+    print("-" * 100)
+    print(f"Result of COCOS {name.replace(".txt", "")} consistency check:")
+    print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
+    Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
+    consistenza = Onto.is_consistent()
+    print("Consistency check result:", consistenza)
+    """
+    print("Typical Properties:")
+    print(f"    {typical_attributes}")
+    print("Rigid Properties:")
+    print(f"    {rigid_ontology}")
+    print("Set to zero:")
+    print(f"    {zero_attributes}")
+ 
+    """
+    print("-" * 100)
+    if consistenza:
         print("Scene:")
         print(f"    {scene}")
-        print("-" * 100)
-        return True, scene
+        print("The scene is consistent")
     else:
-        print("COCOS is not consistent - conflicts exist between rigid properties")
-        return False, []
+        scene = []
+        print("Scene:")
+        print(f"    {scene}")
+        print("The scene is not consistent")
+    return consistenza, scene
 
 
 def read_all_json_files(prototype_dir: str) -> None:
@@ -175,18 +170,22 @@ def read_all_json_files(prototype_dir: str) -> None:
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
-    json_files = [f for f in os.listdir(prototype_dir) if f.endswith('.txt')]
-    logger.info(f"Found {len(json_files)} JSON files in {prototype_dir}")
-    for file in json_files:
-        file_path = os.path.join(prototype_dir, file)
-        data = read_cocos_file(file_path)  # Assuming this function only takes the file path
-        consistency, scene = laptop_check_consistency(data, file)  # Pass the file name directly here
+    txt_file = [f for f in os.listdir(prototype_dir) if f.endswith('.txt')]
+    logger.info(f"Found {len(txt_file)} TXT files in {prototype_dir}")
 
+    # Iterate through JSON files with a progress bar
+    for file in tqdm(txt_file, desc="Processing TXT files", unit="file"):
+        file_path = os.path.join(prototype_dir, file)
+        data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
+        consistency, scene = laptop_check_consistency(data, file)  # Pass file name directly here
+
+        # Write results to the corresponding file
         with open(f"../../Data/COCOS/{file}", "a") as f:
-            f.write("-" * 100)
-            f.write(f"\nResult of COCOS {file.replace(".txt", "")} consistency check:\n")
-            f.write("Consistency check result:" + str(consistency) + "\n")
-            f.write("Scene:" + str(scene) + "\n")
+            f.write("-" * 100 + "\n")
+            f.write(f"Result of COCOS {file.replace('.txt', '')} consistency check:\n")
+            f.write("Consistency check result: " + str(consistency) + "\n")
+            f.write("Scene: " + str(scene) + "\n")
+
     print("All files processed.")
     print("Results saved in ../../Data/Scene")
 
