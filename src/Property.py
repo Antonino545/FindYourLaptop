@@ -11,9 +11,9 @@ class Property:
     attribute: str
     prob: float
     column: str
+    index: int
 
-
-    def to_string(self, include_column: bool = True, include_prob: bool = True) -> str:
+    def to_string(self, include_column: bool = True, include_prob: bool = True, ) -> str:
         """
         Flexible string representation of the property.
 
@@ -38,7 +38,8 @@ class Property:
         """
         result = {
             "attribute": self.attribute,
-            "prob": self.prob
+            "prob": self.prob,
+            "index": self.index
         }
 
         if include_column:

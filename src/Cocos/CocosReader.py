@@ -1,8 +1,9 @@
-import json
 import logging
 import os
 import re
+
 from src.Property import Property
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -11,36 +12,50 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def parse_property_line(line: str, current_column= None):
+def parse_property_line(line: str, current_column=None):
     """
     Parse a property line with advanced regex matching.
 
     Example lines to parse:
     - T(head), intel-hd-graphics, (prob: 0.88)
-    - Some attributes, (prob: 0.75)
+    - T(modifier), (index:57), i7-8650u, (prob: 0.64)
+
+    Parameters:
+        line (str): The property line to parse.
+        current_column (str, optional): The current column name. Defaults to "unknown".
+
+    Returns:
+        Property: Parsed property object or None if parsing fails.
     """
-    # Regex to match different property line formats
+    # Updated regex to match optional (index:X) and T() patterns
     property_pattern = re.compile(
-        r'^(?:T\(head\)|T\(modifier\))?,\s*(.+?),\s*\(prob:\s*(\d+\.?\d*)\)'
+        r'^(?:T\((\w+)\))?,\s*(?:\(index:(\d+)\),\s*)?(.+?),\s*\(prob:\s*(\d+\.?\d*)\)'
     )
 
     match = property_pattern.match(line)
     if match:
         try:
-            attribute = match.group(1).strip()
-            prob = float(match.group(2))
+            # Extract groups from the regex match
+            modifier = match.group(1)  # e.g., "head" or "modifier"
+            index = int(match.group(2)) if match.group(2) else None  # e.g., 57
+            attribute = match.group(3).strip()  # e.g., "i7-8650u"
+            prob = float(match.group(4))  # e.g., 0.64
+
+            # Return the parsed Property object
             return Property(
                 attribute=attribute,
                 prob=prob,
-                column=current_column or "unknown"
+                column=current_column or "unknown",
+                index=index
             )
         except (ValueError, IndexError) as e:
             logger.warning(f"Error parsing property line: {line}. Error: {e}")
 
+    # Return None if parsing fails
     return None
 
 
-def read_cocos_file(file_path: str) :
+def read_cocos_file(file_path: str):
     """
     Read and parse a COCOS file with improved error handling and structure.
     """
@@ -152,13 +167,50 @@ def read_cocos_file(file_path: str) :
         return data
 
     return data
+
+
+def read_cocos_with_scene(file_path: str):
+    """
+    Read and parse a COCOS file with improved error handling and structure.
+
+    Parameters:
+        file_path (str): Path to the COCOS file.
+
+    Returns:
+        dict: Parsed COCOS data, including a 'scene' key with parsed scene information.
+    """
+    # Initialize data structure with clear default values
+    try:
+        # Read base data from the file (adjust `read_cocos_file` accordingly)
+        data = read_cocos_file(file_path)
+    except Exception as e:
+        raise ValueError(f"Error reading COCOS file: {e}")
+
+    # Initialize 'scene' key
+    data["scene"] = []
+
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            for line in file:
+                line = line.strip()
+                if line.startswith("Scene:"):
+                    try:
+                        # Extract and parse the scene values
+                        scene_values = line.split(": [")[1].replace("]", "").strip()
+                        # Remove surrounding quotes from individual elements and convert to integers
+                        data["scene"] = [str(value.strip("'")) for value in scene_values.split(", ")]
+                    except (IndexError, ValueError) as parse_error:
+                        raise ValueError(f"Error parsing 'Scene:' line: {line}") from parse_error
+    except FileNotFoundError:
+        raise FileNotFoundError(f"The file at path '{file_path}' was not found.")
+    except Exception as e:
+        raise RuntimeError(f"An unexpected error occurred: {e}")
+
+    return data
+
+
 if __name__ == '__main__':
     # Example Usage
-    file_path = "../../Data/Cocos_prototype/Apple_Chromebook.txt"
+    file_path = "../../Data/COCOS/Apple_Gaming.txt"
     cocos_data = read_cocos_file(file_path)
-    file_pat = "cocos_data.json"
-
-    # Write JSON data to a file with indentation
-    with open(file_pat, 'w') as file:
-        json.dump(cocos_data, file, indent=4)
-    print(f"Data successfully written to {file_pat}")
+    print(cocos_data)
