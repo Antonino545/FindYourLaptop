@@ -187,7 +187,6 @@ def read_cocos_with_scene(file_path: str):
         raise ValueError(f"Error reading COCOS file: {e}")
 
     # Initialize 'scene' key
-    data["scene"] = []
 
     try:
         with open(file_path, 'r', encoding='utf-8') as file:
@@ -198,7 +197,7 @@ def read_cocos_with_scene(file_path: str):
                         # Extract and parse the scene values
                         scene_values = line.split(": [")[1].replace("]", "").strip()
                         # Remove surrounding quotes from individual elements and convert to integers
-                        data["scene"] = [str(value.strip("'")) for value in scene_values.split(", ")]
+                        scene = [str(value.strip("'")) for value in scene_values.split(", ")]
                     except (IndexError, ValueError) as parse_error:
                         raise ValueError(f"Error parsing 'Scene:' line: {line}") from parse_error
     except FileNotFoundError:
@@ -206,11 +205,18 @@ def read_cocos_with_scene(file_path: str):
     except Exception as e:
         raise RuntimeError(f"An unexpected error occurred: {e}")
 
+    for concept in ['head_concept', 'modifier_concept']:
+        for prop_type in ['typical_properties']:
+            for column, properties in data[concept][prop_type].items():
+                data[concept][prop_type][column] = [
+                    prop for prop in properties if prop['index'] < len(scene) and scene[prop['index']] != 0
+                ]
+
     return data
 
 
 if __name__ == '__main__':
     # Example Usage
     file_path = "../../Data/COCOS/Apple_Gaming.txt"
-    cocos_data = read_cocos_file(file_path)
+    cocos_data = read_cocos_with_scene(file_path)
     print(cocos_data)
