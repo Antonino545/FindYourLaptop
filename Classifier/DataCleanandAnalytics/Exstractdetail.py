@@ -49,8 +49,6 @@ def main():
             try:
                 os.remove(file_input)
                 print(f"{file_input} has been deleted.")
-            except FileNotFoundError:
-                print(f"{file_input} does not exist.")
             except Exception as e:
                 print(f"An error occurred: {e}")
             print("Data saved to AmazonLaptopData.csv")

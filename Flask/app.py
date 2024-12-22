@@ -1,12 +1,27 @@
-from flask import Flask
+from flask import Flask, render_template, jsonify, request
+import pandas as pd
+import os
 
 app = Flask(__name__)
 
 
+# Rotta per la pagina principale
 @app.route('/')
-def hello_world():  # put application's code here
-    return 'Hello World!'
+def index():
+    return render_template('index.html')
+
+
+# Rotta per recuperare i dati da un file CSV
+@app.route('/data/<name>', methods=['POST'])
+def data(name):
+    csv_file = f'../Data/Classified/Classified_{name}.csv'
+    try:
+        # Leggi il CSV e converti in JSON
+        df = pd.read_csv(csv_file)
+        return df.to_json(orient='records')
+    except FileNotFoundError:
+        return jsonify(None)
 
 
 if __name__ == '__main__':
-    app.run()
+    app.run(debug=True)
