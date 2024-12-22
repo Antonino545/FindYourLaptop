@@ -14,7 +14,7 @@ class ClassificationConfig:
     TYPICAL_MODIFIER_SCORE = 0.1
     RIGID_PROPERTY_SCORE = 0.3
     RIGID_MODIFIER_SCORE = 0.2
-    CLASSIFICATION_THRESHOLD = 0.5
+    CLASSIFICATION_THRESHOLD = 0.65
 
 
 class LaptopClassifier:
@@ -94,7 +94,7 @@ class LaptopClassifier:
                                              (classified['Category'] != modifier_category)
                                              ])
         }
-        if nhead > 0 and nmod > 0 and tot > 100:
+        if nhead > 10 and nmod > 10 and tot > 100:
             classifieddf = self.df[self.df['Classification'] == self.name]
             classifieddf.to_csv(output_path, index=False)
         else:

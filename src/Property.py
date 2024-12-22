@@ -13,6 +13,12 @@ class Property:
     column: str
     index: int
 
+    def __init__(self, attribute: str, prob: float, column: str, index: int):
+        self.attribute = attribute
+        self.prob = prob
+        self.column = column
+        self.index = index
+
     def to_string(self, include_column: bool = True, include_prob: bool = True, ) -> str:
         """
         Flexible string representation of the property.

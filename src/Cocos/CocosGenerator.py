@@ -51,7 +51,7 @@ def get_properties(file_path: str, max_properties_per_column: int = 8) -> Tuple[
                 if column_counts[column_str] >= max_properties_per_column:
                     break
 
-                property_obj = Property(attribute, score, column_str)
+                property_obj = Property(attribute, score, column_str, 0)
                 (list_rigid if score == 1 else list_typical).append(property_obj)
                 column_counts[column_str] += 1
 
@@ -89,9 +89,12 @@ def identify_common_properties(head_typical: List[Property], modifier_typical: L
                 else:
                     newprob = (head.prob + modifier.prob) / 2
                 new_common = Property(
+
                     head.attribute,
                     round(newprob, 2),
-                    head.column
+                    head.column,
+                    head.index
+
                 )
                 common_properties.append(new_common)
                 unmatched_modifier.remove(modifier)
