@@ -12,11 +12,11 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from Cocos.CocosReader import read_cocos_with_scene, logger
 @dataclass
 class ClassificationConfig:
-    TYPICAL_PROPERTY_SCORE = 0.2
+    TYPICAL_HEAD_SCORE = 0.2
     TYPICAL_MODIFIER_SCORE = 0.1
     RIGID_PROPERTY_SCORE = 0.3
     RIGID_MODIFIER_SCORE = 0.2
-    CLASSIFICATION_THRESHOLD = 0.65
+    CLASSIFICATION_THRESHOLD = 1.5
 
 
 class LaptopClassifier:
@@ -58,7 +58,7 @@ class LaptopClassifier:
         # Process typical properties
         self._process_properties('typical',
                                  self.cocos_data['head_concept']['typical_properties'],
-                                 config.TYPICAL_PROPERTY_SCORE)
+                                 config.TYPICAL_HEAD_SCORE)
         self._process_properties('typical',
                                  self.cocos_data['modifier_concept']['typical_properties'],
                                  config.TYPICAL_MODIFIER_SCORE)
