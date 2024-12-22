@@ -4,15 +4,11 @@ from typing import Dict, List
 import pandas as pd
 from tqdm import tqdm
 
+from src.Classifier.ScoreClassifier import ScoreClassifier
 from src.Cocos.CocosReader import read_cocos_with_scene
 
 
-@dataclass
-class ScoreWeights:
-    HEAD_TYPICAL_WEIGHT = 0.2
-    MODIFIER_TYPICAL_WEIGHT = 0.1
-    HEAD_RIGID_WEIGHT = 0.3
-    MODIFIER_RIGID_WEIGHT = 0.2
+
 
 
 def apply_typical_score(df: pd.DataFrame, property_column: str, attribute: str, score: float, category: str) -> None:
@@ -57,7 +53,7 @@ def classify_laptop_by_scores(file_path: str, category: str, df: pd.DataFrame):
     """
     Classify laptops based on weighted scoring system for different properties
     """
-    weights = ScoreWeights()
+    weights = ScoreClassifier()
 
     # Initialize score column
     if f'Score_{category}' not in df.columns:
