@@ -107,7 +107,7 @@ class LaptopCategoryAnalyzer:
         )
         self.columns = [
             'DiskCapacity', 'CPU', 'GPU', 'OS',
-            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize'
+            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize','Touchscreen'
         ]
 
     def process_laptop(self, row: pd.Series) -> None:
