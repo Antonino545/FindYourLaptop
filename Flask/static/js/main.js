@@ -102,7 +102,8 @@ function renderLaptops(laptops, resetData = false) {
     laptops.forEach(laptop => {
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
-
+        if (laptop.ScreenSize===0)
+            laptop.ScreenSize = "N/A";
         const cardHTML = `
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-primary text-white">
@@ -123,7 +124,7 @@ function renderLaptops(laptops, resetData = false) {
                             <li class="list-group-item col"><strong>OS:</strong> ${laptop.OS}</li>
                             <li class="list-group-item col"><strong>Resolution:</strong> ${laptop.Resolution}</li>
                             <li class="list-group-item col"><strong>RAM:</strong> ${laptop.RAM} GB</li>
-                            <li class="list-group-item col"><strong>Screen Size:</strong> ${laptop.ScreenSize}"</li>
+                            <li class="list-group-item col"><strong>Screen Size:</strong> ${laptop.ScreenSize}</li>
                             <li class="list-group-item col"><strong>Weight:</strong> ${laptop.ItemWeight}</li>
                             <li class="list-group-item col"><strong>Category:</strong> ${laptop.Classification}</li>
                             <li class="list-group-item col"><strong>Length:</strong> ${laptop.Length}</li>

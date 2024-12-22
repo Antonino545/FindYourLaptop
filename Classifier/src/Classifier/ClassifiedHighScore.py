@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Dict, List
 import pandas as pd
 from tqdm import tqdm
-
+import numpy as np
 from src.Classifier.ScoreClassifier import ScoreClassifier
 from src.Cocos.CocosReader import read_cocos_with_scene
 
@@ -98,7 +98,13 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
 
     # Determine final classification based on highest score
     score_columns = [col for col in df.columns if col.startswith('Score_')]
-    df['Classification'] = df[score_columns].idxmax(axis=1).str.replace('Score_', '')
+
+
+    df['Classification'] = np.where(
+        df[score_columns].max(axis=1) >= ScoreClassifier.MODIFIER_TYPICAL_WEIGHT,
+        df[score_columns].idxmax(axis=1).str.replace('Score_', ''),
+        'not Classification'  # Assegna "not Classification" se la condizione non è soddisfatta
+    )
 
     # Remove intermediate score columns
     df.drop(columns=score_columns, inplace=True)
