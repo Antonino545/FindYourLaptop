@@ -129,6 +129,7 @@ function renderLaptops(laptops, resetData = false) {
                             <li class="list-group-item col"><strong>Length:</strong> ${laptop.Length}</li>
                             <li class="list-group-item col"><strong>Width:</strong> ${laptop.Width}</li>
                             <li class="list-group-item col"><strong>Thickness:</strong> ${laptop.Height}</li>
+                            <li class="list-group-item col"><strong>Touchscreen:</strong> ${laptop.Touchscreen}</li>
                         </div>
                     </ul>
                 </div>

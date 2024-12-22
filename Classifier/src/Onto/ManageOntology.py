@@ -48,7 +48,7 @@ class ManageOntology:
             'DiskCapacity', 'CPU', 'GPU', 'OS',
             'ItemWeight', 'Resolution', 'RAM',
             'Length', 'Width', 'Height',
-            'DedicatedGPU', 'ScreenSize'
+            'DedicatedGPU', 'ScreenSize','Touchscreen'
         ]
 
         # Create column classes
