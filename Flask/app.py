@@ -14,10 +14,10 @@ def index():
 # Rotta per recuperare i dati da un file CSV
 @app.route('/data/<name>', methods=['POST'])
 def data(name):
-    csv_file = f'../Data/Classified/Classified_{name}.csv'
+    csv_file = f'../Data/ClassifiedHighScore/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
-        df = pd.read_csv(csv_file)
+        df = pd.read_parquet(csv_file)
         return df.to_json(orient='records')
     except FileNotFoundError:
         return jsonify(None)
