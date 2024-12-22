@@ -1,5 +1,5 @@
 .DS_Store
 Data/
-docs/build/
-src/Cocos/Cocos_prototype/
-src/Cocos/__pycache__/
+Classifier/docs/build/
+Classifier/src/Cocos/Cocos_prototype/
+Classifier/src/Cocos/__pycache__/
