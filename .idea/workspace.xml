@@ -5,68 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="improvement in cleaning">
+      <change afterPath="$PROJECT_DIR$/Classifier/src/Classifier/ClassifiedHighScore.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classifier/src/Classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/src/Classifier.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Apple_Ultrabook.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Chromebook_Netbook.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Gaming.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Gaming.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Education_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Netbook.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Workstation.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Chromebook.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Gaming.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Gaming.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Gaming.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Gaming.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Gaming.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Gaming.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Ultrabook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Apple.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Gaming.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Gaming.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Workstation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Workstation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Convertible.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Convertible.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Education.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Education.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Gaming.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Netbook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Netbook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Notebook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Notebook.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Professional.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Professional.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Ultrabook.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Ultrabook.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/src/Classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/src/Classifier/Classifier.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -321,7 +262,7 @@
       <workItem from="1734853173794" duration="2993000" />
       <workItem from="1734856182838" duration="41000" />
       <workItem from="1734857988792" duration="960000" />
-      <workItem from="1734859132264" duration="11483000" />
+      <workItem from="1734859132264" duration="11782000" />
     </task>
     <task id="LOCAL-00001" summary="micro changes">
       <option name="closed" value="true" />
