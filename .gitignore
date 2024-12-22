@@ -1,5 +1,9 @@
 .DS_Store
-Data/
+Data/Cleaning
+Data/COCOS
+Data/Laptop_category_prototypes
+Data/Laptops.csv
+Data/LaptopsForClassification.csv
 Classifier/docs/build/
 Classifier/src/Cocos/Cocos_prototype/
 Classifier/src/Cocos/__pycache__/

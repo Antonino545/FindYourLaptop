@@ -4,23 +4,175 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="micro changes">
-      <change afterPath="$PROJECT_DIR$/Flask/static/css/main.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Flask/static/js/main.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Flask/templates/index.html" afterDir="false" />
+    <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="improvemnt in stability">
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Apple_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Chromebook_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Convertible_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Education_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Gaming_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Netbook_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Notebook_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Professional_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Ultrabook_Workstation.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Apple.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Chromebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Convertible.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Education.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Gaming.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Netbook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Notebook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Professional.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/COCOS/Workstation_Ultrabook.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Apple_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Chromebook_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Convertible_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Education_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Gaming_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Chromebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Netbook_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Notebook_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Professional_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Apple.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Ultrabook_Workstation.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Convertible.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Education.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Gaming.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Netbook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Notebook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Professional.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Classified/Classified_Workstation_Ultrabook.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Cleaning/AmazonLaptopData.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Cleaning/LaptopDataCleaned.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Apple.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Chromebook.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Convertible.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Education.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Gaming.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Netbook.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Notebook.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Professional.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Ultrabook.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptop_category_prototypes/Workstation.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Laptops.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/LaptopsForClassification.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Exstractdetail.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Exstractdetail.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Laptop_Data_Analytics.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Laptop_Data_Analytics.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Laptop_Data_Cleaning.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Laptop_Data_Cleaning.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/flask.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/flask.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flask/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/Flask/templates/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -275,7 +427,7 @@
       <workItem from="1734853173794" duration="2993000" />
       <workItem from="1734856182838" duration="41000" />
       <workItem from="1734857988792" duration="960000" />
-      <workItem from="1734859132264" duration="4476000" />
+      <workItem from="1734859132264" duration="8981000" />
     </task>
     <task id="LOCAL-00001" summary="micro changes">
       <option name="closed" value="true" />
@@ -293,13 +445,14 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="micro changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="micro changes" />
+    <MESSAGE value="improvemnt in stability" />
+    <option name="LAST_COMMIT_MESSAGE" value="improvemnt in stability" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Stage$LaptopGenerateCategoryPrototype__1_.coverage" NAME="LaptopGenerateCategoryPrototype (1) Coverage Results" MODIFIED="1734855341292" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/prototype" />
     <SUITE FILE_PATH="coverage/Stage$CocosGenerator.coverage" NAME="CocosGenerator Coverage Results" MODIFIED="1734858938431" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/Cocos" />
     <SUITE FILE_PATH="coverage/Stage$Exstractdetail.coverage" NAME="Exstractdetail Coverage Results" MODIFIED="1734858781650" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/DataCleanandAnalytics" />
-    <SUITE FILE_PATH="coverage/Stage$app.coverage" NAME="app Coverage Results" MODIFIED="1734863699588" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Flask" />
+    <SUITE FILE_PATH="coverage/Stage$app.coverage" NAME="app Coverage Results" MODIFIED="1734875367368" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Flask" />
     <SUITE FILE_PATH="coverage/Stage$LaptopCheckConsistency__1_.coverage" NAME="LaptopCheckConsistency (1) Coverage Results" MODIFIED="1734855575163" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/Cocos" />
     <SUITE FILE_PATH="coverage/Stage$LaptopCheckConsistency.coverage" NAME="LaptopCheckConsistency Coverage Results" MODIFIED="1734854373295" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/Cocos" />
     <SUITE FILE_PATH="coverage/Stage$CocosGenerator__1_.coverage" NAME="CocosGenerator (1) Coverage Results" MODIFIED="1734855569685" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/Cocos" />
