@@ -99,7 +99,6 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
     # Determine final classification based on highest score
     score_columns = [col for col in df.columns if col.startswith('Score_')]
 
-
     df['Classification'] = np.where(
         df[score_columns].max(axis=1) >= ScoreClassifier.MODIFIER_TYPICAL_WEIGHT,
         df[score_columns].idxmax(axis=1).str.replace('Score_', ''),
@@ -108,6 +107,7 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
 
     # Remove intermediate score columns
     df.drop(columns=score_columns, inplace=True)
+    df.to_parquet("../../../Data/LaptopsClassificated")
 
     # Save separate files for each category
     for category in df['Classification'].unique():
