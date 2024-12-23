@@ -3,8 +3,5 @@
   <component name="Black">
     <option name="sdkName" value="Tesi" />
   </component>
-  <component name="GithubDefaultAccount">
-    <option name="defaultAccountId" value="d4d73229-30a0-43a8-bfb3-421cbdca71d3" />
-  </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="Tesi" project-jdk-type="Python SDK" />
 </project>
