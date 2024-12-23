@@ -78,17 +78,9 @@ async function fetchLaptops(category1, category2, resetData = true) {
 function showNoLaptopsFound() {
     const container = document.getElementById('laptopContainer');
     container.innerHTML = '';
-    const card = document.createElement('div');
-    card.classList.add('col-md-4', 'mb-4');
-    const cardHTML = `
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-primary text-white">
-                <h5 class="card-title mb-0">No laptops found</h5>
-            </div>
-        </div>
-    `;
-    card.innerHTML = cardHTML;
-    container.appendChild(card);
+    const nolaptop = document.createElement('div');
+    nolaptop.innerHTML = `<h1 class="text-center mt-4">No laptops found</h1>`;
+    container.appendChild(nolaptop);
 }
 
 /**

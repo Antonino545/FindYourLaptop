@@ -18,9 +18,9 @@ img {
 }
 
 .card-title {
-    height: 100px;
-    line-height: 30px;
-    overflow: scroll;
+    max-height: 200px;
+    line-height: 20px;
+    overflow: hidden;
 }
 
 .loading-spinner {
