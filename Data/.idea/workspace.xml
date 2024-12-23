@@ -1,70 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="df0b8883-43f2-4415-9927-e5fdf6f37299" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../Classifier/DataCleanandAnalytics/Laptop_Data_Analytics.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/../Classifier/DataCleanandAnalytics/Laptop_Data_Analytics.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Classifier/DataCleanandAnalytics/Laptop_Data_Cleaning.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/../Classifier/DataCleanandAnalytics/Laptop_Data_Cleaning.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Classifier/src/Onto/ManageOntology.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Classifier/src/Onto/ManageOntology.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Classifier/src/prototype/LaptopGenerateCategoryPrototype.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Classifier/src/prototype/LaptopGenerateCategoryPrototype.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Notebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Notebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Workstation.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Apple_Workstation.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Education.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Education.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Chromebook_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Convertible_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Education_Convertible.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Education_Convertible.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Education_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Education_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Education_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Education_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Convertible.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Convertible.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Notebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Notebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Workstation.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Gaming_Workstation.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Apple.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Apple.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Chromebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Chromebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Education.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Education.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Notebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Notebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Netbook_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Apple.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Apple.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Chromebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Chromebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Education.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Education.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Notebook_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Apple.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Apple.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Chromebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Chromebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Convertible.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Convertible.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Education.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Education.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Notebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Notebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Workstation.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Professional_Workstation.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Apple.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Apple.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Chromebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Chromebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Convertible.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Convertible.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Netbook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Netbook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Notebook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Notebook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Ultrabook_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Apple.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Apple.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Convertible.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Convertible.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Education.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Education.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Gaming.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Gaming.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Professional.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Professional.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Ultrabook.parquet" beforeDir="false" afterPath="$PROJECT_DIR$/ClassifiedHighScore/Workstation_Ultrabook.parquet" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Flask/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/../Flask/static/js/main.js" afterDir="false" />
+    <list default="true" id="3593b15e-4ae8-4e02-b07c-d694cbe8046a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,22 +28,27 @@
     "accountId": "bcc24466-fce4-418e-9b78-461fa24dd393"
   }
 }]]></component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 5
-}</component>
-  <component name="ProjectId" id="2qaDGi41rdEGshgehBMEF8jYabB" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="2qcA3Nr1DM8cW5Hmeg1xb3YxpKg" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -113,13 +60,12 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="df0b8883-43f2-4415-9927-e5fdf6f37299" name="Changes" comment="" />
-      <created>1734891699135</created>
+      <changelist id="3593b15e-4ae8-4e02-b07c-d694cbe8046a" name="Changes" comment="" />
+      <created>1734951290485</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1734891699135</updated>
-      <workItem from="1734891700198" duration="2000" />
-      <workItem from="1734892574803" duration="1000" />
+      <updated>1734951290485</updated>
+      <workItem from="1734951291685" duration="641000" />
     </task>
     <servers />
   </component>
