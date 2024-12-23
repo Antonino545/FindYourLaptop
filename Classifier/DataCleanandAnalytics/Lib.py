@@ -212,7 +212,6 @@ def extract_gpu_from_title(title, current_gpu_model):
         # Normalize the GPU name
         gpu_model = re.sub(r'\s+', '-', match.group(0).strip().upper())
         gpu_model = re.sub(r'[()]', '', gpu_model)  # Remove standalone brackets
-
         return gpu_model
 
     # Return current GPU model if no match found
@@ -224,3 +223,4 @@ def clean_hard_drive(value):
     value = re.sub(r'-hdd|-ssd|hdd|ssd|sshd|emmc|nvme|sata|flashmemory|serialata600|embeddedmultimediacard|hybrid_drive|iii|serialata|hybriddrive|hybrid|5400rpmharddrive', '', value, flags=re.IGNORECASE)
     value = re.sub(r'1024gb|1000gb', '1tb', value, flags=re.IGNORECASE)
     return value
+

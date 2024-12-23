@@ -79,10 +79,9 @@ function showNoLaptopsFound() {
     const container = document.getElementById('laptopContainer');
     container.innerHTML = '';
     const nolaptop = document.createElement('div');
-    nolaptop.innerHTML = `<h1 class="text-center mt-4">No laptops found</h1>`;
+    nolaptop.innerHTML = `<h1 class="text-center">No laptops found</h1>`;
     container.appendChild(nolaptop);
 }
-
 /**
  * Funzione per renderizzare le card dei laptop
  * @param {Array} laptops - Array di oggetti laptop da renderizzare
@@ -174,11 +173,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Assicurati che entrambe le categorie siano selezionate e siano diverse
         if (!selectedCategory1 || !selectedCategory2) {
-            alert('Seleziona entrambe le categorie.');
+            showAlert('Seleziona entrambe le categorie.','danger');
             return;
         }
         if (selectedCategory1 === selectedCategory2) {
-            alert('Seleziona due categorie diverse.');
+            showAlert('Seleziona due categorie diverse.','danger');
             return;
         }
 
@@ -186,3 +185,13 @@ document.addEventListener('DOMContentLoaded', function() {
         fetchLaptops(selectedCategory1, selectedCategory2, true);
     });
 });
+
+function showAlert(message, type) {
+    const alertContainer = document.getElementById('alertContainer');
+    alertContainer.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `;
+}
