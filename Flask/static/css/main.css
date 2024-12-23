@@ -5,7 +5,7 @@
 }
 .main-image {
     max-width: 100%;
-    height: auto;
+    height: 100px;
 }
 img {
     max-width: 200px;
