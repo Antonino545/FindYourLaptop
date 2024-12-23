@@ -173,10 +173,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Assicurati che entrambe le categorie siano selezionate e siano diverse
         if (!selectedCategory1 || !selectedCategory2) {
+            const container = document.getElementById('laptopContainer');
+            container.innerHTML = '';
             showAlert('Seleziona entrambe le categorie.','danger');
             return;
         }
         if (selectedCategory1 === selectedCategory2) {
+            const container = document.getElementById('laptopContainer');
+            container.innerHTML = '';
             showAlert('Seleziona due categorie diverse.','danger');
             return;
         }
