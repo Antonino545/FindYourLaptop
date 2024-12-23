@@ -8,6 +8,7 @@ from typing import List, Dict, Tuple, Any
 
 from tqdm import tqdm  # Import tqdm for the progress bar
 
+from src.Cocos.CocosGenerator import process_prototypes
 from src.Cocos.CocosReader import read_cocos_file
 from src.Onto.ManageOntology import ManageOntology
 from src.common import logger
@@ -194,6 +195,9 @@ def read_all_json_files(prototype_dir: str) -> None:
 
 def main():
     """Entry point."""
+    print("GENERATING COCOS PROTOTYPES")
+    prototype_dir = '../../../Data/Laptop_category_prototypes'
+    process_prototypes(prototype_dir)
     print("If you want to check the consistency of the COCOS files, please wait a few minutes")
     print("if you don't have java installed, please install it")
     input("Press Enter to continue...")
