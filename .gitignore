@@ -9,3 +9,11 @@ Classifier/src/Cocos/Cocos_prototype/
 Classifier/src/Cocos/__pycache__/
 
 Data/.idea/
+
+Classifier/src/__pycache__/
+
+Classifier/src/Classifier/__pycache__/
+
+Classifier/src/Onto/__pycache__/
+
+Flask/__pycache__/
