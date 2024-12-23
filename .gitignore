@@ -7,3 +7,5 @@ Data/LaptopsForClassification.csv
 Classifier/docs/build/
 Classifier/src/Cocos/Cocos_prototype/
 Classifier/src/Cocos/__pycache__/
+
+Data/.idea/
