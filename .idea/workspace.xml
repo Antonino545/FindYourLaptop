@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="rename folder">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="micro changes">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/csv-editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/csv-editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/FlaskClassifierApp/app.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/static/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/FlaskClassifierApp/static/css/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/FlaskClassifierApp/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/FlaskClassifierApp/templates/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,11 +26,13 @@
       </list>
     </option>
   </component>
-  <component name="FlaskConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass">
+  <component name="FlaskConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass" module-name="Stage" is-module-sdk="true">
     <envs>
       <env key="FLASK_APP" value="app" />
     </envs>
     <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass" />
+    <option name="myUseModuleSdk" value="true" />
+    <option name="myModuleName" value="Stage" />
     <option name="myEnvs">
       <map>
         <entry key="FLASK_APP" value="app" />
@@ -55,6 +62,9 @@
 }</component>
   <component name="OptimizeOnSaveOptions">
     <option name="myRunOnSave" value="true" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
@@ -89,10 +99,18 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "run.code.analysis.last.selected.profile": "aDefault",
-    "settings.editor.selected.configurable": "actions.on.save",
+    "settings.editor.selected.configurable": "project.propDebugger",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="PyConsoleOptionsProvider">
+    <option name="myPythonConsoleState">
+      <console-settings module-name="Stage" is-module-sdk="true">
+        <option name="myUseModuleSdk" value="true" />
+        <option name="myModuleName" value="Stage" />
+      </console-settings>
+    </option>
+  </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/Flask/static/css" />
@@ -212,7 +230,7 @@
       <workItem from="1734856182838" duration="41000" />
       <workItem from="1734857988792" duration="960000" />
       <workItem from="1734859132264" duration="11782000" />
-      <workItem from="1735065260881" duration="597000" />
+      <workItem from="1735065260881" duration="1532000" />
     </task>
     <task id="LOCAL-00001" summary="micro changes">
       <option name="closed" value="true" />
@@ -254,7 +272,15 @@
       <option name="project" value="LOCAL" />
       <updated>1735065766049</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="micro changes">
+      <option name="closed" value="true" />
+      <created>1735065936829</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1735065936829</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -263,10 +289,10 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="improvemnt in stability" />
     <MESSAGE value="improvemnt in stability and add classified in git" />
-    <MESSAGE value="micro changes" />
     <MESSAGE value="improvement in cleaning" />
     <MESSAGE value="rename folder" />
-    <option name="LAST_COMMIT_MESSAGE" value="rename folder" />
+    <MESSAGE value="micro changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="micro changes" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Stage$LaptopGenerateCategoryPrototype__1_.coverage" NAME="LaptopGenerateCategoryPrototype (1) Coverage Results" MODIFIED="1734855341292" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/prototype" />
