@@ -1,6 +1,5 @@
-from flask import Flask, render_template, jsonify, request
 import pandas as pd
-import os
+from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
@@ -21,6 +20,7 @@ def ClassifiedHighScore(name):
         return df.to_json(orient='records')
     except FileNotFoundError:
         return jsonify(None)
+
 
 @app.route('/data/ThresholdBasedClassifier/<name>', methods=['POST'])
 def ThresholdBasedClassifier(name):
