@@ -4,16 +4,16 @@ Data/COCOS
 Data/Laptop_category_prototypes
 Data/Laptops.csv
 Data/LaptopsForClassification.csv
-Classifier/docs/build/
-Classifier/src/Cocos/Cocos_prototype/
-Classifier/src/Cocos/__pycache__/
+LaptopClassifier/docs/build/
+LaptopClassifier/src/Cocos/Cocos_prototype/
+LaptopClassifier/src/Cocos/__pycache__/
 
 Data/.idea/
 
-Classifier/src/__pycache__/
+LaptopClassifier/src/__pycache__/
 
-Classifier/src/Classifier/__pycache__/
+LaptopClassifier/src/Classifier/__pycache__/
 
-Classifier/src/Onto/__pycache__/
+LaptopClassifier/src/Onto/__pycache__/
 
 Flask/__pycache__/

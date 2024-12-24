@@ -2,7 +2,7 @@ import logging
 import os
 import re
 
-from src.Property import Property
+from LaptopClassifier.src.Property import Property
 
 # Configure logging
 logging.basicConfig(

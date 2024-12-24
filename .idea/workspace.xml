@@ -5,9 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d37ff58-6966-4ac3-b74b-b3b3e5ae6a74" name="Changes" comment="improvement in cleaning">
-      <change afterPath="$PROJECT_DIR$/Classifier/src/Classifier/ClassifiedHighScore.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Stage.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Stage.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/csv-editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/csv-editor.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classifier/src/Classifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/src/Classifier/Classifier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/Classifier.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/src/Classifier/ClassifiedHighScore.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/src/Classifier/ClassifiedHighScore.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classifier/src/Cocos/CocosGenerator.py" beforeDir="false" afterPath="$PROJECT_DIR$/Classifier/src/Cocos/CocosGenerator.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/flask.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Flask/.idea/vcs.xml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,35 +76,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "Python.Classifier.executor": "Run",
-    "Python.CocosGenerator (1).executor": "Run",
-    "Python.CocosGenerator.executor": "Run",
-    "Python.Exstractdetail (1).executor": "Run",
-    "Python.Exstractdetail.executor": "Run",
-    "Python.LaptopCheckConsistency (1).executor": "Run",
-    "Python.LaptopCheckConsistency.executor": "Run",
-    "Python.LaptopGenerateCategoryPrototype (1).executor": "Run",
-    "Python.LaptopGenerateCategoryPrototype.executor": "Run",
-    "Python.app.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SONARLINT_PRECOMMIT_ANALYSIS": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/Users/antonino/Documents/Project/Unito Project/Stage/Flask/static/css",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "run.code.analysis.last.selected.profile": "aDefault",
-    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Python.Classifier.executor&quot;: &quot;Run&quot;,
+    &quot;Python.CocosGenerator (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.CocosGenerator.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Exstractdetail (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.Exstractdetail.executor&quot;: &quot;Run&quot;,
+    &quot;Python.LaptopCheckConsistency (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.LaptopCheckConsistency.executor&quot;: &quot;Run&quot;,
+    &quot;Python.LaptopGenerateCategoryPrototype (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.LaptopGenerateCategoryPrototype.executor&quot;: &quot;Run&quot;,
+    &quot;Python.app.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SONARLINT_PRECOMMIT_ANALYSIS&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/antonino/Documents/Project/Unito Project/Stage/Flask/static/css&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/Flask/static/css" />
@@ -102,139 +118,6 @@
       <recent name="$PROJECT_DIR$/Classifier" />
       <recent name="$PROJECT_DIR$/Data/Cleaning" />
     </key>
-  </component>
-  <component name="RunManager" selected="Python.CocosGenerator">
-    <configuration name="Classifier" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Stage" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Classifier/src" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Classifier/src/Classifier.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="CocosGenerator" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Stage" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Classifier/src/Cocos" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Classifier/src/Cocos/CocosGenerator.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="Exstractdetail" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Stage" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Classifier/DataCleanandAnalytics" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Classifier/DataCleanandAnalytics/Exstractdetail.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="LaptopGenerateCategoryPrototype" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Stage" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Classifier/src/prototype" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Classifier/src/prototype/LaptopGenerateCategoryPrototype.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="app" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="Stage" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Flask" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Flask/app.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <list>
-      <item itemvalue="Python.CocosGenerator" />
-      <item itemvalue="Python.Exstractdetail" />
-      <item itemvalue="Python.LaptopGenerateCategoryPrototype" />
-      <item itemvalue="Python.app" />
-      <item itemvalue="Python.Classifier" />
-    </list>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Python.CocosGenerator" />
-        <item itemvalue="Python.app" />
-        <item itemvalue="Python.LaptopGenerateCategoryPrototype" />
-        <item itemvalue="Python.Exstractdetail" />
-        <item itemvalue="Python.Classifier" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -263,6 +146,7 @@
       <workItem from="1734856182838" duration="41000" />
       <workItem from="1734857988792" duration="960000" />
       <workItem from="1734859132264" duration="11782000" />
+      <workItem from="1735065260881" duration="191000" />
     </task>
     <task id="LOCAL-00001" summary="micro changes">
       <option name="closed" value="true" />
@@ -311,7 +195,7 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Stage$LaptopGenerateCategoryPrototype__1_.coverage" NAME="LaptopGenerateCategoryPrototype (1) Coverage Results" MODIFIED="1734855341292" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/prototype" />
-    <SUITE FILE_PATH="coverage/Stage$CocosGenerator.coverage" NAME="CocosGenerator Coverage Results" MODIFIED="1734878920928" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/Cocos" />
+    <SUITE FILE_PATH="coverage/Stage$CocosGenerator.coverage" NAME="CocosGenerator Coverage Results" MODIFIED="1735065435451" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/" />
     <SUITE FILE_PATH="coverage/Stage$Exstractdetail.coverage" NAME="Exstractdetail Coverage Results" MODIFIED="1734858781650" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/DataCleanandAnalytics" />
     <SUITE FILE_PATH="coverage/Stage$app.coverage" NAME="app Coverage Results" MODIFIED="1734877421491" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Flask" />
     <SUITE FILE_PATH="coverage/Stage$LaptopCheckConsistency__1_.coverage" NAME="LaptopCheckConsistency (1) Coverage Results" MODIFIED="1734855575163" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Classifier/src/Cocos" />
