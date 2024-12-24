@@ -12,9 +12,19 @@ def index():
 
 
 # Rotta per recuperare i dati da un file CSV
-@app.route('/data/<name>', methods=['POST'])
-def data(name):
+@app.route('/data/ClassifiedHighScore/<name>', methods=['POST'])
+def ClassifiedHighScore(name):
     csv_file = f'../Data/ClassifiedHighScore/{name}.parquet'
+    try:
+        # Leggi il CSV e converti in JSON
+        df = pd.read_parquet(csv_file)
+        return df.to_json(orient='records')
+    except FileNotFoundError:
+        return jsonify(None)
+
+@app.route('/data/ThresholdBasedClassifier/<name>', methods=['POST'])
+def ThresholdBasedClassifier(name):
+    csv_file = f'../Data/Classified/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)

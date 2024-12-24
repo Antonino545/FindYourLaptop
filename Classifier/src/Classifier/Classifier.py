@@ -72,11 +72,9 @@ class LaptopClassifier:
             f"From {modifier_category}": nmod,
             "From other categories": len(classified[(classified['Category'] != head_category) & (classified['Category'] != modifier_category)])
         }
-        if nhead > 10 and nmod > 10 and tot > 100:
-            classified.to_parquet(output_path, index=False)
-        else:
-            print("\nNo laptops classified for the hybrid category")
-            return
+
+        classified.to_parquet(output_path, index=False)
+
         for metric, value in metrics.items():
             print(f"{metric}: {value}")
 

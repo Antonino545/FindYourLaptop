@@ -6,7 +6,7 @@ const itemsPerPage = 6;
 let allLaptops = [];
 let isLoading = false;
 let hasMoreItems = true;
-
+let link="";
 /**
  * Funzione per recuperare i laptop in base alle categorie selezionate
  * @param {string} category1 - La prima categoria selezionata
@@ -29,11 +29,14 @@ async function fetchLaptops(category1, category2, resetData = true) {
     isLoading = true;
 
     try {
+        if(!category1 || !category2) {
+            return
+        }
         // Concatenare i valori dei dropdown nel formato del nome del file
         const filename = `${category1}_${category2}`;
 
         // Effettua la richiesta con il nome del file combinato
-        const response = await axios.post(`/data/${filename}`);
+        const response = await axios.post(`${link}${filename}`);
         const laptops = response.data;
 
         if (laptops == null || laptops.length === 0) {
@@ -64,6 +67,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
         currentPage++;
 
     } catch (error) {
+
         alert('Errore durante il caricamento dei dati.');
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
@@ -170,7 +174,19 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('submitBtn').addEventListener('click', function() {
         const selectedCategory1 = document.getElementById('headDropdown').value;
         const selectedCategory2 = document.getElementById('modfieDropdown').value;
+        const classifitorDropdown = document.getElementById('classifitorDropdown').value;
 
+        if (!classifitorDropdown ) {
+            const container = document.getElementById('laptopContainer');
+            container.innerHTML = '';
+            showAlert('Seleziona una classificazione.','danger');
+            return;
+        }
+        if (classifitorDropdown === "ThresholdBasedClassifier") {
+            link="/data/ThresholdBasedClassifier/";
+        } else {
+            link="/data/ClassifiedHighScore/";
+        }
         // Assicurati che entrambe le categorie siano selezionate e siano diverse
         if (!selectedCategory1 || !selectedCategory2) {
             const container = document.getElementById('laptopContainer');
