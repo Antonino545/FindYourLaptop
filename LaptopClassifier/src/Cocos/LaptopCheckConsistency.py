@@ -8,10 +8,10 @@ from typing import List, Dict, Tuple, Any
 
 from tqdm import tqdm  # Import tqdm for the progress bar
 
-from src.Cocos.CocosGenerator import process_prototypes
-from src.Cocos.CocosReader import read_cocos_file
-from src.Onto.ManageOntology import ManageOntology
-from src.common import logger
+from LaptopClassifier.src.Cocos.CocosGenerator import process_prototypes
+from LaptopClassifier.src.Cocos.CocosReader import read_cocos_file
+from LaptopClassifier.src.Onto.ManageOntology import ManageOntology
+from LaptopClassifier.src.common import logger
 
 
 def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tuple]]:

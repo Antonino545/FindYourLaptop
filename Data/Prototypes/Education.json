@@ -1,0 +1,71 @@
+{
+  "Education": {
+    "CPU": {
+      "celeron-n3350": 0.63,
+      "celeron-5205u": 0.65,
+      "amdeseries": 0.61,
+      "r3-3250u": 0.75,
+      "i5-7200u": 0.6,
+      "i3-1005g": 0.61,
+      "i3-1115g": 0.69,
+      "celeron-n4020": 0.9,
+      "i3-1215u": 0.6,
+      "amda6": 0.6,
+      "r5-3500u": 0.64,
+      "celeron-n4500": 0.6,
+      "celeron-n4120": 0.65,
+      "celeron-n4000": 0.64,
+      "pentium": 0.62,
+      "i5-1135g": 0.61,
+      "i5-1035g": 0.64,
+      "amd-a-series": 0.65
+    },
+    "GPU": {
+      "integrated": 0.9
+    },
+    "OS": {
+      "windows-10": 0.9,
+      "windows-11": 0.6
+    },
+    "ItemWeight": {
+      "light": 0.6,
+      "medium": 0.9
+    },
+    "Resolution": {
+      "1920x1080": 0.6,
+      "1366x768": 0.9
+    },
+    "RAM": {
+      "4.0": 0.9,
+      "16.0": 0.6,
+      "8.0": 0.63
+    },
+    "Length": {
+      "compact": 0.9,
+      "standard": 0.6
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "-true": 0.9
+    },
+    "ScreenSize": {
+      "11.6": 0.6,
+      "15.6": 0.9
+    },
+    "Touchscreen": {
+      "-true": 0.9
+    },
+    "DiskCapacity": {
+      "512gb": 0.9,
+      "64gb": 0.6,
+      "256gb": 0.65,
+      "1tb": 0.6,
+      "128gb": 0.88
+    }
+  }
+}

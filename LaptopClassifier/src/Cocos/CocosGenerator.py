@@ -2,8 +2,8 @@ import json
 import os
 from typing import List, Tuple, Dict, Any
 
-from src.Property import Property
-from src.common import logger
+from LaptopClassifier.src.Property import Property
+from LaptopClassifier.src.common import logger
 
 
 def read_json(file_path: str) -> Dict[str, Any]:
@@ -199,7 +199,7 @@ def main():
     """
     Main function to process prototypes.
     """
-    prototype_dir = '../../../Data/Laptop_category_prototypes'
+    prototype_dir = '../../../Data/Prototypes'
     process_prototypes(prototype_dir)
 
 

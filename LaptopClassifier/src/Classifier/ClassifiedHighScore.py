@@ -4,8 +4,8 @@ from typing import Dict, List
 import pandas as pd
 from tqdm import tqdm
 import numpy as np
-from src.Classifier.ScoreClassifier import ScoreClassifier
-from src.Cocos.CocosReader import read_cocos_with_scene
+from ThresholdBasedClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
+from  ThresholdBasedClassifier.src.Cocos.CocosReader import read_cocos_with_scene
 
 
 
