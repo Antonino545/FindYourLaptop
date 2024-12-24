@@ -1,14 +1,12 @@
 import os
-from dataclasses import dataclass
 from typing import Dict, List
+
+import numpy as np
 import pandas as pd
 from tqdm import tqdm
-import numpy as np
-from ThresholdBasedClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
-from  ThresholdBasedClassifier.src.Cocos.CocosReader import read_cocos_with_scene
 
-
-
+from LaptopClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
+from LaptopClassifier.src.Cocos.CocosReader import read_cocos_with_scene
 
 
 def apply_typical_score(df: pd.DataFrame, property_column: str, attribute: str, score: float, category: str) -> None:
