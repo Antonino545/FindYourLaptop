@@ -2,14 +2,14 @@
   "Chromebook": {
     "DiskCapacity": {
       "16gb": 0.75,
-      "64gb": 0.69,
+      "64gb": 0.7,
       "32gb": 0.9,
       "128gb": 0.6
     },
     "CPU": {
       "celeron": 0.9,
       "pentium": 0.62,
-      "celeron-n4500": 0.63,
+      "celeron-n4500": 0.62,
       "celeron-n4000": 0.75,
       "mediatekmt8183": 0.67,
       "celeron-n4020": 0.7,
@@ -19,7 +19,7 @@
       "amd-a-series": 0.63,
       "intel-core-m": 0.6,
       "amda6": 0.6,
-      "celeron-n3350": 0.8,
+      "celeron-n3350": 0.81,
       "mfamily": 0.6,
       "mediatek8317dual": 0.6,
       "amda4": 0.62,

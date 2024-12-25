@@ -206,7 +206,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     return scores
 
 
-def main():
+def createPrototype():
     """Main function of the program."""
     try:
         print("Downloading NLTK resources...")
@@ -235,4 +235,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    createPrototype()

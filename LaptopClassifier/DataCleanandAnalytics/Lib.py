@@ -1,6 +1,6 @@
-import pandas as pd
 import numpy as np
-import re
+import pandas as pd
+
 
 def process_laptop_dimensions(df, dimension_column='Product Dimensions'):
     """
@@ -129,24 +129,22 @@ def extract_ram_from_title(title):
     return None
 
 
-
-
 def extract_cpu_from_title(title, current_cpu_model, brand):
     # Regex aggiornata per catturare varianti di CPU
     match = re.search(
-    r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12|Threadripper|Epyc) ?\s*\d+\s*\d{4}[UHX]?|"
-    r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-    r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|m[3579]-\d{4}[A-Z]?)|"
-    r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+\s*\d{4}[A-Z]?|"
-    r"i[3579][- ]?\d{4}[A-Z]?|"
-    r"Ryzen\s*\d+\s*\d{4}[UHX]?|"
-    r"Celeron\s*\d{4}[A-Z]?|"
-    r"Celeron\s*N\d{4}|"
-    r"Intel Core m\d|"
-    r"M[1-9Y](\s*Pro|\s*Max|Ultra)?|"
-    r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
-    r"(Snapdragon\s*\d+(cx|Gen)?\s*\d?|Exynos\s*\d+|Kompanio\s*\d+))"
-    ,
+        r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12|Threadripper|Epyc) ?\s*\d+\s*\d{4}[UHX]?|"
+        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+        r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|m[3579]-\d{4}[A-Z]?)|"
+        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+\s*\d{4}[A-Z]?|"
+        r"i[3579][- ]?\d{4}[A-Z]?|"
+        r"Ryzen\s*\d+\s*\d{4}[UHX]?|"
+        r"Celeron\s*\d{4}[A-Z]?|"
+        r"Celeron\s*N\d{4}|"
+        r"Intel Core m\d|"
+        r"M[1-9Y](\s*Pro|\s*Max|Ultra)?|"
+        r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
+        r"(Snapdragon\s*\d+(cx|Gen)?\s*\d?|Exynos\s*\d+|Kompanio\s*\d+))"
+        ,
         title,
         flags=re.IGNORECASE  # Ignora maiuscole/minuscole
     )
@@ -164,7 +162,6 @@ def extract_cpu_from_title(title, current_cpu_model, brand):
         return cpu_model
     else:
         return current_cpu_model
-
 
 
 def extract_harddrive_from_title(title, current_harddisk):
@@ -188,9 +185,8 @@ def extract_harddrive_from_title(title, current_harddisk):
     return current_harddisk.replace(" ", "").upper() if isinstance(current_harddisk, str) else current_harddisk
 
 
-
-
 import re
+
 
 def extract_gpu_from_title(title, current_gpu_model):
     # Comprehensive patterns for dedicated GPUs
@@ -220,7 +216,24 @@ def extract_gpu_from_title(title, current_gpu_model):
 
 def clean_hard_drive(value):
     # Usare espressioni regolari per rimuovere parole specifiche e formati
-    value = re.sub(r'-hdd|-ssd|hdd|ssd|sshd|emmc|nvme|sata|flashmemory|serialata600|embeddedmultimediacard|hybrid_drive|iii|serialata|hybriddrive|hybrid|5400rpmharddrive', '', value, flags=re.IGNORECASE)
+    value = re.sub(
+        r'-hdd|-ssd|hdd|ssd|sshd|emmc|nvme|sata|flashmemory|serialata600|embeddedmultimediacard|hybrid_drive|iii|serialata|hybriddrive|hybrid|5400rpmharddrive',
+        '', value, flags=re.IGNORECASE)
     value = re.sub(r'1024gb|1000gb', '1tb', value, flags=re.IGNORECASE)
     return value
 
+
+def extract_os_from_title(title, current_os):
+    # Pattern per estrarre il sistema operativo
+    os_pattern = r"(?i)\b(Windows \d{2}|MacOS|OS X|Chrome OS|Linux|Ubuntu|FreeDOS|DOS|Android|iOS|Win \d{2}S|Win \d{2}|Mac OS|OSX|ChromeOS|Win\d{2})\b"
+    if not isinstance(title, str) or not isinstance(current_os, str):
+        return current_os  # Ritorna il sistema operativo corrente se i parametri non sono stringhe
+
+    match = re.search(os_pattern, title, re.IGNORECASE)
+
+    if match:
+        # Normalizzazione del sistema operativo
+        os = match.group(0).strip().upper().replace(" ", "")
+        return os
+    else:
+        return current_os
