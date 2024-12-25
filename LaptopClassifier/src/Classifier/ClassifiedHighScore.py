@@ -130,7 +130,7 @@ def run_high_score_classifier(data_path: str) -> None:
     # Save results
     save_categorized_results(df)
     print("\nClassification complete")
-    print("Results saved in the 'ThresholdBasedClassifier' folder")
+    print("Results saved in the 'ClassifiedHighScore' folder")
 
 
 def main():

@@ -2,27 +2,26 @@
   "Education": {
     "CPU": {
       "celeron-n3350": 0.64,
-      "i7": 0.78,
+      "i7": 0.77,
       "celeron-5205u": 0.6,
       "celeron-n4000": 0.67,
       "i5": 0.9,
       "i5-1135g": 0.62,
       "i3": 0.88,
       "r3-3250u": 0.65,
-      "amdathlonsilver3050u": 0.6,
+      "amd-athlon-silver3050u": 0.6,
       "i7-1065g": 0.61,
       "i5-1035g": 0.65,
-      "amda9": 0.62,
-      "celeron-n4020": 0.67,
-      "celeron-n3060": 0.6,
+      "amd-a9": 0.62,
+      "celeron-n4020": 0.69,
+      "celeron-n3060": 0.61,
       "pentium": 0.7,
       "intel-core-2-duo": 0.61,
-      "inteln4020": 0.61,
       "i5-8250u": 0.62,
-      "amda6": 0.65,
+      "amd-a6": 0.65,
       "r5-3500u": 0.62,
       "i5-1021": 0.6,
-      "celeron": 0.66,
+      "celeron": 0.67,
       "intelpentiumdual-core": 0.6,
       "celeron-n3050": 0.61,
       "r3-3200u": 0.61,
@@ -31,10 +30,10 @@
       "r5-2500u": 0.6,
       "i7-1165g": 0.61,
       "r7-3700u": 0.6,
+      "i7-8550u": 0.6,
       "r5-5500u": 0.62,
       "intelatom": 0.61,
       "r7-5700u": 0.6,
-      "i7-8550u": 0.6,
       "amdturion64x2": 0.6
     },
     "GPU": {
@@ -72,7 +71,7 @@
       "thin": 0.9
     },
     "DedicatedGPU": {
-      "-true": 0.9
+      "false": 0.9
     },
     "ScreenSize": {
       "11.6": 0.6,
@@ -80,7 +79,7 @@
       "17.3": 0.61
     },
     "Touchscreen": {
-      "-true": 0.9
+      "false": 0.9
     },
     "DiskCapacity": {
       "1tb": 0.9,

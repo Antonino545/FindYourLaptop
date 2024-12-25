@@ -39,6 +39,7 @@ class Conf:
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
             'fhd', 'uhd', 'qhd', 'wqhd', 'hybrid', 'no', 'yes', 'pcie',
             'graphic', 'cpu', 'gma', '--', 'see-more', 'unknown', 'no-information', 'unknown-gpu', 'mobilecpu'
+            , 'intelmobilecpu', '8032'
         }
 
     MAPSYN = {
@@ -141,6 +142,7 @@ class LaptopCategoryAnalyzer:
                 total_words = sum(word_freq.values())
 
                 if total_words > 0:
+
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
                         data_to_write[attribute] = scores
@@ -192,8 +194,6 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     scores = {}
 
     for word, count in word_freq.items():
-        if word == 'false':
-            word = '-true'
         if len(word_freq) == 1:
             return {word: 1}
         freq = count / total_words

@@ -13,9 +13,12 @@ def read_cocos_data(file_path):
 
 def update_score(df, prop_type, prop, score, is_rigid):
     prop = 'True' if prop == 'true' else prop
+    prop = 'False' if prop == 'false' else prop
     mask = df[prop_type].astype(str).str.contains(str(prop), na=False)
     if is_rigid:
+        print(f"Rigid: {prop_type} {prop} {score}")
         df.loc[~mask, 'Score'] = 0
+        df.to_csv("Test.csv")
     df.loc[mask, 'Score'] += score
 
 
@@ -91,7 +94,8 @@ def TheasholdBasedClassifier(prototype_dir):
 
 
 def main():
-    TheasholdBasedClassifier('../../../Data/COCOS')
+    prototype_dir = '../../../Data/COCOS'
+    TheasholdBasedClassifier(prototype_dir)
 
 
 if __name__ == '__main__':
