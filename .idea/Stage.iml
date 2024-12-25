@@ -11,7 +11,7 @@
     <option name="TEMPLATE_CONFIGURATION" value="Jinja2" />
     <option name="TEMPLATE_FOLDERS">
       <list>
-        <option value="$MODULE_DIR$/Flask/templates" />
+        <option value="$MODULE_DIR$/FlaskClassifierApp/templates" />
       </list>
     </option>
   </component>
