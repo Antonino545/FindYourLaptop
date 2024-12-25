@@ -9,13 +9,11 @@
     },
     "CPU": {
       "i5": 0.9,
-      "i7": 0.89,
-      "intel-core-2-duo": 0.75,
-      "intel-core-m": 0.61,
-      "m8": 0.6,
-      "m2": 0.61,
-      "m1": 0.6,
-      "m9": 0.63
+      "i7": 0.87,
+      "intel-core-2-duo": 0.72,
+      "intel-core-m": 0.6,
+      "m2": 0.6,
+      "powerpcg4": 0.64
     },
     "GPU": {
       "integrated": 0.9

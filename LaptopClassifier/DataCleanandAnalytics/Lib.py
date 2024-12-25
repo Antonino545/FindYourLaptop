@@ -130,36 +130,39 @@ def extract_ram_from_title(title):
 
 
 def extract_cpu_from_title(title, current_cpu_model, brand):
-    # Regex aggiornata per catturare varianti di CPU
-    match = re.search(
-        r"(AMD\s*(Ryzen|Athlon|Turion|Sempron|Opteron|A4|A6|A8|A10|A12|Threadripper|Epyc) ?\s*\d+\s*\d{4}[UHX]?|"
-        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-        r"Intel\s*(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|m[3579]-\d{4}[A-Z]?)|"
-        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+\s*\d{4}[A-Z]?|"
+    pattern = (
+        r"(Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+        r"Intel\s*(Core\s*)?(i[3579][- ]?\d{3,4}[A-Z]?|N\d{4}|m[3579]-\d{4}[A-Z]?)|"
+        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
         r"i[3579][- ]?\d{4}[A-Z]?|"
-        r"Ryzen\s*\d+\s*\d{4}[UHX]?|"
+        r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
         r"Celeron\s*\d{4}[A-Z]?|"
         r"Celeron\s*N\d{4}|"
         r"Intel Core m\d|"
-        r"M[1-9Y](\s*Pro|\s*Max|Ultra)?|"
+        r"PowerPC G\d|"
+        r"Snapdragon\s*\d+(cx|Gen)?\s*\d?|"
+        r"Exynos\s*\d+|"
+        r"PowerPC G4|"
+        r"A(10|12|13|14|8|9|6|4|2|1)-\d{3,4}[A-Z]?|"
+        r"AMD Athlon (Gold|Silver) \d{3,4}U|"
+        r"Intel\s*Core\s*H\s*Series|"
+        r"M[1-5Y](\s*Pro|\s*Max|Ultra)?(?!\d)|"
         r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
-        r"(Snapdragon\s*\d+(cx|Gen)?\s*\d?|Exynos\s*\d+|Kompanio\s*\d+))"
-        ,
-        title,
-        flags=re.IGNORECASE  # Ignora maiuscole/minuscole
+        r"AMD A[4-9]-Series|"
+        r"AMD A(10|12|13|14|8|9|6|4|2|1)|"
+        r"Kompanio\s*\d+)"
     )
 
+    match = re.search(pattern, title, flags=re.IGNORECASE)
+
     if match:
-        # Controllo specifico per processori Apple M1/M2
         if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", match.group(0), flags=re.IGNORECASE):
             if brand.lower() == "apple":
                 return match.group(0).upper().replace(" ", "")
             else:
                 return current_cpu_model
 
-        # Normalizzazione per evitare spazi e maiuscole
-        cpu_model = match.group(0).strip().upper().replace(" ", "")
-        return cpu_model
+        return match.group(0).strip().upper().replace(" ", "")
     else:
         return current_cpu_model
 
@@ -237,3 +240,10 @@ def extract_os_from_title(title, current_os):
         return os
     else:
         return current_os
+
+
+if __name__ == '__main__':
+    print(extract_cpu_from_title(
+        'Lenovo 130-15AST 15.6" Laptop AMD A9-Series, 8GB DDR4 RAM, 128GB SSD, Wi-Fi, HDMI, Bluetooth, Windows 10, Black',
+        'Intel Core i7-10750H',
+        'Lenovo'))
