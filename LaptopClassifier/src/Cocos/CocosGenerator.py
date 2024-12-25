@@ -142,13 +142,15 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../..
         write_section("Concetto Principale", {"Head Concept Name": head_name, "Head Concept Count": n_head})
         write_section("Concetto Modificatore",
                       {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
-        for m1 in modifier_typical:  # Remove properties with probability less than 0.65
-            if m1.prob <= 0.65:
-                modifier_typical.remove(m1)
-        head_typical = head_typical + commonTypicalProperties
+        # unifica le due liste di proprietà head e common
+        head_typical.extend(commonTypicalProperties)
+        head_typical.sort(key=lambda x: x.column)
+        head_rigid.sort(key=lambda x: x.column)
+        modifier_typical.sort(key=lambda x: x.column)
+        modifier_rigid.sort(key=lambda x: x.column)
         property_sections = [
             ("Head Rigid Properties", head_rigid, "head"),
-            ("Head Typical Properties", head_typical + commonTypicalProperties, "T(head)"),
+            ("Head Typical Properties", head_typical, "T(head)"),
             ("Modifier Typical Properties", modifier_typical, "T(modifier)"),
             ("Modifier Rigid Properties", modifier_rigid, "modifier"),
 

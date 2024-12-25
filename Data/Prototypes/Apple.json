@@ -13,7 +13,7 @@
       "intel-core-2-duo": 0.72,
       "intel-core-m": 0.6,
       "m2": 0.6,
-      "powerpcg4": 0.64
+      "powerpcg4": 0.63
     },
     "GPU": {
       "integrated": 0.9
@@ -42,7 +42,7 @@
       "thick": 0.9
     },
     "DedicatedGPU": {
-      "-true": 0.9
+      "false": 0.9
     },
     "ScreenSize": {
       "13.3": 0.9,
@@ -50,7 +50,7 @@
       "11.6": 0.6
     },
     "Touchscreen": {
-      "-true": 1
+      "false": 1
     },
     "Resolution": {
       "2560x1600": 0.9,

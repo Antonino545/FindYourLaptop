@@ -6,7 +6,8 @@ const itemsPerPage = 6;
 let allLaptops = [];
 let isLoading = false;
 let hasMoreItems = true;
-let link="";
+let link = "";
+
 /**
  * Funzione per recuperare i laptop in base alle categorie selezionate
  * @param {string} category1 - La prima categoria selezionata
@@ -29,7 +30,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
     isLoading = true;
 
     try {
-        if(!category1 || !category2) {
+        if (!category1 || !category2) {
             return
         }
         // Concatenare i valori dei dropdown nel formato del nome del file
@@ -86,6 +87,7 @@ function showNoLaptopsFound() {
     nolaptop.innerHTML = `<h1 class="text-center">No laptops found</h1>`;
     container.appendChild(nolaptop);
 }
+
 /**
  * Funzione per renderizzare le card dei laptop
  * @param {Array} laptops - Array di oggetti laptop da renderizzare
@@ -97,7 +99,7 @@ function renderLaptops(laptops, resetData = false) {
     laptops.forEach(laptop => {
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
-        if (laptop.ScreenSize===0)
+        if (laptop.ScreenSize === 0)
             laptop.ScreenSize = "N/A";
         const cardHTML = `
             <div class="card shadow-sm h-100">
@@ -105,28 +107,30 @@ function renderLaptops(laptops, resetData = false) {
                     <h5 class="card-title mb-0">${laptop.title}</h5>
                 </div>
                 <div class="card-body">
-                    <div class="text-center mb-3">
+                    <div class="text-center mb-3 card-image">
                         <a href="${laptop.images}" target="_blank">
                             <img src="${laptop.images}" alt="Main Image">
                         </a>
                     </div>
                     <ul class="list-group list-group-flush mt-3">
-                        <div class="row row-cols-2">
-                            <li class="list-group-item col"><strong>Disk Capacity:</strong> ${laptop.DiskCapacity}</li>
-                            <li class="list-group-item col"><strong>CPU:</strong> ${laptop.CPU}</li>
-                            <li class="list-group-item col"><strong>DedicatedGPU:</strong> ${laptop.DedicatedGPU}</li>
-                            <li class="list-group-item col"><strong>GPU:</strong> ${laptop.GPU}</li>
-                            <li class="list-group-item col"><strong>OS:</strong> ${laptop.OS}</li>
-                            <li class="list-group-item col"><strong>Resolution:</strong> ${laptop.Resolution}</li>
-                            <li class="list-group-item col"><strong>RAM:</strong> ${laptop.RAM} GB</li>
-                            <li class="list-group-item col"><strong>Screen Size:</strong> ${laptop.ScreenSize}</li>
-                            <li class="list-group-item col"><strong>Weight:</strong> ${laptop.ItemWeight}</li>
-                            <li class="list-group-item col"><strong>Category:</strong> ${laptop.Classification}</li>
-                            <li class="list-group-item col"><strong>Length:</strong> ${laptop.Length}</li>
-                            <li class="list-group-item col"><strong>Width:</strong> ${laptop.Width}</li>
-                            <li class="list-group-item col"><strong>Thickness:</strong> ${laptop.Height}</li>
-                            <li class="list-group-item col"><strong>Touchscreen:</strong> ${laptop.Touchscreen}</li>
-                        </div>
+<div class="row row-cols-2">
+    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity}</li>
+    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU}</li>
+    <li class="list-group-item col"><strong>DedicatedGPU:</strong><br> ${laptop.DedicatedGPU ? 'Yes' : 'No'}</li>
+    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU}</li>
+    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS}</li>
+    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution}</li>
+    <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM} GB</li>
+    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize}</li>
+    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight}</li>
+    <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification}</li>
+    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length}</li>
+    <li class="list-group-item col"><strong>Width:</strong><br> ${laptop.Width}</li>
+    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height}</li>
+    <li class="list-group-item col"><strong>Touchscreen:</strong><br> ${laptop.Touchscreen ? 'Yes' : 'No'}</li>
+    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category}</li>
+    <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand}</li>
+</div>
                     </ul>
                 </div>
             </div>
@@ -168,36 +172,36 @@ function createIntersectionObserver() {
 /**
  * Listener per il pulsante di invio
  */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     createIntersectionObserver();
 
-    document.getElementById('submitBtn').addEventListener('click', function() {
+    document.getElementById('submitBtn').addEventListener('click', function () {
         const selectedCategory1 = document.getElementById('headDropdown').value;
         const selectedCategory2 = document.getElementById('modfieDropdown').value;
         const classifitorDropdown = document.getElementById('classifitorDropdown').value;
 
-        if (!classifitorDropdown ) {
+        if (!classifitorDropdown) {
             const container = document.getElementById('laptopContainer');
             container.innerHTML = '';
-            showAlert('Seleziona una classificazione.','danger');
+            showAlert('Seleziona una classificazione.', 'danger');
             return;
         }
         if (classifitorDropdown === "ThresholdBasedClassifier") {
-            link="/data/ThresholdBasedClassifier/";
+            link = "/data/ThresholdBasedClassifier/";
         } else {
-            link="/data/ClassifiedHighScore/";
+            link = "/data/ClassifiedHighScore/";
         }
         // Assicurati che entrambe le categorie siano selezionate e siano diverse
         if (!selectedCategory1 || !selectedCategory2) {
             const container = document.getElementById('laptopContainer');
             container.innerHTML = '';
-            showAlert('Seleziona entrambe le categorie.','danger');
+            showAlert('Seleziona entrambe le categorie.', 'danger');
             return;
         }
         if (selectedCategory1 === selectedCategory2) {
             const container = document.getElementById('laptopContainer');
             container.innerHTML = '';
-            showAlert('Seleziona due categorie diverse.','danger');
+            showAlert('Seleziona due categorie diverse.', 'danger');
             return;
         }
 
