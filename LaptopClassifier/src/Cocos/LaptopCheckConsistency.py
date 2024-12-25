@@ -193,11 +193,12 @@ def read_all_json_files(prototype_dir: str) -> None:
     print("Results saved in ../../Data/COCOS/")
 
 
-def main():
+def LaptopCheckCOnsistency():
     """Entry point."""
     print("GENERATING COCOS PROTOTYPES")
     prototype_dir = '../../../Data/Prototypes/'
     process_prototypes(prototype_dir)
+
     print("If you want to check the consistency of the COCOS files, please wait a few minutes")
     print("if you don't have java installed, please install it")
     input("Press Enter to continue...")
@@ -206,4 +207,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    LaptopCheckCOnsistency()

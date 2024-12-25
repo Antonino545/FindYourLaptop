@@ -67,14 +67,14 @@ def save_and_report(df, name, file_path):
         "From other categories": len(
             classified[(classified['Category'] != head_category) & (classified['Category'] != modifier_category)])
     }
-
-    classified.to_parquet(output_path, index=False)
+    if len(classified) > 0:
+        classified.to_parquet(output_path, index=False)
 
     for metric, value in metrics.items():
         print(f"{metric}: {value}")
 
 
-def process_classifier(prototype_dir):
+def TheasholdBasedClassifier(prototype_dir):
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
@@ -91,7 +91,7 @@ def process_classifier(prototype_dir):
 
 
 def main():
-    process_classifier('../../../Data/COCOS')
+    TheasholdBasedClassifier('../../../Data/COCOS')
 
 
 if __name__ == '__main__':
