@@ -118,7 +118,7 @@ def run_high_score_classifier(data_path: str) -> None:
     Main classification process that reads input data and processes all concept files
     """
     # Load dataset
-    df = pd.read_csv('../../../Data/LaptopsForClassification.csv')
+    df = pd.read_parquet('../../../Data/LaptopDataCleanedCategory.parquet')
 
     # Process each concept file
     for file in tqdm(os.listdir(data_path), desc="Processing concept files"):
@@ -130,7 +130,7 @@ def run_high_score_classifier(data_path: str) -> None:
     # Save results
     save_categorized_results(df)
     print("\nClassification complete")
-    print("Results saved in the 'Classified' folder")
+    print("Results saved in the 'ThresholdBasedClassifier' folder")
 
 
 def main():

@@ -13,7 +13,7 @@ def index():
 # Rotta per recuperare i dati da un file CSV
 @app.route('/data/ClassifiedHighScore/<name>', methods=['POST'])
 def ClassifiedHighScore(name):
-    csv_file = f'../Data/ClassifiedHighScore/{name}.parquet'
+    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedHighScore/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
@@ -24,12 +24,13 @@ def ClassifiedHighScore(name):
 
 @app.route('/data/ThresholdBasedClassifier/<name>', methods=['POST'])
 def ThresholdBasedClassifier(name):
-    csv_file = f'../Data/Classified/{name}.parquet'
+    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ThresholdBasedClassifier/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
         return df.to_json(orient='records')
     except FileNotFoundError:
+        print("File non trovato")
         return jsonify(None)
 
 
