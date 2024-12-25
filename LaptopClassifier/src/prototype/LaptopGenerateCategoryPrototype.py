@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import string
 from collections import defaultdict
 from typing import Dict, Set
@@ -39,7 +38,7 @@ class Conf:
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
             'fhd', 'uhd', 'qhd', 'wqhd', 'hybrid', 'no', 'yes', 'pcie',
-            'graphic', 'cpu', 'gma', '--', 'see-more','unknown','no-information','unknown-gpu','mobilecpu'
+            'graphic', 'cpu', 'gma', '--', 'see-more', 'unknown', 'no-information', 'unknown-gpu', 'mobilecpu'
         }
 
     MAPSYN = {
@@ -107,7 +106,7 @@ class LaptopCategoryAnalyzer:
         )
         self.columns = [
             'DiskCapacity', 'CPU', 'GPU', 'OS',
-            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize','Touchscreen'
+            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize', 'Touchscreen'
         ]
 
     def process_laptop(self, row: pd.Series) -> None:
@@ -194,7 +193,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
 
     for word, count in word_freq.items():
         if word == 'false':
-            word='-true'
+            word = '-true'
         if len(word_freq) == 1:
             return {word: 1}
         freq = count / total_words
@@ -216,11 +215,9 @@ def main():
         nltk.download('wordnet')
         print("Resources downloaded successfully!")
         print("Loading Laptop data...")
-        filepath= "../../../Data/Laptops.csv"
+        filepath = "../../../Data/LaptopDataCleanedCategory.parquet"
 
-
-
-        df = pd.read_csv( os.path.abspath(filepath))
+        df = pd.read_parquet(os.path.abspath(filepath))
 
         print("Data loaded or Updated successfully!")
         print(f"Starting processing... Total: {len(df)} Laptops")

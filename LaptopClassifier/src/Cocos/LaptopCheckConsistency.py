@@ -196,7 +196,7 @@ def read_all_json_files(prototype_dir: str) -> None:
 def main():
     """Entry point."""
     print("GENERATING COCOS PROTOTYPES")
-    prototype_dir = '../../../Data/Laptop_category_prototypes'
+    prototype_dir = '../../../Data/Prototypes/'
     process_prototypes(prototype_dir)
     print("If you want to check the consistency of the COCOS files, please wait a few minutes")
     print("if you don't have java installed, please install it")
