@@ -17,3 +17,5 @@ LaptopClassifier/src/Classifier/__pycache__/
 LaptopClassifier/src/Onto/__pycache__/
 
 FlaskClassifierApp/__pycache__/
+
+.idea/
