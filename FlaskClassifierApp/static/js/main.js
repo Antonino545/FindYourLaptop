@@ -114,22 +114,22 @@ function renderLaptops(laptops, resetData = false) {
                     </div>
                     <ul class="list-group list-group-flush mt-3">
 <div class="row row-cols-2">
-    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity}</li>
-    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU}</li>
+    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity : 'N/A'}</li>
+    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU : 'N/A'}</li>
     <li class="list-group-item col"><strong>DedicatedGPU:</strong><br> ${laptop.DedicatedGPU ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU}</li>
-    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS}</li>
-    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution}</li>
-    <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM} GB</li>
-    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize}</li>
-    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight}</li>
-    <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification}</li>
-    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length}</li>
-    <li class="list-group-item col"><strong>Width:</strong><br> ${laptop.Width}</li>
-    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height}</li>
+    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU ? laptop.GPU : 'N/A'}</li>
+    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS ? laptop.OS : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution ? laptop.Resolution : 'N/A'}</li>
+    <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM ? laptop.RAM + ' GB' : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight ? laptop.ItemWeight : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification ? laptop.Classification : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length ? laptop.Length : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Width:</strong><br> ${laptop.Width ? laptop.Width : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height ? laptop.Height : 'N/A'}</li>
     <li class="list-group-item col"><strong>Touchscreen:</strong><br> ${laptop.Touchscreen ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category}</li>
-    <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand}</li>
+    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category ? laptop.Category : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand ? laptop.Brand : 'N/A'}</li>
 </div>
                     </ul>
                 </div>
