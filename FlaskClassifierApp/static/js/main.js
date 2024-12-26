@@ -114,22 +114,22 @@ function renderLaptops(laptops, resetData = false) {
                     </div>
                     <ul class="list-group list-group-flush mt-3">
 <div class="row row-cols-2">
-    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity : 'N/A'}</li>
-    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU : 'N/A'}</li>
+        <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand ? laptop.Brand.charAt(0).toUpperCase() + laptop.Brand.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity.charAt(0).toUpperCase() + laptop.DiskCapacity.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>DedicatedGPU:</strong><br> ${laptop.DedicatedGPU ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU ? laptop.GPU : 'N/A'}</li>
-    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS ? laptop.OS : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution ? laptop.Resolution : 'N/A'}</li>
+    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS ? laptop.OS.replace("-", " ").charAt(0).toUpperCase() + laptop.OS.replace("-", " ").slice(1) : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution ? laptop.Resolution.charAt(0).toUpperCase() + laptop.Resolution.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM ? laptop.RAM + ' GB' : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight ? laptop.ItemWeight : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification ? laptop.Classification : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length ? laptop.Length : 'N/A'}</li>
-    <li class="list-group-item col" ><strong>Width:</strong><br> ${laptop.Width ? laptop.Width : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height ? laptop.Height : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize.charAt(0).toUpperCase() + laptop.ScreenSize.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight ? laptop.ItemWeight.charAt(0).toUpperCase() + laptop.ItemWeight.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification ? laptop.Classification.charAt(0).toUpperCase() + laptop.Classification.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length ? laptop.Length.charAt(0).toUpperCase() + laptop.Length.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Width:</strong><br> ${laptop.Width ? laptop.Width.charAt(0).toUpperCase() + laptop.Width.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height ? laptop.Height.charAt(0).toUpperCase() + laptop.Height.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>Touchscreen:</strong><br> ${laptop.Touchscreen ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category ? laptop.Category : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand ? laptop.Brand : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category ? laptop.Category.charAt(0).toUpperCase() + laptop.Category.slice(1).replace("-", " ") : 'N/A'}</li>
 </div>
                     </ul>
                 </div>
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function showAlert(message, type) {
     const alertContainer = document.getElementById('alertContainer');
     alertContainer.innerHTML = `
-        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        <div class="alert alert-${type} alert-dismissible fade show mt-2" role="alert">
             ${message}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>

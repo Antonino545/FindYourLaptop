@@ -40,9 +40,30 @@ img {
     overflow: hidden;
 }
 
+/* Stili per l'header della card */
 .card-header {
+    background-color: var(--bs-primary);
+    color: white;
+    padding: 1rem;
     height: 100px;
     overflow: hidden;
+}
+
+.card-header .card-title {
+    margin-bottom: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Mostra 3 righe di testo */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Opzionale: stile per titoli molto lunghi su dispositivi mobili */
+@media (max-width: 768px) {
+    .card-header .card-title {
+        -webkit-line-clamp: 2; /* Riduce a 2 righe su mobile */
+        font-size: 1rem;
+    }
 }
 
 li.list-group-item {
