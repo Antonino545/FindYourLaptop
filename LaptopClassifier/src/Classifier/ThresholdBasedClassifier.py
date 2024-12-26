@@ -11,15 +11,15 @@ def read_cocos_data(file_path):
     return read_cocos_with_scene(file_path)
 
 
-def update_score(df, prop_type, prop, score, is_rigid):
-    prop = 'True' if prop == 'true' else prop
-    prop = 'False' if prop == 'false' else prop
-    mask = df[prop_type].astype(str).str.contains(str(prop), na=False)
+def update_score(df, prop_type, prop, score, is_rigid, probabilation):
+    config = ScoreClassifier()
+    mask = df[prop_type].astype(str).str.contains(str(prop), na=False, case=False)
     if is_rigid:
-        print(f"Rigid: {prop_type} {prop} {score}")
         df.loc[~mask, 'Score'] = 0
-        df.to_csv("Test.csv")
-    df.loc[mask, 'Score'] += score
+    if probabilation >= 0.9:
+        df.loc[mask, 'Score'] += config.HEAD_RIGID_WEIGHT
+    else:
+        df.loc[mask, 'Score'] += score
 
 
 def process_properties(df, property_type, properties, score_value):
@@ -29,7 +29,11 @@ def process_properties(df, property_type, properties, score_value):
             continue
         for prop in props:
             attribute = prop['attribute'] if isinstance(prop, dict) else prop
-            update_score(df, prop_type, attribute, score_value, is_rigid)
+            if not is_rigid:
+                probabilation = prop['prob'] if isinstance(prop, dict) else 0
+            else:
+                probabilation = 1
+            update_score(df, prop_type, attribute, score_value, is_rigid, probabilation)
 
 
 def classify(file_path, name):

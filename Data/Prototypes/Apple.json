@@ -22,7 +22,7 @@
       "mac-os": 1
     },
     "ItemWeight": {
-      "medium": 0.9,
+      "heavy": 0.9,
       "light": 0.6
     },
     "RAM": {
@@ -38,16 +38,16 @@
       "narrow": 0.9
     },
     "Height": {
-      "thin": 0.6,
-      "thick": 0.9
+      "thin": 0.9,
+      "thick": 0.6
     },
     "DedicatedGPU": {
       "false": 0.9
     },
     "ScreenSize": {
-      "13.3": 0.9,
-      "15.4": 0.64,
-      "11.6": 0.6
+      "inch": 0.9,
+      "13.3": 0.71,
+      "15.4": 0.6
     },
     "Touchscreen": {
       "false": 1

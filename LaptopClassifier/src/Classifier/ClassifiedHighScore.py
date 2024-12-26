@@ -21,8 +21,7 @@ def apply_rigid_score(df: pd.DataFrame, property_column: str, required_value: st
     """
     Apply score for rigid properties, zeroing out scores for non-matching items
     """
-    required_value = 'True' if required_value == 'true' else required_value
-    mask = df[property_column].astype(str).str.contains(str(required_value), na=False)
+    mask = df[property_column].astype(str).str.contains(str(required_value), na=False, case=False)
     df.loc[~mask, f'Score_{category}'] = 0
     df.loc[mask, f'Score_{category}'] += score
 
