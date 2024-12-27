@@ -11,18 +11,18 @@ def read_cocos_data(file_path):
     return read_cocos_with_scene(file_path)
 
 
-def update_score(df, prop_type, prop, score, is_rigid, probabilation):
+def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type):
     config = ScoreClassifier()
     mask = df[prop_type].astype(str).str.contains(str(prop), na=False, case=False)
     if is_rigid:
-        df.loc[~mask, 'Score'] = 0
+        df.loc[~mask, score_type] = 0
     if probabilation >= 0.9:
-        df.loc[mask, 'Score'] += config.HEAD_RIGID_WEIGHT
+        df.loc[mask, score_type] += config.HEAD_RIGID_WEIGHT
     else:
-        df.loc[mask, 'Score'] += score
+        df.loc[mask, score_type] += score
 
 
-def process_properties(df, property_type, properties, score_value):
+def process_properties(df, property_type, properties, score_value, score_type):
     is_rigid = property_type == 'rigid'
     for prop_type, props in properties.items():
         if prop_type not in df.columns:
@@ -33,29 +33,48 @@ def process_properties(df, property_type, properties, score_value):
                 probabilation = prop['prob'] if isinstance(prop, dict) else 0
             else:
                 probabilation = 1
-            update_score(df, prop_type, attribute, score_value, is_rigid, probabilation)
+            update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
 
 
-def classify(file_path, name):
+def classify(file_path, name, balanced):
     df = pd.read_parquet("../../../Data/LaptopDataCleanedCategory.parquet")
-    df['Score'] = 0.0
+    df['head_score'] = 0.0
+    df['modifier_score'] = 0.0
     cocos_data = read_cocos_data(file_path)
     config = ScoreClassifier()
 
-    process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT)
+    process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT,
+                       'head_score')
     process_properties(df, 'typical', cocos_data['modifier_concept']['typical_properties'],
-                       config.MODIFIER_TYPICAL_WEIGHT)
-    process_properties(df, 'rigid', cocos_data['head_concept']['rigid_properties'], config.HEAD_RIGID_WEIGHT)
-    process_properties(df, 'rigid', cocos_data['modifier_concept']['rigid_properties'], config.MODIFIER_TYPICAL_WEIGHT)
+                       config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score')
+    process_properties(df, 'rigid', cocos_data['head_concept']['rigid_properties'], config.HEAD_RIGID_WEIGHT,
+                       'head_score')
+    process_properties(df, 'rigid', cocos_data['modifier_concept']['rigid_properties'], config.MODIFIER_TYPICAL_WEIGHT,
+                       'modifier_score')
 
-    df['Score'] = df['Score'].round(2)
-    df['Classification'] = df['Score'].apply(lambda x: name if x > config.CLASSIFICATION_THRESHOLD else '')
+    df['head_score'] = df['head_score'].round(2)
+    df['modifier_score'] = df['modifier_score'].round(2)
+    df['total_score'] = df['head_score'] + df['modifier_score']
 
+    if balanced:
+        df['Classification'] = df.apply(
+            lambda row: name if row['total_score'] > config.CLASSIFICATION_THRESHOLD and row['head_score'] >= 0.4 * row[
+                'total_score'] and row['modifier_score'] >= 0.4 * row['total_score'] else 'not classified', axis=1)
+    else:
+        df['Classification'] = df['total_score'].apply(
+            lambda x: name if x > config.CLASSIFICATION_THRESHOLD else 'not classified')
+
+    df.drop(columns=['head_score', 'modifier_score', 'total_score'], inplace=True)
     return df
 
 
-def save_and_report(df, name, file_path):
-    output_dir = "../../../Data/ThresholdBasedClassifier"
+def save_and_report(df, name, file_path, balanced):
+    output_dir = ""
+    if balanced:
+        output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
+    else:
+        output_dir = "../../../Data/ClassifiedThresholdBased"
+
     output_path = f"{output_dir}/{name}.parquet"
 
     if not os.path.exists(output_dir):
@@ -81,25 +100,39 @@ def save_and_report(df, name, file_path):
         print(f"{metric}: {value}")
 
 
-def TheasholdBasedClassifier(prototype_dir):
+def TheasholdBasedClassifier(prototype_dir, balanced):
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
+    df_total = pd.DataFrame()
 
     json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.txt')]
     logger.info(f"Found {len(json_files)} TXT files in {prototype_dir}")
 
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name)
-        save_and_report(df, name, file)
+        df = classify(file, name, balanced)
+        df_total = pd.concat([df_total, df], ignore_index=True)
+
+        save_and_report(df, name, file, balanced)
+    if os.path.exists("../../../Data/ClassificationAnalysis/") is False:
+        os.makedirs("../../../Data/ClassificationAnalysis/")
+    if balanced:
+        df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedBalancedThresholdBased.parquet",
+                            index=False)
+    else:
+        df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
     print("Finished processing all files")
-    print("The results are saved in the folder 'ThresholdBasedClassifier'")
+    if balanced:
+        print("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
+    else:
+        print("The results are saved in the folder 'ClassifiedThresholdBased'")
 
 
 def main():
     prototype_dir = '../../../Data/COCOS'
-    TheasholdBasedClassifier(prototype_dir)
+    TheasholdBasedClassifier(prototype_dir, balanced=False)
+    TheasholdBasedClassifier(prototype_dir, balanced=True)
 
 
 if __name__ == '__main__':
