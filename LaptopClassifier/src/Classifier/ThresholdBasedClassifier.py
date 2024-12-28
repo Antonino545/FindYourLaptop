@@ -81,23 +81,8 @@ def save_and_report(df, name, file_path, balanced):
         os.makedirs(output_dir)
 
     classified = df[df['Classification'] == name]
-    head_category, modifier_category = name.split('_')
-    nhead = len(classified[classified['Category'] == head_category])
-    nmod = len(classified[classified['Category'] == modifier_category])
-    tot = len(classified)
-    metrics = {
-        "\nProcessing file": file_path,
-        "Total classified": tot,
-        f"From {head_category}": nhead,
-        f"From {modifier_category}": nmod,
-        "From other categories": len(
-            classified[(classified['Category'] != head_category) & (classified['Category'] != modifier_category)])
-    }
     if len(classified) > 0:
         classified.to_parquet(output_path, index=False)
-
-    for metric, value in metrics.items():
-        print(f"{metric}: {value}")
 
 
 def TheasholdBasedClassifier(prototype_dir, balanced):
@@ -108,7 +93,11 @@ def TheasholdBasedClassifier(prototype_dir, balanced):
 
     json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.txt')]
     logger.info(f"Found {len(json_files)} TXT files in {prototype_dir}")
-
+    logger.info(f"Processing files...")
+    if balanced:
+        logger.info("Balanced classification")
+    else:
+        logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
         df = classify(file, name, balanced)
@@ -122,11 +111,11 @@ def TheasholdBasedClassifier(prototype_dir, balanced):
                             index=False)
     else:
         df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
-    print("Finished processing all files")
+    logger.info("Finished processing all files")
     if balanced:
-        print("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
+        logger.info("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
     else:
-        print("The results are saved in the folder 'ClassifiedThresholdBased'")
+        logger.info("The results are saved in the folder 'ClassifiedThresholdBased'")
 
 
 def main():
