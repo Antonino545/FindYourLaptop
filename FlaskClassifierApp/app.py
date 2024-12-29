@@ -24,7 +24,7 @@ def ClassifiedHighScore(name):
 
 @app.route('/data/ThresholdBasedClassifier/<name>', methods=['POST'])
 def ThresholdBasedClassifier(name):
-    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ThresholdBasedClassifier/{name}.parquet'
+    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedThresholdBased/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
