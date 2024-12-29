@@ -70,6 +70,8 @@ async function fetchLaptops(category1, category2, resetData = true) {
     } catch (error) {
         if (!(error.response.status == 404)) {
             alert('Errore durante il caricamento dei dati.');
+        } else {
+            console.log(error.response.status);
         }
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
