@@ -8,10 +8,31 @@ from LaptopClassifier.src.Cocos.CocosReader import read_cocos_with_scene, logger
 
 
 def read_cocos_data(file_path):
+    """
+    Reads COCOS data from the given file path.
+
+    Args:
+        file_path (str): The path to the COCOS data file.
+
+    Returns:
+        dict: The COCOS data.
+    """
     return read_cocos_with_scene(file_path)
 
 
 def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type):
+    """
+    Updates the score in the DataFrame based on the given properties.
+
+    Args:
+        df (pd.DataFrame): The DataFrame to update.
+        prop_type (str): The type of property.
+        prop (str): The property to check.
+        score (float): The score to add.
+        is_rigid (bool): Whether the property is rigid.
+        probabilation (float): The probability of the property.
+        score_type (str): The type of score to update.
+    """
     config = ScoreClassifier()
     mask = df[prop_type].astype(str).str.contains(str(prop), na=False, case=False)
     if is_rigid:
@@ -23,6 +44,16 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
 
 
 def process_properties(df, property_type, properties, score_value, score_type):
+    """
+    Processes the properties and updates the scores in the DataFrame.
+
+    Args:
+        df (pd.DataFrame): The DataFrame to update.
+        property_type (str): The type of property ('typical' or 'rigid').
+        properties (dict): The properties to process.
+        score_value (float): The score value to add.
+        score_type (str): The type of score to update.
+    """
     is_rigid = property_type == 'rigid'
     for prop_type, props in properties.items():
         if prop_type not in df.columns:
@@ -37,6 +68,17 @@ def process_properties(df, property_type, properties, score_value, score_type):
 
 
 def classify(file_path, name, balanced):
+    """
+    Classifies the data based on the given file path and name.
+
+    Args:
+        file_path (str): The path to the data file.
+        name (str): The name for classification.
+        balanced (bool): Whether to use balanced classification.
+
+    Returns:
+        pd.DataFrame: The classified DataFrame.
+    """
     df = pd.read_parquet("../../../Data/LaptopDataCleanedCategory.parquet")
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
@@ -69,6 +111,15 @@ def classify(file_path, name, balanced):
 
 
 def save_and_report(df, name, file_path, balanced):
+    """
+    Saves the classified DataFrame and reports the results.
+
+    Args:
+        df (pd.DataFrame): The classified DataFrame.
+        name (str): The name for classification.
+        file_path (str): The path to the data file.
+        balanced (bool): Whether to use balanced classification.
+    """
     output_dir = ""
     if balanced:
         output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
@@ -86,6 +137,13 @@ def save_and_report(df, name, file_path, balanced):
 
 
 def TheasholdBasedClassifier(prototype_dir, balanced):
+    """
+    Classifies all files in the given directory based on a threshold.
+
+    Args:
+        prototype_dir (str): The directory containing the data files.
+        balanced (bool): Whether to use balanced classification.
+    """
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
@@ -119,6 +177,9 @@ def TheasholdBasedClassifier(prototype_dir, balanced):
 
 
 def main():
+    """
+    Main function to run the threshold-based classifier.
+    """
     prototype_dir = '../../../Data/COCOS'
     TheasholdBasedClassifier(prototype_dir, balanced=False)
     TheasholdBasedClassifier(prototype_dir, balanced=True)
