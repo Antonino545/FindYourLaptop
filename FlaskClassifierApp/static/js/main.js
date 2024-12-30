@@ -67,12 +67,6 @@ async function fetchLaptops(category1, category2, resetData = true) {
         // Incrementa il contatore delle pagine
         currentPage++;
 
-    } catch (error) {
-        if (!(error.response.status == 404)) {
-            alert('Errore durante il caricamento dei dati.');
-        } else {
-            console.log(error.response.status);
-        }
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
         document.querySelector('.loading-spinner').style.display = 'none';
@@ -125,7 +119,7 @@ function renderLaptops(laptops, resetData = false) {
     <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS ? laptop.OS.replace("-", " ").charAt(0).toUpperCase() + laptop.OS.replace("-", " ").slice(1) : 'N/A'}</li>
     <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution ? laptop.Resolution.charAt(0).toUpperCase() + laptop.Resolution.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM ? laptop.RAM + ' GB' : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize.charAt(0).toUpperCase() + laptop.ScreenSize.slice(1).replace("-", " ") : 'N/A'}</li>
+    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize + ' inches' : 'N/A'}</li>
     <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight ? laptop.ItemWeight.charAt(0).toUpperCase() + laptop.ItemWeight.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>Category:</strong><br> ${laptop.Classification ? laptop.Classification.charAt(0).toUpperCase() + laptop.Classification.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length ? laptop.Length.charAt(0).toUpperCase() + laptop.Length.slice(1).replace("-", " ") : 'N/A'}</li>
