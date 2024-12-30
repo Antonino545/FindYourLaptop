@@ -67,6 +67,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
         // Incrementa il contatore delle pagine
         currentPage++;
 
+
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
         document.querySelector('.loading-spinner').style.display = 'none';
@@ -172,7 +173,7 @@ function createIntersectionObserver() {
 document.addEventListener('DOMContentLoaded', function () {
     createIntersectionObserver();
 
-    document.getElementById('submitBtn').addEventListener('click', function () {
+    document.getElementById('submitBtn').addEventListener('click', async function () {
         const selectedCategory1 = document.getElementById('headDropdown').value;
         const selectedCategory2 = document.getElementById('modfieDropdown').value;
         const classifitorDropdown = document.getElementById('classifitorDropdown').value;
@@ -203,7 +204,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Recupera i laptop solo se le selezioni sono valide
-        fetchLaptops(selectedCategory1, selectedCategory2, true);
+        await fetchLaptops(selectedCategory1, selectedCategory2, true);
+        const laptopContainer = document.getElementById('laptopContainer');
+        laptopContainer.scrollIntoView({behavior: 'smooth'});
     });
 });
 
