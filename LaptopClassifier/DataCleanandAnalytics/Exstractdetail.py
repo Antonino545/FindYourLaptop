@@ -1,12 +1,15 @@
-import os
-import pandas as pd
 import ast
+import os
+
+import pandas as pd
+
 
 def clean_string(x):
     """
     Clean string by removing non-ASCII characters
     """
     return x.encode('ascii', 'ignore').decode('ascii') if isinstance(x, str) else x
+
 
 def main():
     file_input = "hf://datasets/naga-jay/amazon-laptop-product-catalog/data/full-00000-of-00001.parquet"
@@ -46,16 +49,13 @@ def main():
 
             laptop.to_csv(f"{output_dir}/AmazonLaptopData.csv", index=False, encoding='utf-8')
 
-            try:
-                os.remove(file_input)
-                print(f"{file_input} has been deleted.")
-            except Exception as e:
-                print(f"An error occurred: {e}")
-            print("Data saved to AmazonLaptopData.csv")
         except Exception as e:
             print(f"An error occurred during data processing: {e}")
+        finally:
+            print("Data processing completed.")
     else:
         print("The DataFrame is empty or not loaded correctly.")
+
 
 if __name__ == "__main__":
     main()
