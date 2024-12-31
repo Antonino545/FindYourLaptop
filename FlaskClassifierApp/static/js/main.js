@@ -113,6 +113,7 @@ function renderLaptops(laptops, resetData = false) {
                     <ul class="list-group list-group-flush mt-3">
 <div class="row row-cols-2">
         <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand ? laptop.Brand.charAt(0).toUpperCase() + laptop.Brand.slice(1).replace("-", " ") : 'N/A'}</li>
+        <li class="list-group-item col"><strong>Year:</strong><br> ${laptop.Year ? laptop.Year : 'N/A'}</li>
     <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity.charAt(0).toUpperCase() + laptop.DiskCapacity.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1).replace("-", " ") : 'N/A'}</li>
     <li class="list-group-item col"><strong>DedicatedGPU:</strong><br> ${laptop.DedicatedGPU ? 'Yes' : 'No'}</li>
