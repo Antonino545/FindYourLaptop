@@ -138,7 +138,7 @@ def save_and_report(df, name, file_path, balanced):
         classified.to_parquet(output_path, index=False)
 
 
-def TheasholdBasedClassifier(prototype_dir, balanced):
+def ClassifiedThresholdBased(prototype_dir, balanced):
     """
     Classifies all files in the given directory based on a threshold.
 
@@ -183,8 +183,8 @@ def main():
     Main function to run the threshold-based classifier.
     """
     prototype_dir = '../../../Data/COCOS'
-    TheasholdBasedClassifier(prototype_dir, balanced=False)
-    TheasholdBasedClassifier(prototype_dir, balanced=True)
+    ClassifiedThresholdBased(prototype_dir, balanced=False)
+    ClassifiedThresholdBased(prototype_dir, balanced=True)
 
 
 if __name__ == '__main__':

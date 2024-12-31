@@ -51,7 +51,7 @@ Run the following script to create the Classification Models:
 
 ```bash
 python LaptopClassifier/src/Classifier/ClassifiedHighScore.py
-python LaptopClassifier/src/Classifier/ThresholdBasedClassifier.py
+python LaptopClassifier/src/Classifier/ClassifiedThresholdBased.py
 ```
 
 ### STEP 7: For the visualization of the data use the Flask API

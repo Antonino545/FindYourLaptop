@@ -47,6 +47,9 @@
     "Touchscreen": {
       "false": 1
     },
+    "Convertable": {
+      "false": 0.9
+    },
     "Resolution": {
       "2560x1600": 0.9,
       "2736x1824": 0.6,

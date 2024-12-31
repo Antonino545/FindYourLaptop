@@ -65,6 +65,9 @@
     },
     "Touchscreen": {
       "false": 0.9
+    },
+    "Convertable": {
+      "false": 0.9
     }
   }
 }
