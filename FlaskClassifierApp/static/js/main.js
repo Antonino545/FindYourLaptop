@@ -50,6 +50,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Memorizza tutti i laptop
         if (resetData) {
+            laptops.sort((a, b) => b.Year - a.Year);
             allLaptops = laptops;
         }
 
@@ -93,7 +94,6 @@ function showNoLaptopsFound() {
  */
 function renderLaptops(laptops, resetData = false) {
     const container = document.getElementById('laptopContainer');
-
     laptops.forEach(laptop => {
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
