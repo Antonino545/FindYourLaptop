@@ -80,6 +80,9 @@
     "Touchscreen": {
       "false": 0.9
     },
+    "Convertable": {
+      "false": 0.9
+    },
     "DiskCapacity": {
       "1tb": 0.9,
       "512gb": 0.81,
