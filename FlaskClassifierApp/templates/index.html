@@ -3,98 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trova il Tuo Computer Ideale</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Computer Advisor Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="static/js/main.js"></script>
     <link rel="stylesheet" href="static/css/main.css">
 </head>
-<body>
+<body class="bg-light">
 
-<nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
-    <div class="container-fluid text-center">
-        <a class="navbar-brand mx-auto fs-1" href="/">
-            Trova il Tuo Computer Ideale
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fs-2 " href="/">
+            <i class="bi bi-laptop"></i> FindMyLaptop
         </a>
     </div>
 </nav>
 
-<div class="container-fluid my-4">
-    <h1 class="text-center">Benvenuto in trova il tuo computer ideale!</h1>
-
-    <div class="alert alert-info" role="alert">
-        <h4 class="alert-heading">Come Funziona?</h4>
-        <p>Questo strumento ti aiuta a trovare il computer perfetto per te combinando due tipi di utilizzo. Per esempio,
-            se ti serve un computer sia per lavorare che per giocare, puoi selezionare entrambe queste opzioni!</p>
+<div class="container my-4">
+    <div class="text-center mb-5">
+        <h1 class="fs-1">FindMyLaptop</h1>
+        <p class="lead text-muted">Un assistente intelligente per scegliere il laptop perfetto</p>
     </div>
 
-    <div class="card mb-4">
+    <div class="alert alert-info shadow-sm" role="alert">
+        <div class="d-flex">
+            <div class="me-3">
+                <i class="bi bi-info-circle-fill fs-4"></i>
+            </div>
+            <div>
+                <h4 class="alert-heading">Come Funziona?</h4>
+                <p class="mb-0">Segui questi semplici passaggi:</p>
+                <ol class="mb-0">
+                    <li>Seleziona due categorie di utilizzo diverse</li>
+                    <li>Scegli il metodo di ricerca preferito</li>
+                    <li>Lascia che FindMyLaptop trovi il computer perfetto per te</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-1-circle-fill"></i> Categorie di Utilizzo
+            </h5>
+        </div>
         <div class="card-body">
-            <h5 class="card-title p-1 ">1. Scegli le due categorie di utilizzo</h5>
-            <div class="row ">
+            <div class="row g-4">
                 <div class="col-12 col-md-6">
-                    <label for="headDropdown"></label>
-                    <select id="headDropdown" class="form-select">
-                        <option value="" selected>Prima categoria di utilizzo</option>
-                        <option value="Workstation">Lavoro Professionale</option>
-                        <option value="Convertible">Convertibile</option>
-                        <option value="Ultrabook">Ultrabook</option>
-                        <option value="Education">Studio</option>
-                        <option value="Gaming">Videogiochi</option>
-                        <option value="Chromebook">Chromebook</option>
-                        <option value="Apple">Macbook</option>
-                        <option value="Notebook">Notebook</option>
+                    <label for="headDropdown" class="form-label fw-bold">
+                        <i class="bi bi-star-fill text-warning"></i> Utilizzo Principale
+                    </label>
+                    <select id="headDropdown" class="form-select form-select-lg">
+                        <option value="" selected>Seleziona utilizzo principale</option>
+                        <option value="Workstation">💼 Workstation - Per professionisti</option>
+                        <option value="Convertible">🔄 Convertibile - Versatile</option>
+                        <option value="Ultrabook">💪 Ultrabook - Potente e portatile</option>
+                        <option value="Education">📚 Studio - Per studenti</option>
+                        <option value="Gaming">🎮 Gaming - Per videogiochi</option>
+                        <option value="Chromebook">☁️ Chromebook - Cloud-based</option>
+                        <option value="Apple">🍎 Macbook - Ecosistema Apple</option>
+                        <option value="Notebook">💻 Notebook - Uso generale</option>
                     </select>
                 </div>
                 <div class="col-12 col-md-6">
-                    <label for="modfieDropdown"></label>
-                    <select id="modfieDropdown" class="form-select">
-                        <option value="" selected>Seconda categoria di utilizzo</option>
-                        <option value="Gaming">Videogiochi</option>
-                        <option value="Chromebook">Chromebook</option>
-                        <option value="Apple">Macbook</option>
-                        <option value="Notebook">Notebook</option>
-                        <option value="Workstation">Lavoro Professionale</option>
-                        <option value="Convertible">Convertibile</option>
-                        <option value="Ultrabook">Ultrabook</option>
-                        <option value="Education">Studio</option>
+                    <label for="modfieDropdown" class="form-label fw-bold">
+                        <i class="bi bi-star text-warning"></i> Utilizzo Secondario
+                    </label>
+                    <select id="modfieDropdown" class="form-select form-select-lg">
+                        <option value="" selected>Seleziona utilizzo secondario</option>
+                        <option value="Gaming">🎮 Gaming - Per videogiochi</option>
+                        <option value="Chromebook">☁️ Chromebook - Cloud-based</option>
+                        <option value="Apple">🍎 Macbook - Ecosistema Apple</option>
+                        <option value="Notebook">💻 Notebook - Uso generale</option>
+                        <option value="Workstation">💼 Workstation - Per professionisti</option>
+                        <option value="Convertible">🔄 Convertibile - Versatile</option>
+                        <option value="Ultrabook">💪 Ultrabook - Potente e portatile</option>
+                        <option value="Education">📚 Studio - Per studenti</option>
                     </select>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card mb-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-2-circle-fill"></i> Metodo di Ricerca
+            </h5>
+        </div>
         <div class="card-body">
-            <h5 class="card-title">2. Scegli Come Vuoi Trovare il Tuo Computer</h5>
-            <p class="card-text">Abbiamo due modi per aiutarti:</p>
-            <select id="classifitorDropdown" class="form-select">
+            <select id="classifitorDropdown" class="form-select form-select-lg mb-3">
                 <option value="" selected>Scegli il metodo di ricerca</option>
-                <option value="ThresholdBasedClassifier">Ricerca Bilanciata - Trova computer che soddisfano entrambe le
-                    tue esigenze
+                <option value="ClassifiedThresholdBased">🔄 Multi-categoria - Computer versatili per entrambi gli usi
                 </option>
-                <option value="ClassifiedHighScore">Ricerca Specializzata - Trova computer ottimi per almeno uno dei
-                    tuoi utilizzi
+                <option value="ClassifiedBalancedThresholdBased">⚖️ Bilanciato - Minimo 40% di compatibilità per
+                    categoria
                 </option>
+                <option value="ClassifiedHighScore">🎯 Specializzato - Ottimizzato per l'uso principale</option>
             </select>
+
+            <div class="alert alert-light border mt-3">
+                <i class="bi bi-lightbulb-fill text-warning"></i>
+                <strong>Suggerimento:</strong> Scegli "Bilanciato" se vuoi un computer equilibrato per entrambi gli usi.
+            </div>
         </div>
     </div>
 
-    <button id="submitBtn" class="btn btn-primary btn-lg mt-3 w-100">Trova il Mio Computer Ideale</button>
+    <button id="submitBtn" class="btn btn-primary btn-lg w-100 shadow-sm mb-4">
+        <i class="bi bi-search"></i> Trova il Mio Computer Ideale
+    </button>
 
-    <div class="loading-spinner">
-        <div class="spinner-border" role="status">
+    <div class="loading-spinner text-center">
+        <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">Ricerca in corso...</span>
         </div>
     </div>
 
     <div id="alertContainer"></div>
-    <div id="laptopContainer" class="row mt-4"></div>
+    <div id="laptopContainer" class="row g-4 mt-4"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

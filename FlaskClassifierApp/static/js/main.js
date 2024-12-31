@@ -184,8 +184,10 @@ document.addEventListener('DOMContentLoaded', function () {
             showAlert('Seleziona una classificazione.', 'danger');
             return;
         }
-        if (classifitorDropdown === "ThresholdBasedClassifier") {
-            link = "/data/ThresholdBasedClassifier/";
+        if (classifitorDropdown === "ClassifiedThresholdBased") {
+            link = "/data/ClassifiedThresholdBased/";
+        } else if (classifitorDropdown === "ClassifiedBalancedThresholdBased") {
+            link = "/data/ClassifiedBalancedThresholdBased/";
         } else {
             link = "/data/ClassifiedHighScore/";
         }

@@ -22,9 +22,21 @@ def ClassifiedHighScore(name):
         return jsonify(None)
 
 
-@app.route('/data/ThresholdBasedClassifier/<name>', methods=['POST'])
-def ThresholdBasedClassifier(name):
+@app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
+def ClassifiedThresholdBased(name):
     csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedThresholdBased/{name}.parquet'
+    try:
+        # Leggi il CSV e converti in JSON
+        df = pd.read_parquet(csv_file)
+        return df.to_json(orient='records')
+    except FileNotFoundError:
+        print("File non trovato")
+        return jsonify(None)
+
+
+@app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
+def ClassifiedBalancedThresholdBased(name):
+    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedBalancedThresholdBased/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
