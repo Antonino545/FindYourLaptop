@@ -12,17 +12,10 @@
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand fs-2 " href="/">
-            <i class="bi bi-laptop"></i> FindYourLaptop
-        </a>
-    </div>
-</nav>
 
 <div class="container my-4">
     <div class="text-center mb-3">
-        <h1 class="fs-1">FindYourLaptop</h1>
+        <h1 class="fs-1">FindYourLaptop <i class="bi bi-laptop"></i></h1>
         <p class="lead text-muted">Un assistente intelligente per scegliere il laptop perfetto</p>
     </div>
 
@@ -43,9 +36,9 @@
         </div>
     </div>
 
-    <div class="card shadow-sm mb-4">
+    <div class="card shadow-sm mb-2">
         <div class="card-header bg-primary text-white">
-            <h5 class="card-title mb-0">
+            <h5 class="card-title mb-0 p-0">
                 <i class="bi bi-1-circle-fill"></i> Categorie di Utilizzo
             </h5>
         </div>
@@ -94,20 +87,16 @@
             </h5>
         </div>
         <div class="card-body">
-            <select id="classifitorDropdown" class="form-select form-select-lg mb-3">
-                <option value="" selected>Scegli il metodo di ricerca</option>
-                <option value="ClassifiedThresholdBased">🔄 Multi-categoria - Computer versatili per entrambi gli usi
-                </option>
-                <option value="ClassifiedBalancedThresholdBased">⚖️ Bilanciato - Minimo 40% di compatibilità per
-                    categoria
-                </option>
-                <option value="ClassifiedHighScore">🎯 Specializzato - Ottimizzato per l'uso principale</option>
-            </select>
-
-            <div class="alert alert-light border mt-3">
-                <i class="bi bi-lightbulb-fill text-warning"></i>
-                <strong>Suggerimento:</strong> Scegli "Bilanciato" se vuoi un computer equilibrato per entrambi gli usi.
-            </div>
+            <label for="classifitorDropdown"></label><select id="classifitorDropdown"
+                                                             class="form-select form-select-lg mb-3">
+            <option value="" selected>Scegli il metodo di ricerca</option>
+            <option value="ClassifiedThresholdBased">🔄 Multi-categoria - Computer versatili per entrambi gli usi
+            </option>
+            <option value="ClassifiedBalancedThresholdBased">⚖️ Bilanciato - Minimo 40% di compatibilità per
+                categoria
+            </option>
+            <option value="ClassifiedHighScore">🎯 Specializzato - Ottimizzato per l'uso principale</option>
+        </select>
         </div>
     </div>
 
