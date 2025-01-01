@@ -4,12 +4,13 @@ Data/COCOS
 Data/Laptop_category_prototypes
 Data/Laptops.csv
 Data/LaptopsForClassification.csv
+Data/Prototypes
 LaptopClassifier/docs/build/
 LaptopClassifier/src/Cocos/Cocos_prototype/
 LaptopClassifier/src/Cocos/__pycache__/
-
+Data/LaptopDataCleanedCategory.parquet
 Data/.idea/
-
+LaptopClassifier/.ipynb_checkpoints/
 LaptopClassifier/src/__pycache__/
 
 LaptopClassifier/src/Classifier/__pycache__/
