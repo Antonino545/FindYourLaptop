@@ -109,6 +109,7 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
     # Save separate files for each category
     for category in df['Classification'].unique():
         category_df = df[df['Classification'] == category]
+        category_df = category_df.drop(columns='Classification')
         category_df.to_parquet(f"{output_dir}/{category}.parquet", index=False)
 
 

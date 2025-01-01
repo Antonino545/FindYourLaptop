@@ -122,7 +122,6 @@ def save_and_report(df, name, file_path, balanced):
         file_path (str): The path to the data file.
         balanced (bool): Whether to use balanced classification.
     """
-    output_dir = ""
     if balanced:
         output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
     else:
@@ -135,6 +134,7 @@ def save_and_report(df, name, file_path, balanced):
 
     classified = df[df['Classification'] == name]
     if len(classified) > 0:
+        classified = classified.drop(columns='Classification')
         classified.to_parquet(output_path, index=False)
 
 
