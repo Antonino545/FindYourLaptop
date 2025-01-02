@@ -69,7 +69,7 @@ def process_properties(df, property_type, properties, score_value, score_type):
             update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
 
 
-def classify(file_path, name, balanced):
+def classify(file_path, name, config, balanced):
     """
     Classifies the data based on the given file path and name.
 
@@ -85,7 +85,6 @@ def classify(file_path, name, balanced):
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
     cocos_data = read_cocos_data(file_path)
-    config = ScoreClassifier()
 
     process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT,
                        'head_score')
@@ -112,20 +111,15 @@ def classify(file_path, name, balanced):
     return df
 
 
-def save_and_report(df, name, file_path, balanced):
+def save_and_report(df, name, output_dir):
     """
     Saves the classified DataFrame and reports the results.
 
     Args:
         df (pd.DataFrame): The classified DataFrame.
         name (str): The name for classification.
-        file_path (str): The path to the data file.
         balanced (bool): Whether to use balanced classification.
     """
-    if balanced:
-        output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
-    else:
-        output_dir = "../../../Data/ClassifiedThresholdBased"
 
     output_path = f"{output_dir}/{name}.parquet"
 
@@ -138,11 +132,12 @@ def save_and_report(df, name, file_path, balanced):
         classified.to_parquet(output_path, index=False)
 
 
-def ClassifiedThresholdBased(prototype_dir, balanced):
+def ClassifiedThresholdBased(prototype_dir, config, balanced):
     """
     Classifies all files in the given directory based on a threshold.
 
     Args:
+        config:
         prototype_dir (str): The directory containing the data files.
         balanced (bool): Whether to use balanced classification.
     """
@@ -160,10 +155,14 @@ def ClassifiedThresholdBased(prototype_dir, balanced):
         logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, balanced)
+        df = classify(file, name, config, balanced)
         df_total = pd.concat([df_total, df], ignore_index=True)
-
-        save_and_report(df, name, file, balanced)
+        output_dir = ""
+        if balanced:
+            output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
+        else:
+            output_dir = "../../../Data/ClassifiedThresholdBased"
+        save_and_report(df, name, output_dir)
     if os.path.exists("../../../Data/ClassificationAnalysis/") is False:
         os.makedirs("../../../Data/ClassificationAnalysis/")
     if balanced:
@@ -183,10 +182,9 @@ def main():
     Main function to run the threshold-based classifier.
     """
     prototype_dir = '../../../Data/COCOS'
-    ClassifiedThresholdBased(prototype_dir, balanced=False)
-    ClassifiedThresholdBased(prototype_dir, balanced=True)
-
-
+    config = ScoreClassifier()
+    ClassifiedThresholdBased(prototype_dir, config, balanced=False)
+    ClassifiedThresholdBased(prototype_dir, config, balanced=True)
 
 
 if __name__ == '__main__':
