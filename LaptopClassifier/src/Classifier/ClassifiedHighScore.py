@@ -46,11 +46,10 @@ def process_property_scores(df: pd.DataFrame,
                     apply_typical_score(df, prop_column, prop['attribute'], weight, category)
 
 
-def classify_laptop_by_scores(file_path: str, category: str, df: pd.DataFrame):
+def classify_laptop_by_scores(file_path: str, category: str, df: pd.DataFrame, config) -> None:
     """
     Classify laptops based on weighted scoring system for different properties
     """
-    weights = ScoreClassifier()
 
     # Initialize score column
     if f'Score_{category}' not in df.columns:
@@ -63,24 +62,24 @@ def classify_laptop_by_scores(file_path: str, category: str, df: pd.DataFrame):
     process_property_scores(
         df, 'typical',
         concept_data['head_concept']['typical_properties'],
-        weights.HEAD_TYPICAL_WEIGHT, category
+        config.HEAD_TYPICAL_WEIGHT, category
     )
     process_property_scores(
         df, 'typical',
         concept_data['modifier_concept']['typical_properties'],
-        weights.MODIFIER_TYPICAL_WEIGHT, category
+        config.MODIFIER_TYPICAL_WEIGHT, category
     )
 
     # Process rigid properties for both head and modifier concepts
     process_property_scores(
         df, 'rigid',
         concept_data['head_concept']['rigid_properties'],
-        weights.HEAD_RIGID_WEIGHT, category
+        config.HEAD_RIGID_WEIGHT, category
     )
     process_property_scores(
         df, 'rigid',
         concept_data['modifier_concept']['rigid_properties'],
-        weights.MODIFIER_RIGID_WEIGHT, category
+        config.MODIFIER_RIGID_WEIGHT, category
     )
 
     # Round final scores
@@ -113,7 +112,7 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
         category_df.to_parquet(f"{output_dir}/{category}.parquet", index=False)
 
 
-def run_high_score_classifier(data_path: str) -> None:
+def run_high_score_classifier(data_path: str, config) -> None:
     """
     Main classification process that reads input data and processes all concept files
     """
@@ -125,16 +124,19 @@ def run_high_score_classifier(data_path: str) -> None:
         if file.endswith('.txt'):
             concept_path = os.path.join(data_path, file)
             category_name = file.split('.')[0]
-            classify_laptop_by_scores(concept_path, category_name, df)
+            classify_laptop_by_scores(concept_path, category_name, df, config)
 
     # Save results
+
     save_categorized_results(df)
     print("\nClassification complete")
     print("Results saved in the 'ClassifiedHighScore' folder")
 
 
 def main():
-    run_high_score_classifier('../../../Data/COCOS')
+    config = ScoreClassifier()
+
+    run_high_score_classifier('../../../Data/COCOS', config)
 
 
 if __name__ == '__main__':
