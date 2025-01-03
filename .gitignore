@@ -22,3 +22,5 @@ FlaskClassifierApp/__pycache__/
 .idea/
 
 Data/ClassificationAnalysis/
+
+LaptopClassifier/DataCleanandAnalytics/__pycache__/
