@@ -160,8 +160,6 @@ def extract_gpu_from_title(title, current_gpu_model):
     gpu_patterns = [
         r"(NVIDIA\s*)?(GeForce\s*)?(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
         r"(Quadro\s*[A-Z]*\d{3,4}(\s*\((\d+)\s*GB\))?)",
-        r"(AMD\s*)?(Radeon|RX|R[579])\s*\d{3,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
-        r"(Radeon\s*VII|GeForce\s*GT|Radeon\s*Pro|Arc\s*Pro|Tesla|TITAN)"
     ]
 
     full_pattern = "|".join(gpu_patterns)

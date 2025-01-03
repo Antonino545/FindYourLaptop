@@ -107,7 +107,6 @@ def classify(file_path, name, config, balanced):
         df['Classification'] = df['total_score'].apply(
             lambda x: name if x > config.CLASSIFICATION_THRESHOLD else 'not classified')
 
-    df.drop(columns=['head_score', 'modifier_score', 'total_score'], inplace=True)
     return df
 
 
