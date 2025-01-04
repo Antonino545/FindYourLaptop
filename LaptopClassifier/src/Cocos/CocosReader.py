@@ -169,55 +169,75 @@ def read_cocos_file(file_path: str):
     return data
 
 
-def read_cocos_with_scene(file_path: str):
+# The following code is used to read a COCOS and read the scene information from it and filter out zero-valued properties.
+def read_cocos_with_scene(file_path: str) -> dict | None:
     """
-    Read and parse a COCOS file with improved error handling and structure.
+    Read and parse a COCOS file with scene information, filtering out zero-valued properties.
 
-    Parameters:
+    Args:
         file_path (str): Path to the COCOS file.
 
     Returns:
-        dict: Parsed COCOS data, including a 'scene' key with parsed scene information.
+        dict | None: Parsed COCOS data with filtered properties, or None if consistency check fails.
     """
-    # Initialize data structure with clear default values
     try:
-        # Read base data from the file (adjust `read_cocos_file` accordingly)
+        # Read base COCOS data
         data = read_cocos_file(file_path)
-    except Exception as e:
-        raise ValueError(f"Error reading COCOS file: {e}")
 
-    # Initialize 'scene' key
+        # Parse scene information
+        scene = parse_scene_from_file(file_path)
+        if scene is None:
+            return None
 
-    try:
-        with open(file_path, 'r', encoding='utf-8') as file:
-            for line in file:
-                line = line.strip()
-                if line.startswith("Scene:"):
-                    try:
-                        # Extract and parse the scene values
-                        scene_values = line.split(": [")[1].replace("]", "").strip()
-                        # Remove surrounding quotes from individual elements and convert to integers
-                        scene = [str(value.strip("'")) for value in scene_values.split(", ")]
-                    except (IndexError, ValueError) as parse_error:
-                        raise ValueError(f"Error parsing 'Scene:' line: {line}") from parse_error
+        # Filter out properties with zero values
+        filter_zero_value_properties(data, scene)
+
+        return data
+
     except FileNotFoundError:
-        raise FileNotFoundError(f"The file at path '{file_path}' was not found.")
+        raise FileNotFoundError(f"File not found: {file_path}")
     except Exception as e:
-        raise RuntimeError(f"An unexpected error occurred: {e}")
-    if scene[0] == '':
-        return None
-    for concept in ['head_concept', 'modifier_concept']:
-        for prop_type in ['typical_properties']:
-            for column, properties in data[concept][prop_type].items():
-                data[concept][prop_type][column] = [
-                    prop for prop in properties if prop['index'] < len(scene) and scene[prop['index']] != 0
-                ]
+        raise RuntimeError(f"Error processing COCOS file: {e}")
 
-    return data
+
+def parse_scene_from_file(file_path: str) -> list[str] | None:
+    """Parse scene information from the COCOS file."""
+    with open(file_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            line = line.strip()
+
+            if line.startswith("Consistency check result:") and "False" in line:
+                return None
+
+            if line.startswith("Scene:"):
+                try:
+                    scene_values = line.split(": [")[1].replace("]", "").strip()
+                    return [str(value.strip("'")) for value in scene_values.split(", ")]
+                except (IndexError, ValueError) as e:
+                    raise ValueError(f"Invalid scene format: {line}") from e
+    return []
+
+
+def filter_zero_value_properties(data: dict, scene: list[str]) -> None:
+    """Filter out properties that have zero values in the scene."""
+    concepts = ['head_concept', 'modifier_concept']
+    for concept in concepts:
+        if concept not in data:
+            continue
+
+        prop_types = data[concept].get('typical_properties', {})
+        for column, properties in prop_types.items():
+            if not properties:
+                continue
+
+            property_index = properties[0].get('index')
+            if property_index is not None and 0 <= property_index < len(scene):
+                if scene[property_index] == '0':
+                    data[concept]['typical_properties'][column] = []
 
 
 if __name__ == '__main__':
     # Example Usage
-    file_path = "../../../Data/COCOS/Apple_Chromebook.txt"
+    file_path = "../../../Data/COCOS/Apple_Gaming.txt"
     cocos_data = read_cocos_with_scene(file_path)
     print(cocos_data)
