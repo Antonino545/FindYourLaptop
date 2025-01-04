@@ -84,8 +84,10 @@ def classify(file_path, name, config, balanced):
     df = pd.read_parquet("../../../Data/LaptopDataCleanedCategory.parquet")
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
-    cocos_data = read_cocos_data(file_path)
-
+    cocos_data = read_cocos_with_scene(file_path)
+    if cocos_data is None:
+        logger.error(f"\nThe COCOS is not Consistensy: {file_path}")
+        return None
     process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT,
                        'head_score')
     process_properties(df, 'typical', cocos_data['modifier_concept']['typical_properties'],
@@ -119,13 +121,15 @@ def save_and_report(df, name, output_dir):
         name (str): The name for classification.
         balanced (bool): Whether to use balanced classification.
     """
-
+    if df is None:
+        return
     output_path = f"{output_dir}/{name}.parquet"
 
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
 
     classified = df[df['Classification'] == name]
+
     if len(classified) > 0:
         classified = classified.drop(columns='Classification')
         classified.to_parquet(output_path, index=False)

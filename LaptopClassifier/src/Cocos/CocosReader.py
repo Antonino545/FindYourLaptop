@@ -204,7 +204,8 @@ def read_cocos_with_scene(file_path: str):
         raise FileNotFoundError(f"The file at path '{file_path}' was not found.")
     except Exception as e:
         raise RuntimeError(f"An unexpected error occurred: {e}")
-
+    if scene[0] == '':
+        return None
     for concept in ['head_concept', 'modifier_concept']:
         for prop_type in ['typical_properties']:
             for column, properties in data[concept][prop_type].items():
@@ -217,6 +218,6 @@ def read_cocos_with_scene(file_path: str):
 
 if __name__ == '__main__':
     # Example Usage
-    file_path = "../../../Data/COCOS/Apple_Gaming.txt"
+    file_path = "../../../Data/COCOS/Apple_Chromebook.txt"
     cocos_data = read_cocos_with_scene(file_path)
     print(cocos_data)

@@ -56,29 +56,30 @@ def classify_laptop_by_scores(file_path: str, category: str, df: pd.DataFrame, c
         df[f'Score_{category}'] = 0.0
 
     # Load concept data
-    concept_data = read_cocos_with_scene(file_path)
-
+    cocos_data = read_cocos_with_scene(file_path)
+    if cocos_data is None:
+        return
     # Process typical properties for both head and modifier concepts
     process_property_scores(
         df, 'typical',
-        concept_data['head_concept']['typical_properties'],
+        cocos_data['head_concept']['typical_properties'],
         config.HEAD_TYPICAL_WEIGHT, category
     )
     process_property_scores(
         df, 'typical',
-        concept_data['modifier_concept']['typical_properties'],
+        cocos_data['modifier_concept']['typical_properties'],
         config.MODIFIER_TYPICAL_WEIGHT, category
     )
 
     # Process rigid properties for both head and modifier concepts
     process_property_scores(
         df, 'rigid',
-        concept_data['head_concept']['rigid_properties'],
+        cocos_data['head_concept']['rigid_properties'],
         config.HEAD_RIGID_WEIGHT, category
     )
     process_property_scores(
         df, 'rigid',
-        concept_data['modifier_concept']['rigid_properties'],
+        cocos_data['modifier_concept']['rigid_properties'],
         config.MODIFIER_RIGID_WEIGHT, category
     )
 
