@@ -1,0 +1,59 @@
+{
+  "Apple": {
+    "DiskCapacity": {
+      "256gb": 0.9,
+      "512gb": 0.85,
+      "1tb": 0.6,
+      "128gb": 0.6
+    },
+    "CPU": {
+      "i5": 0.9,
+      "i7": 0.85,
+      "coreintel-core-m": 0.6,
+      "m2": 0.6
+    },
+    "GPU": {
+      "integrated": 0.9
+    },
+    "OS": {
+      "mac-os": 1
+    },
+    "ItemWeight": {
+      "light": 0.9
+    },
+    "RAM": {
+      "8.0": 0.9,
+      "16.0": 0.6
+    },
+    "Length": {
+      "compact": 0.9,
+      "ultra-compact": 0.6
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9,
+      "thick": 0.6
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "Touchscreen": {
+      "false": 1
+    },
+    "Convertable": {
+      "false": 0.9
+    },
+    "Resolution": {
+      "2560x1600": 0.9,
+      "2736x1824": 0.62,
+      "1920x1080": 0.66,
+      "1440x900": 0.6
+    },
+    "ScreenSize": {
+      "13.3": 0.9,
+      "15.4": 0.6
+    }
+  }
+}
