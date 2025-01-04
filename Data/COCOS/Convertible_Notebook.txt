@@ -1,0 +1,94 @@
+#Title composizione
+Title : Convertible#Notebook
+
+#Concetto Principale
+Head Concept Name : Convertible
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Notebook
+Modifier Concept Count : 1
+
+#Head Rigid Properties
+Col: Convertable
+  head, true
+Col: Touchscreen
+  head, true
+
+#Head Typical Properties
+Col: CPU
+  T(head),(index:0), r5-4500u, (prob: 0.6)
+  T(head),(index:1), i7, (prob: 0.72)
+  T(head),(index:2), i7-8550u, (prob: 0.6)
+  T(head),(index:3), r7-4700u, (prob: 0.6)
+  T(head),(index:4), i5, (prob: 0.9)
+  T(head),(index:5), r5-3500u, (prob: 0.6)
+  T(head),(index:6), i3, (prob: 0.7)
+  T(head),(index:7), pentium, (prob: 0.64)
+Col: DedicatedGPU
+  T(head),(index:8), false, (prob: 0.9)
+Col: DiskCapacity
+  T(head),(index:9), 1tb, (prob: 0.85)
+  T(head),(index:10), 256gb, (prob: 0.84)
+  T(head),(index:11), 128gb, (prob: 0.72)
+  T(head),(index:12), 512gb, (prob: 0.85)
+  T(head),(index:13), 2tb, (prob: 0.6)
+Col: GPU
+  T(head),(index:14), integrated, (prob: 0.9)
+Col: Height
+  T(head),(index:15), medium, (prob: 0.9)
+  T(head),(index:16), thin, (prob: 0.75)
+Col: ItemWeight
+  T(head),(index:17), medium, (prob: 0.75)
+Col: Length
+  T(head),(index:18), compact, (prob: 0.9)
+  T(head),(index:19), ultra-compact, (prob: 0.6)
+  T(head),(index:20), standard, (prob: 0.76)
+Col: OS
+  T(head),(index:21), windows-10, (prob: 0.9)
+Col: RAM
+  T(head),(index:22), 32.0, (prob: 0.6)
+  T(head),(index:23), 4.0, (prob: 0.9)
+  T(head),(index:24), 8.0, (prob: 0.77)
+  T(head),(index:25), 16.0, (prob: 0.69)
+Col: Resolution
+  T(head),(index:26), 1366x768, (prob: 0.75)
+  T(head),(index:27), 1920x1080, (prob: 0.9)
+Col: ScreenSize
+  T(head),(index:28), 13.3, (prob: 0.6)
+  T(head),(index:29), 15.6, (prob: 0.9)
+  T(head),(index:30), 11.6, (prob: 0.7)
+Col: Width
+  T(head),(index:31), narrow, (prob: 0.9)
+
+#Modifier Typical Properties
+Col: CPU
+  T(modifier),(index:32), celeronn, (prob: 0.61)
+  T(modifier),(index:33), celeron, (prob: 0.64)
+  T(modifier),(index:34), r5-5500u, (prob: 0.63)
+  T(modifier),(index:35), i5-1135g, (prob: 0.63)
+Col: Convertable
+  T(modifier),(index:36), false, (prob: 0.9)
+Col: DiskCapacity
+  T(modifier),(index:37), 32gb, (prob: 0.61)
+  T(modifier),(index:38), 500gb, (prob: 0.65)
+  T(modifier),(index:39), 64gb, (prob: 0.64)
+Col: ItemWeight
+  T(modifier),(index:40), heavy, (prob: 0.9)
+Col: OS
+  T(modifier),(index:41), windows-11, (prob: 0.6)
+Col: Resolution
+  T(modifier),(index:42), 1600x900, (prob: 0.6)
+Col: ScreenSize
+  T(modifier),(index:43), 17.3, (prob: 0.68)
+Col: Touchscreen
+  T(modifier),(index:44), false, (prob: 0.9)
+Col: Width
+  T(modifier),(index:45), medium, (prob: 0.6)
+
+#Modifier Rigid Properties
+
+----------------------------------------------------------------------------------------------------
+Result of COCOS Convertible_Notebook consistency check:
+Consistency check result: True
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1']

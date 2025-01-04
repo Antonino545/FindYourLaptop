@@ -1,0 +1,95 @@
+#Title composizione
+Title : Chromebook#Ultrabook
+
+#Concetto Principale
+Head Concept Name : Chromebook
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Ultrabook
+Modifier Concept Count : 1
+
+#Head Rigid Properties
+Col: OS
+  head, chrome-os
+
+#Head Typical Properties
+Col: CPU
+  T(head),(index:0), celeron, (prob: 0.88)
+  T(head),(index:1), pentium, (prob: 0.64)
+  T(head),(index:2), celeron-n4500, (prob: 0.64)
+  T(head),(index:3), celeron-n4000, (prob: 0.82)
+  T(head),(index:4), mediatek-mt8183, (prob: 0.7)
+  T(head),(index:5), celeron-n4020, (prob: 0.75)
+  T(head),(index:6), celeron-n2840, (prob: 0.62)
+  T(head),(index:7), i3, (prob: 0.63)
+Col: Convertable
+  T(head),(index:8), false, (prob: 0.9)
+Col: DedicatedGPU
+  T(head),(index:9), false, (prob: 0.9)
+Col: DiskCapacity
+  T(head),(index:10), 16gb, (prob: 0.68)
+  T(head),(index:11), 64gb, (prob: 0.7)
+  T(head),(index:12), 32gb, (prob: 0.9)
+  T(head),(index:13), 128gb, (prob: 0.6)
+Col: GPU
+  T(head),(index:14), integrated, (prob: 0.9)
+Col: Height
+  T(head),(index:15), thin, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:16), light, (prob: 0.9)
+Col: Length
+  T(head),(index:17), ultra-compact, (prob: 0.75)
+  T(head),(index:18), compact, (prob: 0.75)
+Col: RAM
+  T(head),(index:19), 4.0, (prob: 0.77)
+Col: Resolution
+  T(head),(index:20), 1366x768, (prob: 0.76)
+  T(head),(index:21), 1920x1080, (prob: 0.75)
+Col: ScreenSize
+  T(head),(index:22), 11.6, (prob: 0.9)
+  T(head),(index:23), 15.6, (prob: 0.75)
+Col: Touchscreen
+  T(head),(index:24), false, (prob: 0.9)
+Col: Width
+  T(head),(index:25), narrow, (prob: 0.9)
+
+#Modifier Typical Properties
+Col: CPU
+  T(modifier),(index:26), i7, (prob: 0.9)
+  T(modifier),(index:27), i7-1165g, (prob: 0.63)
+  T(modifier),(index:28), i5, (prob: 0.8)
+  T(modifier),(index:29), i5-1021, (prob: 0.61)
+  T(modifier),(index:30), r7-5700u, (prob: 0.61)
+  T(modifier),(index:31), r5-5500u, (prob: 0.6)
+  T(modifier),(index:32), i5-8350u, (prob: 0.6)
+Col: DiskCapacity
+  T(modifier),(index:33), 512gb, (prob: 0.9)
+  T(modifier),(index:34), 256gb, (prob: 0.87)
+  T(modifier),(index:35), 1tb, (prob: 0.85)
+  T(modifier),(index:36), 2tb, (prob: 0.61)
+Col: Length
+  T(modifier),(index:37), standard, (prob: 0.61)
+Col: OS
+  T(modifier),(index:38), windows-10, (prob: 0.9)
+  T(modifier),(index:39), windows-11, (prob: 0.6)
+Col: RAM
+  T(modifier),(index:40), 16.0, (prob: 0.9)
+  T(modifier),(index:41), 8.0, (prob: 0.87)
+  T(modifier),(index:42), 32.0, (prob: 0.6)
+Col: Resolution
+  T(modifier),(index:43), 2560x1600, (prob: 0.6)
+  T(modifier),(index:44), 3840x2160, (prob: 0.61)
+  T(modifier),(index:45), 1920x1200, (prob: 0.6)
+Col: ScreenSize
+  T(modifier),(index:46), 17.3, (prob: 0.6)
+  T(modifier),(index:47), 13.3, (prob: 0.77)
+
+#Modifier Rigid Properties
+Col: Height
+  modifier, thin
+
+----------------------------------------------------------------------------------------------------
+Result of COCOS Chromebook_Ultrabook consistency check:
+Consistency check result: True
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
