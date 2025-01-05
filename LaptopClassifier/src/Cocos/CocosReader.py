@@ -1,15 +1,8 @@
-import logging
 import os
 import re
 
 from LaptopClassifier.src.Property import Property
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s: %(message)s'
-)
-logger = logging.getLogger(__name__)
+from LaptopClassifier.src.common import logger
 
 
 def parse_property_line(line: str, current_column=None):
@@ -36,7 +29,6 @@ def parse_property_line(line: str, current_column=None):
     if match:
         try:
             # Extract groups from the regex match
-            modifier = match.group(1)  # e.g., "head" or "modifier"
             index = int(match.group(2)) if match.group(2) else None  # e.g., 57
             attribute = match.group(3).strip()  # e.g., "i7-8650u"
             prob = float(match.group(4))  # e.g., 0.64

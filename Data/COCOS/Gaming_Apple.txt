@@ -98,6 +98,8 @@ Col: Width
   T(modifier),(index:56), narrow, (prob: 0.9)
 
 #Modifier Rigid Properties
+Col: Convertable
+  modifier, false
 Col: OS
   modifier, mac-os
 Col: Touchscreen

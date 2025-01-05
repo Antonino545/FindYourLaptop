@@ -65,20 +65,20 @@ Col: Width
 Col: CPU
   T(modifier),(index:32), coreintel-core-m, (prob: 0.6)
   T(modifier),(index:33), m2, (prob: 0.6)
-Col: Convertable
-  T(modifier),(index:34), false, (prob: 0.9)
 Col: Height
-  T(modifier),(index:35), thick, (prob: 0.6)
+  T(modifier),(index:34), thick, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:36), light, (prob: 0.9)
+  T(modifier),(index:35), light, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:37), 2560x1600, (prob: 0.9)
-  T(modifier),(index:38), 2736x1824, (prob: 0.62)
-  T(modifier),(index:39), 1440x900, (prob: 0.6)
+  T(modifier),(index:36), 2560x1600, (prob: 0.9)
+  T(modifier),(index:37), 2736x1824, (prob: 0.62)
+  T(modifier),(index:38), 1440x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:40), 15.4, (prob: 0.6)
+  T(modifier),(index:39), 15.4, (prob: 0.6)
 
 #Modifier Rigid Properties
+Col: Convertable
+  modifier, false
 Col: OS
   modifier, mac-os
 Col: Touchscreen
