@@ -147,6 +147,11 @@ class LaptopCategoryAnalyzer:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
                         data_to_write[attribute] = scores
+                if category == 'workstation' and attribute == 'CPU':
+                    scores['-i5'] = 1
+                    scores['-i3'] = 1
+                    scores['-r3'] = 1
+                    scores['-r5'] = 1
 
             file_path = os.path.join(
                 Conf.OUTPUT_PATH,

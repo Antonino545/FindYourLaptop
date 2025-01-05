@@ -19,10 +19,10 @@ Col: Touchscreen
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i5, (prob: 0.9)
-  T(head),(index:1), i7, (prob: 0.85)
-  T(head),(index:2), coreintel-core-m, (prob: 0.6)
-  T(head),(index:3), m2, (prob: 0.6)
+  T(head),(index:0), i7, (prob: 0.85)
+  T(head),(index:1), m2, (prob: 0.6)
+  T(head),(index:2), i5, (prob: 0.76)
+  T(head),(index:3), coreintel-core-m, (prob: 0.6)
 Col: DedicatedGPU
   T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
@@ -64,27 +64,33 @@ Col: CPU
   T(modifier),(index:29), celeron-n4020, (prob: 0.75)
   T(modifier),(index:30), i3, (prob: 0.66)
   T(modifier),(index:31), celeron-n2840, (prob: 0.62)
+  T(modifier),(index:32), celeron-n3060, (prob: 0.78)
+  T(modifier),(index:33), intel-atom, (prob: 0.61)
+  T(modifier),(index:34), amd-a4, (prob: 0.64)
+  T(modifier),(index:35), celeron-n3350, (prob: 0.9)
+  T(modifier),(index:36), intel-core-m, (prob: 0.6)
+  T(modifier),(index:37), amd-a6, (prob: 0.61)
+  T(modifier),(index:38), mediatek8317dualcore, (prob: 0.6)
+  T(modifier),(index:39), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:40), celeronn, (prob: 0.64)
+  T(modifier),(index:41), mediatekintel-core-mt8127, (prob: 0.61)
 Col: Convertable
-  T(modifier),(index:32), false, (prob: 0.9)
+  T(modifier),(index:42), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:33), 16gb, (prob: 0.68)
-  T(modifier),(index:34), 64gb, (prob: 0.7)
-  T(modifier),(index:35), 32gb, (prob: 0.9)
+  T(modifier),(index:43), 16gb, (prob: 0.68)
+  T(modifier),(index:44), 64gb, (prob: 0.7)
+  T(modifier),(index:45), 32gb, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:36), 4.0, (prob: 0.9)
+  T(modifier),(index:46), 4.0, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:37), 1366x768, (prob: 0.9)
+  T(modifier),(index:47), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:38), 11.6, (prob: 0.9)
-  T(modifier),(index:39), 15.6, (prob: 0.6)
+  T(modifier),(index:48), 11.6, (prob: 0.9)
+  T(modifier),(index:49), 15.6, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:40), false, (prob: 0.9)
+  T(modifier),(index:50), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: OS
   modifier, chrome-os
 
-----------------------------------------------------------------------------------------------------
-Result of COCOS Apple_Chromebook consistency check:
-Consistency check result: False
-Scene: []

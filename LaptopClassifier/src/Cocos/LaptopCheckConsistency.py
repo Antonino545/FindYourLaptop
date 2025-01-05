@@ -50,8 +50,7 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
     return typical_attributes, rigid_attributes
 
 
-def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[
-    str, Dict[Tuple, List[Tuple]]]:
+def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[str, List[Tuple]]:
     """
     Identifies conflicts between typical and rigid attributes.
     Returns dictionary of conflicts by attribute name.
@@ -63,22 +62,29 @@ def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tupl
         for r2 in rigid_attributes:
             if (r1[0].split(':')[0] == r2[0].split(':')[0] and
                     r1[0].split(':')[1] != r2[0].split(':')[1] and
-                    r1[0] != r2[0]):
+                    r1[0] != r2[0] and not (r1[2] == '-' and r2[2] == '-')):
                 attr_name = r1[0].split(':')[0]
-                pair1 = ('R', r1[0].split(':')[1], r1[2])
                 pair2 = ('R', r2[0].split(':')[1], r2[2])
-                conflicts.setdefault(attr_name, {}).setdefault(pair1, []).append(pair2)
+                if attr_name not in conflicts:
+                    conflicts[attr_name] = []
+                if pair2 not in conflicts[attr_name]:
+                    conflicts[attr_name].append(pair2)
 
     # Check rigid-typical conflicts
     for t1 in typical_attributes:
         for r1 in rigid_attributes:
-            if (t1[1].split(':')[0] == r1[0].split(':')[0] and
+            if ((t1[1].split(':')[0].replace('_', '') == r1[0].split(':')[0].replace('_', '') or
+                 r1[0].split(':')[0].replace('_', '') in t1[1].split(':')[0].replace('_', '')) and
                     t1[1].split(':')[1] != r1[0].split(':')[1] and
                     t1[3] != r1[1]):
                 attr_name = t1[1].split(':')[0]
-                rigid_pair = ('R', r1[0].split(':')[1], r1[1], r1[2])
                 typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
-                conflicts.setdefault(attr_name, {}).setdefault(rigid_pair, []).append(typical_pair)
+                if attr_name not in conflicts:
+                    conflicts[attr_name] = []
+                if typical_pair not in conflicts[attr_name]:
+                    conflicts[attr_name].append(typical_pair)
+    # Stampa gli attributi unici
+    print(conflicts)
     return conflicts
 
 
@@ -121,16 +127,12 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
 
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
-        for p1 in conflicts[col]:
-            if p1[0] == 'R':
-                for p2 in conflicts[col][p1]:
-                    if p2[0] == 'R':
-                        print(f"    Conflict between rigid properties: {p1}, {p2}")
-                    else:
-                        print(f"    Conflict between rigid and typical properties: {p1}, {p2}")
-                        zero_attributes.append(p2[1])
+        for conflict in conflicts[col]:
+            if conflict[0] == 'R':
+                print(f"    Rigid conflict: {col}:{conflict[1]}")
             else:
-                print("The property is typical")
+                print(f"    Typical property in conflict with one or more rigid properties: {col}:{conflict[2]}")
+                zero_attributes.append(conflict[1])
 
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
     scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
@@ -150,6 +152,7 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
  
     """
     print("-" * 100)
+    print(scene)
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
@@ -206,5 +209,13 @@ def LaptopCheckCOnsistency():
     read_all_json_files('../../../Data/COCOS')
 
 
+def test():
+    # !TODO: FIX THE PROBLEM WITH -RIGID PROPERTIES
+    data = read_cocos_file('../../../Data/COCOS/Workstation_Education.txt')
+    consistency, scene = laptop_check_consistency(data, "Workstation_Education")  # Pass file name directly here
+    print(consistency)
+    print(scene)
+
+
 if __name__ == '__main__':
-    LaptopCheckCOnsistency()
+    test()
