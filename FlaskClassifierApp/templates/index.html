@@ -96,12 +96,14 @@
                 <div>
                     <h4 class="alert-heading">Quali sono i metodi di ricerca?</h4>
 
-                    <p><strong>🔄 Multi-Categoria:</strong> Il computer è incluso se è compatibile con entrambi gli
+                    <p><strong>🔄 Classico:</strong> Il computer è incluso se è compatibile con entrambi gli
                         utilizzi selezionati.</p>
                     <p><strong>⚖️ Bilanciato:</strong> Il computer deve avere almeno il 40% di compatibilità in entrambe
                         le categorie selezionate.</p>
-                    <p><strong>🎯 Categoria Dominante:</strong> Ogni computer viene mostrato solo nella categoria in cui
-                        ottiene il punteggio di compatibilità più alto.</p>
+                    <!--
+                           <p><strong>🎯 Categoria Dominante:</strong> Ogni computer viene mostrato solo nella categoria in cui
+                               ottiene il punteggio di compatibilità più alto.</p>
+                           -->
                 </div>
             </div>
         </div>
@@ -110,9 +112,11 @@
             <label for="classifitorDropdown"></label>
             <select id="classifitorDropdown" class="form-select form-select-lg mb-3">
                 <option value="" selected>Seleziona il tipo di ricerca che preferisci</option>
-                <option value="ClassifiedThresholdBased">🔄 Multi-categoria</option>
+                <option value="ClassifiedThresholdBased">🔄 Classico</option>
                 <option value="ClassifiedBalancedThresholdBased">⚖️ Bilanciato</option>
-                <option value="ClassifiedHighScore">🎯 Categoria dominante</option>
+                <!--
+                       <option value="ClassifiedHighScore">🎯 Categoria Dominante</option>
+                       -->
             </select>
         </div>
     </div>
