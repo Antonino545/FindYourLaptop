@@ -94,3 +94,7 @@ Col: Touchscreen
 Col: OS
   modifier, chrome-os
 
+----------------------------------------------------------------------------------------------------
+Result of COCOS Apple_Chromebook consistency check:
+Consistency check result: False
+Scene: []
