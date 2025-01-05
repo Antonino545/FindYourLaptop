@@ -78,6 +78,8 @@ Col: ScreenSize
   T(modifier),(index:40), 15.4, (prob: 0.6)
 
 #Modifier Rigid Properties
+Col: Convertable
+  modifier, false
 Col: OS
   modifier, mac-os
 Col: Touchscreen

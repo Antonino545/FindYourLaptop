@@ -6,6 +6,9 @@ from tqdm import tqdm
 from LaptopClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
 from LaptopClassifier.src.Cocos.CocosReader import read_cocos_with_scene, logger
 
+notConsistent = []
+filetoremove = []
+
 
 def read_cocos_data(file_path):
     """
@@ -77,6 +80,7 @@ def classify(file_path, name, config, balanced):
         file_path (str): The path to the data file.
         name (str): The name for classification.
         balanced (bool): Whether to use balanced classification.
+        config (ScoreClassifier): The configuration for scoring.
 
     Returns:
         pd.DataFrame: The classified DataFrame.
@@ -86,7 +90,7 @@ def classify(file_path, name, config, balanced):
     df['modifier_score'] = 0.0
     cocos_data = read_cocos_with_scene(file_path)
     if cocos_data is None:
-        logger.error(f"\nThe COCOS is not Consistensy: {file_path}")
+        notConsistent.append(file_path)
         return None
     process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT,
                        'head_score')
@@ -119,7 +123,7 @@ def save_and_report(df, name, output_dir):
     Args:
         df (pd.DataFrame): The classified DataFrame.
         name (str): The name for classification.
-        balanced (bool): Whether to use balanced classification.
+        output_dir (str): The output directory.
     """
     if df is None:
         return
@@ -133,6 +137,10 @@ def save_and_report(df, name, output_dir):
     if len(classified) > 0:
         classified = classified.drop(columns='Classification')
         classified.to_parquet(output_path, index=False)
+    else:
+        if os.path.exists(output_path):
+            filetoremove.append(output_path)
+            os.remove(output_path)
 
 
 def ClassifiedThresholdBased(prototype_dir, config, balanced):
@@ -160,7 +168,6 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         name = os.path.basename(file).split('.')[0]
         df = classify(file, name, config, balanced)
         df_total = pd.concat([df_total, df], ignore_index=True)
-        output_dir = ""
         if balanced:
             output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
         else:
@@ -174,6 +181,13 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
     else:
         df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
     logger.info("Finished processing all files")
+    print("Not consistent files:")
+    for file in notConsistent:
+        print(file)
+    if len(notConsistent) > 0:
+        print("Files removed:")
+        for file in filetoremove:
+            print(file)
     if balanced:
         logger.info("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
     else:

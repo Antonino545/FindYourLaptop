@@ -105,7 +105,12 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
     # Remove intermediate score columns
     df.drop(columns=score_columns, inplace=True)
     df.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedHighScore.parquet", index=False)
-
+    categories = df['Classification'].unique()
+    categoriesinthefolder = [f.replace('.parquet', '') for f in os.listdir(output_dir)]
+    removeoldcategories = [f for f in categoriesinthefolder if f not in categories]
+    for f in removeoldcategories:
+        print(f"Removing old category file: {f}")
+        os.remove(os.path.join(f'{output_dir}/{f}.parquet'))
     # Save separate files for each category
     for category in df['Classification'].unique():
         category_df = df[df['Classification'] == category]

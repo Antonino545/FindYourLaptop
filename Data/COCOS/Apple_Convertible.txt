@@ -10,6 +10,8 @@ Modifier Concept Name : Convertible
 Modifier Concept Count : 1
 
 #Head Rigid Properties
+Col: Convertable
+  head, false
 Col: OS
   head, mac-os
 Col: Touchscreen
@@ -21,65 +23,63 @@ Col: CPU
   T(head),(index:1), m2, (prob: 0.6)
   T(head),(index:2), i5, (prob: 0.9)
   T(head),(index:3), i7, (prob: 0.78)
-Col: Convertable
-  T(head),(index:4), false, (prob: 0.9)
 Col: DedicatedGPU
-  T(head),(index:5), false, (prob: 0.9)
+  T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:6), 256gb, (prob: 0.84)
-  T(head),(index:7), 512gb, (prob: 0.88)
-  T(head),(index:8), 1tb, (prob: 0.72)
-  T(head),(index:9), 128gb, (prob: 0.65)
+  T(head),(index:5), 256gb, (prob: 0.84)
+  T(head),(index:6), 512gb, (prob: 0.88)
+  T(head),(index:7), 1tb, (prob: 0.72)
+  T(head),(index:8), 128gb, (prob: 0.65)
 Col: GPU
-  T(head),(index:10), integrated, (prob: 0.9)
+  T(head),(index:9), integrated, (prob: 0.9)
 Col: Height
-  T(head),(index:11), thick, (prob: 0.6)
-  T(head),(index:12), thin, (prob: 0.75)
+  T(head),(index:10), thick, (prob: 0.6)
+  T(head),(index:11), thin, (prob: 0.75)
 Col: ItemWeight
-  T(head),(index:13), light, (prob: 0.9)
+  T(head),(index:12), light, (prob: 0.9)
 Col: Length
-  T(head),(index:14), compact, (prob: 0.9)
-  T(head),(index:15), ultra-compact, (prob: 0.6)
+  T(head),(index:13), compact, (prob: 0.9)
+  T(head),(index:14), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:16), 8.0, (prob: 0.82)
-  T(head),(index:17), 16.0, (prob: 0.69)
+  T(head),(index:15), 8.0, (prob: 0.82)
+  T(head),(index:16), 16.0, (prob: 0.69)
 Col: Resolution
-  T(head),(index:18), 2560x1600, (prob: 0.9)
-  T(head),(index:19), 2736x1824, (prob: 0.62)
-  T(head),(index:20), 1440x900, (prob: 0.6)
-  T(head),(index:21), 1920x1080, (prob: 0.78)
+  T(head),(index:17), 2560x1600, (prob: 0.9)
+  T(head),(index:18), 2736x1824, (prob: 0.62)
+  T(head),(index:19), 1440x900, (prob: 0.6)
+  T(head),(index:20), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:22), 15.4, (prob: 0.6)
-  T(head),(index:23), 13.3, (prob: 0.75)
+  T(head),(index:21), 15.4, (prob: 0.6)
+  T(head),(index:22), 13.3, (prob: 0.75)
 Col: Width
-  T(head),(index:24), narrow, (prob: 0.9)
+  T(head),(index:23), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:25), r5-3500u, (prob: 0.6)
-  T(modifier),(index:26), r5-4500u, (prob: 0.6)
-  T(modifier),(index:27), i3, (prob: 0.65)
-  T(modifier),(index:28), pentium, (prob: 0.64)
-  T(modifier),(index:29), i7-8550u, (prob: 0.6)
-  T(modifier),(index:30), r7-4700u, (prob: 0.6)
+  T(modifier),(index:24), r5-3500u, (prob: 0.6)
+  T(modifier),(index:25), r5-4500u, (prob: 0.6)
+  T(modifier),(index:26), i3, (prob: 0.65)
+  T(modifier),(index:27), pentium, (prob: 0.64)
+  T(modifier),(index:28), i7-8550u, (prob: 0.6)
+  T(modifier),(index:29), r7-4700u, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:31), 2tb, (prob: 0.6)
+  T(modifier),(index:30), 2tb, (prob: 0.6)
 Col: Height
-  T(modifier),(index:32), medium, (prob: 0.9)
+  T(modifier),(index:31), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:33), medium, (prob: 0.9)
+  T(modifier),(index:32), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:34), standard, (prob: 0.62)
+  T(modifier),(index:33), standard, (prob: 0.62)
 Col: OS
-  T(modifier),(index:35), windows-10, (prob: 0.9)
+  T(modifier),(index:34), windows-10, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:36), 4.0, (prob: 0.9)
-  T(modifier),(index:37), 32.0, (prob: 0.6)
+  T(modifier),(index:35), 4.0, (prob: 0.9)
+  T(modifier),(index:36), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:38), 1366x768, (prob: 0.6)
+  T(modifier),(index:37), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:39), 15.6, (prob: 0.9)
-  T(modifier),(index:40), 11.6, (prob: 0.8)
+  T(modifier),(index:38), 15.6, (prob: 0.9)
+  T(modifier),(index:39), 11.6, (prob: 0.8)
 
 #Modifier Rigid Properties
 Col: Convertable

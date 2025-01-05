@@ -10,6 +10,8 @@ Modifier Concept Name : Gaming
 Modifier Concept Count : 1
 
 #Head Rigid Properties
+Col: Convertable
+  head, false
 Col: OS
   head, mac-os
 Col: Touchscreen
@@ -21,48 +23,48 @@ Col: CPU
   T(head),(index:1), coreintel-core-m, (prob: 0.6)
   T(head),(index:2), m2, (prob: 0.6)
   T(head),(index:3), i7, (prob: 0.88)
-Col: Convertable
-  T(head),(index:4), false, (prob: 0.9)
 Col: DedicatedGPU
-  T(head),(index:5), false, (prob: 0.9)
+  T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:6), 128gb, (prob: 0.6)
-  T(head),(index:7), 256gb, (prob: 0.77)
-  T(head),(index:8), 512gb, (prob: 0.81)
-  T(head),(index:9), 1tb, (prob: 0.75)
+  T(head),(index:5), 128gb, (prob: 0.6)
+  T(head),(index:6), 256gb, (prob: 0.77)
+  T(head),(index:7), 512gb, (prob: 0.81)
+  T(head),(index:8), 1tb, (prob: 0.75)
 Col: GPU
-  T(head),(index:10), integrated, (prob: 0.9)
+  T(head),(index:9), integrated, (prob: 0.9)
 Col: Height
-  T(head),(index:11), thin, (prob: 0.9)
-  T(head),(index:12), thick, (prob: 0.75)
+  T(head),(index:10), thin, (prob: 0.9)
+  T(head),(index:11), thick, (prob: 0.75)
 Col: ItemWeight
-  T(head),(index:13), light, (prob: 0.9)
+  T(head),(index:12), light, (prob: 0.9)
 Col: Length
-  T(head),(index:14), compact, (prob: 0.9)
-  T(head),(index:15), ultra-compact, (prob: 0.6)
+  T(head),(index:13), compact, (prob: 0.9)
+  T(head),(index:14), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:16), 8.0, (prob: 0.77)
-  T(head),(index:17), 16.0, (prob: 0.75)
+  T(head),(index:15), 8.0, (prob: 0.77)
+  T(head),(index:16), 16.0, (prob: 0.75)
 Col: Resolution
-  T(head),(index:18), 2560x1600, (prob: 0.9)
-  T(head),(index:19), 2736x1824, (prob: 0.62)
-  T(head),(index:20), 1440x900, (prob: 0.6)
-  T(head),(index:21), 1920x1080, (prob: 0.78)
+  T(head),(index:17), 2560x1600, (prob: 0.9)
+  T(head),(index:18), 2736x1824, (prob: 0.62)
+  T(head),(index:19), 1440x900, (prob: 0.6)
+  T(head),(index:20), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:22), 13.3, (prob: 0.9)
-  T(head),(index:23), 15.4, (prob: 0.6)
+  T(head),(index:21), 13.3, (prob: 0.9)
+  T(head),(index:22), 15.4, (prob: 0.6)
 Col: Width
-  T(head),(index:24), narrow, (prob: 0.9)
+  T(head),(index:23), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:25), r7-4800h, (prob: 0.63)
-  T(modifier),(index:26), r5-5600h, (prob: 0.61)
-  T(modifier),(index:27), i7-7700h, (prob: 0.61)
-  T(modifier),(index:28), r5-4600h, (prob: 0.6)
-  T(modifier),(index:29), r7-5800h, (prob: 0.63)
-  T(modifier),(index:30), i7-1180, (prob: 0.61)
-  T(modifier),(index:31), i7-8750h, (prob: 0.61)
+  T(modifier),(index:24), r7-4800h, (prob: 0.63)
+  T(modifier),(index:25), r5-5600h, (prob: 0.61)
+  T(modifier),(index:26), i7-7700h, (prob: 0.61)
+  T(modifier),(index:27), r5-4600h, (prob: 0.6)
+  T(modifier),(index:28), r7-5800h, (prob: 0.63)
+  T(modifier),(index:29), i7-1180, (prob: 0.61)
+  T(modifier),(index:30), i7-8750h, (prob: 0.61)
+Col: Convertable
+  T(modifier),(index:31), false, (prob: 0.9)
 Col: DiskCapacity
   T(modifier),(index:32), 256gb+1tb, (prob: 0.63)
   T(modifier),(index:33), 2tb, (prob: 0.67)
@@ -107,4 +109,4 @@ Col: DedicatedGPU
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Gaming consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
