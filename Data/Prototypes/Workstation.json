@@ -20,7 +20,11 @@
       "-i5": 1,
       "-i3": 1,
       "-r3": 1,
-      "-r5": 1
+      "-r5": 1,
+      "-pentium": 1,
+      "-celeron": 1,
+      "-amd-a": 1,
+      "-athlon": 1
     },
     "GPU": {
       "integrated": 0.9,

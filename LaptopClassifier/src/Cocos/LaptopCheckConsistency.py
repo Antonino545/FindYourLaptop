@@ -85,7 +85,6 @@ def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tupl
                 if typical_pair not in conflicts[attr_name]:
                     conflicts[attr_name].append(typical_pair)
     # Stampa gli attributi unici
-    print(conflicts)
     return conflicts
 
 
@@ -133,7 +132,6 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
                 print(f"    Rigid conflict: {col}:{conflict[1]}")
             else:
                 print(f"    Typical property in conflict with one or more rigid properties: {col}:{conflict[2]}")
-                print()
                 zero_attributes.append(conflict[1])
     print(typical_attributes)
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)

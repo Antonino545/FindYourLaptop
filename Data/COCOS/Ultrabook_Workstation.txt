@@ -113,6 +113,10 @@ Col: CPU
   modifier, -i3
   modifier, -r3
   modifier, -r5
+  modifier, -pentium
+  modifier, -celeron
+  modifier, -amd-a
+  modifier, -athlon
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Workstation consistency check:

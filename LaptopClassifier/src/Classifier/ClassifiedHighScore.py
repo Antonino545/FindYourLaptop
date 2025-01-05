@@ -22,7 +22,9 @@ def apply_rigid_score(df: pd.DataFrame, property_column: str, required_value: st
     Apply score for rigid properties, zeroing out scores for non-matching items
     """
     mask = df[property_column].astype(str).str.contains(str(required_value), na=False, case=False)
-    df.loc[~mask, f'Score_{category}'] = 0
+    if required_value.startswith('-'):
+        mask = ~mask
+    df.loc[~mask, f'Score_{category}'] = -1000
     df.loc[mask, f'Score_{category}'] += score
 
 
@@ -103,7 +105,6 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
     )
 
     # Remove intermediate score columns
-    df.drop(columns=score_columns, inplace=True)
     df.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedHighScore.parquet", index=False)
     categories = df['Classification'].unique()
     categoriesinthefolder = [f.replace('.parquet', '') for f in os.listdir(output_dir)]
