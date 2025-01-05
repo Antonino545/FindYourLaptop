@@ -63,41 +63,48 @@ Col: CPU
   T(modifier),(index:28), i7-6600u, (prob: 0.6)
   T(modifier),(index:29), i7-8565u, (prob: 0.6)
   T(modifier),(index:30), i9, (prob: 0.6)
+  T(modifier),(index:31), i7-7700h, (prob: 0.6)
 Col: Convertable
-  T(modifier),(index:31), false, (prob: 0.9)
+  T(modifier),(index:32), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:32), 2tb, (prob: 0.6)
-  T(modifier),(index:33), 500gb, (prob: 0.6)
+  T(modifier),(index:33), 2tb, (prob: 0.6)
+  T(modifier),(index:34), 500gb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:34), quadro-m2200, (prob: 0.6)
-  T(modifier),(index:35), quadro-p520, (prob: 0.6)
-  T(modifier),(index:36), quadro-p620, (prob: 0.6)
-  T(modifier),(index:37), quadro-p1000, (prob: 0.6)
-  T(modifier),(index:38), quadro-m1000, (prob: 0.61)
-  T(modifier),(index:39), quadro-m1200, (prob: 0.6)
-  T(modifier),(index:40), quadro-m2000, (prob: 0.6)
+  T(modifier),(index:35), quadro-m2200, (prob: 0.6)
+  T(modifier),(index:36), quadro-p520, (prob: 0.6)
+  T(modifier),(index:37), quadro-p620, (prob: 0.6)
+  T(modifier),(index:38), quadro-p1000, (prob: 0.6)
+  T(modifier),(index:39), quadro-m1000, (prob: 0.61)
+  T(modifier),(index:40), quadro-m1200, (prob: 0.6)
+  T(modifier),(index:41), quadro-m2000, (prob: 0.6)
+  T(modifier),(index:42), quadro-t1000, (prob: 0.6)
+  T(modifier),(index:43), rtx-3000, (prob: 0.6)
+  T(modifier),(index:44), quadro-t500, (prob: 0.6)
+  T(modifier),(index:45), quadro-t2000, (prob: 0.6)
+  T(modifier),(index:46), mx250, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:41), heavy, (prob: 0.9)
+  T(modifier),(index:47), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:42), standard, (prob: 0.6)
+  T(modifier),(index:48), standard, (prob: 0.6)
 Col: OS
-  T(modifier),(index:43), windows-10, (prob: 0.9)
+  T(modifier),(index:49), windows-10, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:44), 32.0, (prob: 0.7)
-  T(modifier),(index:45), 4.0, (prob: 0.6)
+  T(modifier),(index:50), 32.0, (prob: 0.7)
+  T(modifier),(index:51), 4.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:46), 1366x768, (prob: 0.6)
+  T(modifier),(index:52), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:47), 15.6, (prob: 0.9)
-  T(modifier),(index:48), 17.3, (prob: 0.6)
+  T(modifier),(index:53), 15.6, (prob: 0.9)
+  T(modifier),(index:54), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:49), false, (prob: 0.9)
+  T(modifier),(index:55), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:50), medium, (prob: 0.6)
+  T(modifier),(index:56), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
+Col: CPU
+  modifier, -i5
+  modifier, -i3
+  modifier, -r3
+  modifier, -r5
 
-----------------------------------------------------------------------------------------------------
-Result of COCOS Apple_Workstation consistency check:
-Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1']

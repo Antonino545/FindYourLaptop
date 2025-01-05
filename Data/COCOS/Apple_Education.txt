@@ -63,35 +63,43 @@ Col: CPU
   T(modifier),(index:28), i3, (prob: 0.88)
   T(modifier),(index:29), r3-3250u, (prob: 0.66)
   T(modifier),(index:30), amdathlon-silver-3050u, (prob: 0.6)
+  T(modifier),(index:31), i5-1035g, (prob: 0.65)
+  T(modifier),(index:32), amd-a9, (prob: 0.62)
+  T(modifier),(index:33), celeron-n4020, (prob: 0.7)
+  T(modifier),(index:34), celeron-n3060, (prob: 0.61)
+  T(modifier),(index:35), pentium, (prob: 0.69)
+  T(modifier),(index:36), i5-8250u, (prob: 0.62)
+  T(modifier),(index:37), amd-a6, (prob: 0.65)
+  T(modifier),(index:38), r5-3500u, (prob: 0.63)
+  T(modifier),(index:39), i5-1021, (prob: 0.6)
+  T(modifier),(index:40), celeron, (prob: 0.65)
+  T(modifier),(index:41), r3-3200u, (prob: 0.61)
+  T(modifier),(index:42), i3-1115g, (prob: 0.61)
 Col: Convertable
-  T(modifier),(index:31), false, (prob: 0.9)
+  T(modifier),(index:43), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:32), 64gb, (prob: 0.64)
-  T(modifier),(index:33), 32gb, (prob: 0.6)
+  T(modifier),(index:44), 64gb, (prob: 0.64)
+  T(modifier),(index:45), 32gb, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:34), medium, (prob: 0.9)
+  T(modifier),(index:46), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:35), standard, (prob: 0.9)
+  T(modifier),(index:47), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:36), windows-10, (prob: 0.9)
-  T(modifier),(index:37), windows-11, (prob: 0.6)
+  T(modifier),(index:48), windows-10, (prob: 0.9)
+  T(modifier),(index:49), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:38), 4.0, (prob: 0.9)
-  T(modifier),(index:39), 12.0, (prob: 0.61)
+  T(modifier),(index:50), 4.0, (prob: 0.9)
+  T(modifier),(index:51), 12.0, (prob: 0.61)
 Col: Resolution
-  T(modifier),(index:40), 1366x768, (prob: 0.9)
+  T(modifier),(index:52), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:41), 11.6, (prob: 0.61)
-  T(modifier),(index:42), 15.6, (prob: 0.9)
-  T(modifier),(index:43), 17.3, (prob: 0.6)
+  T(modifier),(index:53), 11.6, (prob: 0.61)
+  T(modifier),(index:54), 15.6, (prob: 0.9)
+  T(modifier),(index:55), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:44), false, (prob: 0.9)
+  T(modifier),(index:56), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:45), medium, (prob: 0.6)
+  T(modifier),(index:57), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
-----------------------------------------------------------------------------------------------------
-Result of COCOS Apple_Education consistency check:
-Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']

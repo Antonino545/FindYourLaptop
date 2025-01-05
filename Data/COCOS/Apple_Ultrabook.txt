@@ -62,33 +62,41 @@ Col: CPU
   T(modifier),(index:27), r5-5500u, (prob: 0.6)
   T(modifier),(index:28), i5-8350u, (prob: 0.6)
   T(modifier),(index:29), i3, (prob: 0.6)
+  T(modifier),(index:30), r5-4500u, (prob: 0.63)
+  T(modifier),(index:31), i5-8265u, (prob: 0.61)
+  T(modifier),(index:32), i7-1260p, (prob: 0.6)
+  T(modifier),(index:33), r5-5625u, (prob: 0.6)
+  T(modifier),(index:34), r7-5825u, (prob: 0.6)
+  T(modifier),(index:35), r5-2500u, (prob: 0.6)
+  T(modifier),(index:36), i5-8250u, (prob: 0.61)
+  T(modifier),(index:37), r7-4700u, (prob: 0.61)
+  T(modifier),(index:38), i5-1135g, (prob: 0.61)
+  T(modifier),(index:39), i7-8550u, (prob: 0.61)
+  T(modifier),(index:40), i9, (prob: 0.6)
+  T(modifier),(index:41), i7-1195g, (prob: 0.6)
 Col: Convertable
-  T(modifier),(index:30), false, (prob: 0.9)
-Col: DiskCapacity
-  T(modifier),(index:31), 2tb, (prob: 0.61)
-Col: Length
-  T(modifier),(index:32), standard, (prob: 0.61)
-Col: OS
-  T(modifier),(index:33), windows-10, (prob: 0.9)
-  T(modifier),(index:34), windows-11, (prob: 0.6)
-Col: RAM
-  T(modifier),(index:35), 32.0, (prob: 0.6)
-  T(modifier),(index:36), 4.0, (prob: 0.63)
-Col: Resolution
-  T(modifier),(index:37), 1366x768, (prob: 0.61)
-  T(modifier),(index:38), 3840x2160, (prob: 0.61)
-  T(modifier),(index:39), 1920x1200, (prob: 0.6)
-Col: ScreenSize
-  T(modifier),(index:40), 15.6, (prob: 0.9)
-  T(modifier),(index:41), 17.3, (prob: 0.6)
-Col: Touchscreen
   T(modifier),(index:42), false, (prob: 0.9)
+Col: DiskCapacity
+  T(modifier),(index:43), 2tb, (prob: 0.61)
+Col: Length
+  T(modifier),(index:44), standard, (prob: 0.61)
+Col: OS
+  T(modifier),(index:45), windows-10, (prob: 0.9)
+  T(modifier),(index:46), windows-11, (prob: 0.6)
+Col: RAM
+  T(modifier),(index:47), 32.0, (prob: 0.6)
+  T(modifier),(index:48), 4.0, (prob: 0.63)
+Col: Resolution
+  T(modifier),(index:49), 1366x768, (prob: 0.61)
+  T(modifier),(index:50), 3840x2160, (prob: 0.61)
+  T(modifier),(index:51), 1920x1200, (prob: 0.6)
+Col: ScreenSize
+  T(modifier),(index:52), 15.6, (prob: 0.9)
+  T(modifier),(index:53), 17.3, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:54), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: Height
   modifier, thin
 
-----------------------------------------------------------------------------------------------------
-Result of COCOS Apple_Ultrabook consistency check:
-Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']

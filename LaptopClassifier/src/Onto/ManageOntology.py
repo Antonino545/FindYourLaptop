@@ -292,7 +292,7 @@ if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
     typical = [
-        ("CPU:i7", 0.9, True),
+        ("CPU:i7-500", 0.9, True),
         ("GPU:GTX 1080", 0.8, False),
         ("RAM:16GB", 0.7, True),
         ("Resolution:1920x1080", 0.6, False),
@@ -301,9 +301,10 @@ if __name__ == '__main__':
     ]
     rigid = [
         ("OS:mac-os", True),
-        ("ItemWeight:thick", False)
+        ("ItemWeight:thick", False),
+        ("CPU:-i5", True)
     ]
-    _scene = ['1', '0', '1', '0', '0']
+    _scene = ['0', '0', '1', '0', '0']
 
     onto = ManageOntology(typical, rigid, _scene)
     consistency = onto.is_consistent()
@@ -317,7 +318,8 @@ if __name__ == '__main__':
 
     print(f"Ontology consistency: {consistency2}")
     print("-" * 50)
-    print("Third example with rigid attributes in the same column")
-    rigid2 = [("OS:mac-os", True), ("OS:windows", False)]
-    onto3 = ManageOntology([], rigid2, [])
+    print("Third example with CPU che deve non essere i5 ma puo esser i7")
+    _scene = ['1', '0', '1', '0', '0']
+
+    onto3 = ManageOntology([], rigid, [])
     print(onto3.is_consistent())

@@ -19,9 +19,9 @@ Col: Touchscreen
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i5, (prob: 0.9)
-  T(head),(index:1), coreintel-core-m, (prob: 0.6)
-  T(head),(index:2), m2, (prob: 0.6)
+  T(head),(index:0), coreintel-core-m, (prob: 0.6)
+  T(head),(index:1), m2, (prob: 0.6)
+  T(head),(index:2), i5, (prob: 0.78)
   T(head),(index:3), i7, (prob: 0.88)
 Col: DedicatedGPU
   T(head),(index:4), false, (prob: 0.9)
@@ -63,50 +63,65 @@ Col: CPU
   T(modifier),(index:28), r7-5800h, (prob: 0.63)
   T(modifier),(index:29), i7-1180, (prob: 0.61)
   T(modifier),(index:30), i7-8750h, (prob: 0.61)
+  T(modifier),(index:31), r9-5900h, (prob: 0.62)
+  T(modifier),(index:32), i7-6700h, (prob: 0.61)
+  T(modifier),(index:33), i7-9750h, (prob: 0.61)
+  T(modifier),(index:34), r7-3750h, (prob: 0.6)
+  T(modifier),(index:35), i9, (prob: 0.62)
+  T(modifier),(index:36), i7-1075, (prob: 0.62)
+  T(modifier),(index:37), i9-1290, (prob: 0.6)
+  T(modifier),(index:38), i5-9300h, (prob: 0.6)
 Col: Convertable
-  T(modifier),(index:31), false, (prob: 0.9)
+  T(modifier),(index:39), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:32), 256gb+1tb, (prob: 0.63)
-  T(modifier),(index:33), 2tb, (prob: 0.67)
-  T(modifier),(index:34), 512gb+1tb, (prob: 0.62)
-  T(modifier),(index:35), 128gb+1tb, (prob: 0.6)
+  T(modifier),(index:40), 256gb+1tb, (prob: 0.63)
+  T(modifier),(index:41), 2tb, (prob: 0.67)
+  T(modifier),(index:42), 512gb+1tb, (prob: 0.62)
+  T(modifier),(index:43), 128gb+1tb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:36), gtx-1650, (prob: 0.9)
-  T(modifier),(index:37), gtx-1070, (prob: 0.65)
-  T(modifier),(index:38), gtx-1650ti, (prob: 0.63)
-  T(modifier),(index:39), rtx-2060, (prob: 0.78)
-  T(modifier),(index:40), rtx-3050ti, (prob: 0.73)
-  T(modifier),(index:41), rtx-2070, (prob: 0.68)
-  T(modifier),(index:42), rtx-3060, (prob: 0.86)
-  T(modifier),(index:43), gtx-1660ti, (prob: 0.75)
+  T(modifier),(index:44), gtx-1650, (prob: 0.9)
+  T(modifier),(index:45), gtx-1070, (prob: 0.65)
+  T(modifier),(index:46), gtx-1650ti, (prob: 0.63)
+  T(modifier),(index:47), rtx-2060, (prob: 0.78)
+  T(modifier),(index:48), rtx-3050ti, (prob: 0.73)
+  T(modifier),(index:49), rtx-2070, (prob: 0.68)
+  T(modifier),(index:50), rtx-3060, (prob: 0.86)
+  T(modifier),(index:51), gtx-1660ti, (prob: 0.75)
+  T(modifier),(index:52), gtx-1050ti, (prob: 0.67)
+  T(modifier),(index:53), rtx-3080, (prob: 0.64)
+  T(modifier),(index:54), gtx-1060, (prob: 0.71)
+  T(modifier),(index:55), rtx-2070-super, (prob: 0.61)
+  T(modifier),(index:56), gtx-960m, (prob: 0.61)
+  T(modifier),(index:57), gtx-1050, (prob: 0.65)
+  T(modifier),(index:58), rtx-3070, (prob: 0.72)
+  T(modifier),(index:59), rtx-3070ti, (prob: 0.63)
+  T(modifier),(index:60), rtx-3080ti, (prob: 0.6)
+  T(modifier),(index:61), rtx-2080, (prob: 0.6)
+  T(modifier),(index:62), rtx-3050, (prob: 0.66)
 Col: Height
-  T(modifier),(index:44), medium, (prob: 0.6)
+  T(modifier),(index:63), medium, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:45), heavy, (prob: 0.9)
+  T(modifier),(index:64), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:46), standard, (prob: 0.9)
+  T(modifier),(index:65), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:47), windows-10, (prob: 0.9)
-  T(modifier),(index:48), windows-11, (prob: 0.6)
+  T(modifier),(index:66), windows-10, (prob: 0.9)
+  T(modifier),(index:67), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:49), 64.0, (prob: 0.6)
-  T(modifier),(index:50), 32.0, (prob: 0.75)
-  T(modifier),(index:51), 4.0, (prob: 0.62)
+  T(modifier),(index:68), 64.0, (prob: 0.6)
+  T(modifier),(index:69), 32.0, (prob: 0.75)
+  T(modifier),(index:70), 4.0, (prob: 0.62)
 Col: Resolution
-  T(modifier),(index:52), 2560x1440, (prob: 0.6)
+  T(modifier),(index:71), 2560x1440, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:53), 17.3, (prob: 0.6)
-  T(modifier),(index:54), 15.6, (prob: 0.9)
+  T(modifier),(index:72), 17.3, (prob: 0.6)
+  T(modifier),(index:73), 15.6, (prob: 0.9)
 Col: Touchscreen
-  T(modifier),(index:55), false, (prob: 0.9)
+  T(modifier),(index:74), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:56), medium, (prob: 0.9)
+  T(modifier),(index:75), medium, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: DedicatedGPU
   modifier, true
 
-----------------------------------------------------------------------------------------------------
-Result of COCOS Apple_Gaming consistency check:
-Consistency check result: True
-Scene: ['1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
