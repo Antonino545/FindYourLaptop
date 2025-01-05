@@ -26,12 +26,13 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
         for col, attrs in combined[concept]['typical_properties'].items():
             for attr in attrs:
                 prefix = '-' if attr['attribute'].startswith('-') else '+'
+
                 prob = 1 - attr['prob'] if prefix == '-' else attr['prob']
 
                 typical_attributes.append((
 
                     attr['index'],
-                    f"{col}:{attr['attribute']}",
+                    f"{col}:{attr['attribute'].lstrip('-')}",
                     prob,
                     concept == 'head_concept',
                     prefix
@@ -42,7 +43,7 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
             for attr in attrs:
                 prefix = '-' if attr.startswith('-') else '+'
                 rigid_attributes.append((
-                    f"{col}:{attr}",
+                    f"{col}:{attr.lstrip('-')}",
                     concept == 'head_concept',
                     prefix
                 ))
@@ -132,13 +133,15 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
                 print(f"    Rigid conflict: {col}:{conflict[1]}")
             else:
                 print(f"    Typical property in conflict with one or more rigid properties: {col}:{conflict[2]}")
+                print()
                 zero_attributes.append(conflict[1])
-
+    print(typical_attributes)
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
     scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
     print("-" * 100)
     print(f"Result of COCOS {name.replace(".txt", "")} consistency check:")
     print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
+
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
     print("Consistency check result:", consistenza)
@@ -152,7 +155,6 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
  
     """
     print("-" * 100)
-    print(scene)
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
@@ -196,7 +198,7 @@ def read_all_json_files(prototype_dir: str) -> None:
     print("Results saved in ../../Data/COCOS/")
 
 
-def LaptopCheckCOnsistency():
+def LaptopCheckConsistency():
     """Entry point."""
     print("GENERATING COCOS PROTOTYPES")
     prototype_dir = '../../../Data/Prototypes/'
@@ -218,4 +220,4 @@ def test():
 
 
 if __name__ == '__main__':
-    test()
+    LaptopCheckConsistency()

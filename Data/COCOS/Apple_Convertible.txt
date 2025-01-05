@@ -93,3 +93,7 @@ Col: Convertable
 Col: Touchscreen
   modifier, true
 
+----------------------------------------------------------------------------------------------------
+Result of COCOS Apple_Convertible consistency check:
+Consistency check result: False
+Scene: []
