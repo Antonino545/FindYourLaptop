@@ -134,6 +134,7 @@ class LaptopCategoryAnalyzer:
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
+        global scores
         os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
 
         for category, attributes in self.laptop_dict.items():
@@ -152,7 +153,12 @@ class LaptopCategoryAnalyzer:
                     scores['-i3'] = 1
                     scores['-r3'] = 1
                     scores['-r5'] = 1
-
+                    scores['-pentium'] = 1
+                    scores['-celeron'] = 1
+                    scores['-amd-a'] = 1
+                    scores['-athlon'] = 1
+                    scores['-intel-core-m'] = 1
+                    scores['-atom'] = 1
             file_path = os.path.join(
                 Conf.OUTPUT_PATH,
                 f"{category.capitalize()}.json"

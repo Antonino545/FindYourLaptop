@@ -37,10 +37,12 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         score_type (str): The type of score to update.
     """
     config = ScoreClassifier()
-    mask = df[prop_type].astype(str).str.contains(str(prop), na=False, case=False)
+    mask = df[prop_type].astype(str).str.contains(str(prop.lstrip('-')), na=False, case=False)
     if is_rigid:
-        df.loc[~mask, 'head_score'] = 0
-        df.loc[~mask, 'modifier_score'] = 0
+        if prop.startswith('-'):
+            mask = ~mask
+        df.loc[~mask, 'head_score'] = -1000
+        df.loc[~mask, 'modifier_score'] = -1000
         df.loc[mask, score_type] += score
     if probabilation >= 0.9:
         df.loc[mask, score_type] += config.HEAD_RIGID_WEIGHT
@@ -69,6 +71,7 @@ def process_properties(df, property_type, properties, score_value, score_type):
                 probabilation = prop['prob'] if isinstance(prop, dict) else 0
             else:
                 probabilation = 1
+
             update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
 
 
