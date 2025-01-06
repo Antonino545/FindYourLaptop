@@ -53,38 +53,37 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
 
 def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[str, List[Tuple]]:
     """
-    Identifies conflicts between typical and rigid attributes.
-    Returns dictionary of conflicts by attribute name.
+    Identifica i conflitti tra attributi tipici e rigidi.
+    Restituisce un dizionario di conflitti per nome dell'attributo.
     """
     conflicts = {}
 
-    # Check rigid-rigid conflicts
+    # Controlla i conflitti rigido-rigido
     for r1 in rigid_attributes:
+        colr1, namer1 = r1[0].split(':')
         for r2 in rigid_attributes:
-            if (r1[0].split(':')[0] == r2[0].split(':')[0] and
-                    r1[0].split(':')[1] != r2[0].split(':')[1] and
-                    r1[0] != r2[0] and not (r1[2] == '-' and r2[2] == '-')):
-                attr_name = r1[0].split(':')[0]
-                pair2 = ('R', r2[0].split(':')[1], r2[2])
-                if attr_name not in conflicts:
-                    conflicts[attr_name] = []
-                if pair2 not in conflicts[attr_name]:
-                    conflicts[attr_name].append(pair2)
+            colr2, namer2 = r2[0].split(':')
+            if colr2 == colr1 and namer2 != namer1 and not (r1[2] == '-' and r2[2] == '-'):
+                attr_name = colr1
+                pair2 = ('R', namer2, r2[2])
+                conflicts.setdefault(attr_name, []).append(pair2)
 
-    # Check rigid-typical conflicts
+    # Controlla i conflitti rigido-tipico
     for t1 in typical_attributes:
+        typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
+        coltyp, nametyp = t1[1].split(':')
         for r1 in rigid_attributes:
-            if ((t1[1].split(':')[0].replace('_', '') == r1[0].split(':')[0].replace('_', '') or
-                 r1[0].split(':')[0].replace('_', '') in t1[1].split(':')[0].replace('_', '')) and
-                    t1[1].split(':')[1] != r1[0].split(':')[1] and
-                    t1[3] != r1[1]):
-                attr_name = t1[1].split(':')[0]
-                typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
-                if attr_name not in conflicts:
-                    conflicts[attr_name] = []
-                if typical_pair not in conflicts[attr_name]:
-                    conflicts[attr_name].append(typical_pair)
-    # Stampa gli attributi unici
+            colryg, nameryg = r1[0].split(':')
+            if r1[2] == '-' and colryg == coltyp and nameryg in nametyp:
+                conflicts.setdefault(coltyp, []).append(typical_pair)
+            elif (r1[2] == '+' and
+                  (coltyp.replace('_', '') == colryg.replace('_', '') or colryg.replace('_', '') in coltyp.replace('_',
+                                                                                                                   '')) and
+                  nametyp != nameryg and t1[3] != r1[1]):
+                conflicts.setdefault(coltyp, []).append(typical_pair)
+
+    print("Conflicts:")
+    print(conflicts)
     return conflicts
 
 
@@ -210,8 +209,9 @@ def LaptopCheckConsistency():
 
 def test():
     # !TODO: FIX THE PROBLEM WITH -RIGID PROPERTIES
-    data = read_cocos_file('../../../Data/COCOS/Workstation_Education.txt')
-    consistency, scene = laptop_check_consistency(data, "Workstation_Education")  # Pass file name directly here
+    data = read_cocos_file(
+        '../../../Data/COCOS/Workstation_Gaming.txt')  # Assuming this function reads the file and returns data
+    consistency, scene = laptop_check_consistency(data, "Workstation_Gaming")  # Pass file name directly here
     print(consistency)
     print(scene)
 

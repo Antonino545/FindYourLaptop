@@ -90,20 +90,6 @@ class ManageOntology:
             col, attrs = name.split(':')
             attr_name = attrs.lstrip('-')
 
-            # Check for conflicts with rigid attributes
-            conflicts = False
-            for rigid_name, rigid_ishead in self.rigid_attrs:
-                rigid_col, rigid_attrs = rigid_name.split(':')
-                if col == rigid_col:
-                    rigid_attr_name = rigid_attrs.lstrip('-')
-                    if rigid_attrs.startswith('-') == attrs.startswith('-'):
-                        if rigid_attr_name == attr_name:
-                            conflicts = True
-                            break
-
-            if conflicts:
-                continue
-
             # Create attribute class
             tmp_attr = self.create_class(attr_name.replace(' ', '_'),
                                          parent=self.colum_class[self.columns.index(col)][1])
@@ -218,9 +204,8 @@ if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
     typical = [('CPU:i3', 0.9, True), ('CPU:i7-8665u', 0.6, True)]
-    rigid = [('CPU:-i5', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True), ('Convertable:False', True),
-             ('Convertable:True', False)]
-    _scene = ['0', '1', '1']
+    rigid = [('CPU:-i5', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
+    _scene = ['0', '1']
 
     onto = ManageOntology(typical, rigid, _scene)
     consistency = onto.is_consistent()
