@@ -79,12 +79,12 @@ Col: CPU
   T(modifier),(index:47), celeron-n2840, (prob: 0.62)
   T(modifier),(index:48), intel-atom, (prob: 0.61)
   T(modifier),(index:49), amd-a4, (prob: 0.63)
-  T(modifier),(index:50), coreintel-core-m, (prob: 0.61)
-  T(modifier),(index:51), intel-core-m, (prob: 0.6)
-  T(modifier),(index:52), mediatek8317dualcore, (prob: 0.6)
-  T(modifier),(index:53), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:54), celeronn, (prob: 0.64)
-  T(modifier),(index:55), mediatekintel-core-mt8127, (prob: 0.61)
+  T(modifier),(index:50), intel-core-m, (prob: 0.63)
+  T(modifier),(index:51), mediatek8317dualcore, (prob: 0.6)
+  T(modifier),(index:52), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:53), celeronn, (prob: 0.64)
+  T(modifier),(index:54), mediatekintel-core-mt8127, (prob: 0.61)
+  T(modifier),(index:55), a4-9120c, (prob: 0.61)
 Col: DiskCapacity
   T(modifier),(index:56), 16gb, (prob: 0.68)
 Col: ItemWeight

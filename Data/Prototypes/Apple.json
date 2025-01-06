@@ -9,7 +9,7 @@
     "CPU": {
       "i5": 0.9,
       "i7": 0.85,
-      "coreintel-core-m": 0.6,
+      "intel-core-m": 0.6,
       "m2": 0.6
     },
     "GPU": {
