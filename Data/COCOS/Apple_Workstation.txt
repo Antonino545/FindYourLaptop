@@ -20,100 +20,102 @@ Col: Touchscreen
 #Head Typical Properties
 Col: CPU
   T(head),(index:0), i5, (prob: 0.9)
-  T(head),(index:1), intel-core-m, (prob: 0.6)
-  T(head),(index:2), m2, (prob: 0.6)
-  T(head),(index:3), i7, (prob: 0.88)
+  T(head),(index:1), m1pro, (prob: 0.6)
+  T(head),(index:2), intel-core-m, (prob: 0.62)
+  T(head),(index:3), m2, (prob: 0.62)
+  T(head),(index:4), m1, (prob: 0.61)
+  T(head),(index:5), i7, (prob: 0.86)
 Col: DedicatedGPU
-  T(head),(index:4), false, (prob: 0.9)
+  T(head),(index:6), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:5), 128gb, (prob: 0.6)
-  T(head),(index:6), 256gb, (prob: 0.82)
-  T(head),(index:7), 512gb, (prob: 0.88)
-  T(head),(index:8), 1tb, (prob: 0.69)
+  T(head),(index:7), 128gb, (prob: 0.6)
+  T(head),(index:8), 256gb, (prob: 0.82)
+  T(head),(index:9), 512gb, (prob: 0.88)
+  T(head),(index:10), 1tb, (prob: 0.69)
 Col: GPU
-  T(head),(index:9), integrated, (prob: 0.9)
+  T(head),(index:11), integrated, (prob: 0.9)
 Col: Height
-  T(head),(index:10), thin, (prob: 0.9)
-  T(head),(index:11), thick, (prob: 0.6)
+  T(head),(index:12), thin, (prob: 0.9)
+  T(head),(index:13), thick, (prob: 0.6)
 Col: ItemWeight
-  T(head),(index:12), light, (prob: 0.9)
+  T(head),(index:14), light, (prob: 0.9)
 Col: Length
-  T(head),(index:13), compact, (prob: 0.9)
-  T(head),(index:14), ultra-compact, (prob: 0.75)
+  T(head),(index:15), compact, (prob: 0.9)
+  T(head),(index:16), ultra-compact, (prob: 0.75)
 Col: RAM
-  T(head),(index:15), 8.0, (prob: 0.75)
-  T(head),(index:16), 16.0, (prob: 0.75)
+  T(head),(index:17), 8.0, (prob: 0.75)
+  T(head),(index:18), 16.0, (prob: 0.75)
 Col: Resolution
-  T(head),(index:17), 2560x1600, (prob: 0.9)
-  T(head),(index:18), 2736x1824, (prob: 0.62)
-  T(head),(index:19), 1440x900, (prob: 0.6)
-  T(head),(index:20), 1920x1080, (prob: 0.78)
+  T(head),(index:19), 2560x1600, (prob: 0.9)
+  T(head),(index:20), 2736x1824, (prob: 0.62)
+  T(head),(index:21), 1440x900, (prob: 0.6)
+  T(head),(index:22), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:21), 13.3, (prob: 0.9)
-  T(head),(index:22), 15.4, (prob: 0.6)
+  T(head),(index:23), 13.3, (prob: 0.9)
+  T(head),(index:24), 15.4, (prob: 0.6)
 Col: Width
-  T(head),(index:23), narrow, (prob: 0.9)
+  T(head),(index:25), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:24), i7-8665u, (prob: 0.6)
-  T(modifier),(index:25), i7-1165g, (prob: 0.61)
-  T(modifier),(index:26), intel-xeon, (prob: 0.61)
-  T(modifier),(index:27), i7-8650u, (prob: 0.6)
-  T(modifier),(index:28), i7-6600u, (prob: 0.6)
-  T(modifier),(index:29), i7-8565u, (prob: 0.6)
-  T(modifier),(index:30), i9, (prob: 0.6)
-  T(modifier),(index:31), i7-7700h, (prob: 0.6)
+  T(modifier),(index:26), i7-1180, (prob: 0.62)
+  T(modifier),(index:27), i7-1075, (prob: 0.7)
+  T(modifier),(index:28), i7-8665u, (prob: 0.72)
+  T(modifier),(index:29), i7-1165g, (prob: 0.85)
+  T(modifier),(index:30), i7-1087, (prob: 0.61)
+  T(modifier),(index:31), intel-xeon, (prob: 0.71)
+  T(modifier),(index:32), i78650u, (prob: 0.6)
+  T(modifier),(index:33), i7-6600u, (prob: 0.9)
+  T(modifier),(index:34), i7-3520m, (prob: 0.63)
+  T(modifier),(index:35), i7-5600u, (prob: 0.69)
+  T(modifier),(index:36), i7-8565u, (prob: 0.77)
+  T(modifier),(index:37), i7-8650u, (prob: 0.81)
+  T(modifier),(index:38), i7-7600u, (prob: 0.69)
+  T(modifier),(index:39), i7-4600u, (prob: 0.69)
+  T(modifier),(index:40), i7-8850h, (prob: 0.65)
+  T(modifier),(index:41), i7-6820h, (prob: 0.69)
+  T(modifier),(index:42), i7-1260p, (prob: 0.62)
+  T(modifier),(index:43), i7-7700h, (prob: 0.65)
+  T(modifier),(index:44), i7-7820h, (prob: 0.65)
 Col: Convertable
-  T(modifier),(index:32), false, (prob: 0.9)
+  T(modifier),(index:45), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:33), 2tb, (prob: 0.6)
-  T(modifier),(index:34), 500gb, (prob: 0.6)
+  T(modifier),(index:46), 2tb, (prob: 0.6)
+  T(modifier),(index:47), 500gb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:35), quadro-m2200, (prob: 0.6)
-  T(modifier),(index:36), quadro-p520, (prob: 0.6)
-  T(modifier),(index:37), quadro-p620, (prob: 0.6)
-  T(modifier),(index:38), quadro-p1000, (prob: 0.6)
-  T(modifier),(index:39), quadro-m1200, (prob: 0.6)
-  T(modifier),(index:40), quadro-m2000, (prob: 0.6)
-  T(modifier),(index:41), quadro-t1000, (prob: 0.6)
-  T(modifier),(index:42), rtx-3000, (prob: 0.6)
-  T(modifier),(index:43), quadro-m1000, (prob: 0.61)
-  T(modifier),(index:44), quadro-t500, (prob: 0.6)
-  T(modifier),(index:45), quadro-t2000, (prob: 0.6)
-  T(modifier),(index:46), mx250, (prob: 0.6)
+  T(modifier),(index:48), quadro-m2200, (prob: 0.6)
+  T(modifier),(index:49), quadro-p520, (prob: 0.6)
+  T(modifier),(index:50), quadro-p620, (prob: 0.6)
+  T(modifier),(index:51), quadro-p1000, (prob: 0.6)
+  T(modifier),(index:52), quadro-m1200, (prob: 0.6)
+  T(modifier),(index:53), quadro-m2000, (prob: 0.6)
+  T(modifier),(index:54), quadro-t1000, (prob: 0.6)
+  T(modifier),(index:55), rtx-3000, (prob: 0.6)
+  T(modifier),(index:56), quadro-m1000, (prob: 0.61)
+  T(modifier),(index:57), quadro-t500, (prob: 0.6)
+  T(modifier),(index:58), quadro-t2000, (prob: 0.6)
+  T(modifier),(index:59), mx250, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:47), heavy, (prob: 0.9)
+  T(modifier),(index:60), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:48), standard, (prob: 0.6)
+  T(modifier),(index:61), standard, (prob: 0.6)
 Col: OS
-  T(modifier),(index:49), windows-10, (prob: 0.9)
+  T(modifier),(index:62), windows-10, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:50), 32.0, (prob: 0.6)
+  T(modifier),(index:63), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:51), 1366x768, (prob: 0.6)
+  T(modifier),(index:64), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:52), 15.6, (prob: 0.9)
-  T(modifier),(index:53), 17.3, (prob: 0.6)
+  T(modifier),(index:65), 15.6, (prob: 0.9)
+  T(modifier),(index:66), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:54), false, (prob: 0.9)
+  T(modifier),(index:67), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:55), medium, (prob: 0.6)
+  T(modifier),(index:68), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
-Col: CPU
-  modifier, -i5
-  modifier, -i3
-  modifier, -r3
-  modifier, -r5
-  modifier, -pentium
-  modifier, -celeron
-  modifier, -amd-a
-  modifier, -athlon
-  modifier, -intel-core-m
-  modifier, -atom
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Workstation consistency check:
 Consistency check result: True
-Scene: ['0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']

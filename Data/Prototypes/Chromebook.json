@@ -13,20 +13,21 @@
       "celeron-n4000": 0.83,
       "mediatek-mt8183": 0.7,
       "celeron-n4020": 0.75,
-      "i3": 0.66,
       "celeron-n2840": 0.62,
       "celeron-n3060": 0.78,
-      "i5": 0.61,
       "intel-atom": 0.61,
       "amd-a4": 0.63,
-      "intel-core-m": 0.63,
+      "intel-core-m": 0.61,
       "celeron-n3350": 0.9,
+      "core-m-family": 0.6,
       "amd-a6": 0.61,
-      "mediatek8317dualcore": 0.6,
+      "mediatek-8317-dual-core": 0.6,
       "celeron-n3450": 0.6,
-      "celeronn": 0.64,
-      "mediatekintel-core-mt8127": 0.61,
-      "a4-9120c": 0.61
+      "celeron-n": 0.64,
+      "mediatek-mt8127": 0.61,
+      "i3-8130u": 0.62,
+      "a4-9120c": 0.61,
+      "i3-1011": 0.62
     },
     "GPU": {
       "integrated": 0.9

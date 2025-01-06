@@ -13,26 +13,26 @@ Modifier Concept Count : 1
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), celeron-5205u, (prob: 0.6)
-  T(head),(index:1), i5-1135g, (prob: 0.63)
-  T(head),(index:2), r3-3250u, (prob: 0.66)
-  T(head),(index:3), amdathlon-silver-3050u, (prob: 0.6)
-  T(head),(index:4), i5-1035g, (prob: 0.65)
-  T(head),(index:5), amd-a9, (prob: 0.62)
-  T(head),(index:6), i5-8250u, (prob: 0.62)
-  T(head),(index:7), r5-3500u, (prob: 0.63)
-  T(head),(index:8), i5-1021, (prob: 0.6)
-  T(head),(index:9), r3-3200u, (prob: 0.61)
-  T(head),(index:10), i3-1115g, (prob: 0.61)
-  T(head),(index:11), celeron-n3350, (prob: 0.77)
-  T(head),(index:12), celeron-n4000, (prob: 0.76)
-  T(head),(index:13), i5, (prob: 0.76)
-  T(head),(index:14), i3, (prob: 0.77)
-  T(head),(index:15), celeron-n4020, (prob: 0.72)
-  T(head),(index:16), celeron-n3060, (prob: 0.7)
-  T(head),(index:17), pentium, (prob: 0.67)
-  T(head),(index:18), amd-a6, (prob: 0.64)
-  T(head),(index:19), celeron, (prob: 0.77)
+  T(head),(index:0), celeron-5205u, (prob: 0.61)
+  T(head),(index:1), i5-7200u, (prob: 0.63)
+  T(head),(index:2), i5-1135g, (prob: 0.77)
+  T(head),(index:3), i3-1115g, (prob: 0.9)
+  T(head),(index:4), i3-8145u, (prob: 0.6)
+  T(head),(index:5), r3-3250u, (prob: 0.71)
+  T(head),(index:6), amdathlon-silver-3050u, (prob: 0.61)
+  T(head),(index:7), i5-1035g, (prob: 0.87)
+  T(head),(index:8), amd-a9, (prob: 0.64)
+  T(head),(index:9), i5-1021, (prob: 0.65)
+  T(head),(index:10), pentium-silver-n5030u, (prob: 0.6)
+  T(head),(index:11), i5-8250u, (prob: 0.73)
+  T(head),(index:12), i3-1005g, (prob: 0.69)
+  T(head),(index:13), r5-3500u, (prob: 0.65)
+  T(head),(index:14), celeron-n3350, (prob: 0.79)
+  T(head),(index:15), celeron-n4000, (prob: 0.79)
+  T(head),(index:16), celeron-n4020, (prob: 0.78)
+  T(head),(index:17), celeron-n3060, (prob: 0.7)
+  T(head),(index:18), pentium, (prob: 0.71)
+  T(head),(index:19), amd-a6, (prob: 0.66)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
 Col: DedicatedGPU
@@ -74,24 +74,27 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:45), celeron-n4500, (prob: 0.63)
-  T(modifier),(index:46), mediatek-mt8183, (prob: 0.7)
-  T(modifier),(index:47), celeron-n2840, (prob: 0.62)
-  T(modifier),(index:48), intel-atom, (prob: 0.61)
-  T(modifier),(index:49), amd-a4, (prob: 0.63)
-  T(modifier),(index:50), intel-core-m, (prob: 0.63)
-  T(modifier),(index:51), mediatek8317dualcore, (prob: 0.6)
-  T(modifier),(index:52), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:53), celeronn, (prob: 0.64)
-  T(modifier),(index:54), mediatekintel-core-mt8127, (prob: 0.61)
-  T(modifier),(index:55), a4-9120c, (prob: 0.61)
+  T(modifier),(index:45), celeron, (prob: 0.88)
+  T(modifier),(index:46), celeron-n4500, (prob: 0.63)
+  T(modifier),(index:47), mediatek-mt8183, (prob: 0.7)
+  T(modifier),(index:48), celeron-n2840, (prob: 0.62)
+  T(modifier),(index:49), intel-atom, (prob: 0.61)
+  T(modifier),(index:50), amd-a4, (prob: 0.63)
+  T(modifier),(index:51), intel-core-m, (prob: 0.61)
+  T(modifier),(index:52), core-m-family, (prob: 0.6)
+  T(modifier),(index:53), mediatek-8317-dual-core, (prob: 0.6)
+  T(modifier),(index:54), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:55), celeron-n, (prob: 0.64)
+  T(modifier),(index:56), mediatek-mt8127, (prob: 0.61)
+  T(modifier),(index:57), i3-8130u, (prob: 0.62)
+  T(modifier),(index:58), a4-9120c, (prob: 0.61)
 Col: DiskCapacity
-  T(modifier),(index:56), 16gb, (prob: 0.68)
+  T(modifier),(index:59), 16gb, (prob: 0.68)
 Col: ItemWeight
-  T(modifier),(index:57), light, (prob: 0.9)
+  T(modifier),(index:60), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:58), ultra-compact, (prob: 0.9)
-  T(modifier),(index:59), compact, (prob: 0.6)
+  T(modifier),(index:61), ultra-compact, (prob: 0.9)
+  T(modifier),(index:62), compact, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: OS
@@ -100,4 +103,4 @@ Col: OS
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Chromebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

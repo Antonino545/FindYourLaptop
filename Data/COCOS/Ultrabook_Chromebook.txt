@@ -15,26 +15,26 @@ Col: Height
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i7, (prob: 0.9)
-  T(head),(index:1), i7-1165g, (prob: 0.63)
-  T(head),(index:2), i5-1021, (prob: 0.61)
-  T(head),(index:3), r7-5700u, (prob: 0.61)
-  T(head),(index:4), r5-5500u, (prob: 0.6)
-  T(head),(index:5), i5-8350u, (prob: 0.6)
-  T(head),(index:6), r5-4500u, (prob: 0.63)
-  T(head),(index:7), i5-8265u, (prob: 0.61)
-  T(head),(index:8), i7-1260p, (prob: 0.6)
-  T(head),(index:9), r5-5625u, (prob: 0.6)
-  T(head),(index:10), r7-5825u, (prob: 0.6)
-  T(head),(index:11), r5-2500u, (prob: 0.6)
-  T(head),(index:12), i5-8250u, (prob: 0.61)
-  T(head),(index:13), r7-4700u, (prob: 0.61)
-  T(head),(index:14), i5-1135g, (prob: 0.62)
-  T(head),(index:15), i7-8550u, (prob: 0.61)
-  T(head),(index:16), i9, (prob: 0.6)
-  T(head),(index:17), i7-1195g, (prob: 0.6)
-  T(head),(index:18), i5, (prob: 0.71)
-  T(head),(index:19), i3, (prob: 0.63)
+  T(head),(index:0), i7-1165g, (prob: 0.9)
+  T(head),(index:1), i7-1051, (prob: 0.68)
+  T(head),(index:2), i5-7200u, (prob: 0.61)
+  T(head),(index:3), i7, (prob: 0.76)
+  T(head),(index:4), i5-1021, (prob: 0.7)
+  T(head),(index:5), i7-1065g, (prob: 0.68)
+  T(head),(index:6), i7-1075, (prob: 0.62)
+  T(head),(index:7), r7-5700u, (prob: 0.66)
+  T(head),(index:8), r5-5500u, (prob: 0.61)
+  T(head),(index:9), i5-8350u, (prob: 0.66)
+  T(head),(index:10), i5-1035g, (prob: 0.63)
+  T(head),(index:11), i5-6300u, (prob: 0.67)
+  T(head),(index:12), i7-1185g, (prob: 0.61)
+  T(head),(index:13), i7-1195g, (prob: 0.68)
+  T(head),(index:14), i5-8365u, (prob: 0.61)
+  T(head),(index:15), r5-4500u, (prob: 0.7)
+  T(head),(index:16), i5, (prob: 0.72)
+  T(head),(index:17), i7-1255u, (prob: 0.63)
+  T(head),(index:18), i5-7300u, (prob: 0.63)
+  T(head),(index:19), i5-8265u, (prob: 0.68)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
 Col: DedicatedGPU
@@ -87,24 +87,26 @@ Col: CPU
   T(modifier),(index:54), celeron-n3060, (prob: 0.78)
   T(modifier),(index:55), intel-atom, (prob: 0.61)
   T(modifier),(index:56), amd-a4, (prob: 0.63)
-  T(modifier),(index:57), intel-core-m, (prob: 0.63)
+  T(modifier),(index:57), intel-core-m, (prob: 0.61)
   T(modifier),(index:58), celeron-n3350, (prob: 0.9)
-  T(modifier),(index:59), amd-a6, (prob: 0.61)
-  T(modifier),(index:60), mediatek8317dualcore, (prob: 0.6)
-  T(modifier),(index:61), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:62), celeronn, (prob: 0.64)
-  T(modifier),(index:63), mediatekintel-core-mt8127, (prob: 0.61)
-  T(modifier),(index:64), a4-9120c, (prob: 0.61)
+  T(modifier),(index:59), core-m-family, (prob: 0.6)
+  T(modifier),(index:60), amd-a6, (prob: 0.61)
+  T(modifier),(index:61), mediatek-8317-dual-core, (prob: 0.6)
+  T(modifier),(index:62), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:63), celeron-n, (prob: 0.64)
+  T(modifier),(index:64), mediatek-mt8127, (prob: 0.61)
+  T(modifier),(index:65), i3-8130u, (prob: 0.62)
+  T(modifier),(index:66), a4-9120c, (prob: 0.61)
 Col: DiskCapacity
-  T(modifier),(index:65), 16gb, (prob: 0.68)
-  T(modifier),(index:66), 64gb, (prob: 0.7)
-  T(modifier),(index:67), 32gb, (prob: 0.9)
+  T(modifier),(index:67), 16gb, (prob: 0.68)
+  T(modifier),(index:68), 64gb, (prob: 0.7)
+  T(modifier),(index:69), 32gb, (prob: 0.9)
 Col: Height
-  T(modifier),(index:68), thin, (prob: 0.9)
+  T(modifier),(index:70), thin, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:69), 4.0, (prob: 0.9)
+  T(modifier),(index:71), 4.0, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:70), 11.6, (prob: 0.9)
+  T(modifier),(index:72), 11.6, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: OS
@@ -113,4 +115,4 @@ Col: OS
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Chromebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

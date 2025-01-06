@@ -19,76 +19,79 @@ Col: Touchscreen
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i7, (prob: 0.85)
-  T(head),(index:1), m2, (prob: 0.6)
-  T(head),(index:2), i5, (prob: 0.76)
-  T(head),(index:3), intel-core-m, (prob: 0.61)
+  T(head),(index:0), i5, (prob: 0.9)
+  T(head),(index:1), i7, (prob: 0.86)
+  T(head),(index:2), m1pro, (prob: 0.6)
+  T(head),(index:3), m2, (prob: 0.62)
+  T(head),(index:4), m1, (prob: 0.61)
+  T(head),(index:5), intel-core-m, (prob: 0.61)
 Col: DedicatedGPU
-  T(head),(index:4), false, (prob: 0.9)
+  T(head),(index:6), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:5), 256gb, (prob: 0.9)
-  T(head),(index:6), 512gb, (prob: 0.85)
-  T(head),(index:7), 1tb, (prob: 0.6)
-  T(head),(index:8), 128gb, (prob: 0.6)
+  T(head),(index:7), 256gb, (prob: 0.9)
+  T(head),(index:8), 512gb, (prob: 0.85)
+  T(head),(index:9), 1tb, (prob: 0.6)
+  T(head),(index:10), 128gb, (prob: 0.6)
 Col: GPU
-  T(head),(index:9), integrated, (prob: 0.9)
+  T(head),(index:11), integrated, (prob: 0.9)
 Col: Height
-  T(head),(index:10), thick, (prob: 0.6)
-  T(head),(index:11), thin, (prob: 0.9)
+  T(head),(index:12), thick, (prob: 0.6)
+  T(head),(index:13), thin, (prob: 0.9)
 Col: ItemWeight
-  T(head),(index:12), light, (prob: 0.9)
+  T(head),(index:14), light, (prob: 0.9)
 Col: Length
-  T(head),(index:13), compact, (prob: 0.75)
-  T(head),(index:14), ultra-compact, (prob: 0.75)
+  T(head),(index:15), compact, (prob: 0.75)
+  T(head),(index:16), ultra-compact, (prob: 0.75)
 Col: RAM
-  T(head),(index:15), 8.0, (prob: 0.9)
-  T(head),(index:16), 16.0, (prob: 0.6)
+  T(head),(index:17), 8.0, (prob: 0.9)
+  T(head),(index:18), 16.0, (prob: 0.6)
 Col: Resolution
-  T(head),(index:17), 2560x1600, (prob: 0.9)
-  T(head),(index:18), 2736x1824, (prob: 0.62)
-  T(head),(index:19), 1440x900, (prob: 0.6)
-  T(head),(index:20), 1920x1080, (prob: 0.63)
+  T(head),(index:19), 2560x1600, (prob: 0.9)
+  T(head),(index:20), 2736x1824, (prob: 0.62)
+  T(head),(index:21), 1440x900, (prob: 0.6)
+  T(head),(index:22), 1920x1080, (prob: 0.63)
 Col: ScreenSize
-  T(head),(index:21), 13.3, (prob: 0.9)
-  T(head),(index:22), 15.4, (prob: 0.6)
+  T(head),(index:23), 13.3, (prob: 0.9)
+  T(head),(index:24), 15.4, (prob: 0.6)
 Col: Width
-  T(head),(index:23), narrow, (prob: 0.9)
+  T(head),(index:25), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:24), celeron, (prob: 0.88)
-  T(modifier),(index:25), pentium, (prob: 0.64)
-  T(modifier),(index:26), celeron-n4500, (prob: 0.63)
-  T(modifier),(index:27), celeron-n4000, (prob: 0.83)
-  T(modifier),(index:28), mediatek-mt8183, (prob: 0.7)
-  T(modifier),(index:29), celeron-n4020, (prob: 0.75)
-  T(modifier),(index:30), i3, (prob: 0.66)
-  T(modifier),(index:31), celeron-n2840, (prob: 0.62)
-  T(modifier),(index:32), celeron-n3060, (prob: 0.78)
-  T(modifier),(index:33), intel-atom, (prob: 0.61)
-  T(modifier),(index:34), amd-a4, (prob: 0.63)
-  T(modifier),(index:35), celeron-n3350, (prob: 0.9)
-  T(modifier),(index:36), amd-a6, (prob: 0.61)
-  T(modifier),(index:37), mediatek8317dualcore, (prob: 0.6)
-  T(modifier),(index:38), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:39), celeronn, (prob: 0.64)
-  T(modifier),(index:40), mediatekintel-core-mt8127, (prob: 0.61)
-  T(modifier),(index:41), a4-9120c, (prob: 0.61)
+  T(modifier),(index:26), celeron, (prob: 0.88)
+  T(modifier),(index:27), pentium, (prob: 0.64)
+  T(modifier),(index:28), celeron-n4500, (prob: 0.63)
+  T(modifier),(index:29), celeron-n4000, (prob: 0.83)
+  T(modifier),(index:30), mediatek-mt8183, (prob: 0.7)
+  T(modifier),(index:31), celeron-n4020, (prob: 0.75)
+  T(modifier),(index:32), celeron-n2840, (prob: 0.62)
+  T(modifier),(index:33), celeron-n3060, (prob: 0.78)
+  T(modifier),(index:34), intel-atom, (prob: 0.61)
+  T(modifier),(index:35), amd-a4, (prob: 0.63)
+  T(modifier),(index:36), celeron-n3350, (prob: 0.9)
+  T(modifier),(index:37), core-m-family, (prob: 0.6)
+  T(modifier),(index:38), amd-a6, (prob: 0.61)
+  T(modifier),(index:39), mediatek-8317-dual-core, (prob: 0.6)
+  T(modifier),(index:40), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:41), celeron-n, (prob: 0.64)
+  T(modifier),(index:42), mediatek-mt8127, (prob: 0.61)
+  T(modifier),(index:43), i3-8130u, (prob: 0.62)
+  T(modifier),(index:44), a4-9120c, (prob: 0.61)
 Col: Convertable
-  T(modifier),(index:42), false, (prob: 0.9)
+  T(modifier),(index:45), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:43), 16gb, (prob: 0.68)
-  T(modifier),(index:44), 64gb, (prob: 0.7)
-  T(modifier),(index:45), 32gb, (prob: 0.9)
+  T(modifier),(index:46), 16gb, (prob: 0.68)
+  T(modifier),(index:47), 64gb, (prob: 0.7)
+  T(modifier),(index:48), 32gb, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:46), 4.0, (prob: 0.9)
+  T(modifier),(index:49), 4.0, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:47), 1366x768, (prob: 0.9)
+  T(modifier),(index:50), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:48), 11.6, (prob: 0.9)
-  T(modifier),(index:49), 15.6, (prob: 0.6)
+  T(modifier),(index:51), 11.6, (prob: 0.9)
+  T(modifier),(index:52), 15.6, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:50), false, (prob: 0.9)
+  T(modifier),(index:53), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: OS

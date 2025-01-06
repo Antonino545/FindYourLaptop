@@ -13,26 +13,26 @@ Modifier Concept Count : 1
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), celeron-n3350, (prob: 0.64)
-  T(head),(index:1), celeron-5205u, (prob: 0.6)
-  T(head),(index:2), celeron-n4000, (prob: 0.68)
-  T(head),(index:3), i5-1135g, (prob: 0.63)
-  T(head),(index:4), i3, (prob: 0.88)
-  T(head),(index:5), r3-3250u, (prob: 0.66)
-  T(head),(index:6), amdathlon-silver-3050u, (prob: 0.6)
-  T(head),(index:7), i5-1035g, (prob: 0.65)
-  T(head),(index:8), amd-a9, (prob: 0.62)
-  T(head),(index:9), celeron-n4020, (prob: 0.7)
-  T(head),(index:10), celeron-n3060, (prob: 0.61)
-  T(head),(index:11), pentium, (prob: 0.69)
-  T(head),(index:12), i5-8250u, (prob: 0.62)
-  T(head),(index:13), amd-a6, (prob: 0.66)
-  T(head),(index:14), r5-3500u, (prob: 0.63)
-  T(head),(index:15), i5-1021, (prob: 0.6)
-  T(head),(index:16), celeron, (prob: 0.65)
-  T(head),(index:17), r3-3200u, (prob: 0.61)
-  T(head),(index:18), i3-1115g, (prob: 0.61)
-  T(head),(index:19), i5, (prob: 0.9)
+  T(head),(index:0), celeron-n3350, (prob: 0.69)
+  T(head),(index:1), celeron-5205u, (prob: 0.61)
+  T(head),(index:2), celeron-n4000, (prob: 0.76)
+  T(head),(index:3), i5-7200u, (prob: 0.63)
+  T(head),(index:4), i5-1135g, (prob: 0.77)
+  T(head),(index:5), i3-1115g, (prob: 0.9)
+  T(head),(index:6), i3-8145u, (prob: 0.6)
+  T(head),(index:7), r3-3250u, (prob: 0.71)
+  T(head),(index:8), amdathlon-silver-3050u, (prob: 0.61)
+  T(head),(index:9), i5-1035g, (prob: 0.87)
+  T(head),(index:10), amd-a9, (prob: 0.64)
+  T(head),(index:11), i5-1021, (prob: 0.65)
+  T(head),(index:12), celeron-n4020, (prob: 0.81)
+  T(head),(index:13), pentium-silver-n5030u, (prob: 0.6)
+  T(head),(index:14), celeron-n3060, (prob: 0.62)
+  T(head),(index:15), i5-8250u, (prob: 0.73)
+  T(head),(index:16), i3-1005g, (prob: 0.69)
+  T(head),(index:17), pentium, (prob: 0.77)
+  T(head),(index:18), amd-a6, (prob: 0.71)
+  T(head),(index:19), r5-3500u, (prob: 0.65)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
 Col: DedicatedGPU
@@ -74,23 +74,26 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:45), i7, (prob: 0.85)
-  T(modifier),(index:46), intel-core-m, (prob: 0.6)
-  T(modifier),(index:47), m2, (prob: 0.6)
+  T(modifier),(index:45), i5, (prob: 0.9)
+  T(modifier),(index:46), i7, (prob: 0.86)
+  T(modifier),(index:47), m1pro, (prob: 0.6)
+  T(modifier),(index:48), intel-core-m, (prob: 0.62)
+  T(modifier),(index:49), m2, (prob: 0.62)
+  T(modifier),(index:50), m1, (prob: 0.61)
 Col: Height
-  T(modifier),(index:48), thick, (prob: 0.6)
+  T(modifier),(index:51), thick, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:49), light, (prob: 0.9)
+  T(modifier),(index:52), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:50), compact, (prob: 0.9)
-  T(modifier),(index:51), ultra-compact, (prob: 0.6)
+  T(modifier),(index:53), compact, (prob: 0.9)
+  T(modifier),(index:54), ultra-compact, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:52), 2560x1600, (prob: 0.9)
-  T(modifier),(index:53), 2736x1824, (prob: 0.62)
-  T(modifier),(index:54), 1440x900, (prob: 0.6)
+  T(modifier),(index:55), 2560x1600, (prob: 0.9)
+  T(modifier),(index:56), 2736x1824, (prob: 0.62)
+  T(modifier),(index:57), 1440x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:55), 13.3, (prob: 0.9)
-  T(modifier),(index:56), 15.4, (prob: 0.6)
+  T(modifier),(index:58), 13.3, (prob: 0.9)
+  T(modifier),(index:59), 15.4, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -103,4 +106,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Apple consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
