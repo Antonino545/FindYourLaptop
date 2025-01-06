@@ -159,6 +159,15 @@ class LaptopCategoryAnalyzer:
                     scores['-athlon'] = 1
                     scores['-intel-core-m'] = 1
                     scores['-atom'] = 1
+                if category == 'gaming' and attribute == 'CPU':
+                    scores['-i3'] = 1
+                    scores['-r3'] = 1
+                    scores['-pentium'] = 1
+                    scores['-celeron'] = 1
+                    scores['-amd-a'] = 1
+                    scores['-athlon'] = 1
+                    scores['-intel-core-m'] = 1
+                    scores['-atom'] = 1
             file_path = os.path.join(
                 Conf.OUTPUT_PATH,
                 f"{category.capitalize()}.json"
