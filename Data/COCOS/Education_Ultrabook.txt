@@ -13,26 +13,26 @@ Modifier Concept Count : 1
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), celeron-n3350, (prob: 0.64)
-  T(head),(index:1), celeron-5205u, (prob: 0.6)
-  T(head),(index:2), celeron-n4000, (prob: 0.68)
-  T(head),(index:3), r3-3250u, (prob: 0.66)
-  T(head),(index:4), amdathlon-silver-3050u, (prob: 0.6)
-  T(head),(index:5), i5-1035g, (prob: 0.65)
-  T(head),(index:6), amd-a9, (prob: 0.62)
-  T(head),(index:7), celeron-n4020, (prob: 0.7)
-  T(head),(index:8), celeron-n3060, (prob: 0.61)
-  T(head),(index:9), pentium, (prob: 0.69)
-  T(head),(index:10), amd-a6, (prob: 0.66)
-  T(head),(index:11), r5-3500u, (prob: 0.63)
-  T(head),(index:12), celeron, (prob: 0.65)
-  T(head),(index:13), r3-3200u, (prob: 0.61)
-  T(head),(index:14), i3-1115g, (prob: 0.61)
-  T(head),(index:15), i5, (prob: 0.85)
-  T(head),(index:16), i5-1135g, (prob: 0.62)
-  T(head),(index:17), i3, (prob: 0.74)
-  T(head),(index:18), i5-8250u, (prob: 0.61)
-  T(head),(index:19), i5-1021, (prob: 0.6)
+  T(head),(index:0), celeron-n3350, (prob: 0.69)
+  T(head),(index:1), celeron-5205u, (prob: 0.61)
+  T(head),(index:2), celeron-n4000, (prob: 0.76)
+  T(head),(index:3), i5-1135g, (prob: 0.77)
+  T(head),(index:4), i3-1115g, (prob: 0.9)
+  T(head),(index:5), i3-8145u, (prob: 0.6)
+  T(head),(index:6), r3-3250u, (prob: 0.71)
+  T(head),(index:7), amdathlon-silver-3050u, (prob: 0.61)
+  T(head),(index:8), amd-a9, (prob: 0.64)
+  T(head),(index:9), celeron-n4020, (prob: 0.81)
+  T(head),(index:10), pentium-silver-n5030u, (prob: 0.6)
+  T(head),(index:11), celeron-n3060, (prob: 0.62)
+  T(head),(index:12), i5-8250u, (prob: 0.73)
+  T(head),(index:13), i3-1005g, (prob: 0.69)
+  T(head),(index:14), pentium, (prob: 0.77)
+  T(head),(index:15), amd-a6, (prob: 0.71)
+  T(head),(index:16), r5-3500u, (prob: 0.65)
+  T(head),(index:17), i5-7200u, (prob: 0.62)
+  T(head),(index:18), i5-1035g, (prob: 0.75)
+  T(head),(index:19), i5-1021, (prob: 0.68)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
 Col: DedicatedGPU
@@ -74,37 +74,39 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:45), i7, (prob: 0.9)
-  T(modifier),(index:46), i7-1165g, (prob: 0.63)
-  T(modifier),(index:47), r7-5700u, (prob: 0.61)
-  T(modifier),(index:48), r5-5500u, (prob: 0.6)
-  T(modifier),(index:49), i5-8350u, (prob: 0.6)
-  T(modifier),(index:50), r5-4500u, (prob: 0.63)
-  T(modifier),(index:51), i5-8265u, (prob: 0.61)
-  T(modifier),(index:52), i7-1260p, (prob: 0.6)
-  T(modifier),(index:53), r5-5625u, (prob: 0.6)
-  T(modifier),(index:54), r7-5825u, (prob: 0.6)
-  T(modifier),(index:55), r5-2500u, (prob: 0.6)
-  T(modifier),(index:56), r7-4700u, (prob: 0.61)
-  T(modifier),(index:57), i7-8550u, (prob: 0.61)
-  T(modifier),(index:58), i9, (prob: 0.6)
-  T(modifier),(index:59), i7-1195g, (prob: 0.6)
+  T(modifier),(index:45), i7-1165g, (prob: 0.9)
+  T(modifier),(index:46), i7-1051, (prob: 0.68)
+  T(modifier),(index:47), i7, (prob: 0.76)
+  T(modifier),(index:48), i7-1065g, (prob: 0.68)
+  T(modifier),(index:49), i7-1075, (prob: 0.62)
+  T(modifier),(index:50), r7-5700u, (prob: 0.66)
+  T(modifier),(index:51), r5-5500u, (prob: 0.61)
+  T(modifier),(index:52), i5-8350u, (prob: 0.66)
+  T(modifier),(index:53), i5-6300u, (prob: 0.67)
+  T(modifier),(index:54), i7-1185g, (prob: 0.61)
+  T(modifier),(index:55), i7-1195g, (prob: 0.68)
+  T(modifier),(index:56), i5-8365u, (prob: 0.61)
+  T(modifier),(index:57), r5-4500u, (prob: 0.7)
+  T(modifier),(index:58), i5, (prob: 0.72)
+  T(modifier),(index:59), i7-1255u, (prob: 0.63)
+  T(modifier),(index:60), i5-7300u, (prob: 0.63)
+  T(modifier),(index:61), i5-8265u, (prob: 0.68)
 Col: DiskCapacity
-  T(modifier),(index:60), 2tb, (prob: 0.61)
+  T(modifier),(index:62), 2tb, (prob: 0.61)
 Col: ItemWeight
-  T(modifier),(index:61), light, (prob: 0.9)
+  T(modifier),(index:63), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:62), compact, (prob: 0.9)
-  T(modifier),(index:63), ultra-compact, (prob: 0.6)
+  T(modifier),(index:64), compact, (prob: 0.9)
+  T(modifier),(index:65), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:64), 32.0, (prob: 0.6)
+  T(modifier),(index:66), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:65), 2560x1600, (prob: 0.6)
-  T(modifier),(index:66), 3840x2160, (prob: 0.61)
-  T(modifier),(index:67), 1920x1200, (prob: 0.6)
+  T(modifier),(index:67), 2560x1600, (prob: 0.6)
+  T(modifier),(index:68), 3840x2160, (prob: 0.61)
+  T(modifier),(index:69), 1920x1200, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:68), 17.3, (prob: 0.6)
-  T(modifier),(index:69), 13.3, (prob: 0.77)
+  T(modifier),(index:70), 17.3, (prob: 0.6)
+  T(modifier),(index:71), 13.3, (prob: 0.77)
 
 #Modifier Rigid Properties
 Col: Height
@@ -113,4 +115,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

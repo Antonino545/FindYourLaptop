@@ -13,26 +13,26 @@ Modifier Concept Count : 1
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), celeron-5205u, (prob: 0.6)
-  T(head),(index:1), celeron-n4000, (prob: 0.68)
-  T(head),(index:2), r3-3250u, (prob: 0.66)
-  T(head),(index:3), amdathlon-silver-3050u, (prob: 0.6)
-  T(head),(index:4), amd-a9, (prob: 0.62)
-  T(head),(index:5), celeron-n4020, (prob: 0.7)
-  T(head),(index:6), celeron-n3060, (prob: 0.61)
-  T(head),(index:7), i5-8250u, (prob: 0.62)
-  T(head),(index:8), amd-a6, (prob: 0.66)
-  T(head),(index:9), i5-1021, (prob: 0.6)
-  T(head),(index:10), celeron, (prob: 0.65)
-  T(head),(index:11), r3-3200u, (prob: 0.61)
-  T(head),(index:12), i3-1115g, (prob: 0.61)
-  T(head),(index:13), celeron-n3350, (prob: 0.62)
-  T(head),(index:14), i5, (prob: 0.9)
-  T(head),(index:15), i5-1135g, (prob: 0.61)
-  T(head),(index:16), i3, (prob: 0.77)
-  T(head),(index:17), i5-1035g, (prob: 0.63)
-  T(head),(index:18), pentium, (prob: 0.67)
-  T(head),(index:19), r5-3500u, (prob: 0.61)
+  T(head),(index:0), celeron-5205u, (prob: 0.61)
+  T(head),(index:1), celeron-n4000, (prob: 0.76)
+  T(head),(index:2), i3-8145u, (prob: 0.6)
+  T(head),(index:3), r3-3250u, (prob: 0.71)
+  T(head),(index:4), amdathlon-silver-3050u, (prob: 0.61)
+  T(head),(index:5), amd-a9, (prob: 0.64)
+  T(head),(index:6), celeron-n4020, (prob: 0.81)
+  T(head),(index:7), pentium-silver-n5030u, (prob: 0.6)
+  T(head),(index:8), celeron-n3060, (prob: 0.62)
+  T(head),(index:9), amd-a6, (prob: 0.71)
+  T(head),(index:10), celeron-n3350, (prob: 0.67)
+  T(head),(index:11), i5-7200u, (prob: 0.64)
+  T(head),(index:12), i5-1135g, (prob: 0.83)
+  T(head),(index:13), i3-1115g, (prob: 0.75)
+  T(head),(index:14), i5-1035g, (prob: 0.79)
+  T(head),(index:15), i5-1021, (prob: 0.69)
+  T(head),(index:16), i5-8250u, (prob: 0.69)
+  T(head),(index:17), i3-1005g, (prob: 0.65)
+  T(head),(index:18), pentium, (prob: 0.74)
+  T(head),(index:19), r5-3500u, (prob: 0.63)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
 Col: DedicatedGPU
@@ -74,24 +74,27 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:45), r5-4500u, (prob: 0.6)
-  T(modifier),(index:46), i7, (prob: 0.72)
-  T(modifier),(index:47), i7-8550u, (prob: 0.6)
-  T(modifier),(index:48), r7-4700u, (prob: 0.6)
-  T(modifier),(index:49), i7-1051, (prob: 0.6)
-  T(modifier),(index:50), r7-5700u, (prob: 0.63)
-  T(modifier),(index:51), i7-8565u, (prob: 0.6)
+  T(modifier),(index:45), i5-1235u, (prob: 0.61)
+  T(modifier),(index:46), i5-8265u, (prob: 0.73)
+  T(modifier),(index:47), i5, (prob: 0.64)
+  T(modifier),(index:48), r5-4500u, (prob: 0.61)
+  T(modifier),(index:49), i7-8565u, (prob: 0.74)
+  T(modifier),(index:50), i7-8550u, (prob: 0.64)
+  T(modifier),(index:51), r7-4700u, (prob: 0.62)
+  T(modifier),(index:52), i7-1051, (prob: 0.65)
+  T(modifier),(index:53), i7, (prob: 0.6)
+  T(modifier),(index:54), r7-5700u, (prob: 0.71)
 Col: DiskCapacity
-  T(modifier),(index:52), 2tb, (prob: 0.6)
+  T(modifier),(index:55), 2tb, (prob: 0.6)
 Col: Height
-  T(modifier),(index:53), medium, (prob: 0.9)
+  T(modifier),(index:56), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:54), compact, (prob: 0.9)
-  T(modifier),(index:55), ultra-compact, (prob: 0.6)
+  T(modifier),(index:57), compact, (prob: 0.9)
+  T(modifier),(index:58), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:56), 32.0, (prob: 0.6)
+  T(modifier),(index:59), 32.0, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:57), 13.3, (prob: 0.6)
+  T(modifier),(index:60), 13.3, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -102,4 +105,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
