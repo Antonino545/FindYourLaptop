@@ -68,7 +68,7 @@ Col: Resolution
   T(head),(index:41), 1366x768, (prob: 0.76)
 Col: ScreenSize
   T(head),(index:42), 17.3, (prob: 0.6)
-  T(head),(index:43), 13.3, (prob: 0.78)
+  T(head),(index:43), 13.3, (prob: 0.77)
   T(head),(index:44), 15.6, (prob: 0.9)
 Col: Touchscreen
   T(head),(index:45), false, (prob: 0.9)

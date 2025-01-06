@@ -51,10 +51,10 @@ Col: Height
 Col: ItemWeight
   T(head),(index:30), medium, (prob: 0.9)
 Col: Length
-  T(head),(index:31), standard, (prob: 0.76)
+  T(head),(index:31), standard, (prob: 0.77)
 Col: OS
-  T(head),(index:32), windows-11, (prob: 0.6)
-  T(head),(index:33), windows-10, (prob: 0.9)
+  T(head),(index:32), windows-10, (prob: 0.9)
+  T(head),(index:33), windows-11, (prob: 0.6)
 Col: RAM
   T(head),(index:34), 12.0, (prob: 0.62)
   T(head),(index:35), 4.0, (prob: 0.81)

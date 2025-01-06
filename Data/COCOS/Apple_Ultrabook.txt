@@ -50,7 +50,7 @@ Col: Resolution
   T(head),(index:20), 1920x1080, (prob: 0.78)
 Col: ScreenSize
   T(head),(index:21), 15.4, (prob: 0.6)
-  T(head),(index:22), 13.3, (prob: 0.84)
+  T(head),(index:22), 13.3, (prob: 0.83)
 Col: Width
   T(head),(index:23), narrow, (prob: 0.9)
 
@@ -70,7 +70,7 @@ Col: CPU
   T(modifier),(index:35), r5-2500u, (prob: 0.6)
   T(modifier),(index:36), i5-8250u, (prob: 0.61)
   T(modifier),(index:37), r7-4700u, (prob: 0.61)
-  T(modifier),(index:38), i5-1135g, (prob: 0.61)
+  T(modifier),(index:38), i5-1135g, (prob: 0.62)
   T(modifier),(index:39), i7-8550u, (prob: 0.61)
   T(modifier),(index:40), i9, (prob: 0.6)
   T(modifier),(index:41), i7-1195g, (prob: 0.6)
@@ -79,7 +79,7 @@ Col: Convertable
 Col: DiskCapacity
   T(modifier),(index:43), 2tb, (prob: 0.61)
 Col: Length
-  T(modifier),(index:44), standard, (prob: 0.61)
+  T(modifier),(index:44), standard, (prob: 0.62)
 Col: OS
   T(modifier),(index:45), windows-10, (prob: 0.9)
   T(modifier),(index:46), windows-11, (prob: 0.6)

@@ -35,11 +35,11 @@ Col: CPU
 Col: Convertable
   T(head),(index:17), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:18), 256gb+1tb, (prob: 0.63)
-  T(head),(index:19), 512gb+1tb, (prob: 0.61)
-  T(head),(index:20), 128gb+1tb, (prob: 0.6)
-  T(head),(index:21), 512gb, (prob: 0.79)
-  T(head),(index:22), 256gb, (prob: 0.77)
+  T(head),(index:18), 512gb+1tb, (prob: 0.61)
+  T(head),(index:19), 128gb+1tb, (prob: 0.6)
+  T(head),(index:20), 512gb, (prob: 0.79)
+  T(head),(index:21), 256gb, (prob: 0.77)
+  T(head),(index:22), 256gb+1tb, (prob: 0.61)
   T(head),(index:23), 1tb, (prob: 0.87)
   T(head),(index:24), 2tb, (prob: 0.64)
 Col: GPU
@@ -79,7 +79,7 @@ Col: RAM
   T(head),(index:53), 16.0, (prob: 0.75)
 Col: Resolution
   T(head),(index:54), 2560x1440, (prob: 0.6)
-  T(head),(index:55), 1920x1080, (prob: 0.89)
+  T(head),(index:55), 1920x1080, (prob: 0.9)
 Col: ScreenSize
   T(head),(index:56), 17.3, (prob: 0.64)
   T(head),(index:57), 15.6, (prob: 0.9)
@@ -112,7 +112,7 @@ Col: CPU
 Col: DedicatedGPU
   T(modifier),(index:79), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:80), 128gb, (prob: 0.74)
+  T(modifier),(index:80), 128gb, (prob: 0.75)
   T(modifier),(index:81), 32gb, (prob: 0.61)
   T(modifier),(index:82), 500gb, (prob: 0.65)
   T(modifier),(index:83), 64gb, (prob: 0.64)

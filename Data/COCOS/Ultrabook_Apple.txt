@@ -29,7 +29,7 @@ Col: CPU
   T(head),(index:11), r5-2500u, (prob: 0.6)
   T(head),(index:12), i5-8250u, (prob: 0.61)
   T(head),(index:13), r7-4700u, (prob: 0.61)
-  T(head),(index:14), i5-1135g, (prob: 0.61)
+  T(head),(index:14), i5-1135g, (prob: 0.62)
   T(head),(index:15), i7-8550u, (prob: 0.61)
   T(head),(index:16), i9, (prob: 0.6)
   T(head),(index:17), i7-1195g, (prob: 0.6)
@@ -50,7 +50,7 @@ Col: GPU
 Col: ItemWeight
   T(head),(index:28), light, (prob: 0.9)
 Col: Length
-  T(head),(index:29), standard, (prob: 0.61)
+  T(head),(index:29), standard, (prob: 0.62)
   T(head),(index:30), compact, (prob: 0.9)
   T(head),(index:31), ultra-compact, (prob: 0.6)
 Col: OS
@@ -69,7 +69,7 @@ Col: Resolution
 Col: ScreenSize
   T(head),(index:42), 15.6, (prob: 0.9)
   T(head),(index:43), 17.3, (prob: 0.6)
-  T(head),(index:44), 13.3, (prob: 0.84)
+  T(head),(index:44), 13.3, (prob: 0.83)
 Col: Touchscreen
   T(head),(index:45), false, (prob: 0.9)
 Col: Width

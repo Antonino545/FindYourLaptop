@@ -104,7 +104,7 @@ Col: CPU
   T(modifier),(index:71), r5-2500u, (prob: 0.6)
   T(modifier),(index:72), i5-8250u, (prob: 0.61)
   T(modifier),(index:73), r7-4700u, (prob: 0.61)
-  T(modifier),(index:74), i5-1135g, (prob: 0.61)
+  T(modifier),(index:74), i5-1135g, (prob: 0.62)
   T(modifier),(index:75), i7-8550u, (prob: 0.61)
   T(modifier),(index:76), i7-1195g, (prob: 0.6)
 Col: DedicatedGPU
@@ -124,7 +124,7 @@ Col: Resolution
   T(modifier),(index:85), 3840x2160, (prob: 0.61)
   T(modifier),(index:86), 1920x1200, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:87), 13.3, (prob: 0.78)
+  T(modifier),(index:87), 13.3, (prob: 0.77)
 Col: Width
   T(modifier),(index:88), narrow, (prob: 0.9)
 
