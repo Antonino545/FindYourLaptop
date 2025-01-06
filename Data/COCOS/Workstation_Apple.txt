@@ -19,6 +19,8 @@ Col: CPU
   head, -celeron
   head, -amd-a
   head, -athlon
+  head, -intel-core-m
+  head, -atom
 
 #Head Typical Properties
 Col: CPU
@@ -66,40 +68,39 @@ Col: Length
 Col: OS
   T(head),(index:34), windows-10, (prob: 0.9)
 Col: RAM
-  T(head),(index:35), 32.0, (prob: 0.7)
-  T(head),(index:36), 4.0, (prob: 0.6)
-  T(head),(index:37), 16.0, (prob: 0.75)
-  T(head),(index:38), 8.0, (prob: 0.8)
+  T(head),(index:35), 32.0, (prob: 0.6)
+  T(head),(index:36), 16.0, (prob: 0.75)
+  T(head),(index:37), 8.0, (prob: 0.76)
 Col: Resolution
-  T(head),(index:39), 1366x768, (prob: 0.6)
-  T(head),(index:40), 1920x1080, (prob: 0.78)
+  T(head),(index:38), 1366x768, (prob: 0.6)
+  T(head),(index:39), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:41), 15.6, (prob: 0.9)
-  T(head),(index:42), 17.3, (prob: 0.6)
+  T(head),(index:40), 15.6, (prob: 0.9)
+  T(head),(index:41), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(head),(index:43), false, (prob: 0.9)
+  T(head),(index:42), false, (prob: 0.9)
 Col: Width
-  T(head),(index:44), medium, (prob: 0.6)
-  T(head),(index:45), narrow, (prob: 0.9)
+  T(head),(index:43), medium, (prob: 0.6)
+  T(head),(index:44), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:46), i5, (prob: 0.9)
-  T(modifier),(index:47), coreintel-core-m, (prob: 0.6)
-  T(modifier),(index:48), m2, (prob: 0.6)
+  T(modifier),(index:45), i5, (prob: 0.9)
+  T(modifier),(index:46), coreintel-core-m, (prob: 0.6)
+  T(modifier),(index:47), m2, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:49), 128gb, (prob: 0.6)
+  T(modifier),(index:48), 128gb, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:50), light, (prob: 0.9)
+  T(modifier),(index:49), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:51), compact, (prob: 0.9)
+  T(modifier),(index:50), compact, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:52), 2560x1600, (prob: 0.9)
-  T(modifier),(index:53), 2736x1824, (prob: 0.62)
-  T(modifier),(index:54), 1440x900, (prob: 0.6)
+  T(modifier),(index:51), 2560x1600, (prob: 0.9)
+  T(modifier),(index:52), 2736x1824, (prob: 0.62)
+  T(modifier),(index:53), 1440x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:55), 13.3, (prob: 0.9)
-  T(modifier),(index:56), 15.4, (prob: 0.6)
+  T(modifier),(index:54), 13.3, (prob: 0.9)
+  T(modifier),(index:55), 15.4, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -112,4 +113,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Workstation_Apple consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']

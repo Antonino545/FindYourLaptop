@@ -41,7 +41,7 @@ Col: Length
   T(head),(index:13), compact, (prob: 0.9)
   T(head),(index:14), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:15), 8.0, (prob: 0.89)
+  T(head),(index:15), 8.0, (prob: 0.88)
   T(head),(index:16), 16.0, (prob: 0.75)
 Col: Resolution
   T(head),(index:17), 2736x1824, (prob: 0.62)
@@ -50,7 +50,7 @@ Col: Resolution
   T(head),(index:20), 1920x1080, (prob: 0.78)
 Col: ScreenSize
   T(head),(index:21), 15.4, (prob: 0.6)
-  T(head),(index:22), 13.3, (prob: 0.83)
+  T(head),(index:22), 13.3, (prob: 0.84)
 Col: Width
   T(head),(index:23), narrow, (prob: 0.9)
 
@@ -85,16 +85,15 @@ Col: OS
   T(modifier),(index:46), windows-11, (prob: 0.6)
 Col: RAM
   T(modifier),(index:47), 32.0, (prob: 0.6)
-  T(modifier),(index:48), 4.0, (prob: 0.63)
 Col: Resolution
-  T(modifier),(index:49), 1366x768, (prob: 0.61)
-  T(modifier),(index:50), 3840x2160, (prob: 0.61)
-  T(modifier),(index:51), 1920x1200, (prob: 0.6)
+  T(modifier),(index:48), 1366x768, (prob: 0.61)
+  T(modifier),(index:49), 3840x2160, (prob: 0.61)
+  T(modifier),(index:50), 1920x1200, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:52), 15.6, (prob: 0.9)
-  T(modifier),(index:53), 17.3, (prob: 0.6)
+  T(modifier),(index:51), 15.6, (prob: 0.9)
+  T(modifier),(index:52), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:54), false, (prob: 0.9)
+  T(modifier),(index:53), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: Height
@@ -103,4 +102,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']

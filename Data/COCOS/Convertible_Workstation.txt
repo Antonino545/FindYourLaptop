@@ -55,8 +55,8 @@ Col: OS
 Col: RAM
   T(head),(index:28), 4.0, (prob: 0.75)
   T(head),(index:29), 8.0, (prob: 0.73)
-  T(head),(index:30), 16.0, (prob: 0.84)
-  T(head),(index:31), 32.0, (prob: 0.65)
+  T(head),(index:30), 16.0, (prob: 0.9)
+  T(head),(index:31), 32.0, (prob: 0.6)
 Col: Resolution
   T(head),(index:32), 1366x768, (prob: 0.6)
   T(head),(index:33), 1920x1080, (prob: 0.9)
@@ -114,6 +114,8 @@ Col: CPU
   modifier, -celeron
   modifier, -amd-a
   modifier, -athlon
+  modifier, -intel-core-m
+  modifier, -atom
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Convertible_Workstation consistency check:

@@ -41,7 +41,7 @@ Col: Length
   T(head),(index:13), compact, (prob: 0.9)
   T(head),(index:14), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:15), 8.0, (prob: 0.77)
+  T(head),(index:15), 8.0, (prob: 0.78)
   T(head),(index:16), 16.0, (prob: 0.75)
 Col: Resolution
   T(head),(index:17), 2560x1600, (prob: 0.9)
@@ -76,7 +76,7 @@ Col: Convertable
 Col: DiskCapacity
   T(modifier),(index:40), 256gb+1tb, (prob: 0.63)
   T(modifier),(index:41), 2tb, (prob: 0.67)
-  T(modifier),(index:42), 512gb+1tb, (prob: 0.62)
+  T(modifier),(index:42), 512gb+1tb, (prob: 0.61)
   T(modifier),(index:43), 128gb+1tb, (prob: 0.6)
 Col: GPU
   T(modifier),(index:44), gtx-1650, (prob: 0.9)
@@ -109,17 +109,16 @@ Col: OS
   T(modifier),(index:67), windows-11, (prob: 0.6)
 Col: RAM
   T(modifier),(index:68), 64.0, (prob: 0.6)
-  T(modifier),(index:69), 32.0, (prob: 0.75)
-  T(modifier),(index:70), 4.0, (prob: 0.62)
+  T(modifier),(index:69), 32.0, (prob: 0.76)
 Col: Resolution
-  T(modifier),(index:71), 2560x1440, (prob: 0.6)
+  T(modifier),(index:70), 2560x1440, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:72), 17.3, (prob: 0.6)
-  T(modifier),(index:73), 15.6, (prob: 0.9)
+  T(modifier),(index:71), 17.3, (prob: 0.6)
+  T(modifier),(index:72), 15.6, (prob: 0.9)
 Col: Touchscreen
-  T(modifier),(index:74), false, (prob: 0.9)
+  T(modifier),(index:73), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:75), medium, (prob: 0.9)
+  T(modifier),(index:74), medium, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: DedicatedGPU
@@ -128,4 +127,4 @@ Col: DedicatedGPU
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Gaming consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']

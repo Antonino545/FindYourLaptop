@@ -17,15 +17,15 @@ Col: OS
 Col: CPU
   T(head),(index:0), celeron, (prob: 0.88)
   T(head),(index:1), pentium, (prob: 0.64)
-  T(head),(index:2), celeron-n4500, (prob: 0.64)
-  T(head),(index:3), celeron-n4000, (prob: 0.82)
+  T(head),(index:2), celeron-n4500, (prob: 0.63)
+  T(head),(index:3), celeron-n4000, (prob: 0.83)
   T(head),(index:4), mediatek-mt8183, (prob: 0.7)
   T(head),(index:5), celeron-n4020, (prob: 0.75)
   T(head),(index:6), i3, (prob: 0.66)
   T(head),(index:7), celeron-n2840, (prob: 0.62)
   T(head),(index:8), celeron-n3060, (prob: 0.78)
   T(head),(index:9), intel-atom, (prob: 0.61)
-  T(head),(index:10), amd-a4, (prob: 0.64)
+  T(head),(index:10), amd-a4, (prob: 0.63)
   T(head),(index:11), coreintel-core-m, (prob: 0.61)
   T(head),(index:12), celeron-n3350, (prob: 0.9)
   T(head),(index:13), intel-core-m, (prob: 0.6)
@@ -54,7 +54,7 @@ Col: Length
   T(head),(index:29), ultra-compact, (prob: 0.9)
   T(head),(index:30), compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:31), 4.0, (prob: 0.76)
+  T(head),(index:31), 4.0, (prob: 0.9)
 Col: Resolution
   T(head),(index:32), 1366x768, (prob: 0.9)
   T(head),(index:33), 1920x1080, (prob: 0.75)
@@ -90,7 +90,7 @@ Col: DiskCapacity
   T(modifier),(index:56), 256gb+1tb, (prob: 0.63)
   T(modifier),(index:57), 1tb, (prob: 0.9)
   T(modifier),(index:58), 2tb, (prob: 0.67)
-  T(modifier),(index:59), 512gb+1tb, (prob: 0.62)
+  T(modifier),(index:59), 512gb+1tb, (prob: 0.61)
   T(modifier),(index:60), 128gb+1tb, (prob: 0.6)
 Col: GPU
   T(modifier),(index:61), gtx-1650, (prob: 0.9)
@@ -123,10 +123,10 @@ Col: OS
   T(modifier),(index:84), windows-10, (prob: 0.9)
   T(modifier),(index:85), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:86), 8.0, (prob: 0.64)
+  T(modifier),(index:86), 8.0, (prob: 0.65)
   T(modifier),(index:87), 16.0, (prob: 0.9)
   T(modifier),(index:88), 64.0, (prob: 0.6)
-  T(modifier),(index:89), 32.0, (prob: 0.75)
+  T(modifier),(index:89), 32.0, (prob: 0.76)
 Col: Resolution
   T(modifier),(index:90), 2560x1440, (prob: 0.6)
 Col: ScreenSize

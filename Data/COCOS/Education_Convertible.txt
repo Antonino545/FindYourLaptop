@@ -21,7 +21,7 @@ Col: CPU
   T(head),(index:5), celeron-n4020, (prob: 0.7)
   T(head),(index:6), celeron-n3060, (prob: 0.61)
   T(head),(index:7), i5-8250u, (prob: 0.62)
-  T(head),(index:8), amd-a6, (prob: 0.65)
+  T(head),(index:8), amd-a6, (prob: 0.66)
   T(head),(index:9), i5-1021, (prob: 0.6)
   T(head),(index:10), celeron, (prob: 0.65)
   T(head),(index:11), r3-3200u, (prob: 0.61)
@@ -56,43 +56,42 @@ Col: OS
   T(head),(index:32), windows-11, (prob: 0.6)
   T(head),(index:33), windows-10, (prob: 0.9)
 Col: RAM
-  T(head),(index:34), 12.0, (prob: 0.61)
-  T(head),(index:35), 4.0, (prob: 0.9)
-  T(head),(index:36), 8.0, (prob: 0.75)
-  T(head),(index:37), 16.0, (prob: 0.69)
+  T(head),(index:34), 12.0, (prob: 0.62)
+  T(head),(index:35), 4.0, (prob: 0.81)
+  T(head),(index:36), 8.0, (prob: 0.88)
+  T(head),(index:37), 16.0, (prob: 0.75)
 Col: Resolution
   T(head),(index:38), 1920x1080, (prob: 0.75)
   T(head),(index:39), 1366x768, (prob: 0.75)
 Col: ScreenSize
-  T(head),(index:40), 17.3, (prob: 0.6)
-  T(head),(index:41), 11.6, (prob: 0.71)
-  T(head),(index:42), 15.6, (prob: 0.9)
+  T(head),(index:40), 11.6, (prob: 0.7)
+  T(head),(index:41), 15.6, (prob: 0.9)
 Col: Touchscreen
-  T(head),(index:43), false, (prob: 0.9)
+  T(head),(index:42), false, (prob: 0.9)
 Col: Width
-  T(head),(index:44), medium, (prob: 0.6)
-  T(head),(index:45), narrow, (prob: 0.9)
+  T(head),(index:43), medium, (prob: 0.6)
+  T(head),(index:44), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:46), r5-4500u, (prob: 0.6)
-  T(modifier),(index:47), i7, (prob: 0.72)
-  T(modifier),(index:48), i7-8550u, (prob: 0.6)
-  T(modifier),(index:49), r7-4700u, (prob: 0.6)
-  T(modifier),(index:50), i7-1051, (prob: 0.6)
-  T(modifier),(index:51), r7-5700u, (prob: 0.63)
-  T(modifier),(index:52), i7-8565u, (prob: 0.6)
+  T(modifier),(index:45), r5-4500u, (prob: 0.6)
+  T(modifier),(index:46), i7, (prob: 0.72)
+  T(modifier),(index:47), i7-8550u, (prob: 0.6)
+  T(modifier),(index:48), r7-4700u, (prob: 0.6)
+  T(modifier),(index:49), i7-1051, (prob: 0.6)
+  T(modifier),(index:50), r7-5700u, (prob: 0.63)
+  T(modifier),(index:51), i7-8565u, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:53), 2tb, (prob: 0.6)
+  T(modifier),(index:52), 2tb, (prob: 0.6)
 Col: Height
-  T(modifier),(index:54), medium, (prob: 0.9)
+  T(modifier),(index:53), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:55), compact, (prob: 0.9)
-  T(modifier),(index:56), ultra-compact, (prob: 0.6)
+  T(modifier),(index:54), compact, (prob: 0.9)
+  T(modifier),(index:55), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:57), 32.0, (prob: 0.6)
+  T(modifier),(index:56), 32.0, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:58), 13.3, (prob: 0.6)
+  T(modifier),(index:57), 13.3, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -103,4 +102,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

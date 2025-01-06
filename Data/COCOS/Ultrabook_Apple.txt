@@ -58,36 +58,35 @@ Col: OS
   T(head),(index:33), windows-11, (prob: 0.6)
 Col: RAM
   T(head),(index:34), 32.0, (prob: 0.6)
-  T(head),(index:35), 4.0, (prob: 0.63)
-  T(head),(index:36), 16.0, (prob: 0.75)
-  T(head),(index:37), 8.0, (prob: 0.89)
+  T(head),(index:35), 16.0, (prob: 0.75)
+  T(head),(index:36), 8.0, (prob: 0.88)
 Col: Resolution
-  T(head),(index:38), 1366x768, (prob: 0.61)
-  T(head),(index:39), 3840x2160, (prob: 0.61)
-  T(head),(index:40), 1920x1200, (prob: 0.6)
-  T(head),(index:41), 1920x1080, (prob: 0.78)
-  T(head),(index:42), 2560x1600, (prob: 0.75)
+  T(head),(index:37), 1366x768, (prob: 0.61)
+  T(head),(index:38), 3840x2160, (prob: 0.61)
+  T(head),(index:39), 1920x1200, (prob: 0.6)
+  T(head),(index:40), 1920x1080, (prob: 0.78)
+  T(head),(index:41), 2560x1600, (prob: 0.75)
 Col: ScreenSize
-  T(head),(index:43), 15.6, (prob: 0.9)
-  T(head),(index:44), 17.3, (prob: 0.6)
-  T(head),(index:45), 13.3, (prob: 0.83)
+  T(head),(index:42), 15.6, (prob: 0.9)
+  T(head),(index:43), 17.3, (prob: 0.6)
+  T(head),(index:44), 13.3, (prob: 0.84)
 Col: Touchscreen
-  T(head),(index:46), false, (prob: 0.9)
+  T(head),(index:45), false, (prob: 0.9)
 Col: Width
-  T(head),(index:47), narrow, (prob: 0.9)
+  T(head),(index:46), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:48), coreintel-core-m, (prob: 0.6)
-  T(modifier),(index:49), m2, (prob: 0.6)
+  T(modifier),(index:47), coreintel-core-m, (prob: 0.6)
+  T(modifier),(index:48), m2, (prob: 0.6)
 Col: Height
-  T(modifier),(index:50), thin, (prob: 0.9)
-  T(modifier),(index:51), thick, (prob: 0.6)
+  T(modifier),(index:49), thin, (prob: 0.9)
+  T(modifier),(index:50), thick, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:52), 2736x1824, (prob: 0.62)
-  T(modifier),(index:53), 1440x900, (prob: 0.6)
+  T(modifier),(index:51), 2736x1824, (prob: 0.62)
+  T(modifier),(index:52), 1440x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:54), 15.4, (prob: 0.6)
+  T(modifier),(index:53), 15.4, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -100,4 +99,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Apple consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']
