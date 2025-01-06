@@ -22,7 +22,7 @@ Col: CPU
   T(head),(index:0), i7, (prob: 0.85)
   T(head),(index:1), m2, (prob: 0.6)
   T(head),(index:2), i5, (prob: 0.76)
-  T(head),(index:3), coreintel-core-m, (prob: 0.6)
+  T(head),(index:3), intel-core-m, (prob: 0.61)
 Col: DedicatedGPU
   T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
@@ -68,12 +68,12 @@ Col: CPU
   T(modifier),(index:33), intel-atom, (prob: 0.61)
   T(modifier),(index:34), amd-a4, (prob: 0.63)
   T(modifier),(index:35), celeron-n3350, (prob: 0.9)
-  T(modifier),(index:36), intel-core-m, (prob: 0.6)
-  T(modifier),(index:37), amd-a6, (prob: 0.61)
-  T(modifier),(index:38), mediatek8317dualcore, (prob: 0.6)
-  T(modifier),(index:39), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:40), celeronn, (prob: 0.64)
-  T(modifier),(index:41), mediatekintel-core-mt8127, (prob: 0.61)
+  T(modifier),(index:36), amd-a6, (prob: 0.61)
+  T(modifier),(index:37), mediatek8317dualcore, (prob: 0.6)
+  T(modifier),(index:38), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:39), celeronn, (prob: 0.64)
+  T(modifier),(index:40), mediatekintel-core-mt8127, (prob: 0.61)
+  T(modifier),(index:41), a4-9120c, (prob: 0.61)
 Col: Convertable
   T(modifier),(index:42), false, (prob: 0.9)
 Col: DiskCapacity

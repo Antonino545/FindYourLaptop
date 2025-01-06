@@ -94,7 +94,7 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:60), coreintel-core-m, (prob: 0.6)
+  T(modifier),(index:60), intel-core-m, (prob: 0.6)
   T(modifier),(index:61), m2, (prob: 0.6)
 Col: DedicatedGPU
   T(modifier),(index:62), false, (prob: 0.9)

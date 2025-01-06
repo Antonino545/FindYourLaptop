@@ -77,7 +77,7 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:47), coreintel-core-m, (prob: 0.6)
+  T(modifier),(index:47), intel-core-m, (prob: 0.6)
   T(modifier),(index:48), m2, (prob: 0.6)
 Col: Height
   T(modifier),(index:49), thin, (prob: 0.9)
