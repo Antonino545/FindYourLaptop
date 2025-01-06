@@ -50,7 +50,12 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Memorizza tutti i laptop
         if (resetData) {
-            laptops.sort((a, b) => b.Year - a.Year);
+            laptops.sort((a, b) => {
+                if (b.Year === a.Year) {
+                    return b.total_score - a.total_score;
+                }
+                return b.Year - a.Year;
+            });
             allLaptops = laptops;
         }
 

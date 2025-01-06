@@ -133,7 +133,6 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
             else:
                 print(f"    Typical property in conflict with one or more rigid properties: {col}:{conflict[2]}")
                 zero_attributes.append(conflict[1])
-    print(typical_attributes)
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
     scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
     print("-" * 100)

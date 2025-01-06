@@ -57,38 +57,39 @@ Col: OS
   T(head),(index:32), windows-11, (prob: 0.6)
   T(head),(index:33), windows-10, (prob: 0.9)
 Col: RAM
-  T(head),(index:34), 16.0, (prob: 0.84)
-  T(head),(index:35), 8.0, (prob: 0.81)
+  T(head),(index:34), 16.0, (prob: 0.9)
+  T(head),(index:35), 8.0, (prob: 0.86)
   T(head),(index:36), 32.0, (prob: 0.6)
-  T(head),(index:37), 4.0, (prob: 0.77)
 Col: Resolution
-  T(head),(index:38), 2560x1600, (prob: 0.6)
-  T(head),(index:39), 3840x2160, (prob: 0.61)
-  T(head),(index:40), 1920x1200, (prob: 0.6)
-  T(head),(index:41), 1920x1080, (prob: 0.9)
-  T(head),(index:42), 1366x768, (prob: 0.6)
+  T(head),(index:37), 2560x1600, (prob: 0.6)
+  T(head),(index:38), 3840x2160, (prob: 0.61)
+  T(head),(index:39), 1920x1200, (prob: 0.6)
+  T(head),(index:40), 1920x1080, (prob: 0.9)
+  T(head),(index:41), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(head),(index:43), 17.3, (prob: 0.6)
-  T(head),(index:44), 15.6, (prob: 0.9)
-  T(head),(index:45), 13.3, (prob: 0.69)
+  T(head),(index:42), 17.3, (prob: 0.6)
+  T(head),(index:43), 15.6, (prob: 0.9)
+  T(head),(index:44), 13.3, (prob: 0.69)
 Col: Touchscreen
-  T(head),(index:46), false, (prob: 0.9)
+  T(head),(index:45), false, (prob: 0.9)
 Col: Width
-  T(head),(index:47), narrow, (prob: 0.9)
+  T(head),(index:46), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:48), r5-3500u, (prob: 0.6)
-  T(modifier),(index:49), pentium, (prob: 0.64)
-  T(modifier),(index:50), i7-1051, (prob: 0.6)
-  T(modifier),(index:51), celeron-n3350, (prob: 0.61)
-  T(modifier),(index:52), i5-1035g, (prob: 0.61)
-  T(modifier),(index:53), i7-8565u, (prob: 0.6)
+  T(modifier),(index:47), r5-3500u, (prob: 0.6)
+  T(modifier),(index:48), pentium, (prob: 0.64)
+  T(modifier),(index:49), i7-1051, (prob: 0.6)
+  T(modifier),(index:50), celeron-n3350, (prob: 0.61)
+  T(modifier),(index:51), i5-1035g, (prob: 0.61)
+  T(modifier),(index:52), i7-8565u, (prob: 0.6)
 Col: Height
-  T(modifier),(index:54), thin, (prob: 0.6)
-  T(modifier),(index:55), medium, (prob: 0.9)
+  T(modifier),(index:53), thin, (prob: 0.6)
+  T(modifier),(index:54), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:56), medium, (prob: 0.9)
+  T(modifier),(index:55), medium, (prob: 0.9)
+Col: RAM
+  T(modifier),(index:56), 4.0, (prob: 0.75)
 Col: ScreenSize
   T(modifier),(index:57), 11.6, (prob: 0.8)
 
@@ -101,4 +102,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']

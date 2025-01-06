@@ -41,7 +41,7 @@ Col: Length
   T(head),(index:13), compact, (prob: 0.9)
   T(head),(index:14), ultra-compact, (prob: 0.75)
 Col: RAM
-  T(head),(index:15), 8.0, (prob: 0.8)
+  T(head),(index:15), 8.0, (prob: 0.76)
   T(head),(index:16), 16.0, (prob: 0.75)
 Col: Resolution
   T(head),(index:17), 2560x1600, (prob: 0.9)
@@ -89,17 +89,16 @@ Col: Length
 Col: OS
   T(modifier),(index:49), windows-10, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:50), 32.0, (prob: 0.7)
-  T(modifier),(index:51), 4.0, (prob: 0.6)
+  T(modifier),(index:50), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:52), 1366x768, (prob: 0.6)
+  T(modifier),(index:51), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:53), 15.6, (prob: 0.9)
-  T(modifier),(index:54), 17.3, (prob: 0.6)
+  T(modifier),(index:52), 15.6, (prob: 0.9)
+  T(modifier),(index:53), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:55), false, (prob: 0.9)
+  T(modifier),(index:54), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:56), medium, (prob: 0.6)
+  T(modifier),(index:55), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: CPU
@@ -111,8 +110,10 @@ Col: CPU
   modifier, -celeron
   modifier, -amd-a
   modifier, -athlon
+  modifier, -intel-core-m
+  modifier, -atom
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Workstation consistency check:
 Consistency check result: True
-Scene: ['0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']

@@ -88,22 +88,12 @@ def convert_to_gb(value):
 
 
 def extract_ram_from_title(title, old_ram):
-    """Estrae la RAM dal titolo"""
-    pattern1 = r'(\d+)\s*(?:GB)?\s*RAM'
-    pattern2 = r'(\d+)\s*GB\s+\d+'
-
-    match = re.search(pattern1, title, re.IGNORECASE)
+    pattern = r'(?i)(?:^|\b)(4|8|6|12|16|24|32|64|96|128)\s*(?:GB|G)\s+(DDR[1-5]|RAM|LPDDR[1-5])(?:\b|$)'
+    match = re.search(pattern, title)
     if match:
         ram = int(match.group(1))
         if ram <= 128:
             return ram
-
-    match = re.search(pattern2, title, re.IGNORECASE)
-    if match:
-        ram = int(match.group(1))
-        if ram <= 128:
-            return ram
-
     return old_ram
 
 
@@ -199,6 +189,6 @@ def extract_os_from_title(title, current_os):
 
 if __name__ == '__main__':
     print(extract_ram_from_title(
-        'Lenovo ThinkPad P53s Workstation Laptop (Intel i7-8565U 4-Core, 40GB RAM, 2TB m.2 SATA SSD, Quadro P520, 15.6" Full HD (1920x1080), Fingerprint, WiFi, Bluetooth, Webcam, Win 10 Pro) with USB3.0 Hub',
+        'NewLenovo ThinkPad P17 Gen 2 Mobile Workstation Laptop, 17.3" 4K UHD IPS Non-Touch 500nits, Intel Xeon W-11855M, 128GB RAM 4TB SSD, RTX A4000 8GB, Win11 Pro Webcam Fingerprint Thunderbolt',
         "2gb"
     ))
