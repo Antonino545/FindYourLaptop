@@ -106,7 +106,7 @@ def classify(file_path, name, config, balanced):
 
     df['head_score'] = df['head_score'].round(2)
     df['modifier_score'] = df['modifier_score'].round(2)
-    df['total_score'] = (df['head_score'] + df['modifier_score']) / 2
+    df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
 
     if balanced:
         df['Classification'] = df.apply(
@@ -114,9 +114,8 @@ def classify(file_path, name, config, balanced):
                 'total_score'] and row['modifier_score'] >= 0.4 * row['total_score'] else 'not classified', axis=1)
     else:
         df['Classification'] = df.apply(
-            lambda row: name if row['total_score'] > config.CLASSIFICATION_THRESHOLD and row['head_score'] >= 0.1 * row[
-                'total_score'] and row['modifier_score'] >= 0.1 * row['total_score'] else 'not classified', axis=1)
-
+            lambda row: name if row['head_score'] >= config.CLASSIFICATION_HEAD_THRESHOLD and row[
+                'modifier_score'] >= config.CLASSIFICATION_MODIFIER_THRESHOLD else 'not classified', axis=1)
     return df
 
 
