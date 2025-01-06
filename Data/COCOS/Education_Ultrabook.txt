@@ -104,7 +104,7 @@ Col: Resolution
   T(modifier),(index:67), 1920x1200, (prob: 0.6)
 Col: ScreenSize
   T(modifier),(index:68), 17.3, (prob: 0.6)
-  T(modifier),(index:69), 13.3, (prob: 0.78)
+  T(modifier),(index:69), 13.3, (prob: 0.77)
 
 #Modifier Rigid Properties
 Col: Height

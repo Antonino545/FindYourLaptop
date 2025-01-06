@@ -33,7 +33,7 @@ Col: CPU
   T(head),(index:15), i3, (prob: 0.62)
   T(head),(index:16), r5-4500u, (prob: 0.61)
   T(head),(index:17), r7-4700u, (prob: 0.6)
-  T(head),(index:18), i5-1135g, (prob: 0.6)
+  T(head),(index:18), i5-1135g, (prob: 0.61)
   T(head),(index:19), i7-8550u, (prob: 0.6)
 Col: Convertable
   T(head),(index:20), false, (prob: 0.9)
@@ -50,12 +50,12 @@ Col: GPU
 Col: ItemWeight
   T(head),(index:28), light, (prob: 0.9)
 Col: Length
-  T(head),(index:29), standard, (prob: 0.61)
+  T(head),(index:29), standard, (prob: 0.62)
   T(head),(index:30), compact, (prob: 0.9)
   T(head),(index:31), ultra-compact, (prob: 0.6)
 Col: OS
-  T(head),(index:32), windows-11, (prob: 0.6)
-  T(head),(index:33), windows-10, (prob: 0.9)
+  T(head),(index:32), windows-10, (prob: 0.9)
+  T(head),(index:33), windows-11, (prob: 0.6)
 Col: RAM
   T(head),(index:34), 16.0, (prob: 0.9)
   T(head),(index:35), 8.0, (prob: 0.86)

@@ -55,10 +55,10 @@ img {
 .card-header .card-title {
     margin-bottom: 0;
     display: -webkit-box;
-    -webkit-line-clamp: 3; /* Mostra 3 righe di testo */
+    -webkit-line-clamp: 4; /* Mostra 3 righe di testo */
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: clip;
 }
 
 /* Opzionale: stile per titoli molto lunghi su dispositivi mobili */
