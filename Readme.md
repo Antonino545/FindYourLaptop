@@ -50,7 +50,6 @@ python LaptopClassifier/src/Cocos/LaptopCheckConsistency.py
 Run the following script to create the Classification Models:
 
 ```bash
-python LaptopClassifier/src/Classifier/ClassifiedHighScore.py
 python LaptopClassifier/src/Classifier/ClassifiedThresholdBased.py
 ```
 
