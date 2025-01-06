@@ -126,7 +126,10 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../..
     head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical)
     os.makedirs(output_dir, exist_ok=True)
     output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
-
+    modifier_typical.sort(key=lambda x: x.column)
+    head_rigid.sort(key=lambda x: x.column)
+    modifier_rigid.sort(key=lambda x: x.column)
+    head_typical.sort(key=lambda x: x.column)
     with open(output_file, "w", encoding='utf-8') as f:
         def write_section(title: str, content: Dict[str, Any]):
             """
