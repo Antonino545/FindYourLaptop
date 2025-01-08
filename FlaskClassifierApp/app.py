@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 from flask import Flask, render_template, jsonify
 
@@ -13,7 +15,7 @@ def index():
 # Rotta per recuperare i dati da un file CSV
 @app.route('/data/ClassifiedHighScore/<name>', methods=['POST'])
 def ClassifiedHighScore(name):
-    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedHighScore/{name}.parquet'
+    csv_file = f'../Data/ClassifiedHighScore/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
@@ -24,7 +26,7 @@ def ClassifiedHighScore(name):
 
 @app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
 def ClassifiedThresholdBased(name):
-    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedThresholdBased/{name}.parquet'
+    csv_file = f'../Data/ClassifiedThresholdBased/{name}.parquet'
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
@@ -36,7 +38,9 @@ def ClassifiedThresholdBased(name):
 
 @app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
 def ClassifiedBalancedThresholdBased(name):
-    csv_file = f'/Users/antonino/Documents/Project/Unito Project/Stage/Data/ClassifiedBalancedThresholdBased/{name}.parquet'
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_file = os.path.join(base_dir, f'../Data/ClassifiedBalancedThresholdBased/{name}.parquet')
+    print(csv_file)
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
