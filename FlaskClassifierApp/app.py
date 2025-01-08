@@ -26,7 +26,9 @@ def ClassifiedHighScore(name):
 
 @app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
 def ClassifiedThresholdBased(name):
-    csv_file = f'../Data/ClassifiedThresholdBased/{name}.parquet'
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_file = os.path.join(base_dir, f'../Data/ClassifiedThresholdBased/{name}.parquet')
+
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
@@ -40,7 +42,6 @@ def ClassifiedThresholdBased(name):
 def ClassifiedBalancedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     csv_file = os.path.join(base_dir, f'../Data/ClassifiedBalancedThresholdBased/{name}.parquet')
-    print(csv_file)
     try:
         # Leggi il CSV e converti in JSON
         df = pd.read_parquet(csv_file)
