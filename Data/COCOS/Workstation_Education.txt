@@ -21,6 +21,14 @@ Col: CPU
   head, -athlon
   head, -intel-core-m
   head, -atom
+  head, -mediatek
+  head, -a4
+  head, -a6
+  head, -a8
+  head, -a9
+  head, -a10
+  head, -a12
+  head, -Intel-core-2-duo
 
 #Head Typical Properties
 Col: CPU

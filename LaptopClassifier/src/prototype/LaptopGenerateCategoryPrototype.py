@@ -148,7 +148,7 @@ class LaptopCategoryAnalyzer:
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
                         data_to_write[attribute] = scores
-                if category == 'workstation' and attribute == 'CPU':
+                if (category == 'workstation' or category == 'gaming') and attribute == 'CPU':
                     scores['-i5'] = 1
                     scores['-i3'] = 1
                     scores['-r3'] = 1
@@ -159,15 +159,15 @@ class LaptopCategoryAnalyzer:
                     scores['-athlon'] = 1
                     scores['-intel-core-m'] = 1
                     scores['-atom'] = 1
-                if category == 'gaming' and attribute == 'CPU':
-                    scores['-i3'] = 1
-                    scores['-r3'] = 1
-                    scores['-pentium'] = 1
-                    scores['-celeron'] = 1
-                    scores['-amd-a'] = 1
-                    scores['-athlon'] = 1
-                    scores['-intel-core-m'] = 1
-                    scores['-atom'] = 1
+                    scores['-mediatek'] = 1
+                    scores['-a4'] = 1
+                    scores['-a6'] = 1
+                    scores['-a8'] = 1
+                    scores['-a9'] = 1
+                    scores['-a10'] = 1
+                    scores['-a12'] = 1
+                    scores['-Intel-core-2-duo'] = 1
+
             file_path = os.path.join(
                 Conf.OUTPUT_PATH,
                 f"{category.capitalize()}.json"

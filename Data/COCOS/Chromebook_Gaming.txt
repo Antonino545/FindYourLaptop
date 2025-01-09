@@ -144,14 +144,24 @@ Col: Width
 
 #Modifier Rigid Properties
 Col: CPU
+  modifier, -i5
   modifier, -i3
   modifier, -r3
+  modifier, -r5
   modifier, -pentium
   modifier, -celeron
   modifier, -amd-a
   modifier, -athlon
   modifier, -intel-core-m
   modifier, -atom
+  modifier, -mediatek
+  modifier, -a4
+  modifier, -a6
+  modifier, -a8
+  modifier, -a9
+  modifier, -a10
+  modifier, -a12
+  modifier, -Intel-core-2-duo
 Col: DedicatedGPU
   modifier, true
 

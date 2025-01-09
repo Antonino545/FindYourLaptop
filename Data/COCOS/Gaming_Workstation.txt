@@ -11,14 +11,24 @@ Modifier Concept Count : 1
 
 #Head Rigid Properties
 Col: CPU
+  head, -i5
   head, -i3
   head, -r3
+  head, -r5
   head, -pentium
   head, -celeron
   head, -amd-a
   head, -athlon
   head, -intel-core-m
   head, -atom
+  head, -mediatek
+  head, -a4
+  head, -a6
+  head, -a8
+  head, -a9
+  head, -a10
+  head, -a12
+  head, -Intel-core-2-duo
 Col: DedicatedGPU
   head, true
 
@@ -163,6 +173,14 @@ Col: CPU
   modifier, -athlon
   modifier, -intel-core-m
   modifier, -atom
+  modifier, -mediatek
+  modifier, -a4
+  modifier, -a6
+  modifier, -a8
+  modifier, -a9
+  modifier, -a10
+  modifier, -a12
+  modifier, -Intel-core-2-duo
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Gaming_Workstation consistency check:

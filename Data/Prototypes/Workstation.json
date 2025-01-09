@@ -44,7 +44,15 @@
       "-amd-a": 1,
       "-athlon": 1,
       "-intel-core-m": 1,
-      "-atom": 1
+      "-atom": 1,
+      "-mediatek": 1,
+      "-a4": 1,
+      "-a6": 1,
+      "-a8": 1,
+      "-a9": 1,
+      "-a10": 1,
+      "-a12": 1,
+      "-Intel-core-2-duo": 1
     },
     "GPU": {
       "integrated": 0.9,
