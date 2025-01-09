@@ -145,6 +145,21 @@ function renderLaptops(laptops, resetData = false) {
         };
     })();
 
+    function getWeightCategoryInItalian(value) {
+        switch (value) {
+            case 'Light':
+                return 'Leggero';
+            case 'Medium':
+                return 'Medio';
+            case 'Heavy':
+                return 'Pesante';
+            case 'Very Heavy':
+                return 'Molto Pesante';
+            default:
+                return 'N/D';
+        }
+    }
+
     // Funzione per creare un elemento HTML per una proprietà del laptop
     const createPropertyItem = (label, value) => {
         return `
@@ -170,9 +185,9 @@ function renderLaptops(laptops, resetData = false) {
 
     // Genera le card per ogni laptop
     laptops.forEach(laptop => {
+
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
-
         const cardHTML = `
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-primary text-white">
@@ -199,23 +214,42 @@ function renderLaptops(laptops, resetData = false) {
                                     title="${getCPUInfo(laptop.CPU)}">
                                     <i class="bi bi-info-circle fs-5"></i>
                                 </button>`)}
-                            ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/A')}
-                            ${createPropertyItem('Disk Capacity', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/A')}
-                            ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/A')}
-                            ${createPropertyItem('DedicatedGPU', laptop.DedicatedGPU ? 'Yes' : 'No')}
-                            ${createPropertyItem('Screen Size', laptop.ScreenSize ? `${laptop.ScreenSize} inches` : 'N/A')}
-                            ${createPropertyItem('Resolution', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/A')}
-                            ${createPropertyItem('OS', laptop.OS ? laptop.OS.replace("-", " ") : 'N/A')}
-                            ${createPropertyItem('Brand', laptop.Brand ? laptop.Brand.replace("-", " ") : 'N/A')}
-                            ${createPropertyItem('Year', laptop.Year)}
-                            ${createPropertyItem('Weight', laptop.ItemWeight)}
-                            ${createPropertyItem('Length', laptop.Length)}
-                            ${createPropertyItem('Width', laptop.Width)}
-                            ${createPropertyItem('Thickness', laptop.Height)}
-                            ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Yes' : 'No')}
-                            ${createPropertyItem('Original Category', laptop.Category ? laptop.Category.replace("-", " ") : 'N/A')}
-                        </div>
-                    </ul>
+                            ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/D')}
+                            ${createPropertyItem('Spazio di Archiviazione', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/D')}
+                            ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/D')}
+                            ${createPropertyItem('GPU Dedicata', laptop.DedicatedGPU ? 'Sì' : 'No')}
+                            ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} pollici` : 'N/D')}
+                            ${createPropertyItem('Risoluzione', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/D')}
+                            ${createPropertyItem('Sistema Operativo', laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}
+                            ${createPropertyItem('Marca', laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}${createPropertyItem('Anno di uscita ', laptop.Year)}
+                            ${createPropertyItem('Peso', `
+                                ${getWeightCategoryInItalian(laptop.ItemWeight)}
+                                <button 
+                                    type="button" 
+                                    class="btn btn-link p-0 text-primary"
+                                    data-bs-toggle="tooltip" 
+                                    data-bs-placement="top"
+                                    data-bs-html="true"
+                                    data-bs-custom-class="custom-tooltip"
+                                    title="Leggero: < 1.5 kg<br>Medio: 1.5 - 2.5 kg<br>Pesante: 2.5 - 3.5 kg<br>Molto Pesante: > 3.5 kg">
+                                    <i class="bi bi-info-circle fs-5"></i>
+                                </button>`)}
+            
+                            ${createPropertyItem('Dimensioni', `
+                                        ${laptop.LaptopMeasurements}
+                                        <button 
+                                            type="button" 
+                                            class="btn btn-link p-0 text-primary"
+                                            data-bs-toggle="tooltip" 
+                                            data-bs-placement="top"
+                                            data-bs-html="true"
+                                            data-bs-custom-class="custom-tooltip"
+                                            title="Lunghezza x Larghezza x Altezza in cm">
+                                            <i class="bi bi-info-circle fs-5"></i>
+                                        </button>`)}
+                            ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Sì' : 'No')}
+                            ${createPropertyItem('Categoria Originale', laptop.Category ? laptop.Category.replace("-", " ") : 'N/D')}</div>
+                            </ul>
                 </div>
             </div>
         `;
