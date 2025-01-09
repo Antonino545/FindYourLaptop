@@ -35,91 +35,87 @@ Col: CPU
   T(head),(index:17), i9-1290, (prob: 0.65)
   T(head),(index:18), i7-1137, (prob: 0.6)
   T(head),(index:19), i7, (prob: 0.79)
-Col: Convertable
-  T(head),(index:20), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:21), 256gb+1tb, (prob: 0.63)
-  T(head),(index:22), 2tb, (prob: 0.67)
-  T(head),(index:23), 512gb+1tb, (prob: 0.61)
-  T(head),(index:24), 128gb+1tb, (prob: 0.6)
-  T(head),(index:25), 512gb, (prob: 0.81)
-  T(head),(index:26), 256gb, (prob: 0.77)
-  T(head),(index:27), 1tb, (prob: 0.75)
+  T(head),(index:20), 256gb+1tb, (prob: 0.63)
+  T(head),(index:21), 2tb, (prob: 0.67)
+  T(head),(index:22), 512gb+1tb, (prob: 0.61)
+  T(head),(index:23), 128gb+1tb, (prob: 0.6)
+  T(head),(index:24), 512gb, (prob: 0.81)
+  T(head),(index:25), 256gb, (prob: 0.77)
+  T(head),(index:26), 1tb, (prob: 0.75)
 Col: GPU
-  T(head),(index:28), gtx-1650, (prob: 0.9)
-  T(head),(index:29), gtx-1070, (prob: 0.65)
-  T(head),(index:30), gtx-1650ti, (prob: 0.63)
-  T(head),(index:31), rtx-2060, (prob: 0.78)
-  T(head),(index:32), rtx-3050ti, (prob: 0.73)
-  T(head),(index:33), rtx-2070, (prob: 0.68)
-  T(head),(index:34), rtx-3060, (prob: 0.86)
-  T(head),(index:35), gtx-1660ti, (prob: 0.75)
-  T(head),(index:36), gtx-1050ti, (prob: 0.67)
-  T(head),(index:37), rtx-3080, (prob: 0.64)
-  T(head),(index:38), gtx-1060, (prob: 0.71)
-  T(head),(index:39), rtx-2070-super, (prob: 0.61)
-  T(head),(index:40), gtx-960m, (prob: 0.61)
-  T(head),(index:41), gtx-1050, (prob: 0.65)
-  T(head),(index:42), rtx-3070, (prob: 0.72)
-  T(head),(index:43), rtx-3070ti, (prob: 0.63)
-  T(head),(index:44), rtx-3080ti, (prob: 0.6)
-  T(head),(index:45), rtx-2080, (prob: 0.6)
-  T(head),(index:46), rtx-3050, (prob: 0.66)
+  T(head),(index:27), gtx-1650, (prob: 0.9)
+  T(head),(index:28), gtx-1070, (prob: 0.65)
+  T(head),(index:29), gtx-1650ti, (prob: 0.63)
+  T(head),(index:30), rtx-2060, (prob: 0.78)
+  T(head),(index:31), rtx-3050ti, (prob: 0.73)
+  T(head),(index:32), rtx-2070, (prob: 0.68)
+  T(head),(index:33), rtx-3060, (prob: 0.86)
+  T(head),(index:34), gtx-1660ti, (prob: 0.75)
+  T(head),(index:35), gtx-1050ti, (prob: 0.67)
+  T(head),(index:36), rtx-3080, (prob: 0.64)
+  T(head),(index:37), gtx-1060, (prob: 0.71)
+  T(head),(index:38), rtx-2070-super, (prob: 0.61)
+  T(head),(index:39), gtx-960m, (prob: 0.61)
+  T(head),(index:40), gtx-1050, (prob: 0.65)
+  T(head),(index:41), rtx-3070, (prob: 0.72)
+  T(head),(index:42), rtx-3070ti, (prob: 0.63)
+  T(head),(index:43), rtx-3080ti, (prob: 0.6)
+  T(head),(index:44), rtx-2080, (prob: 0.6)
+  T(head),(index:45), rtx-3050, (prob: 0.66)
 Col: Height
-  T(head),(index:47), medium, (prob: 0.6)
-  T(head),(index:48), thick, (prob: 0.75)
+  T(head),(index:46), medium, (prob: 0.6)
+  T(head),(index:47), thick, (prob: 0.75)
 Col: ItemWeight
-  T(head),(index:49), heavy, (prob: 0.9)
+  T(head),(index:48), heavy, (prob: 0.9)
 Col: Length
-  T(head),(index:50), standard, (prob: 0.9)
+  T(head),(index:49), standard, (prob: 0.9)
 Col: OS
-  T(head),(index:51), windows-10, (prob: 0.9)
-  T(head),(index:52), windows-11, (prob: 0.6)
+  T(head),(index:50), windows-10, (prob: 0.9)
+  T(head),(index:51), windows-11, (prob: 0.6)
 Col: RAM
-  T(head),(index:53), 64.0, (prob: 0.6)
-  T(head),(index:54), 32.0, (prob: 0.76)
-  T(head),(index:55), 8.0, (prob: 0.78)
-  T(head),(index:56), 16.0, (prob: 0.75)
+  T(head),(index:52), 64.0, (prob: 0.6)
+  T(head),(index:53), 32.0, (prob: 0.76)
+  T(head),(index:54), 8.0, (prob: 0.78)
+  T(head),(index:55), 16.0, (prob: 0.75)
 Col: Resolution
-  T(head),(index:57), 2560x1440, (prob: 0.6)
-  T(head),(index:58), 1920x1080, (prob: 0.78)
+  T(head),(index:56), 2560x1440, (prob: 0.6)
+  T(head),(index:57), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:59), 17.3, (prob: 0.6)
-  T(head),(index:60), 15.6, (prob: 0.9)
-Col: Touchscreen
-  T(head),(index:61), false, (prob: 0.9)
+  T(head),(index:58), 17.3, (prob: 0.6)
+  T(head),(index:59), 15.6, (prob: 0.9)
 Col: Width
-  T(head),(index:62), medium, (prob: 0.9)
+  T(head),(index:60), medium, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:63), i5, (prob: 0.9)
-  T(modifier),(index:64), m1pro, (prob: 0.6)
-  T(modifier),(index:65), intel-core-m, (prob: 0.62)
-  T(modifier),(index:66), m2, (prob: 0.62)
-  T(modifier),(index:67), m1, (prob: 0.61)
+  T(modifier),(index:61), i5, (prob: 0.9)
+  T(modifier),(index:62), m1pro, (prob: 0.6)
+  T(modifier),(index:63), intel-core-m, (prob: 0.62)
+  T(modifier),(index:64), m2, (prob: 0.62)
+  T(modifier),(index:65), m1, (prob: 0.61)
 Col: DedicatedGPU
-  T(modifier),(index:68), false, (prob: 0.9)
+  T(modifier),(index:66), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:69), 128gb, (prob: 0.6)
+  T(modifier),(index:67), 128gb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:70), integrated, (prob: 0.9)
+  T(modifier),(index:68), integrated, (prob: 0.9)
 Col: Height
-  T(modifier),(index:71), thin, (prob: 0.9)
+  T(modifier),(index:69), thin, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:72), light, (prob: 0.9)
+  T(modifier),(index:70), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:73), compact, (prob: 0.9)
-  T(modifier),(index:74), ultra-compact, (prob: 0.6)
+  T(modifier),(index:71), compact, (prob: 0.9)
+  T(modifier),(index:72), ultra-compact, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:75), 2560x1600, (prob: 0.9)
-  T(modifier),(index:76), 2736x1824, (prob: 0.62)
-  T(modifier),(index:77), 1440x900, (prob: 0.6)
+  T(modifier),(index:73), 2560x1600, (prob: 0.9)
+  T(modifier),(index:74), 2736x1824, (prob: 0.62)
+  T(modifier),(index:75), 1440x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:78), 13.3, (prob: 0.9)
-  T(modifier),(index:79), 15.4, (prob: 0.6)
+  T(modifier),(index:76), 13.3, (prob: 0.9)
+  T(modifier),(index:77), 15.4, (prob: 0.6)
 Col: Width
-  T(modifier),(index:80), narrow, (prob: 0.9)
+  T(modifier),(index:78), narrow, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -132,4 +128,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Gaming_Apple consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

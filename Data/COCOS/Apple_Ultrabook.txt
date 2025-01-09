@@ -35,67 +35,62 @@ Col: DiskCapacity
 Col: GPU
   T(head),(index:11), integrated, (prob: 0.9)
 Col: Height
-  T(head),(index:12), thin, (prob: 0.9)
-  T(head),(index:13), thick, (prob: 0.6)
+  T(head),(index:12), thick, (prob: 0.6)
 Col: ItemWeight
-  T(head),(index:14), light, (prob: 0.9)
+  T(head),(index:13), light, (prob: 0.9)
 Col: Length
-  T(head),(index:15), compact, (prob: 0.9)
-  T(head),(index:16), ultra-compact, (prob: 0.6)
+  T(head),(index:14), compact, (prob: 0.9)
+  T(head),(index:15), ultra-compact, (prob: 0.6)
 Col: RAM
-  T(head),(index:17), 8.0, (prob: 0.88)
-  T(head),(index:18), 16.0, (prob: 0.75)
+  T(head),(index:16), 8.0, (prob: 0.88)
+  T(head),(index:17), 16.0, (prob: 0.75)
 Col: Resolution
-  T(head),(index:19), 2736x1824, (prob: 0.62)
-  T(head),(index:20), 1440x900, (prob: 0.6)
-  T(head),(index:21), 2560x1600, (prob: 0.75)
-  T(head),(index:22), 1920x1080, (prob: 0.78)
+  T(head),(index:18), 2736x1824, (prob: 0.62)
+  T(head),(index:19), 1440x900, (prob: 0.6)
+  T(head),(index:20), 2560x1600, (prob: 0.75)
+  T(head),(index:21), 1920x1080, (prob: 0.78)
 Col: ScreenSize
-  T(head),(index:23), 15.4, (prob: 0.6)
-  T(head),(index:24), 13.3, (prob: 0.83)
+  T(head),(index:22), 15.4, (prob: 0.6)
+  T(head),(index:23), 13.3, (prob: 0.83)
 Col: Width
-  T(head),(index:25), narrow, (prob: 0.9)
+  T(head),(index:24), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:26), i7-1165g, (prob: 0.9)
-  T(modifier),(index:27), i7-1051, (prob: 0.68)
-  T(modifier),(index:28), i5-7200u, (prob: 0.61)
-  T(modifier),(index:29), i5-1021, (prob: 0.7)
-  T(modifier),(index:30), i7-1065g, (prob: 0.68)
-  T(modifier),(index:31), i7-1075, (prob: 0.62)
-  T(modifier),(index:32), r7-5700u, (prob: 0.66)
-  T(modifier),(index:33), r5-5500u, (prob: 0.61)
-  T(modifier),(index:34), i5-8350u, (prob: 0.66)
-  T(modifier),(index:35), i5-1035g, (prob: 0.63)
-  T(modifier),(index:36), i5-6300u, (prob: 0.67)
-  T(modifier),(index:37), i7-1185g, (prob: 0.61)
-  T(modifier),(index:38), i7-1195g, (prob: 0.68)
-  T(modifier),(index:39), i5-8365u, (prob: 0.61)
-  T(modifier),(index:40), r5-4500u, (prob: 0.7)
-  T(modifier),(index:41), i7-1255u, (prob: 0.63)
-  T(modifier),(index:42), i5-7300u, (prob: 0.63)
-  T(modifier),(index:43), i5-8265u, (prob: 0.68)
-Col: Convertable
-  T(modifier),(index:44), false, (prob: 0.9)
+  T(modifier),(index:25), i7-1165g, (prob: 0.9)
+  T(modifier),(index:26), i7-1051, (prob: 0.68)
+  T(modifier),(index:27), i5-7200u, (prob: 0.61)
+  T(modifier),(index:28), i5-1021, (prob: 0.7)
+  T(modifier),(index:29), i7-1065g, (prob: 0.68)
+  T(modifier),(index:30), i7-1075, (prob: 0.62)
+  T(modifier),(index:31), r7-5700u, (prob: 0.66)
+  T(modifier),(index:32), r5-5500u, (prob: 0.61)
+  T(modifier),(index:33), i5-8350u, (prob: 0.66)
+  T(modifier),(index:34), i5-1035g, (prob: 0.63)
+  T(modifier),(index:35), i5-6300u, (prob: 0.67)
+  T(modifier),(index:36), i7-1185g, (prob: 0.61)
+  T(modifier),(index:37), i7-1195g, (prob: 0.68)
+  T(modifier),(index:38), i5-8365u, (prob: 0.61)
+  T(modifier),(index:39), r5-4500u, (prob: 0.7)
+  T(modifier),(index:40), i7-1255u, (prob: 0.63)
+  T(modifier),(index:41), i5-7300u, (prob: 0.63)
+  T(modifier),(index:42), i5-8265u, (prob: 0.68)
 Col: DiskCapacity
-  T(modifier),(index:45), 2tb, (prob: 0.61)
+  T(modifier),(index:43), 2tb, (prob: 0.61)
 Col: Length
-  T(modifier),(index:46), standard, (prob: 0.62)
+  T(modifier),(index:44), standard, (prob: 0.62)
 Col: OS
-  T(modifier),(index:47), windows-10, (prob: 0.9)
-  T(modifier),(index:48), windows-11, (prob: 0.6)
+  T(modifier),(index:45), windows-10, (prob: 0.9)
+  T(modifier),(index:46), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:49), 32.0, (prob: 0.6)
+  T(modifier),(index:47), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:50), 1366x768, (prob: 0.61)
-  T(modifier),(index:51), 3840x2160, (prob: 0.61)
-  T(modifier),(index:52), 1920x1200, (prob: 0.6)
+  T(modifier),(index:48), 1366x768, (prob: 0.61)
+  T(modifier),(index:49), 3840x2160, (prob: 0.61)
+  T(modifier),(index:50), 1920x1200, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:53), 15.6, (prob: 0.9)
-  T(modifier),(index:54), 17.3, (prob: 0.6)
-Col: Touchscreen
-  T(modifier),(index:55), false, (prob: 0.9)
+  T(modifier),(index:51), 15.6, (prob: 0.9)
+  T(modifier),(index:52), 17.3, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Height
@@ -104,4 +99,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']

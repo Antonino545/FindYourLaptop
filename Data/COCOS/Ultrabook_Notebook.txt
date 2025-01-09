@@ -98,23 +98,21 @@ Col: DiskCapacity
   T(modifier),(index:64), 500gb, (prob: 0.65)
   T(modifier),(index:65), 64gb, (prob: 0.64)
   T(modifier),(index:66), 320gb, (prob: 0.6)
-Col: Height
-  T(modifier),(index:67), thin, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:68), medium, (prob: 0.6)
-  T(modifier),(index:69), heavy, (prob: 0.9)
+  T(modifier),(index:67), medium, (prob: 0.6)
+  T(modifier),(index:68), heavy, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:70), 4.0, (prob: 0.6)
+  T(modifier),(index:69), 4.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:71), 1600x900, (prob: 0.6)
+  T(modifier),(index:70), 1600x900, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:72), 11.6, (prob: 0.6)
+  T(modifier),(index:71), 11.6, (prob: 0.6)
 Col: Width
-  T(modifier),(index:73), medium, (prob: 0.6)
+  T(modifier),(index:72), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Notebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

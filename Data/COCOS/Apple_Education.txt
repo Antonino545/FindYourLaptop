@@ -78,34 +78,30 @@ Col: CPU
   T(modifier),(index:43), pentium, (prob: 0.77)
   T(modifier),(index:44), amd-a6, (prob: 0.71)
   T(modifier),(index:45), r5-3500u, (prob: 0.65)
-Col: Convertable
-  T(modifier),(index:46), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:47), 64gb, (prob: 0.64)
-  T(modifier),(index:48), 32gb, (prob: 0.6)
+  T(modifier),(index:46), 64gb, (prob: 0.64)
+  T(modifier),(index:47), 32gb, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:49), medium, (prob: 0.9)
+  T(modifier),(index:48), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:50), standard, (prob: 0.9)
+  T(modifier),(index:49), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:51), windows-10, (prob: 0.9)
-  T(modifier),(index:52), windows-11, (prob: 0.6)
+  T(modifier),(index:50), windows-10, (prob: 0.9)
+  T(modifier),(index:51), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:53), 4.0, (prob: 0.88)
-  T(modifier),(index:54), 12.0, (prob: 0.62)
+  T(modifier),(index:52), 4.0, (prob: 0.88)
+  T(modifier),(index:53), 12.0, (prob: 0.62)
 Col: Resolution
-  T(modifier),(index:55), 1366x768, (prob: 0.9)
+  T(modifier),(index:54), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:56), 11.6, (prob: 0.6)
-  T(modifier),(index:57), 15.6, (prob: 0.9)
-Col: Touchscreen
-  T(modifier),(index:58), false, (prob: 0.9)
+  T(modifier),(index:55), 11.6, (prob: 0.6)
+  T(modifier),(index:56), 15.6, (prob: 0.9)
 Col: Width
-  T(modifier),(index:59), medium, (prob: 0.6)
+  T(modifier),(index:57), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Education consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']

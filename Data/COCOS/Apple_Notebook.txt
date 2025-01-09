@@ -78,39 +78,35 @@ Col: CPU
   T(modifier),(index:43), i5-8250u, (prob: 0.68)
   T(modifier),(index:44), amd-a-series, (prob: 0.63)
   T(modifier),(index:45), amd-a4, (prob: 0.61)
-Col: Convertable
-  T(modifier),(index:46), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:47), 2tb, (prob: 0.6)
-  T(modifier),(index:48), 32gb, (prob: 0.61)
-  T(modifier),(index:49), 500gb, (prob: 0.65)
-  T(modifier),(index:50), 64gb, (prob: 0.64)
-  T(modifier),(index:51), 320gb, (prob: 0.6)
+  T(modifier),(index:46), 2tb, (prob: 0.6)
+  T(modifier),(index:47), 32gb, (prob: 0.61)
+  T(modifier),(index:48), 500gb, (prob: 0.65)
+  T(modifier),(index:49), 64gb, (prob: 0.64)
+  T(modifier),(index:50), 320gb, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:52), medium, (prob: 0.6)
-  T(modifier),(index:53), heavy, (prob: 0.9)
+  T(modifier),(index:51), medium, (prob: 0.6)
+  T(modifier),(index:52), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:54), standard, (prob: 0.9)
+  T(modifier),(index:53), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:55), windows-10, (prob: 0.9)
-  T(modifier),(index:56), windows-11, (prob: 0.6)
+  T(modifier),(index:54), windows-10, (prob: 0.9)
+  T(modifier),(index:55), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:57), 4.0, (prob: 0.6)
+  T(modifier),(index:56), 4.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:58), 1600x900, (prob: 0.6)
-  T(modifier),(index:59), 1366x768, (prob: 0.9)
+  T(modifier),(index:57), 1600x900, (prob: 0.6)
+  T(modifier),(index:58), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:60), 15.6, (prob: 0.9)
-  T(modifier),(index:61), 17.3, (prob: 0.68)
-  T(modifier),(index:62), 11.6, (prob: 0.6)
-Col: Touchscreen
-  T(modifier),(index:63), false, (prob: 0.9)
+  T(modifier),(index:59), 15.6, (prob: 0.9)
+  T(modifier),(index:60), 17.3, (prob: 0.68)
+  T(modifier),(index:61), 11.6, (prob: 0.6)
 Col: Width
-  T(modifier),(index:64), medium, (prob: 0.6)
+  T(modifier),(index:62), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Notebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']
