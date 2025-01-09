@@ -149,6 +149,14 @@ Col: CPU
   modifier, -athlon
   modifier, -intel-core-m
   modifier, -atom
+  modifier, -mediatek
+  modifier, -a4
+  modifier, -a6
+  modifier, -a8
+  modifier, -a9
+  modifier, -a10
+  modifier, -a12
+  modifier, -Intel-core-2-duo
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Workstation consistency check:
