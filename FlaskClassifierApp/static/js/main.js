@@ -31,8 +31,9 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
     try {
         if (!category1 || !category2) {
-            return
+            return;
         }
+
         // Concatenare i valori dei dropdown nel formato del nome del file
         const filename = `${category1}_${category2}`;
 
@@ -40,7 +41,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
         const response = await axios.post(`${link}${filename}`);
         const laptops = response.data;
 
-        if (laptops == null || laptops.length === 0) {
+        if (!laptops || laptops.length === 0) {
             if (resetData) {
                 showNoLaptopsFound();
             }
@@ -72,8 +73,6 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Incrementa il contatore delle pagine
         currentPage++;
-
-
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
         document.querySelector('.loading-spinner').style.display = 'none';
@@ -93,21 +92,91 @@ function showNoLaptopsFound() {
 }
 
 /**
- * Funzione per renderizzare le card dei laptop
- * @param {Array} laptops - Array di oggetti laptop da renderizzare
+ * Funzione per renderizzare i laptop
+ * @param {Array} laptops - Lista di laptop da renderizzare
  * @param {boolean} resetData - Indica se resettare i dati esistenti
  */
 function renderLaptops(laptops, resetData = false) {
     const container = document.getElementById('laptopContainer');
+
+    // Funzione per calcolare informazioni sulla CPU
+    const getCPUInfo = (() => {
+        const cpuCount = {}; // Oggetto per il conteggio delle CPU
+
+        return (cpu) => {
+            if (!cpu) return 'Informazioni non disponibili per questa CPU';
+
+            const cpuCategories = {
+                highPerformance: {
+                    cpus: ["i7", "i9", "r7", "r9", "xeon"],
+                    description: `<span class='fw-bold text-success'>⭐ Prestazioni Elevate:</span><br>Ideali per gaming e multitasking`
+                },
+                everydayUse: {
+                    cpus: ["i3", "i5", "r3", "r5"],
+                    description: `<span class='fw-bold text-primary'>✓ Uso Quotidiano:</span><br>Perfette per lavoro e studio`
+                },
+                budget: {
+                    cpus: ["Celeron", "Pentium", "Athlon"],
+                    description: `<span class='fw-bold text-secondary'>💰 Budget:</span><br>Ottime per navigazione web`
+                },
+                AppleCPU: {
+                    cpus: ["M1", "M2", "M3"],
+                    description: `<span class='fw-bold text-secondary'>💰 Budget:</span><br>Prestazioni elevate per lavori professionali`
+                }
+            };
+
+            // Individua il tipo di CPU e aggiorna il conteggio
+            const cpuType = Object.values(cpuCategories)
+                .flatMap(category => category.cpus)
+                .find(c => cpu.toLowerCase().includes(c.toLowerCase()));
+
+            if (cpuType) {
+                cpuCount[cpuType] = (cpuCount[cpuType] || 0) + 1;
+            }
+
+            // Restituisce descrizione e conteggio della CPU
+            for (let key in cpuCategories) {
+                if (cpuCategories[key].cpus.some(c => cpu.toLowerCase().includes(c.toLowerCase()))) {
+                    return `${cpuCategories[key].description}`;
+                }
+            }
+
+            return 'Informazioni non disponibili per questa CPU';
+        };
+    })();
+
+    // Funzione per creare un elemento HTML per una proprietà del laptop
+    const createPropertyItem = (label, value) => {
+        return `
+            <li class="list-group-item col">
+                <strong>${label}:</strong><br> ${value || 'N/A'}
+            </li>`;
+    };
+
+    // Funzione per calcolare la barra di punteggio
+    const renderAffinityScore = (score) => {
+        const color = score >= 75 ? '#00b894' : score >= 50 ? '#f39c12' : '#d63031';
+        return `
+            <div class="affinity-score-container">
+                <div class="affinity-score-bar" 
+                    style="width: ${score ? score + '%' : '0%'}; background-color: ${color};">
+                    ${score ? score + '%' : 'Not Available'}
+                </div>
+            </div>`;
+    };
+
+    // Azzera i dati se necessario
+    if (resetData) container.innerHTML = '';
+
+    // Genera le card per ogni laptop
     laptops.forEach(laptop => {
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
-        if (laptop.ScreenSize === 0)
-            laptop.ScreenSize = "N/A";
+
         const cardHTML = `
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-primary text-white">
-                    <h5 class="card-title mb-0">${laptop.title}</h5>
+                    <h5 class="card-title mb-0">${laptop.title || 'N/A'}</h5>
                 </div>
                 <div class="card-body">
                     <div class="text-center mb-3 card-image">
@@ -116,36 +185,36 @@ function renderLaptops(laptops, resetData = false) {
                         </a>
                     </div>
                     <ul class="list-group list-group-flush mt-3">
-<div class="row row-cols-2">
-
-
-
-<li class="list-group-item col">
-  <strong>Affinity Score:</strong>
-  <div class="affinity-score-container">
-    <div class="affinity-score-bar" style="width: ${laptop.score ? laptop.score + '%' : '0%'}; background-color: ${laptop.score >= 75 ? '#00b894' : laptop.score >= 50 ? '#f39c12' : '#d63031'};">
-      ${laptop.score ? laptop.score + '%' : 'Not Available'}
-    </div>
-  </div>
-</li>
-
-    <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A'}</li>
-    <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM ? laptop.RAM + ' GB' : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity.charAt(0).toUpperCase() + laptop.DiskCapacity.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>GPU:</strong><br> ${laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>DedicatedGPU:</strong><br> ${laptop.DedicatedGPU ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>Screen Size:</strong><br> ${laptop.ScreenSize ? laptop.ScreenSize + ' inches' : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Resolution:</strong><br> ${laptop.Resolution ? laptop.Resolution.charAt(0).toUpperCase() + laptop.Resolution.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>OS:</strong><br> ${laptop.OS ? laptop.OS.replace("-", " ").charAt(0).toUpperCase() + laptop.OS.replace("-", " ").slice(1) : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Brand:</strong><br> ${laptop.Brand ? laptop.Brand.charAt(0).toUpperCase() + laptop.Brand.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Year:</strong><br> ${laptop.Year ? laptop.Year : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Weight:</strong><br> ${laptop.ItemWeight ? laptop.ItemWeight.charAt(0).toUpperCase() + laptop.ItemWeight.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Length:</strong><br> ${laptop.Length ? laptop.Length.charAt(0).toUpperCase() + laptop.Length.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Width:</strong><br> ${laptop.Width ? laptop.Width.charAt(0).toUpperCase() + laptop.Width.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Thickness:</strong><br> ${laptop.Height ? laptop.Height.charAt(0).toUpperCase() + laptop.Height.slice(1).replace("-", " ") : 'N/A'}</li>
-    <li class="list-group-item col"><strong>Touchscreen:</strong><br> ${laptop.Touchscreen ? 'Yes' : 'No'}</li>
-    <li class="list-group-item col"><strong>Original Category:</strong><br> ${laptop.Category ? laptop.Category.charAt(0).toUpperCase() + laptop.Category.slice(1).replace("-", " ") : 'N/A'}</li>
-</div>
+                        <div class="row row-cols-2">
+                            ${createPropertyItem('Affinity Score', renderAffinityScore(laptop.score))}
+                            ${createPropertyItem('CPU', `
+                                ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A'}
+                                <button 
+                                    type="button" 
+                                    class="btn btn-link p-0 text-primary"
+                                    data-bs-toggle="tooltip" 
+                                    data-bs-placement="top"
+                                    data-bs-html="true"
+                                    data-bs-custom-class="custom-tooltip"
+                                    title="${getCPUInfo(laptop.CPU)}">
+                                    <i class="bi bi-info-circle fs-5"></i>
+                                </button>`)}
+                            ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/A')}
+                            ${createPropertyItem('Disk Capacity', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/A')}
+                            ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/A')}
+                            ${createPropertyItem('DedicatedGPU', laptop.DedicatedGPU ? 'Yes' : 'No')}
+                            ${createPropertyItem('Screen Size', laptop.ScreenSize ? `${laptop.ScreenSize} inches` : 'N/A')}
+                            ${createPropertyItem('Resolution', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/A')}
+                            ${createPropertyItem('OS', laptop.OS ? laptop.OS.replace("-", " ") : 'N/A')}
+                            ${createPropertyItem('Brand', laptop.Brand ? laptop.Brand.replace("-", " ") : 'N/A')}
+                            ${createPropertyItem('Year', laptop.Year)}
+                            ${createPropertyItem('Weight', laptop.ItemWeight)}
+                            ${createPropertyItem('Length', laptop.Length)}
+                            ${createPropertyItem('Width', laptop.Width)}
+                            ${createPropertyItem('Thickness', laptop.Height)}
+                            ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Yes' : 'No')}
+                            ${createPropertyItem('Original Category', laptop.Category ? laptop.Category.replace("-", " ") : 'N/A')}
+                        </div>
                     </ul>
                 </div>
             </div>
@@ -153,6 +222,14 @@ function renderLaptops(laptops, resetData = false) {
 
         card.innerHTML = cardHTML;
         container.appendChild(card);
+    });
+
+    // Inizializza i tooltip dopo che gli elementi sono stati aggiunti al DOM
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.forEach(tooltipTriggerEl => {
+        new bootstrap.Tooltip(tooltipTriggerEl, {
+            html: true // Abilita HTML nei tooltip
+        });
     });
 }
 
@@ -208,6 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             link = "/data/ClassifiedHighScore/";
         }
+
         // Assicurati che entrambe le categorie siano selezionate e siano diverse
         if (!selectedCategory1 || !selectedCategory2) {
             const container = document.getElementById('laptopContainer');
@@ -229,6 +307,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+/**
+ * Funzione per mostrare un messaggio di avviso
+ * @param {string} message - Il messaggio da mostrare
+ * @param {string} type - Il tipo di avviso (es. 'danger', 'success')
+ */
 function showAlert(message, type) {
     const alertContainer = document.getElementById('alertContainer');
     alertContainer.innerHTML = `
