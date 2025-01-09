@@ -76,25 +76,28 @@ Col: CPU
   T(modifier),(index:41), celeron-n3350, (prob: 0.64)
   T(modifier),(index:42), i3-1005g, (prob: 0.61)
   T(modifier),(index:43), i5-1035g, (prob: 0.72)
+  T(modifier),(index:44), i7-1165g, (prob: 0.67)
+  T(modifier),(index:45), i7-1255u, (prob: 0.61)
+  T(modifier),(index:46), celeron-n4100, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:44), 2tb, (prob: 0.6)
+  T(modifier),(index:47), 2tb, (prob: 0.6)
 Col: Height
-  T(modifier),(index:45), medium, (prob: 0.9)
+  T(modifier),(index:48), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:46), medium, (prob: 0.9)
+  T(modifier),(index:49), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:47), standard, (prob: 0.63)
+  T(modifier),(index:50), standard, (prob: 0.63)
 Col: OS
-  T(modifier),(index:48), windows-11, (prob: 0.6)
-  T(modifier),(index:49), windows-10, (prob: 0.9)
+  T(modifier),(index:51), windows-11, (prob: 0.6)
+  T(modifier),(index:52), windows-10, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:50), 4.0, (prob: 0.75)
-  T(modifier),(index:51), 32.0, (prob: 0.6)
+  T(modifier),(index:53), 4.0, (prob: 0.75)
+  T(modifier),(index:54), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:52), 1366x768, (prob: 0.6)
+  T(modifier),(index:55), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:53), 15.6, (prob: 0.9)
-  T(modifier),(index:54), 11.6, (prob: 0.8)
+  T(modifier),(index:56), 15.6, (prob: 0.9)
+  T(modifier),(index:57), 11.6, (prob: 0.8)
 
 #Modifier Rigid Properties
 Col: Convertable
