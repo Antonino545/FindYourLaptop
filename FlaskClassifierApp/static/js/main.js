@@ -172,7 +172,7 @@ function renderLaptops(laptops, resetData = false) {
     const renderAffinityScore = (score) => {
         const color = score >= 75 ? '#00b894' : score >= 50 ? '#f39c12' : '#d63031';
         return `
-            <div class="affinity-score-container">
+            <div class="affinity-score-container mx-1">
                 <div class="affinity-score-bar" 
                     style="width: ${score ? score + '%' : '0%'}; background-color: ${color};">
                     ${score ? score + '%' : 'Not Available'}
@@ -201,7 +201,21 @@ function renderLaptops(laptops, resetData = false) {
                     </div>
                     <ul class="list-group list-group-flush mt-3">
                         <div class="row row-cols-2">
-                            ${createPropertyItem('Affinity Score', renderAffinityScore(laptop.score))}
+                         ${createPropertyItem('Affinity Score', `
+<div class="d-flex ">
+                                ${renderAffinityScore(laptop.score)}
+                                <button 
+                                    type="button" 
+                                    class="btn btn-link p-0 text-primary"
+                                    data-bs-toggle="tooltip" 
+                                    data-bs-placement="top"
+                                    data-bs-html="true"
+                                    data-bs-custom-class="custom-tooltip"
+                                    title="Affinità con la categoria ibrida">
+                                    <i class="bi bi-info-circle fs-5"></i>
+                                </button>
+</div>`)}
+            
                             ${createPropertyItem('CPU', `
                                 ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A'}
                                 <button 
