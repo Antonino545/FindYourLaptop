@@ -77,54 +77,50 @@ Col: CPU
   T(modifier),(index:42), r7-3750h, (prob: 0.62)
   T(modifier),(index:43), i9-1290, (prob: 0.65)
   T(modifier),(index:44), i7-1137, (prob: 0.6)
-Col: Convertable
-  T(modifier),(index:45), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:46), 256gb+1tb, (prob: 0.63)
-  T(modifier),(index:47), 2tb, (prob: 0.67)
-  T(modifier),(index:48), 512gb+1tb, (prob: 0.61)
-  T(modifier),(index:49), 128gb+1tb, (prob: 0.6)
+  T(modifier),(index:45), 256gb+1tb, (prob: 0.63)
+  T(modifier),(index:46), 2tb, (prob: 0.67)
+  T(modifier),(index:47), 512gb+1tb, (prob: 0.61)
+  T(modifier),(index:48), 128gb+1tb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:50), gtx-1650, (prob: 0.9)
-  T(modifier),(index:51), gtx-1070, (prob: 0.65)
-  T(modifier),(index:52), gtx-1650ti, (prob: 0.63)
-  T(modifier),(index:53), rtx-2060, (prob: 0.78)
-  T(modifier),(index:54), rtx-3050ti, (prob: 0.73)
-  T(modifier),(index:55), rtx-2070, (prob: 0.68)
-  T(modifier),(index:56), rtx-3060, (prob: 0.86)
-  T(modifier),(index:57), gtx-1660ti, (prob: 0.75)
-  T(modifier),(index:58), gtx-1050ti, (prob: 0.67)
-  T(modifier),(index:59), rtx-3080, (prob: 0.64)
-  T(modifier),(index:60), gtx-1060, (prob: 0.71)
-  T(modifier),(index:61), rtx-2070-super, (prob: 0.61)
-  T(modifier),(index:62), gtx-960m, (prob: 0.61)
-  T(modifier),(index:63), gtx-1050, (prob: 0.65)
-  T(modifier),(index:64), rtx-3070, (prob: 0.72)
-  T(modifier),(index:65), rtx-3070ti, (prob: 0.63)
-  T(modifier),(index:66), rtx-3080ti, (prob: 0.6)
-  T(modifier),(index:67), rtx-2080, (prob: 0.6)
-  T(modifier),(index:68), rtx-3050, (prob: 0.66)
+  T(modifier),(index:49), gtx-1650, (prob: 0.9)
+  T(modifier),(index:50), gtx-1070, (prob: 0.65)
+  T(modifier),(index:51), gtx-1650ti, (prob: 0.63)
+  T(modifier),(index:52), rtx-2060, (prob: 0.78)
+  T(modifier),(index:53), rtx-3050ti, (prob: 0.73)
+  T(modifier),(index:54), rtx-2070, (prob: 0.68)
+  T(modifier),(index:55), rtx-3060, (prob: 0.86)
+  T(modifier),(index:56), gtx-1660ti, (prob: 0.75)
+  T(modifier),(index:57), gtx-1050ti, (prob: 0.67)
+  T(modifier),(index:58), rtx-3080, (prob: 0.64)
+  T(modifier),(index:59), gtx-1060, (prob: 0.71)
+  T(modifier),(index:60), rtx-2070-super, (prob: 0.61)
+  T(modifier),(index:61), gtx-960m, (prob: 0.61)
+  T(modifier),(index:62), gtx-1050, (prob: 0.65)
+  T(modifier),(index:63), rtx-3070, (prob: 0.72)
+  T(modifier),(index:64), rtx-3070ti, (prob: 0.63)
+  T(modifier),(index:65), rtx-3080ti, (prob: 0.6)
+  T(modifier),(index:66), rtx-2080, (prob: 0.6)
+  T(modifier),(index:67), rtx-3050, (prob: 0.66)
 Col: Height
-  T(modifier),(index:69), medium, (prob: 0.6)
+  T(modifier),(index:68), medium, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:70), heavy, (prob: 0.9)
+  T(modifier),(index:69), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:71), standard, (prob: 0.9)
+  T(modifier),(index:70), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:72), windows-10, (prob: 0.9)
-  T(modifier),(index:73), windows-11, (prob: 0.6)
+  T(modifier),(index:71), windows-10, (prob: 0.9)
+  T(modifier),(index:72), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:74), 64.0, (prob: 0.6)
-  T(modifier),(index:75), 32.0, (prob: 0.76)
+  T(modifier),(index:73), 64.0, (prob: 0.6)
+  T(modifier),(index:74), 32.0, (prob: 0.76)
 Col: Resolution
-  T(modifier),(index:76), 2560x1440, (prob: 0.6)
+  T(modifier),(index:75), 2560x1440, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:77), 17.3, (prob: 0.6)
-  T(modifier),(index:78), 15.6, (prob: 0.9)
-Col: Touchscreen
-  T(modifier),(index:79), false, (prob: 0.9)
+  T(modifier),(index:76), 17.3, (prob: 0.6)
+  T(modifier),(index:77), 15.6, (prob: 0.9)
 Col: Width
-  T(modifier),(index:80), medium, (prob: 0.9)
+  T(modifier),(index:78), medium, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: DedicatedGPU
@@ -133,4 +129,4 @@ Col: DedicatedGPU
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Gaming consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']

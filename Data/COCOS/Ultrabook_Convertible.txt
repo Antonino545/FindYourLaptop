@@ -89,14 +89,13 @@ Col: CPU
   T(modifier),(index:56), celeron-n3350, (prob: 0.64)
   T(modifier),(index:57), i3-1005g, (prob: 0.61)
 Col: Height
-  T(modifier),(index:58), thin, (prob: 0.6)
-  T(modifier),(index:59), medium, (prob: 0.9)
+  T(modifier),(index:58), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:60), medium, (prob: 0.9)
+  T(modifier),(index:59), medium, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:61), 4.0, (prob: 0.75)
+  T(modifier),(index:60), 4.0, (prob: 0.75)
 Col: ScreenSize
-  T(modifier),(index:62), 11.6, (prob: 0.8)
+  T(modifier),(index:61), 11.6, (prob: 0.8)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -107,4 +106,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']

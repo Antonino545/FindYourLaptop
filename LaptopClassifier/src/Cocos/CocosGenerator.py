@@ -61,21 +61,7 @@ def get_properties(file_path: str, max_properties_per_column: int = 20) -> Tuple
     return list_rigid, list_typical, len(data)
 
 
-def identify_common_properties(head_typical: List[Property], modifier_typical: List[Property]) -> Tuple[
-    List[Property], List[Property], List[Property]]:
-    """
-    Identifies common properties between head and modifier typical properties.
-
-    Args:
-        head_typical (List[Property]): List of typical properties from the head concept.
-        modifier_typical (List[Property]): List of typical properties from the modifier concept.
-
-    Returns:
-        Tuple[List[Property], List[Property], List[Property]]:
-            - Updated head_typical without common properties.
-            - Updated modifier_typical without common properties.
-            - List of common properties.
-    """
+def identify_common_properties(head_typical, modifier_typical, head_rigid, modifier_rigid):
     common_properties = []
     unmatched_head = []
     unmatched_modifier = modifier_typical.copy()
@@ -84,27 +70,20 @@ def identify_common_properties(head_typical: List[Property], modifier_typical: L
         matched = False
         for modifier in unmatched_modifier:
             if head.column == modifier.column and head.attribute == modifier.attribute:
-
-                if head.prob == modifier.prob:
-                    newprob = head.prob
-                elif head.prob == 0.9 and modifier.prob == 0.9:
-                    newprob = 0.9
-                else:
-                    newprob = (head.prob + modifier.prob) / 2
-                new_common = Property(
-
-                    head.attribute,
-                    round(newprob, 2),
-                    head.column,
-                    head.index
-
-                )
-                common_properties.append(new_common)
+                newprob = head.prob if head.prob == modifier.prob else (head.prob + modifier.prob) / 2
+                common_properties.append(Property(head.attribute, round(newprob, 2), head.column, head.index))
                 unmatched_modifier.remove(modifier)
                 matched = True
                 break
         if not matched:
             unmatched_head.append(head)
+    # Remove common properties from unmatched from the rigid properties
+    unmatched_modifier = [mod for mod in unmatched_modifier if not any(
+        rigidhead.column == mod.column and rigidhead.attribute == mod.attribute for rigidhead in head_rigid)]
+    # Remove common properties from unmatched from the rigid properties
+    unmatched_head = [head for head in unmatched_head if not any(
+        rigidmodifier.column == head.column and rigidmodifier.attribute == head.attribute for rigidmodifier in
+        modifier_rigid)]
 
     return unmatched_head, unmatched_modifier, common_properties
 
@@ -123,7 +102,8 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../..
 
     head_rigid, head_typical, n_head = get_properties(head_file)
     modifier_rigid, modifier_typical, n_modifier = get_properties(modifier_file)
-    head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical)
+    head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical,
+                                                                                         head_rigid, modifier_rigid)
     os.makedirs(output_dir, exist_ok=True)
     output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
     modifier_typical.sort(key=lambda x: x.column)
