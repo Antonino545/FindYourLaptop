@@ -36,18 +36,13 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         probabilation (float): The probability of the property.
         score_type (str): The type of score to update.
     """
-    config = ScoreClassifier()
     mask = df[prop_type].astype(str).str.contains(str(prop.lstrip('-')), na=False, case=False)
     if is_rigid:
         if prop.startswith('-'):
             mask = ~mask
         df.loc[~mask, 'head_score'] = -1000
         df.loc[~mask, 'modifier_score'] = -1000
-        df.loc[mask, score_type] += score
-    if probabilation >= 0.9:
-        df.loc[mask, score_type] += config.HEAD_RIGID_WEIGHT
-    else:
-        df.loc[mask, score_type] += score
+    df.loc[mask, score_type] += score
 
 
 def process_properties(df, property_type, properties, score_value, score_type):
@@ -107,7 +102,8 @@ def classify(file_path, name, config, balanced):
     df['head_score'] = df['head_score'].round(2)
     df['modifier_score'] = df['modifier_score'].round(2)
     df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
-
+    df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 1.4 else x / 1.4)
+    df['score'] = df['score'].round(2) * 100
     if balanced:
         df['Classification'] = df.apply(
             lambda row: name if row['total_score'] > config.CLASSIFICATION_THRESHOLD and row['head_score'] >= 0.4 * row[

@@ -52,7 +52,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
         if (resetData) {
             laptops.sort((a, b) => {
                 if (b.Year === a.Year) {
-                    return b.total_score - a.total_score;
+                    return b.score - a.score;
                 }
                 return b.Year - a.Year;
             });
@@ -117,6 +117,18 @@ function renderLaptops(laptops, resetData = false) {
                     </div>
                     <ul class="list-group list-group-flush mt-3">
 <div class="row row-cols-2">
+
+
+
+<li class="list-group-item col">
+  <strong>Affinity Score:</strong>
+  <div class="affinity-score-container">
+    <div class="affinity-score-bar" style="width: ${laptop.score ? laptop.score + '%' : '0%'}; background-color: ${laptop.score >= 75 ? '#00b894' : laptop.score >= 50 ? '#f39c12' : '#d63031'};">
+      ${laptop.score ? laptop.score + '%' : 'Not Available'}
+    </div>
+  </div>
+</li>
+
     <li class="list-group-item col"><strong>CPU:</strong><br> ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A'}</li>
     <li class="list-group-item col"><strong>RAM:</strong><br> ${laptop.RAM ? laptop.RAM + ' GB' : 'N/A'}</li>
     <li class="list-group-item col"><strong>Disk Capacity:</strong><br> ${laptop.DiskCapacity ? laptop.DiskCapacity.charAt(0).toUpperCase() + laptop.DiskCapacity.slice(1).replace("-", " ") : 'N/A'}</li>

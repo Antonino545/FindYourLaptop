@@ -3,6 +3,65 @@
     --bs-bg-opacity: #9FD8CB !important;
 }
 
+body {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    font-family: 'Arial', sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+footer {
+    background-color: #212529;
+}
+
+h1 {
+    color: #0d6efd;
+}
+
+.alert {
+    border-left: 5px solid #0d6efd;
+}
+
+#submitBtn {
+    transition: transform 0.2s ease;
+}
+
+#submitBtn:hover {
+    transform: scale(1.05);
+}
+
+.stylish-dropdown {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s;
+}
+
+.stylish-dropdown:hover {
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
 .thumbnail img {
     cursor: pointer;
     width: 80px;
@@ -19,25 +78,10 @@ img {
     height: auto;
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
 .card-title {
     max-height: 200px;
     line-height: 20px;
     overflow: hidden;
-}
-
-.loading-spinner {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
 }
 
 .card-image {
@@ -45,9 +89,8 @@ img {
     overflow: hidden;
 }
 
-/* Stili per l'header della card */
 .card-header {
-    color: white;
+    background-color: var(--bs-primary);
     padding: 1rem;
     overflow: hidden;
 }
@@ -55,20 +98,38 @@ img {
 .card-header .card-title {
     margin-bottom: 0;
     display: -webkit-box;
-    -webkit-line-clamp: 4; /* Mostra 3 righe di testo */
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: clip;
 }
 
-/* Opzionale: stile per titoli molto lunghi su dispositivi mobili */
 @media (max-width: 768px) {
     .card-header .card-title {
-        -webkit-line-clamp: 2; /* Riduce a 2 righe su mobile */
+        -webkit-line-clamp: 2;
         font-size: 1rem;
     }
 }
 
 li.list-group-item {
-    border: none; /* Rimuove i bordi dagli elementi li */
+    border: none;
+}
+
+.affinity-score-container {
+    margin-top: 10px;
+    background-color: var(--bs-primary);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 15px;
+    width: 70%;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.affinity-score-bar {
+    height: 100%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    line-height: 15px;
+    transition: width 0.5s ease;
 }
