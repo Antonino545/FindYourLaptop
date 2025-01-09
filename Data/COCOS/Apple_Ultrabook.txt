@@ -75,22 +75,42 @@ Col: CPU
   T(modifier),(index:40), i7-1255u, (prob: 0.63)
   T(modifier),(index:41), i5-7300u, (prob: 0.63)
   T(modifier),(index:42), i5-8265u, (prob: 0.68)
+  T(modifier),(index:43), i7-9750h, (prob: 0.61)
+  T(modifier),(index:44), i7-1260p, (prob: 0.67)
+  T(modifier),(index:45), i5-1135g, (prob: 0.75)
+  T(modifier),(index:46), r5-5625u, (prob: 0.61)
+  T(modifier),(index:47), r7-5825u, (prob: 0.62)
+  T(modifier),(index:48), r5-2500u, (prob: 0.6)
+  T(modifier),(index:49), i7-8565u, (prob: 0.68)
+  T(modifier),(index:50), i7-7560u, (prob: 0.6)
+  T(modifier),(index:51), i7-7500u, (prob: 0.6)
+  T(modifier),(index:52), i5-6200u, (prob: 0.61)
+  T(modifier),(index:53), i5-8250u, (prob: 0.67)
+  T(modifier),(index:54), r7-4700u, (prob: 0.65)
+  T(modifier),(index:55), i7-8550u, (prob: 0.69)
+  T(modifier),(index:56), i7-1270, (prob: 0.6)
+  T(modifier),(index:57), r5-5600u, (prob: 0.61)
+  T(modifier),(index:58), i7-6500u, (prob: 0.6)
+  T(modifier),(index:59), i5-1240p, (prob: 0.6)
+  T(modifier),(index:60), i7-8650u, (prob: 0.61)
+  T(modifier),(index:61), i5-1235u, (prob: 0.6)
+  T(modifier),(index:62), i5-1145g, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:43), 2tb, (prob: 0.61)
+  T(modifier),(index:63), 2tb, (prob: 0.61)
 Col: Length
-  T(modifier),(index:44), standard, (prob: 0.62)
+  T(modifier),(index:64), standard, (prob: 0.62)
 Col: OS
-  T(modifier),(index:45), windows-10, (prob: 0.9)
-  T(modifier),(index:46), windows-11, (prob: 0.6)
+  T(modifier),(index:65), windows-10, (prob: 0.9)
+  T(modifier),(index:66), windows-11, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:47), 32.0, (prob: 0.6)
+  T(modifier),(index:67), 32.0, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:48), 1366x768, (prob: 0.61)
-  T(modifier),(index:49), 3840x2160, (prob: 0.61)
-  T(modifier),(index:50), 1920x1200, (prob: 0.6)
+  T(modifier),(index:68), 1366x768, (prob: 0.61)
+  T(modifier),(index:69), 3840x2160, (prob: 0.61)
+  T(modifier),(index:70), 1920x1200, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:51), 15.6, (prob: 0.9)
-  T(modifier),(index:52), 17.3, (prob: 0.6)
+  T(modifier),(index:71), 15.6, (prob: 0.9)
+  T(modifier),(index:72), 17.3, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Height
@@ -99,4 +119,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']

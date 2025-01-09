@@ -37,12 +37,14 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         score_type (str): The type of score to update.
     """
     mask = df[prop_type].astype(str).str.contains(str(prop.lstrip('-')), na=False, case=False)
+
     if is_rigid:
         if prop.startswith('-'):
             mask = ~mask
         df.loc[~mask, 'head_score'] = -1000
         df.loc[~mask, 'modifier_score'] = -1000
-    df.loc[mask, score_type] += score
+    if not prop.startswith('-'):
+        df.loc[mask, score_type] += score
 
 
 def process_properties(df, property_type, properties, score_value, score_type):
@@ -66,7 +68,6 @@ def process_properties(df, property_type, properties, score_value, score_type):
                 probabilation = prop['prob'] if isinstance(prop, dict) else 0
             else:
                 probabilation = 1
-
             update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
 
 
@@ -84,6 +85,7 @@ def classify(file_path, name, config, balanced):
         pd.DataFrame: The classified DataFrame.
     """
     df = pd.read_parquet("../../../Data/LaptopDataCleanedCategory.parquet")
+
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
     cocos_data = read_cocos_with_scene(file_path)
@@ -201,6 +203,16 @@ def main():
     config = ScoreClassifier()
     ClassifiedThresholdBased(prototype_dir, config, balanced=False)
     ClassifiedThresholdBased(prototype_dir, config, balanced=True)
+
+
+def test():
+    file = "../../../Data/COCOS/Gaming_Workstation.txt"
+    config = ScoreClassifier()
+    balanced = False
+    name = os.path.basename(file).split('.')[0]
+    df = classify(file, name, config, balanced)
+    df = df[df['Classification'] == name]
+    print(df)
 
 
 if __name__ == '__main__':

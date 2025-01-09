@@ -24,7 +24,7 @@ def read_json(file_path: str) -> Dict[str, Any]:
     return {}
 
 
-def get_properties(file_path: str, max_properties_per_column: int = 20) -> Tuple[List[Property], List[Property], int]:
+def get_properties(file_path: str) -> Tuple[List[Property], List[Property], int]:
     """
     Extracts properties from a JSON file and categorizes them into rigid and typical properties.
 
@@ -48,9 +48,6 @@ def get_properties(file_path: str, max_properties_per_column: int = 20) -> Tuple
             column_counts.setdefault(column_str, 0)
 
             for attribute, score in column_properties.items():
-                if column_counts[column_str] >= max_properties_per_column:
-                    break
-
                 property_obj = Property(attribute, score, column_str, 0)
                 if score == 1:
                     list_rigid.append(property_obj)
@@ -193,7 +190,7 @@ def main():
 
 def test():
     create_cocos('../../../Data/Prototypes/Workstation.json',
-                 '../../../Data/Prototypes/Education.json')
+                 '../../../Data/Prototypes/Chromebook.json')
 
 
 if __name__ == '__main__':

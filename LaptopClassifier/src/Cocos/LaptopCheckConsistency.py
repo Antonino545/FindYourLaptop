@@ -74,7 +74,9 @@ def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tupl
         coltyp, nametyp = t1[1].split(':')
         for r1 in rigid_attributes:
             colryg, nameryg = r1[0].split(':')
-            if r1[2] == '-' and colryg == coltyp and nameryg in nametyp:
+            print(r1)
+            if r1[2] == '-' and colryg == coltyp:
+                print(f"Typical property in conflict with rigid property: {coltyp}:{nameryg}")
                 conflicts.setdefault(coltyp, []).append(typical_pair)
             elif (r1[2] == '+' and
                   (coltyp.replace('_', '') == colryg.replace('_', '') or colryg.replace('_', '') in coltyp.replace('_',
@@ -209,12 +211,12 @@ def LaptopCheckConsistency():
 
 def test():
     # !TODO: FIX THE PROBLEM WITH -RIGID PROPERTIES
+    prototype_dir = '../../../Data/Prototypes/'
+
     data = read_cocos_file(
-        '../../../Data/COCOS/Workstation_Gaming.txt')  # Assuming this function reads the file and returns data
-    consistency, scene = laptop_check_consistency(data, "Workstation_Gaming")  # Pass file name directly here
-    print(consistency)
-    print(scene)
+        '../../../Data/COCOS/Workstation_Chromebook.txt')  # Assuming this function reads the file and returns data
+    laptop_check_consistency(data, "Workstation_Chromebook")
 
 
 if __name__ == '__main__':
-    LaptopCheckConsistency()
+    test()
