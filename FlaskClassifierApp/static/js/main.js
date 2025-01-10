@@ -263,7 +263,7 @@ function renderLaptops(laptops, resetData = false) {
                                         </button>`)}
                             ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Sì' : 'No')}
                             ${createPropertyItem('Categoria Originale', laptop.Category ? laptop.Category.replace("-", " ") : 'N/D')}</div>
-                            <a href="https://www.amazon.it/s?k=${laptop.title.replace(" ", "+")}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
+                        <a href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
                             </ul>
                 </div>
             </div>
