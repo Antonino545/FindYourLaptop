@@ -30,7 +30,7 @@ def main():
             print(f"Unexpected number of dimensions: {df.ndim}")
             return
         try:
-            df = df[["title", "details", "store", 'images']]
+            df = df[["title", "details", "store", 'images', 'parent_asin']]
             df.loc[:, 'details'] = df['details'].apply(ast.literal_eval)
 
             # Expand 'details' dictionary into multiple columns
