@@ -145,31 +145,6 @@ function renderLaptops(laptops, resetData = false) {
         };
     })();
 
-    function getGPUInfo(GPU) {
-        if (!GPU) return 'Informazioni non disponibili per questa GPU';
-
-        const gpuCategories = {
-            highPerformance: {
-                gpus: ["GTX", "RTX", "RX", "Vega", "Quadro", "FirePro"],
-                description: `<span class='fw-bold text-success'>⭐ Prestazioni Elevate:</span><br>Ideali per gaming e rendering`
-            },
-            everydayUse: {
-                gpus: ["integrated"],
-                description: `<span class='fw-bold text-primary'>✓ Uso Quotidiano:</span><br>Perfette per lavoro e studio`
-            }
-
-        };
-
-        // Restituisce descrizione e conteggio della GPU
-        for (let key in gpuCategories) {
-            if (gpuCategories[key].gpus.some(g => GPU.toLowerCase().includes(g.toLowerCase()))) {
-                return `${gpuCategories[key].description}`;
-            }
-        }
-
-        return 'Informazioni non disponibili per questa GPU';
-    }
-
 
     function getWeightCategoryInItalian(value) {
         switch (value) {
@@ -266,7 +241,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem('CPU', laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A', getCPUInfo(laptop.CPU))}
                         ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/D')}
                         ${createPropertyItem('Spazio di Archiviazione', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/D')}
-                        ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/D', getGPUInfo(laptop.GPU))}
+                        ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/D')}
                         ${createPropertyItem('GPU Dedicata', laptop.DedicatedGPU ? 'Sì' : 'No')}
                         ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} pollici` : 'N/D', 'Dimensione dello schermo in pollici')}
                         ${createPropertyItem('Risoluzione', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/D', 'Qualità dell immagine piu e alta piu e dettagliata')}
