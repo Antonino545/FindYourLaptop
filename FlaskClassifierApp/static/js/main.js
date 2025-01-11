@@ -218,8 +218,8 @@ function renderLaptops(laptops, resetData = false) {
             </div>
             <div class="card-body">
                 <div class="text-center mb-3 card-image">
-                    <a href="${laptop.images}" target="_blank">
-                        <img src="${laptop.images}" alt="Main Image">
+                    <a href="${laptop.images}" >
+                        <img src="${laptop.images}" alt="Laptop Image" >
                     </a>
                 </div>
                 <ul class="list-group list-group-flush mt-3">
@@ -249,7 +249,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem('Peso', getWeightCategoryInItalian(laptop.ItemWeight), 'Leggero: < 1.5 kg<br>Medio: 1.5 - 2.5 kg<br>Pesante: 2.5 - 3.5 kg<br>Molto Pesante: > 3.5 kg')}
                         ${createPropertyItem('Dimensioni', laptop.LaptopMeasurements, 'Lunghezza x Larghezza x Altezza in cm')}
                         ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Sì' : 'No', 'Presenza di uno schermo touch')}
-                        ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} pollici` : 'N/D', 'Dimensione dello schermo in pollici')}
+                        ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : 'N/D', 'Dimensione dello schermo in pollici')}
                         ${createPropertyItem('Memoria Disponibile', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/D')}
                         
                         ${createPropertyItem('Categoria Originale', laptop.Category ? laptop.Category.replace("-", " ") : 'N/D')}
