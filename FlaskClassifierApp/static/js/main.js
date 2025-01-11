@@ -39,8 +39,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Effettua la richiesta con il nome del file combinato
         const response = await axios.post(`${link}${filename}`);
-        const laptops = response.data;
-
+        const laptops = response.data.map(laptopData => new Laptop(laptopData));
         if (!laptops || laptops.length === 0) {
             if (resetData) {
                 showNoLaptopsFound();
@@ -90,6 +89,7 @@ function showNoLaptopsFound() {
     nolaptop.innerHTML = `<h1 class="text-center">No laptops found</h1>`;
     container.appendChild(nolaptop);
 }
+
 
 /**
  * Funzione per renderizzare i laptop
@@ -145,6 +145,32 @@ function renderLaptops(laptops, resetData = false) {
         };
     })();
 
+    function getGPUInfo(GPU) {
+        if (!GPU) return 'Informazioni non disponibili per questa GPU';
+
+        const gpuCategories = {
+            highPerformance: {
+                gpus: ["GTX", "RTX", "RX", "Vega", "Quadro", "FirePro"],
+                description: `<span class='fw-bold text-success'>⭐ Prestazioni Elevate:</span><br>Ideali per gaming e rendering`
+            },
+            everydayUse: {
+                gpus: ["integrated"],
+                description: `<span class='fw-bold text-primary'>✓ Uso Quotidiano:</span><br>Perfette per lavoro e studio`
+            }
+
+        };
+
+        // Restituisce descrizione e conteggio della GPU
+        for (let key in gpuCategories) {
+            if (gpuCategories[key].gpus.some(g => GPU.toLowerCase().includes(g.toLowerCase()))) {
+                return `${gpuCategories[key].description}`;
+            }
+        }
+
+        return 'Informazioni non disponibili per questa GPU';
+    }
+
+
     function getWeightCategoryInItalian(value) {
         switch (value) {
             case 'Light':
@@ -161,11 +187,34 @@ function renderLaptops(laptops, resetData = false) {
     }
 
     // Funzione per creare un elemento HTML per una proprietà del laptop
-    const createPropertyItem = (label, value) => {
+    /**
+     * Funzione per creare un elemento HTML per una proprietà del laptop
+     * @param {string} label - L'etichetta della proprietà
+     * @param {string} value - Il valore della proprietà
+     * @param {string} [title] - Il titolo del tooltip (opzionale)
+     * @returns {string} - L'elemento HTML della proprietà
+     */
+    const createPropertyItem = (label, value, title = '') => {
+        const tooltipButton = title ? `
+        <button 
+            type="button" 
+            class="btn btn-link p-0 text-primary"
+            data-bs-toggle="tooltip" 
+            data-bs-placement="top"
+            data-bs-html="true"
+            data-bs-custom-class="custom-tooltip"
+            title="${title}">
+            <i class="bi bi-info-circle fs-5"></i>
+        </button>` : '';
+
         return `
-            <li class="list-group-item col">
-                <strong>${label}:</strong><br> ${value || 'N/A'}
-            </li>`;
+<div class="d-flex ">
+        <li class="list-group-item col">
+            <strong>${label}:</strong><br> ${value || 'N/A'} ${tooltipButton}
+        </li>     
+</div>`
+
+            ;
     };
 
     // Funzione per calcolare la barra di punteggio
@@ -185,94 +234,59 @@ function renderLaptops(laptops, resetData = false) {
 
     // Genera le card per ogni laptop
     laptops.forEach(laptop => {
-
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
         const cardHTML = `
-            <div class="card shadow-sm h-100">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="card-title mb-0">${laptop.title || 'N/A'}</h5>
-                </div>
-                <div class="card-body">
-                    <div class="text-center mb-3 card-image">
-                        <a href="${laptop.images}" target="_blank">
-                            <img src="${laptop.images}" alt="Main Image">
-                        </a>
-                    </div>
-                    <ul class="list-group list-group-flush mt-3">
-                        <div class="row row-cols-2">
-                         ${createPropertyItem('Affinity Score', `
-<div class="d-flex ">
-                                ${renderAffinityScore(laptop.score)}
-                                <button 
-                                    type="button" 
-                                    class="btn btn-link p-0 text-primary"
-                                    data-bs-toggle="tooltip" 
-                                    data-bs-placement="top"
-                                    data-bs-html="true"
-                                    data-bs-custom-class="custom-tooltip"
-                                    title="Affinità con la categoria ibrida">
-                                    <i class="bi bi-info-circle fs-5"></i>
-                                </button>
-</div>`)}
-            
-                            ${createPropertyItem('CPU', `
-                                ${laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A'}
-                                <button 
-                                    type="button" 
-                                    class="btn btn-link p-0 text-primary"
-                                    data-bs-toggle="tooltip" 
-                                    data-bs-placement="top"
-                                    data-bs-html="true"
-                                    data-bs-custom-class="custom-tooltip"
-                                    title="${getCPUInfo(laptop.CPU)}">
-                                    <i class="bi bi-info-circle fs-5"></i>
-                                </button>`)}
-                            ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/D')}
-                            ${createPropertyItem('Spazio di Archiviazione', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/D')}
-                            ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/D')}
-                            ${createPropertyItem('GPU Dedicata', laptop.DedicatedGPU ? 'Sì' : 'No')}
-                            ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} pollici` : 'N/D')}
-                            ${createPropertyItem('Risoluzione', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/D')}
-                            ${createPropertyItem('Sistema Operativo', laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}
-                            ${createPropertyItem('Marca', laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}${createPropertyItem('Anno di uscita ', laptop.Year)}
-                            ${createPropertyItem('Peso', `
-                                ${getWeightCategoryInItalian(laptop.ItemWeight)}
-                                <button 
-                                    type="button" 
-                                    class="btn btn-link p-0 text-primary"
-                                    data-bs-toggle="tooltip" 
-                                    data-bs-placement="top"
-                                    data-bs-html="true"
-                                    data-bs-custom-class="custom-tooltip"
-                                    title="Leggero: < 1.5 kg<br>Medio: 1.5 - 2.5 kg<br>Pesante: 2.5 - 3.5 kg<br>Molto Pesante: > 3.5 kg">
-                                    <i class="bi bi-info-circle fs-5"></i>
-                                </button>`)}
-            
-                            ${createPropertyItem('Dimensioni', `
-                                        ${laptop.LaptopMeasurements}
-                                        <button 
-                                            type="button" 
-                                            class="btn btn-link p-0 text-primary"
-                                            data-bs-toggle="tooltip" 
-                                            data-bs-placement="top"
-                                            data-bs-html="true"
-                                            data-bs-custom-class="custom-tooltip"
-                                            title="Lunghezza x Larghezza x Altezza in cm">
-                                            <i class="bi bi-info-circle fs-5"></i>
-                                        </button>`)}
-                            ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Sì' : 'No')}
-                            ${createPropertyItem('Categoria Originale', laptop.Category ? laptop.Category.replace("-", " ") : 'N/D')}</div>
-                        <a href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
-                            </ul>
-                </div>
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">${laptop.title || 'N/A'}</h5>
             </div>
-        `;
+            <div class="card-body">
+                <div class="text-center mb-3 card-image">
+                    <a href="${laptop.images}" target="_blank">
+                        <img src="${laptop.images}" alt="Main Image">
+                    </a>
+                </div>
+                <ul class="list-group list-group-flush mt-3">
+                    <div class="row row-cols-2">
+                        ${createPropertyItem('Affinity Score', `
+                        <div class="d-flex align-items-center">
+                            ${renderAffinityScore(laptop.score)}
+                            <button 
+                                type="button" 
+                                class="btn btn-link p-0 text-primary ms-2"
+                                data-bs-toggle="tooltip" 
+                                data-bs-placement="top"
+                                data-bs-html="true"
+                                data-bs-custom-class="custom-tooltip"
+                                title="Affinità con la categoria ibrida">
+                                <i class="bi bi-info-circle fs-5"></i>
+                            </button>
+                        </div>`)}
+                        ${createPropertyItem('CPU', laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A', getCPUInfo(laptop.CPU))}
+                        ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/D')}
+                        ${createPropertyItem('Spazio di Archiviazione', laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : 'N/D')}
+                        ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.replace("-", " ") : 'N/D', getGPUInfo(laptop.GPU))}
+                        ${createPropertyItem('GPU Dedicata', laptop.DedicatedGPU ? 'Sì' : 'No')}
+                        ${createPropertyItem('Dimensione Schermo', laptop.ScreenSize ? `${laptop.ScreenSize} pollici` : 'N/D', 'Dimensione dello schermo in pollici')}
+                        ${createPropertyItem('Risoluzione', laptop.Resolution ? laptop.Resolution.replace("-", " ") : 'N/D', 'Qualità dell immagine piu e alta piu e dettagliata')}
+                        ${createPropertyItem('Sistema Operativo', laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}
+                        ${createPropertyItem('Marca', laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, char => char.toUpperCase()) : 'N/D')}
+                        ${createPropertyItem('Anno di uscita', laptop.Year)}
+                        ${createPropertyItem('Peso', getWeightCategoryInItalian(laptop.ItemWeight), 'Leggero: < 1.5 kg<br>Medio: 1.5 - 2.5 kg<br>Pesante: 2.5 - 3.5 kg<br>Molto Pesante: > 3.5 kg')}
+                        ${createPropertyItem('Dimensioni', laptop.LaptopMeasurements, 'Lunghezza x Larghezza x Altezza in cm')}
+                        ${createPropertyItem('Touchscreen', laptop.Touchscreen ? 'Sì' : 'No', 'Presenza di uno schermo touch')}
+                        ${createPropertyItem('Categoria Originale', laptop.Category ? laptop.Category.replace("-", " ") : 'N/D')}
+                    </div>
+                    <a href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
+                </ul>
+            </div>
+        </div>
+    `;
 
         card.innerHTML = cardHTML;
         container.appendChild(card);
     });
-
     // Inizializza i tooltip dopo che gli elementi sono stati aggiunti al DOM
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.forEach(tooltipTriggerEl => {
