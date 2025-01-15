@@ -342,7 +342,6 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
                         ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
-
                         ${createPropertyItem("Categoria Originale", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
 
                     </div>
