@@ -155,10 +155,23 @@ async function fetchLaptops(category1, category2, resetData = true) {
  * Funzione per mostrare il messaggio "No laptops found"
  */
 function showNoLaptopsFound() {
-  const container = document.getElementById("laptopContainer");
+  const container = document.getElementById("alertContainer");
   container.innerHTML = "";
+
   const nolaptop = document.createElement("div");
-  nolaptop.innerHTML = `<h1 class="text-center">No laptops found</h1>`;
+  nolaptop.innerHTML = `
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-center">
+                    <div class="alert alert-secondary p-5 shadow-sm">
+                        <i class="bi bi-laptop fs-1 mb-3 text-muted"></i>
+                        <h3 class="text-muted mb-3">Nessun laptop trovato</h3>
+                        <p class="text-muted mb-0">Ci dispiace, non abbiamo trovato laptop che corrispondono ai tuoi criteri.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
   container.appendChild(nolaptop);
 }
 
@@ -426,7 +439,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       budget = document.getElementById("budgetDropdown").value;
-
+      document.getElementById("alertContainer").innerHTML = "";
       // Recupera i laptop solo se le selezioni sono valide
       await fetchLaptops(selectedCategory1, selectedCategory2, true);
       const laptopContainer = document.getElementById("laptopContainer");
