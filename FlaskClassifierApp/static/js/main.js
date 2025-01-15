@@ -273,7 +273,7 @@ function renderLaptops(laptops, resetData = false) {
     laptops.forEach(laptop => {
         console.log(laptop);
         const card = document.createElement('div');
-        card.classList.add('col-md-4', 'mb-4');
+        card.classList.add('col', 'mb-4');
         const cardHTML = `
         <div class="card shadow-sm h-100">
             <div class="card-header bg-primary text-white">
