@@ -21,3 +21,6 @@ FlaskClassifierApp/__pycache__/
 Data/ClassificationAnalysis/
 
 LaptopClassifier/DataCleanandAnalytics/__pycache__/
+node_modules/
+package-lock.json
+package.json
