@@ -259,10 +259,10 @@ function renderLaptops(laptops, resetData = false) {
   const createPropertyItem = (label, value, title = "") => {
     const tooltipButton = title
       ? `
-        <button 
-            type="button" 
+        <button
+            type="button"
             class="btn btn-link p-0 text-primary"
-            data-bs-toggle="tooltip" 
+            data-bs-toggle="tooltip"
             data-bs-placement="top"
             data-bs-html="true"
             data-bs-custom-class="custom-tooltip"
@@ -275,7 +275,7 @@ function renderLaptops(laptops, resetData = false) {
 <div class="d-flex ">
         <li class="list-group-item col">
             <strong>${label}:</strong><br> ${value || "N/A"} ${tooltipButton}
-        </li>     
+        </li>
 </div>`;
   };
 
@@ -284,7 +284,7 @@ function renderLaptops(laptops, resetData = false) {
     const color = score >= 75 ? "#00b894" : score >= 50 ? "#f39c12" : "#d63031";
     return `
             <div class="affinity-score-container mx-1">
-                <div class="affinity-score-bar" 
+                <div class="affinity-score-bar"
                     style="width: ${score ? score + "%" : "0%"}; background-color: ${color};">
                     ${score ? score + "%" : "Not Available"}
                 </div>
@@ -296,7 +296,6 @@ function renderLaptops(laptops, resetData = false) {
 
   // Genera le card per ogni laptop
   laptops.forEach((laptop) => {
-    console.log(laptop);
     const card = document.createElement("div");
     card.classList.add("col", "mb-4");
     const cardHTML = `
@@ -317,10 +316,10 @@ function renderLaptops(laptops, resetData = false) {
                           `
                         <div class="d-flex align-items-center">
                             ${renderAffinityScore(laptop.score)}
-                            <button 
-                                type="button" 
+                            <button
+                                type="button"
                                 class="btn btn-link p-0 text-primary ms-2"
-                                data-bs-toggle="tooltip" 
+                                data-bs-toggle="tooltip"
                                 data-bs-placement="top"
                                 data-bs-html="true"
                                 data-bs-custom-class="custom-tooltip"
@@ -343,9 +342,9 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
                         ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
-                        
+
                         ${createPropertyItem("Categoria Originale", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
-                            
+
                     </div>
                     <a href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
                 </ul>
