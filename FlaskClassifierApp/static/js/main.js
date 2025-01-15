@@ -248,6 +248,20 @@ function renderLaptops(laptops, resetData = false) {
     }
   }
 
+  const getInfoForWeight = (weight) => {
+    switch (weight) {
+      case "Light":
+        return "Leggero: < 1.5 kg";
+      case "Medium":
+        return "Medio: 1.5 - 2.5 kg";
+      case "Heavy":
+        return "Pesante: 2.5 - 3.5 kg";
+      case "Very Heavy":
+        return "Molto Pesante: > 3.5 kg";
+      default:
+        return "N/D";
+    }
+  };
   // Funzione per creare un elemento HTML per una proprietà del laptop
   /**
    * Funzione per creare un elemento HTML per una proprietà del laptop
@@ -337,7 +351,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Risoluzione", laptop.Resolution && laptop.Resolution !== "Unknown Resolution" ? laptop.Resolution.replace("-", " ") : "N/D", "Qualità dell immagine piu e alta piu e dettagliata")}
                         ${createPropertyItem("Marca", laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Anno di uscita", laptop.Year)}
-                        ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), "Leggero: < 1.5 kg<br>Medio: 1.5 - 2.5 kg<br>Pesante: 2.5 - 3.5 kg<br>Molto Pesante: > 3.5 kg")}
+                        ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), getInfoForWeight(laptop.ItemWeight))}
                         ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
