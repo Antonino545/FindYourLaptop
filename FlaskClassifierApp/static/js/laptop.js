@@ -17,7 +17,8 @@ class Laptop {
                     LaptopMeasurements = 'N/D',
                     Touchscreen = false,
                     Category = 'N/D',
-                    asin = ''
+                    asin = '',
+                    price = 0
                 } = {}) {
         this.title = title;
         this.images = images;
@@ -37,5 +38,6 @@ class Laptop {
         this.Touchscreen = Touchscreen;
         this.Category = Category;
         this.asin = asin;
+        this.price = price
     }
 }

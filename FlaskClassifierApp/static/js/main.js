@@ -7,6 +7,66 @@ let allLaptops = [];
 let isLoading = false;
 let hasMoreItems = true;
 let link = "";
+let budget = "";
+
+function convertPriceToEUR(priceUSD, exchangeRate) {
+
+    return (priceUSD * exchangeRate).toFixed(2);
+}
+
+function filterLaptopsByBudget(laptops, budget, rate) {
+    // Convert prices to EUR
+    laptops.forEach(laptop => {
+        laptop.price = convertPriceToEUR(laptop.price, rate);
+    });
+
+    // Filtra in base al budget selezionato
+    let filteredLaptops;
+    switch (budget) {
+        case "VeryLow":
+            filteredLaptops = laptops.filter(laptop => laptop.price < 300 && laptop.price > 0);
+            break;
+        case "Low":
+            filteredLaptops = laptops.filter(laptop => laptop.price >= 300 && laptop.price < 600);
+            break;
+        case "Medium":
+            filteredLaptops = laptops.filter(laptop => laptop.price >= 600 && laptop.price <= 1000);
+            break;
+        case "High":
+            filteredLaptops = laptops.filter(laptop => laptop.price > 1000 && laptop.price <= 1500);
+            break;
+        case "VeryHigh":
+            filteredLaptops = laptops.filter(laptop => laptop.price > 1500 && laptop.price <= 2000);
+            break;
+        case "UltraHigh":
+            filteredLaptops = laptops.filter(laptop => laptop.price > 2000);
+            break;
+        default:
+            // Se l'opzione è "", mostra tutti
+            filteredLaptops = laptops;
+            break;
+    }
+
+    return filteredLaptops;
+}
+
+
+async function getExchangeRateUsdToEur() {
+    try {
+        // Fetch dell'API per il tasso di cambio
+        const response = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+        if (!response.ok) {
+            throw new Error("Errore nel recupero dei tassi di cambio");
+        }
+
+        const exchangeData = await response.json();
+        // Tasso di cambio USD -> EUR
+        return exchangeData.rates.EUR;
+    } catch (error) {
+        console.error("Errore nel recupero del tasso di cambio:", error);
+        return null;
+    }
+}
 
 /**
  * Funzione per recuperare i laptop in base alle categorie selezionate
@@ -39,7 +99,9 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Effettua la richiesta con il nome del file combinato
         const response = await axios.post(`${link}${filename}`);
-        const laptops = response.data.map(laptopData => new Laptop(laptopData));
+        let rate = await getExchangeRateUsdToEur();
+        let laptops = response.data.map(laptopData => new Laptop(laptopData));
+        laptops = filterLaptopsByBudget(laptops, budget, rate);
         if (!laptops || laptops.length === 0) {
             if (resetData) {
                 showNoLaptopsFound();
@@ -209,6 +271,7 @@ function renderLaptops(laptops, resetData = false) {
 
     // Genera le card per ogni laptop
     laptops.forEach(laptop => {
+        console.log(laptop);
         const card = document.createElement('div');
         card.classList.add('col-md-4', 'mb-4');
         const cardHTML = `
@@ -238,6 +301,7 @@ function renderLaptops(laptops, resetData = false) {
                                 <i class="bi bi-info-circle fs-5"></i>
                             </button>
                         </div>`)}
+                        ${createPropertyItem('Price', laptop.price && laptop.price !== '0.00' ? `${laptop.price}€` : 'N/D', "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
                         ${createPropertyItem('CPU', laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : 'N/A', getCPUInfo(laptop.CPU))}
                         ${createPropertyItem('RAM', laptop.RAM ? `${laptop.RAM} GB` : 'N/D')}
                         ${createPropertyItem('GPU', laptop.GPU ? laptop.GPU.slice(0, 1).toUpperCase() + laptop.GPU.slice(1) : 'N/D')}
@@ -339,6 +403,8 @@ document.addEventListener('DOMContentLoaded', function () {
             showAlert('Seleziona due categorie diverse.', 'danger');
             return;
         }
+        budget = document.getElementById('budgetDropdown').value;
+
 
         // Recupera i laptop solo se le selezioni sono valide
         await fetchLaptops(selectedCategory1, selectedCategory2, true);
