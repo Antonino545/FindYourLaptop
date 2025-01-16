@@ -71,7 +71,7 @@ def process_properties(df, property_type, properties, score_value, score_type):
             update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
 
 
-def classify(file_path, name, config, balanced):
+def classify(file_path, name, config, balanced, laptoppath):
     """
     Classifies the data based on the given file path and name.
 
@@ -84,7 +84,7 @@ def classify(file_path, name, config, balanced):
     Returns:
         pd.DataFrame: The classified DataFrame.
     """
-    df = pd.read_parquet("../../../Data/LaptopDataCleanedCategory.parquet")
+    df = pd.read_parquet(laptoppath)
 
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
@@ -167,7 +167,7 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, config, balanced)
+        df = classify(file, name, config, balanced, "../../../Data/LaptopDataCleanedCategory.parquet")
         df_total = pd.concat([df_total, df], ignore_index=True)
         if balanced:
             output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
@@ -195,6 +195,21 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("The results are saved in the folder 'ClassifiedThresholdBased'")
 
 
+def ClassifiedThresholdBasedSingleData(file_path, balanced, laptoppath):
+    """
+    Classifies a single file based on a threshold.
+
+    Args:
+        file_path (str): The path to the data file.
+        config (ScoreClassifier): The configuration for scoring.
+        balanced (bool): Whether to use balanced classification.
+    """
+    config = ScoreClassifier()
+    name = os.path.basename(file_path).split('.')[0]
+    df = classify(file_path, name, config, balanced, laptoppath)
+    return df
+
+
 def main():
     """
     Main function to run the threshold-based classifier.
@@ -206,14 +221,10 @@ def main():
 
 
 def test():
-    file = "../../../Data/COCOS/Gaming_Workstation.txt"
-    config = ScoreClassifier()
-    balanced = False
-    name = os.path.basename(file).split('.')[0]
-    df = classify(file, name, config, balanced)
-    df = df[df['Classification'] == name]
+    df = ClassifiedThresholdBasedSingleData("../../../Data/COCOS/Workstation_Gaming.txt", False,
+                                            '../../../Data/LaptopDataCleanedCategory.parquet')
     print(df)
 
 
 if __name__ == '__main__':
-    main()
+    test()
