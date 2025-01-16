@@ -5,7 +5,6 @@ Data/LaptopsForClassification.csv
 LaptopClassifier/docs/build/
 LaptopClassifier/src/Cocos/Cocos_prototype/
 LaptopClassifier/src/Cocos/__pycache__/
-Data/LaptopDataCleanedCategory.parquet
 Data/.idea/
 LaptopClassifier/.ipynb_checkpoints/
 LaptopClassifier/src/__pycache__/
