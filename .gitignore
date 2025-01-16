@@ -19,6 +19,9 @@ FlaskClassifierApp/__pycache__/
 .idea/
 
 Data/ClassificationAnalysis/
+Data/Cleaning/
+Data/ClassifiedThresholdBased
+Data/ClassifiedBalancedThresholdBased
 
 LaptopClassifier/DataCleanandAnalytics/__pycache__/
 node_modules/
