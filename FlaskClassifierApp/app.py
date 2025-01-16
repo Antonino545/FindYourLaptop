@@ -3,6 +3,8 @@ import os
 import pandas as pd
 from flask import Flask, render_template, jsonify
 
+from LaptopClassifier.src.Classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSingleData
+
 app = Flask(__name__)
 
 
@@ -27,11 +29,10 @@ def ClassifiedHighScore(name):
 @app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
 def ClassifiedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    csv_file = os.path.join(base_dir, f'../Data/ClassifiedThresholdBased/{name}.parquet')
-
+    laptoppath = os.path.join(base_dir, f'../Data/LaptopDataCleanedCategory.parquet')
+    CocosPath = os.path.join(base_dir, f'../Data/COCOS/{name}.txt')
     try:
-        # Leggi il CSV e converti in JSON
-        df = pd.read_parquet(csv_file)
+        df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath)
         return df.to_json(orient='records')
     except FileNotFoundError:
         print("File non trovato")
@@ -41,10 +42,10 @@ def ClassifiedThresholdBased(name):
 @app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
 def ClassifiedBalancedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    csv_file = os.path.join(base_dir, f'../Data/ClassifiedBalancedThresholdBased/{name}.parquet')
+    laptoppath = os.path.join(base_dir, f'../Data/LaptopDataCleanedCategory.parquet')
+    CocosPath = os.path.join(base_dir, f'../Data/COCOS/{name}.txt')
     try:
-        # Leggi il CSV e converti in JSON
-        df = pd.read_parquet(csv_file)
+        df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptoppath)
         return df.to_json(orient='records')
     except FileNotFoundError:
         print("File non trovato")
