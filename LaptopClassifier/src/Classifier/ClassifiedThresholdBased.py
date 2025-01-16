@@ -207,6 +207,7 @@ def ClassifiedThresholdBasedSingleData(file_path, balanced, laptoppath):
     config = ScoreClassifier()
     name = os.path.basename(file_path).split('.')[0]
     df = classify(file_path, name, config, balanced, laptoppath)
+    df = df[df['Classification'] == name]
     return df
 
 
@@ -227,4 +228,4 @@ def test():
 
 
 if __name__ == '__main__':
-    test()
+    main()
