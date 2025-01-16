@@ -9,6 +9,7 @@ let hasMoreItems = true;
 let link = "";
 let budget = "";
 let classifitorDropdown = "";
+
 function convertPriceToEUR(priceUSD, exchangeRate) {
   return (priceUSD * exchangeRate).toFixed(2);
 }
@@ -408,30 +409,36 @@ function createIntersectionObserver() {
   observer.observe(sentinel);
 }
 
-
 function selectOption(option) {
-    classifitorDropdown = option;
-    document.getElementById('option1').classList.remove('btn-primary');
-    document.getElementById('option2').classList.remove('btn-primary');
-    document.getElementById('option1').classList.add('btn-outline-primary');
-    document.getElementById('option2').classList.add('btn-outline-primary');
-    document.getElementById(option === 'ClassifiedThresholdBased' ? 'option1' : 'option2').classList.remove('btn-outline-primary');
-    document.getElementById(option === 'ClassifiedThresholdBased' ? 'option1' : 'option2').classList.add('btn-primary');
+  classifitorDropdown = option;
+  document.getElementById("option1").classList.remove("btn-primary");
+  document.getElementById("option2").classList.remove("btn-primary");
+  document.getElementById("option1").classList.add("btn-outline-primary");
+  document.getElementById("option2").classList.add("btn-outline-primary");
+  document
+    .getElementById(
+      option === "ClassifiedThresholdBased" ? "option1" : "option2",
+    )
+    .classList.remove("btn-outline-primary");
+  document
+    .getElementById(
+      option === "ClassifiedThresholdBased" ? "option1" : "option2",
+    )
+    .classList.add("btn-primary");
 }
-
 
 /**
  * Listener per il pulsante di invio
  */
 document.addEventListener("DOMContentLoaded", function () {
   createIntersectionObserver();
-selectOption();
+  selectOption();
+  classifitorDropdown = "ClassifiedBalancedThresholdBased";
   document
     .getElementById("submitBtn")
     .addEventListener("click", async function () {
       const selectedCategory1 = document.getElementById("headDropdown").value;
       const selectedCategory2 = document.getElementById("modfieDropdown").value;
-
 
       if (!classifitorDropdown) {
         const container = document.getElementById("laptopContainer");
