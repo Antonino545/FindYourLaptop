@@ -34,8 +34,8 @@ def ClassifiedThresholdBased(name):
     try:
         df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath)
         return df.to_json(orient='records')
-    except FileNotFoundError:
-        print("File non trovato")
+    except Exception as e:
+        print(e)
         return jsonify(None)
 
 
@@ -47,8 +47,8 @@ def ClassifiedBalancedThresholdBased(name):
     try:
         df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptoppath)
         return df.to_json(orient='records')
-    except FileNotFoundError:
-        print("File non trovato")
+    except Exception as e:
+        print(e)
         return jsonify(None)
 
 
