@@ -146,18 +146,42 @@ def extract_harddrive_from_title(title, current_harddisk):
 
 
 def extract_gpu_from_title(title, current_gpu_model):
-    """Estrae il modello di GPU dal titolo"""
+    """
+    Estrae e standardizza il modello di GPU dal titolo.
+
+    Args:
+        title: Stringa contenente il titolo da cui estrarre il modello GPU
+        current_gpu_model: Modello GPU corrente da usare come fallback
+
+    Returns:
+        Stringa contenente il modello GPU standardizzato
+    """
     gpu_patterns = [
-        r"(NVIDIA\s*)?(GeForce\s*)?(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
-        r"(Quadro\s*[A-Z]*\d{3,4}(\s*\((\d+)\s*GB\))?)",
+        r"(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
+        r"(Quadro\s*[A-Z]*\d{3,4})",
     ]
 
     full_pattern = "|".join(gpu_patterns)
     match = re.search(full_pattern, title, flags=re.IGNORECASE)
 
     if match:
-        gpu_model = re.sub(r'\s+', '-', match.group(0).strip().upper())
+        # Estrazione base del modello GPU
+        gpu_model = match.group(0).strip().upper()
+
+        # Rimozione parentesi e standardizzazione spazi
         gpu_model = re.sub(r'[()]', '', gpu_model)
+        gpu_model = re.sub(r'\s+', '-', gpu_model)
+
+        # Standardizza i prefissi GTX/RTX
+        gpu_model = re.sub(r'(GTX|RTX)(?!-)', r'\1-', gpu_model)
+
+        # Standardizza il suffisso TI
+        gpu_model = re.sub(r'TI(?!-)|-TI', '-TI', gpu_model)
+        gpu_model = gpu_model.lower()
+        if gpu_model.__contains__("rtx") or gpu_model.__contains__("gtx") or gpu_model.__contains__(
+                "mx") or gpu_model.__contains__("gt") or gpu_model.__contains__("quadro") or gpu_model.__contains__(
+            "geforce"):
+            return "NVIDIA-" + gpu_model
         return gpu_model
 
     return current_gpu_model
