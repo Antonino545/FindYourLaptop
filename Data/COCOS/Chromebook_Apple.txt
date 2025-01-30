@@ -16,7 +16,7 @@ Col: OS
 #Head Typical Properties
 Col: CPU
   T(head),(index:0), celeron, (prob: 0.88)
-  T(head),(index:1), pentium, (prob: 0.64)
+  T(head),(index:1), pentium, (prob: 0.63)
   T(head),(index:2), celeron-n4500, (prob: 0.63)
   T(head),(index:3), celeron-n4000, (prob: 0.83)
   T(head),(index:4), mediatek-mt8183, (prob: 0.7)
@@ -31,11 +31,11 @@ Col: CPU
   T(head),(index:13), mediatek-8317-dual-core, (prob: 0.6)
   T(head),(index:14), celeron-n3450, (prob: 0.6)
   T(head),(index:15), celeron-n, (prob: 0.64)
-  T(head),(index:16), mediatek-mt8127, (prob: 0.61)
+  T(head),(index:16), mediatekintel-core-mt8127, (prob: 0.61)
   T(head),(index:17), i3-8130u, (prob: 0.62)
   T(head),(index:18), a4-9120c, (prob: 0.61)
   T(head),(index:19), i3-1011, (prob: 0.62)
-  T(head),(index:20), intel-core-m, (prob: 0.61)
+  T(head),(index:20), coreintel-core-m, (prob: 0.61)
 Col: DedicatedGPU
   T(head),(index:21), false, (prob: 0.9)
 Col: DiskCapacity
@@ -53,7 +53,7 @@ Col: Length
   T(head),(index:29), ultra-compact, (prob: 0.75)
   T(head),(index:30), compact, (prob: 0.75)
 Col: RAM
-  T(head),(index:31), 4.0, (prob: 0.9)
+  T(head),(index:31), 16, (prob: 0.9)
 Col: Resolution
   T(head),(index:32), 1366x768, (prob: 0.9)
   T(head),(index:33), 1920x1080, (prob: 0.63)
@@ -66,19 +66,18 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:37), i5, (prob: 0.9)
-  T(modifier),(index:38), i7, (prob: 0.86)
-  T(modifier),(index:39), m1pro, (prob: 0.6)
-  T(modifier),(index:40), m2, (prob: 0.62)
-  T(modifier),(index:41), m1, (prob: 0.61)
+  T(modifier),(index:38), i7, (prob: 0.84)
+  T(modifier),(index:39), intel-i7, (prob: 0.6)
+  T(modifier),(index:40), m1pro, (prob: 0.6)
+  T(modifier),(index:41), m2, (prob: 0.62)
+  T(modifier),(index:42), m1, (prob: 0.61)
+  T(modifier),(index:43), i5-5250u, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:42), 256gb, (prob: 0.9)
-  T(modifier),(index:43), 512gb, (prob: 0.85)
-  T(modifier),(index:44), 1tb, (prob: 0.6)
+  T(modifier),(index:44), 256gb, (prob: 0.9)
+  T(modifier),(index:45), 512gb, (prob: 0.85)
+  T(modifier),(index:46), 1tb, (prob: 0.6)
 Col: Height
-  T(modifier),(index:45), thick, (prob: 0.6)
-Col: RAM
-  T(modifier),(index:46), 8.0, (prob: 0.9)
-  T(modifier),(index:47), 16.0, (prob: 0.6)
+  T(modifier),(index:47), thick, (prob: 0.6)
 Col: Resolution
   T(modifier),(index:48), 2560x1600, (prob: 0.9)
   T(modifier),(index:49), 2736x1824, (prob: 0.62)
