@@ -97,43 +97,6 @@ def extract_ram_from_title(title, old_ram):
     return old_ram
 
 
-def extract_cpu_from_title(title, current_cpu_model, brand):
-    """Estrae il modello di CPU dal titolo"""
-    pattern = (
-        r"(Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-        r"(Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
-        r"i[3579][- ]?\d{4}[A-Z]?|"
-        r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
-        r"Celeron\s*\d{4}[A-Z]?|"
-        r"Celeron\s*N\d{4}|"
-        r"Intel Core m\d|"
-        r"PowerPC G\d|"
-        r"Snapdragon\s*\d+(cx|Gen)?\s*\d?|"
-        r"Exynos\s*\d+|"
-        r"PowerPC G4|"
-        r"A(10|12|13|14|8|9|6|4|2|1)-\d{3,4}[A-Z]?|"
-        r"AMD Athlon (Gold|Silver) \d{3,4}U|"
-        r"Intel\s*Core\s*H\s*Series|"
-        r"M[1-5Y](\s*Pro|\s*Max|Ultra)?(?!\d)|"
-        r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
-        r"AMD A[4-9]-Series|"
-        r"AMD A(10|12|13|14|8|9|6|4|2|1))"
-    )
-
-    match = re.search(pattern, title, flags=re.IGNORECASE)
-
-    if match:
-        if re.search(r"M[1-9Y](\s*Pro|\s*Max|Ultra)?", match.group(0), flags=re.IGNORECASE):
-            if brand.lower() == "apple":
-                return match.group(0).upper().replace(" ", "")
-            else:
-                return current_cpu_model
-
-        return match.group(0).strip().upper().replace(" ", "")
-    else:
-        return current_cpu_model
-
-
 def extract_harddrive_from_title(title, current_harddisk):
     """Estrae la capacità del disco rigido dal titolo"""
     matches = re.findall(r"((128|256|512)\s*GB|(1|2|3|4)\s*TB)", title, re.IGNORECASE)
@@ -211,6 +174,16 @@ def extract_os_from_title(title, current_os):
         return os
     else:
         return current_os
+
+
+def categorize_measurement(value, thresholds, categories):
+    """
+    Categorizza un valore numerico in base ai limiti specificati e alle categorie corrispondenti.
+    """
+    for i, threshold in enumerate(thresholds):
+        if value < threshold:
+            return categories[i]
+    return categories[-1]  # Restituisce l'ultima categoria se il valore supera tutti i limiti.
 
 
 if __name__ == '__main__':
