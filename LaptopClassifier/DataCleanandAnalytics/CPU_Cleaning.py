@@ -31,7 +31,12 @@ def pulisci_modelli_cpu(df):
         r'celeron(\d{4})u': r'celeron-\1u',
         r' |-family': '-',
         r'pentiumother': 'pentium',
-        r'core-i([579])': r'i\1'
+        r'core-i([579])': r'i\1',
+        r'amdathlonsilver(\d{4})u': r'amd-athlon-silver-\1u',
+        r'amdathlongold(\d{4})u': r'amd-athlon-gold-\1u',
+        r'intelpentiumsilvern(\d{4})': r'intel-pentium-silver-n\1',
+        r'intelpentiumgold(\d{4})': r'intel-pentium-gold-\1',
+
     }
 
     for pattern, replacement in sostituzioni.items():
