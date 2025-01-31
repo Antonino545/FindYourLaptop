@@ -209,14 +209,5 @@ def LaptopCheckConsistency():
     read_all_json_files('../../../Data/COCOS')
 
 
-def test():
-    # !TODO: FIX THE PROBLEM WITH -RIGID PROPERTIES
-    prototype_dir = '../../../Data/Prototypes/'
-
-    data = read_cocos_file(
-        '../../../Data/COCOS/Workstation_Chromebook.txt')  # Assuming this function reads the file and returns data
-    laptop_check_consistency(data, "Workstation_Chromebook")
-
-
 if __name__ == '__main__':
     LaptopCheckConsistency()

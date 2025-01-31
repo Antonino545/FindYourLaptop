@@ -86,7 +86,7 @@ Col: Height
   T(head),(index:46), thick, (prob: 0.6)
   T(head),(index:47), thin, (prob: 0.9)
 Col: ItemWeight
-  T(head),(index:48), heavy, (prob: 0.9)
+  T(head),(index:48), heavy, (prob: 0.75)
 Col: Length
   T(head),(index:49), ultra-compact, (prob: 0.9)
   T(head),(index:50), standard, (prob: 0.75)
@@ -117,12 +117,12 @@ Col: CPU
   T(modifier),(index:66), i3-1115g, (prob: 0.9)
   T(modifier),(index:67), i3-8145u, (prob: 0.6)
   T(modifier),(index:68), r3-3250u, (prob: 0.71)
-  T(modifier),(index:69), amdathlonsilver3050u, (prob: 0.61)
+  T(modifier),(index:69), amd-athlon-silver-3050u, (prob: 0.61)
   T(modifier),(index:70), i5-1035g, (prob: 0.87)
   T(modifier),(index:71), amd-a9, (prob: 0.64)
   T(modifier),(index:72), i5-1021, (prob: 0.65)
   T(modifier),(index:73), celeron-n4020, (prob: 0.81)
-  T(modifier),(index:74), intelpentiumsilvern5030, (prob: 0.6)
+  T(modifier),(index:74), intel-pentium-silver-n5030, (prob: 0.6)
   T(modifier),(index:75), celeron-n3060, (prob: 0.62)
   T(modifier),(index:76), i5-8250u, (prob: 0.73)
   T(modifier),(index:77), i3-1005g, (prob: 0.69)
