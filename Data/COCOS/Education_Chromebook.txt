@@ -19,11 +19,11 @@ Col: CPU
   T(head),(index:3), i3-1115g, (prob: 0.9)
   T(head),(index:4), i3-8145u, (prob: 0.6)
   T(head),(index:5), r3-3250u, (prob: 0.71)
-  T(head),(index:6), amdathlonsilver3050u, (prob: 0.61)
+  T(head),(index:6), amd-athlon-silver-3050u, (prob: 0.61)
   T(head),(index:7), i5-1035g, (prob: 0.87)
   T(head),(index:8), amd-a9, (prob: 0.64)
   T(head),(index:9), i5-1021, (prob: 0.65)
-  T(head),(index:10), intelpentiumsilvern5030, (prob: 0.6)
+  T(head),(index:10), intel-pentium-silver-n5030, (prob: 0.6)
   T(head),(index:11), i5-8250u, (prob: 0.73)
   T(head),(index:12), i3-1005g, (prob: 0.69)
   T(head),(index:13), r5-3500u, (prob: 0.65)
@@ -57,50 +57,51 @@ Col: GPU
 Col: Height
   T(head),(index:37), thin, (prob: 0.9)
 Col: ItemWeight
-  T(head),(index:38), medium, (prob: 0.9)
+  T(head),(index:38), heavy, (prob: 0.6)
+  T(head),(index:39), medium, (prob: 0.9)
 Col: Length
-  T(head),(index:39), standard, (prob: 0.9)
+  T(head),(index:40), standard, (prob: 0.9)
 Col: OS
-  T(head),(index:40), windows-10, (prob: 0.9)
-  T(head),(index:41), windows-11, (prob: 0.6)
+  T(head),(index:41), windows-10, (prob: 0.9)
+  T(head),(index:42), windows-11, (prob: 0.6)
 Col: RAM
-  T(head),(index:42), 20, (prob: 0.6)
-  T(head),(index:43), 12, (prob: 0.9)
-  T(head),(index:44), 16, (prob: 0.87)
+  T(head),(index:43), 20, (prob: 0.6)
+  T(head),(index:44), 12, (prob: 0.9)
+  T(head),(index:45), 16, (prob: 0.87)
 Col: Resolution
-  T(head),(index:45), 1920x1080, (prob: 0.6)
-  T(head),(index:46), 1366x768, (prob: 0.9)
+  T(head),(index:46), 1920x1080, (prob: 0.6)
+  T(head),(index:47), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(head),(index:47), 11.6, (prob: 0.75)
-  T(head),(index:48), 15.6, (prob: 0.75)
+  T(head),(index:48), 11.6, (prob: 0.75)
+  T(head),(index:49), 15.6, (prob: 0.75)
 Col: Touchscreen
-  T(head),(index:49), false, (prob: 0.9)
+  T(head),(index:50), false, (prob: 0.9)
 Col: Width
-  T(head),(index:50), medium, (prob: 0.6)
-  T(head),(index:51), narrow, (prob: 0.9)
+  T(head),(index:51), medium, (prob: 0.6)
+  T(head),(index:52), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:52), celeron-n4500, (prob: 0.63)
-  T(modifier),(index:53), mediatek-mt8183, (prob: 0.7)
-  T(modifier),(index:54), celeron-n2840, (prob: 0.62)
-  T(modifier),(index:55), intel-atom, (prob: 0.61)
-  T(modifier),(index:56), amd-a4, (prob: 0.63)
-  T(modifier),(index:57), coreintel-core-m, (prob: 0.61)
-  T(modifier),(index:58), core-m-family, (prob: 0.6)
-  T(modifier),(index:59), mediatek-8317-dual-core, (prob: 0.6)
-  T(modifier),(index:60), celeron-n3450, (prob: 0.6)
-  T(modifier),(index:61), celeron-n, (prob: 0.64)
-  T(modifier),(index:62), mediatekintel-core-mt8127, (prob: 0.61)
-  T(modifier),(index:63), a4-9120c, (prob: 0.61)
-  T(modifier),(index:64), i3-1011, (prob: 0.62)
+  T(modifier),(index:53), celeron-n4500, (prob: 0.63)
+  T(modifier),(index:54), mediatek-mt8183, (prob: 0.7)
+  T(modifier),(index:55), celeron-n2840, (prob: 0.62)
+  T(modifier),(index:56), intel-atom, (prob: 0.61)
+  T(modifier),(index:57), amd-a4, (prob: 0.63)
+  T(modifier),(index:58), coreintel-core-m, (prob: 0.61)
+  T(modifier),(index:59), core-m-family, (prob: 0.6)
+  T(modifier),(index:60), mediatek-8317-dual-core, (prob: 0.6)
+  T(modifier),(index:61), celeron-n3450, (prob: 0.6)
+  T(modifier),(index:62), celeron-n, (prob: 0.64)
+  T(modifier),(index:63), mediatekintel-core-mt8127, (prob: 0.61)
+  T(modifier),(index:64), a4-9120c, (prob: 0.61)
+  T(modifier),(index:65), i3-1011, (prob: 0.62)
 Col: DiskCapacity
-  T(modifier),(index:65), 16gb, (prob: 0.68)
+  T(modifier),(index:66), 16gb, (prob: 0.68)
 Col: ItemWeight
-  T(modifier),(index:66), light, (prob: 0.9)
+  T(modifier),(index:67), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:67), ultra-compact, (prob: 0.9)
-  T(modifier),(index:68), compact, (prob: 0.6)
+  T(modifier),(index:68), ultra-compact, (prob: 0.9)
+  T(modifier),(index:69), compact, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: OS
@@ -109,4 +110,4 @@ Col: OS
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Chromebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

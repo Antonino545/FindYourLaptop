@@ -106,10 +106,10 @@ Col: CPU
   T(modifier),(index:73), i3-1115g, (prob: 0.9)
   T(modifier),(index:74), i3-8145u, (prob: 0.6)
   T(modifier),(index:75), r3-3250u, (prob: 0.71)
-  T(modifier),(index:76), amdathlonsilver3050u, (prob: 0.61)
+  T(modifier),(index:76), amd-athlon-silver-3050u, (prob: 0.61)
   T(modifier),(index:77), amd-a9, (prob: 0.64)
   T(modifier),(index:78), celeron-n4020, (prob: 0.81)
-  T(modifier),(index:79), intelpentiumsilvern5030, (prob: 0.6)
+  T(modifier),(index:79), intel-pentium-silver-n5030, (prob: 0.6)
   T(modifier),(index:80), celeron-n3060, (prob: 0.62)
   T(modifier),(index:81), i3-1005g, (prob: 0.69)
   T(modifier),(index:82), pentium, (prob: 0.75)
@@ -124,18 +124,19 @@ Col: DiskCapacity
   T(modifier),(index:90), 64gb, (prob: 0.64)
   T(modifier),(index:91), 32gb, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:92), medium, (prob: 0.9)
+  T(modifier),(index:92), heavy, (prob: 0.6)
+  T(modifier),(index:93), medium, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:93), 20, (prob: 0.6)
-  T(modifier),(index:94), 12, (prob: 0.9)
+  T(modifier),(index:94), 20, (prob: 0.6)
+  T(modifier),(index:95), 12, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:95), 11.6, (prob: 0.6)
+  T(modifier),(index:96), 11.6, (prob: 0.6)
 Col: Width
-  T(modifier),(index:96), medium, (prob: 0.6)
+  T(modifier),(index:97), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Education consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
