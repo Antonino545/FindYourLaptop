@@ -63,21 +63,28 @@ def check_conflicts(typical_attributes, rigid_attributes):
         colr1, namer1 = r1[0].split(':')
         for r2 in rigid_attributes:
             colr2, namer2 = r2[0].split(':')
-            if colr2 == colr1 and namer2 != namer1 and not (r1[2] == '-' and r2[2] == '-'):
+            if colr2 == colr1 and namer2 != namer1:
+                if not (r1[2] == '-' and r2[2] == '-'):
+                    attr_name = colr1
+                    pair2 = ('R', namer2, r2[2], f"{namer1}")
+                    if attr_name not in conflicts:
+                        conflicts[attr_name] = set()
+                    conflicts[attr_name].add(pair2)
+            elif r1[2] == '+' and r2[2] == '-' and colr2 == colr1:
                 attr_name = colr1
-                pair2 = ('R', namer2, r2[2])
+                rigid1 = ('R', namer1, r1[2], f"{namer2}")
                 if attr_name not in conflicts:
                     conflicts[attr_name] = set()
-                conflicts[attr_name].add(pair2)
+                conflicts[attr_name].add(rigid1)
 
     # Controlla i conflitti rigido-tipico
     for r1 in rigid_attributes:
         colryg, nameryg = r1[0].split(':')
         for t1 in typical_attributes:
-            typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
+            typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3], f"{nameryg}")
             coltyp, nametyp = t1[1].split(':')
-            if r1[2] == '-' and colryg == coltyp:  # verifichiamo se la proprietà rigida è negativa
-                if nameryg in nametyp:  # se abbiamo una corrispondenza tra una proprieta rigida negativa e una tipica la tipica deve essere messa che fa conflitto
+            if r1[2] == '-' and colryg == coltyp:
+                if nameryg in nametyp:
                     if coltyp not in conflicts:
                         conflicts[coltyp] = set()
                     conflicts[coltyp].add(typical_pair)
@@ -93,8 +100,6 @@ def check_conflicts(typical_attributes, rigid_attributes):
     for key in conflicts:
         conflicts[key] = list(conflicts[key])
 
-    print("Conflicts:")
-    print(conflicts)
     return conflicts
 
 
@@ -134,20 +139,18 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     typical_attributes, rigid_attributes = extract_attributes(cocs)
     conflicts = check_conflicts(typical_attributes, rigid_attributes)
     zero_attributes = []
-
+    print("-" * 100)
+    print(f"Result of COCOS {name.replace(".txt", "")}")
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
         for conflict in conflicts[col]:
             if conflict[0] == 'R':
-                print(f"    Rigid conflict: {col}:{conflict[1]}")
+                print(f"    Rigid conflict {col}:{conflict[1]} in conflict with {col}:{conflict[3]} ")
             else:
-                print(f"    Typical property in conflict with one or more rigid properties: {col}:{conflict[2]}")
+                print(f"    Typical property {col}:{conflict[2]} in conflict with rigid property {col}:{conflict[5]}")
                 zero_attributes.append(conflict[1])
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
     scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
-    print("-" * 100)
-    print(f"Result of COCOS {name.replace(".txt", "")} consistency check:")
-    print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
 
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
@@ -161,7 +164,6 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     print(f"    {zero_attributes}")
  
     """
-    print("-" * 100)
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
@@ -171,6 +173,8 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
         print("Scene:")
         print(f"    {scene}")
         print("The scene is not consistent")
+    print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
+
     return consistenza, scene
 
 
@@ -219,9 +223,9 @@ def LaptopCheckConsistency():
 
 
 def test():
-    file_path = "../../../Data/COCOS/Apple_Gaming.txt"
+    file_path = "../../../Data/COCOS/Apple_Chromebook.txt"
     data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-    laptop_check_consistency(data, "Apple_Gaming.txt")  # Pass file name directly here
+    laptop_check_consistency(data, "Apple_Chromebook.txt")
 
 
 if __name__ == '__main__':
