@@ -89,8 +89,7 @@ def check_conflicts(typical_attributes, rigid_attributes):
                         conflicts[coltyp] = set()
                     conflicts[coltyp].add(typical_pair)
             elif (r1[2] == '+' and
-                  (coltyp.replace('_', '') == colryg.replace('_', '') or colryg.replace('_', '') in coltyp.replace('_',
-                                                                                                                   '')) and
+                  (coltyp.replace('_', '') == colryg.replace('_', '')) and
                   nametyp != nameryg and t1[3] != r1[1]):
                 if coltyp not in conflicts:
                     conflicts[coltyp] = set()
