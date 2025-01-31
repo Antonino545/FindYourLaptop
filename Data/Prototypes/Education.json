@@ -38,6 +38,7 @@
       "windows-11": 0.6
     },
     "ItemWeight": {
+      "heavy": 0.6,
       "medium": 0.9
     },
     "Resolution": {
