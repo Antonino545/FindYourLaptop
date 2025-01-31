@@ -51,7 +51,7 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
     return typical_attributes, rigid_attributes
 
 
-def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Dict[str, List[Tuple]]:
+def check_conflicts(typical_attributes, rigid_attributes):
     """
     Identifica i conflitti tra attributi tipici e rigidi.
     Restituisce un dizionario di conflitti per nome dell'attributo.
@@ -66,23 +66,32 @@ def check_conflicts(typical_attributes: List[Tuple], rigid_attributes: List[Tupl
             if colr2 == colr1 and namer2 != namer1 and not (r1[2] == '-' and r2[2] == '-'):
                 attr_name = colr1
                 pair2 = ('R', namer2, r2[2])
-                conflicts.setdefault(attr_name, []).append(pair2)
+                if attr_name not in conflicts:
+                    conflicts[attr_name] = set()
+                conflicts[attr_name].add(pair2)
 
     # Controlla i conflitti rigido-tipico
-    for t1 in typical_attributes:
-        typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
-        coltyp, nametyp = t1[1].split(':')
-        for r1 in rigid_attributes:
-            colryg, nameryg = r1[0].split(':')
-            print(r1)
-            if r1[2] == '-' and colryg == coltyp:
-                print(f"Typical property in conflict with rigid property: {coltyp}:{nameryg}")
-                conflicts.setdefault(coltyp, []).append(typical_pair)
+    for r1 in rigid_attributes:
+        colryg, nameryg = r1[0].split(':')
+        for t1 in typical_attributes:
+            typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3])
+            coltyp, nametyp = t1[1].split(':')
+            if r1[2] == '-' and colryg == coltyp:  # verifichiamo se la proprietà rigida è negativa
+                if nameryg in nametyp:  # se abbiamo una corrispondenza tra una proprieta rigida negativa e una tipica la tipica deve essere messa che fa conflitto
+                    if coltyp not in conflicts:
+                        conflicts[coltyp] = set()
+                    conflicts[coltyp].add(typical_pair)
             elif (r1[2] == '+' and
                   (coltyp.replace('_', '') == colryg.replace('_', '') or colryg.replace('_', '') in coltyp.replace('_',
                                                                                                                    '')) and
                   nametyp != nameryg and t1[3] != r1[1]):
-                conflicts.setdefault(coltyp, []).append(typical_pair)
+                if coltyp not in conflicts:
+                    conflicts[coltyp] = set()
+                conflicts[coltyp].add(typical_pair)
+
+    # Converti i set in liste
+    for key in conflicts:
+        conflicts[key] = list(conflicts[key])
 
     print("Conflicts:")
     print(conflicts)
@@ -207,6 +216,12 @@ def LaptopCheckConsistency():
     input("Press Enter to continue...")
 
     read_all_json_files('../../../Data/COCOS')
+
+
+def test():
+    file_path = "../../../Data/COCOS/Apple_Gaming.txt"
+    data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
+    laptop_check_consistency(data, "Apple_Gaming.txt")  # Pass file name directly here
 
 
 if __name__ == '__main__':
