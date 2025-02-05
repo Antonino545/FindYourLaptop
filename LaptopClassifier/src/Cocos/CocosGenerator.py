@@ -159,19 +159,20 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../..
     logger.info(f"Created COCOS prototype: {output_file}")
 
 
-def process_prototypes(prototype_dir: str) -> None:
+async def process_prototypes(prototype_dir: str) -> None:
     """
     Processes all JSON files in a directory to create COCOS prototypes.
 
     Args:
         prototype_dir (str): The directory containing the JSON files.
     """
+    logger.info(f"Processing prototypes in {prototype_dir}")
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
         return
 
     json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.json')]
-    logger.info(f"Found {len(json_files)} JSON files in {prototype_dir}")
+    logger.info(f"Found {len(json_files)} Category files in {prototype_dir}")
 
     for i, file1 in enumerate(json_files, 1):
         for j, file2 in enumerate(json_files, 1):

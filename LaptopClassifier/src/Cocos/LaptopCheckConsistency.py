@@ -2,11 +2,9 @@
 Analyzes and verifies consistency of ontological attributes in COCOS files.
 Handles typical (probabilistic) and rigid (definite) properties.
 """
-
+import asyncio
 import os
 from typing import List, Dict, Tuple, Any
-
-from tqdm import tqdm  # Import tqdm for the progress bar
 
 from LaptopClassifier.src.Cocos.CocosGenerator import process_prototypes
 from LaptopClassifier.src.Cocos.CocosReader import read_cocos_file
@@ -53,53 +51,78 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
 
 def check_conflicts(typical_attributes, rigid_attributes):
     """
-    Identifica i conflitti tra attributi tipici e rigidi.
-    Restituisce un dizionario di conflitti per nome dell'attributo.
+    Identifies conflicts between typical and rigid attributes.
+
+    Conflict types:
+    1. Rigid-Rigid conflicts: Conflicting rigid attributes within the same column
+    2. Rigid-Typical conflicts: Conflicts between rigid and typical attributes
+
+    Parameters
+    ----------
+    typical_attributes : list of tuples
+        Tuples format: (index, "column:object", probability, is_head, property_sign)
+        - index: Unique numerical identifier
+        - "column:object": Column and object name
+        - probability: Attribute probability
+        - is_head: Primary attribute flag
+        - property_sign: Attribute polarity ('+' or '-')
+
+    rigid_attributes : list of tuples
+        Tuples format: ("column:attribute", is_head, property_sign)
+        - "column:attribute": Column and attribute name
+        - is_head: Primary attribute flag
+        - property_sign: Attribute polarity ('+' or '-')
+
+    Returns
+    -------
+    dict
+        Conflicts per column, with conflict types:
+        - Rigid-Rigid: ('R', attribute_name, property_sign, conflicting_attribute)
+        - Rigid-Typical: ('T', index, object_name, probability, is_head, property_sign, rigid_attribute)
     """
     conflicts = {}
 
-    # Controlla i conflitti rigido-rigido
-    for r1 in rigid_attributes:
-        colr1, namer1 = r1[0].split(':')
-        for r2 in rigid_attributes:
-            colr2, namer2 = r2[0].split(':')
-            if colr2 == colr1 and namer2 != namer1:
-                if not (r1[2] == '-' and r2[2] == '-'):
-                    attr_name = colr1
-                    pair2 = ('R', namer2, r2[2], f"{namer1}")
-                    if attr_name not in conflicts:
-                        conflicts[attr_name] = set()
-                    conflicts[attr_name].add(pair2)
-            elif r1[2] == '+' and r2[2] == '-' and colr2 == colr1:
-                attr_name = colr1
-                rigid1 = ('R', namer1, r1[2], f"{namer2}")
-                if attr_name not in conflicts:
-                    conflicts[attr_name] = set()
-                conflicts[attr_name].add(rigid1)
+    # Preprocess attributes for faster lookups
+    rigid_by_column = {}
+    for r in rigid_attributes:
+        col, name = r[0].split(':')
+        rigid_by_column.setdefault(col, []).append((name, r[1], r[2]))
 
-    # Controlla i conflitti rigido-tipico
-    for r1 in rigid_attributes:
-        colryg, nameryg = r1[0].split(':')
-        for t1 in typical_attributes:
-            typical_pair = ('T', t1[0], t1[1].split(':')[1], t1[2], t1[3], f"{nameryg}")
-            coltyp, nametyp = t1[1].split(':')
-            if r1[2] == '-' and colryg == coltyp:
-                if nameryg in nametyp:
-                    if coltyp not in conflicts:
-                        conflicts[coltyp] = set()
-                    conflicts[coltyp].add(typical_pair)
-            elif (r1[2] == '+' and
-                  (coltyp.replace('_', '') == colryg.replace('_', '')) and
-                  nametyp != nameryg and t1[3] != r1[1]):
-                if coltyp not in conflicts:
-                    conflicts[coltyp] = set()
-                conflicts[coltyp].add(typical_pair)
+    # Check rigid-rigid conflicts
+    for col, rigid_list in rigid_by_column.items():
+        for i, (name1, is_head1, sign1) in enumerate(rigid_list):
+            for name2, is_head2, sign2 in rigid_list[i + 1:]:
+                # Exclude negative-negative combination
+                if not (sign1 == '-' and sign2 == '-'):
+                    conflict = ('R', name2, sign2, name1)
+                    conflicts.setdefault(col, set()).add(conflict)
 
-    # Converti i set in liste
-    for key in conflicts:
-        conflicts[key] = list(conflicts[key])
+                # Opposite sign conflict
+                if sign1 == '+' and sign2 == '-':
+                    conflict = ('R', name1, sign1, name2)
+                    conflicts.setdefault(col, set()).add(conflict)
 
-    return conflicts
+    # Check rigid-typical conflicts
+    for r in rigid_attributes:
+        col_ryg, name_ryg = r[0].split(':')
+        for t in typical_attributes:
+            col_typ, name_typ = t[1].split(':')
+
+            # Negative rigid attribute conflicts with typical attribute
+            if r[2] == '-' and col_ryg == col_typ and name_ryg in name_typ:
+                typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                conflicts.setdefault(col_typ, set()).add(typical_conflict)
+
+            # Positive rigid attribute with different typical attribute
+            elif (r[2] == '+' and
+                  col_typ == col_ryg and
+                  name_typ != name_ryg and
+                  t[3] != r[1]):
+                typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                conflicts.setdefault(col_typ, set()).add(typical_conflict)
+
+    # Convert sets to lists for final output
+    return {col: list(col_conflicts) for col, col_conflicts in conflicts.items()}
 
 
 def convert_to_ontology(typical_attributes: List[Tuple], rigid_attributes: List[Tuple]) -> Tuple[
@@ -138,8 +161,7 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     typical_attributes, rigid_attributes = extract_attributes(cocs)
     conflicts = check_conflicts(typical_attributes, rigid_attributes)
     zero_attributes = []
-    print("-" * 100)
-    print(f"Result of COCOS {name.replace(".txt", "")}")
+
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
         for conflict in conflicts[col]:
@@ -154,15 +176,7 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
     print("Consistency check result:", consistenza)
-    """
-    print("Typical Properties:")
-    print(f"    {typical_attributes}")
-    print("Rigid Properties:")
-    print(f"    {rigid_ontology}")
-    print("Set to zero:")
-    print(f"    {zero_attributes}")
- 
-    """
+
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
@@ -177,48 +191,60 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
     return consistenza, scene
 
 
-def read_all_json_files(prototype_dir: str) -> None:
+def process_all_cocos_files(cocos_path: str) -> None:
     """
     Processes all JSON files in a directory.
     """
     # Crea la cartella se non esiste
-    if not os.path.exists(prototype_dir):
-        os.makedirs(prototype_dir)
+    if not os.path.exists(cocos_path):
+        os.makedirs(cocos_path)
 
-    if not os.path.isdir(prototype_dir):
-        logger.error(f"Invalid directory: {prototype_dir}")
+    if not os.path.isdir(cocos_path):
+        logger.error(f"Invalid directory: {cocos_path}")
         return
-    txt_file = [f for f in os.listdir(prototype_dir) if f.endswith('.txt')]
-    logger.info(f"Found {len(txt_file)} TXT files in {prototype_dir}")
+    cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.txt')]
+    logger.info(f"Found {len(cocos_files)} COCOS files in {cocos_path}")
 
     # Iterate through JSON files with a progress bar
-    for file in tqdm(txt_file, desc="Processing TXT files", unit="file"):
-        file_path = os.path.join(prototype_dir, file)
+    for cocos in cocos_files:
+        print("-" * 100)
+        print(f"Processing COCOS file: {cocos} ({cocos_files.index(cocos) + 1}/{len(cocos_files)})")
+
+        file_path = os.path.join(cocos_path, cocos)
         data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-        consistency, scene = laptop_check_consistency(data, file)  # Pass file name directly here
+        consistency, scene = laptop_check_consistency(data, cocos)  # Pass file name directly here
 
         # Write results to the corresponding file
-        with open(f"{prototype_dir}/{file}", "a") as f:
+        with open(f"{cocos_path}/{cocos}", "a") as f:
             f.write("-" * 100 + "\n")
-            f.write(f"Result of COCOS {file.replace('.txt', '')} consistency check:\n")
+            f.write(f"Result of COCOS {cocos.replace('.txt', '')} consistency check:\n")
             f.write("Consistency check result: " + str(consistency) + "\n")
             f.write("Scene: " + str(scene) + "\n")
-
+    print("-" * 100)
     print("All files processed.")
     print("Results saved in ../../Data/COCOS/")
 
 
-def LaptopCheckConsistency():
+def checkJava():
+    import subprocess
+    try:
+        subprocess.run(['java', '-version'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except FileNotFoundError:
+        print("Java not installed")
+        return False
+    return True
+
+
+async def LaptopCheckConsistency():
     """Entry point."""
-    print("GENERATING COCOS PROTOTYPES")
+
     prototype_dir = '../../../Data/Prototypes/'
-    process_prototypes(prototype_dir)
+    await process_prototypes(prototype_dir)
+    if not checkJava():
+        print("Java is not installed, please install it to run the consistency check")
 
-    print("If you want to check the consistency of the COCOS files, please wait a few minutes")
-    print("if you don't have java installed, please install it")
-    input("Press Enter to continue...")
-
-    read_all_json_files('../../../Data/COCOS')
+    print("READING COCOS FILES")
+    process_all_cocos_files('../../../Data/COCOS')
 
 
 def test():
@@ -228,4 +254,4 @@ def test():
 
 
 if __name__ == '__main__':
-    LaptopCheckConsistency()
+    asyncio.run(LaptopCheckConsistency())
