@@ -178,7 +178,6 @@ async def process_prototypes(prototype_dir: str) -> None:
         for j, file2 in enumerate(json_files, 1):
             if file1 != file2:
                 create_cocos(file1, file2)
-                logger.info(f"Processing combination {i}-{j}")
 
 
 def main():

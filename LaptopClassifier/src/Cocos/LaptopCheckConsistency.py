@@ -4,6 +4,7 @@ Handles typical (probabilistic) and rigid (definite) properties.
 """
 import asyncio
 import os
+import shutil
 from typing import List, Dict, Tuple, Any
 
 from LaptopClassifier.src.Cocos.CocosGenerator import process_prototypes
@@ -152,10 +153,24 @@ def convert_to_ontology(typical_attributes: List[Tuple], rigid_attributes: List[
     return typical_ontology, rigid_ontology
 
 
-def laptop_check_consistency(cocs: Dict[str, Any], name):
+def laptop_check_consistency(cocs: Dict[str, Any], name: str) -> Tuple[bool, List[str]]:
     """
-    Checks consistency of laptop concept attributes.
+    Checks the consistency of laptop concept attributes.
     Prints results and handles conflicts.
+
+    Parameters
+    ----------
+    cocs : dict
+        Dictionary containing laptop concept data.
+    name : str
+        Name of the COCOS file.
+
+    Returns
+    -------
+    tuple
+        A tuple containing:
+        - consistency (bool): True if the scene is consistent, False otherwise.
+        - scene (list): List of scene attributes.
     """
 
     typical_attributes, rigid_attributes = extract_attributes(cocs)
@@ -175,17 +190,13 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
 
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
-    print("Consistency check result:", consistenza)
-
+    print("The COCOS file is consistent" if consistenza else "The COCOS file is not consistent")
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
-        print("The scene is consistent")
     else:
         scene = []
-        print("Scene:")
-        print(f"    {scene}")
-        print("The scene is not consistent")
+
     print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
 
     return consistenza, scene
@@ -193,15 +204,25 @@ def laptop_check_consistency(cocs: Dict[str, Any], name):
 
 def process_all_cocos_files(cocos_path: str) -> None:
     """
-    Processes all JSON files in a directory.
+    Processes all COCOS files in the specified directory to check consistency and create a scene for each file.
+
+    Parameters
+    ----------
+    cocos_path : str
+        Path to the directory containing COCOS files.
+
+    Returns
+    -------
+    None
     """
-    # Crea la cartella se non esiste
+    # Create the directory if it doesn't exist
     if not os.path.exists(cocos_path):
         os.makedirs(cocos_path)
 
     if not os.path.isdir(cocos_path):
         logger.error(f"Invalid directory: {cocos_path}")
         return
+
     cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.txt')]
     logger.info(f"Found {len(cocos_files)} COCOS files in {cocos_path}")
 
@@ -211,8 +232,8 @@ def process_all_cocos_files(cocos_path: str) -> None:
         print(f"Processing COCOS file: {cocos} ({cocos_files.index(cocos) + 1}/{len(cocos_files)})")
 
         file_path = os.path.join(cocos_path, cocos)
-        data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-        consistency, scene = laptop_check_consistency(data, cocos)  # Pass file name directly here
+        coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
+        consistency, scene = laptop_check_consistency(coco_data, cocos)  # Pass file name directly here
 
         # Write results to the corresponding file
         with open(f"{cocos_path}/{cocos}", "a") as f:
@@ -220,30 +241,29 @@ def process_all_cocos_files(cocos_path: str) -> None:
             f.write(f"Result of COCOS {cocos.replace('.txt', '')} consistency check:\n")
             f.write("Consistency check result: " + str(consistency) + "\n")
             f.write("Scene: " + str(scene) + "\n")
+
     print("-" * 100)
-    print("All files processed.")
-    print("Results saved in ../../Data/COCOS/")
+    print("All COCOS files processed")
+    print("Results saved in the bottom of each file COCOS in ../../Data/COCOS")
 
 
 def checkJava():
-    import subprocess
-    try:
-        subprocess.run(['java', '-version'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    except FileNotFoundError:
-        print("Java not installed")
+    if shutil.which("java") is None:
+        print("Java non è installato")
         return False
     return True
 
 
 async def LaptopCheckConsistency():
-    """Entry point."""
-
+    """
+    Main function to check the consistency of the COCOS files and create the scene
+    """
     prototype_dir = '../../../Data/Prototypes/'
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")
         return
-    print("READING COCOS FILES")
+
     process_all_cocos_files('../../../Data/COCOS')
 
 
