@@ -242,7 +242,7 @@ async def LaptopCheckConsistency():
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")
-
+        return
     print("READING COCOS FILES")
     process_all_cocos_files('../../../Data/COCOS')
 
