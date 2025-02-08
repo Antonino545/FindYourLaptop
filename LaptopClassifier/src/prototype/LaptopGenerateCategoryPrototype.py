@@ -42,13 +42,6 @@ class Conf:
             , 'intelmobilecpu', '8032'
         }
 
-    MAPSYN = {
-        'applem1': 'm1',
-        'quad': 'quad-core', 'dual': 'dual-core', 'macbook pro': 'macbookpro',
-        'aceraspire': 'aspire', 'acerpredator': 'predator', 'acerchromebook': 'chromebook',
-        'asusrog': 'rog', 'asuschromebook': 'chromebook', 'asuszenbook': 'zenbook',
-    }
-
 
 def clean_word(word: str) -> str:
     """Cleans and normalizes a single word.
@@ -60,7 +53,7 @@ def clean_word(word: str) -> str:
         str: The cleaned word.
     """
     word = word.split("'")[1] if "'" in word else word
-    return Conf.MAPSYN.get(word, word)
+    return word.lower()
 
 
 class TextCleaner:

@@ -181,6 +181,8 @@ def categorize_measurement(value, thresholds, categories):
     Categorizza un valore numerico in base ai limiti specificati e alle categorie corrispondenti.
     """
     for i, threshold in enumerate(thresholds):
+        if value == 0:
+            return "Unknown"
         if value < threshold:
             return categories[i]
     return categories[-1]  # Restituisce l'ultima categoria se il valore supera tutti i limiti.

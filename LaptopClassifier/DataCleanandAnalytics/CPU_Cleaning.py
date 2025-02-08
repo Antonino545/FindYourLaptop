@@ -14,13 +14,14 @@ def pulisci_modelli_cpu(df):
         pd.DataFrame: DataFrame con modelli CPU normalizzati
     """
     df = df.copy()
+    # Gestisci i valori nulli: oppure rimuovili o sostituiscili con una stringa vuota
+    df = df.dropna(subset=['CPU Model'])
     df['CPU Model'] = df['CPU Model'].astype(str).str.lower()
 
     sostituzioni = {
         r'\bi([3579])(\d{4}[A-Za-z]?)\b': r'i\1-\2',
         r'core-?i([3579])': r'i\1',
         r'inteli': 'i',
-        r'2duo|duo': 'intel-core-2-duo',
         r'intel-xeon': 'Intel-Xeon',
         r'_m': 'intel-core-m',
         r'intelatom': 'intel-atom',
@@ -31,7 +32,15 @@ def pulisci_modelli_cpu(df):
         r'celeron(\d{4})u': r'celeron-\1u',
         r' |-family': '-',
         r'pentiumother': 'pentium',
-        r'core-i([579])': r'i\1',
+        r'core-i([3579])': r'i\1',
+        r'i5-family': 'i5',
+        r'i3-family': 'i3',
+        r'i7-family': 'i7',
+        r'i9-family': 'i9',
+        r'intel-i5': 'i5',
+        r'intel-i3': 'i3',
+        r'intel-i7': 'i7',
+        r'intel-i9': 'i9',
         r'amdathlonsilver(\d{4})u': r'amd-athlon-silver-\1u',
         r'amdathlongold(\d{4})u': r'amd-athlon-gold-\1u',
         r'intelpentiumsilvern(\d{4})': r'intel-pentium-silver-n\1',
