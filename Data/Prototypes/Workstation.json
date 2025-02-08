@@ -90,7 +90,7 @@
       "16": 0.9
     },
     "Height": {
-      "thin": 0.9
+      "medium": 0.9
     },
     "DedicatedGPU": {
       "false": 0.9
@@ -113,8 +113,8 @@
       "500gb": 0.6
     },
     "Length": {
-      "standard": 0.9,
-      "ultra-compact": 0.88,
+      "standard": 0.88,
+      "ultra-compact": 0.9,
       "compact": 0.6
     },
     "Width": {
