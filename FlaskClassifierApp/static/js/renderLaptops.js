@@ -4,19 +4,19 @@
  * @param {boolean} resetData - Indica se resettare i dati esistenti
  */
 function renderLaptops(laptops, resetData = false) {
-  const container = document.getElementById("laptopContainer");
+    const container = document.getElementById("laptopContainer");
 
-  // Funzione per creare un elemento HTML per una proprietà del laptop
-  /**
-   * Funzione per creare un elemento HTML per una proprietà del laptop
-   * @param {string} label - L'etichetta della proprietà
-   * @param {string} value - Il valore della proprietà
-   * @param {string} [title] - Il titolo del tooltip (opzionale)
-   * @returns {string} - L'elemento HTML della proprietà
-   */
-  const createPropertyItem = (label, value, title = "") => {
-    const tooltipButton = title
-      ? `
+    // Funzione per creare un elemento HTML per una proprietà del laptop
+    /**
+     * Funzione per creare un elemento HTML per una proprietà del laptop
+     * @param {string} label - L'etichetta della proprietà
+     * @param {string} value - Il valore della proprietà
+     * @param {string} [title] - Il titolo del tooltip (opzionale)
+     * @returns {string} - L'elemento HTML della proprietà
+     */
+    const createPropertyItem = (label, value, title = "") => {
+        const tooltipButton = title
+            ? `
         <button
             type="button"
             class="btn btn-link p-0 text-primary"
@@ -27,36 +27,37 @@ function renderLaptops(laptops, resetData = false) {
             title="${title}">
             <i class="bi bi-info-circle fs-5"></i>
         </button>`
-      : "";
+            : "";
 
-    return `
+        return `
 <div class="d-flex ">
         <li class="list-group-item col">
             <strong>${label}:</strong><br> ${value || "N/A"} ${tooltipButton}
         </li>
 </div>`;
-  };
+    };
 
-  // Funzione per calcolare la barra di punteggio
-  const renderAffinityScore = (score) => {
-    const color = score >= 75 ? "#00b894" : score >= 50 ? "#f39c12" : "#d63031";
-    return `
+    // Funzione per calcolare la barra di punteggio
+    const renderAffinityScore = (score) => {
+        const color = score >= 75 ? "#00b894" : score >= 50 ? "#f39c12" : "#d63031";
+        return `
             <div class="affinity-score-container mx-1">
                 <div class="affinity-score-bar"
                     style="width: ${score ? score + "%" : "0%"}; background-color: ${color};">
                     ${score ? score + "%" : "Not Available"}
                 </div>
             </div>`;
-  };
+    };
 
-  // Azzera i dati se necessario
-  if (resetData) container.innerHTML = "";
+    // Azzera i dati se necessario
+    if (resetData) container.innerHTML = "";
 
-  // Genera le card per ogni laptop
-  laptops.forEach((laptop) => {
-    const card = document.createElement("div");
-    card.classList.add("col", "mb-4");
-    const cardHTML = `
+    // Genera le card per ogni laptop
+    laptops.forEach((laptop) => {
+        console.log(laptop);
+        const card = document.createElement("div");
+        card.classList.add("col", "mb-4");
+        const cardHTML = `
         <div class="card shadow-sm h-100">
             <div class="card-header bg-primary text-white">
                 <h5 class="card-title mb-0">${laptop.title || "N/A"}</h5>
@@ -70,8 +71,8 @@ function renderLaptops(laptops, resetData = false) {
                 <ul class="list-group list-group-flush mt-3">
                     <div class="row row-cols-2">
                         ${createPropertyItem(
-                          "Affinity Score",
-                          `
+            "Affinity Score",
+            `
                         <div class="d-flex align-items-center">
                             ${renderAffinityScore(laptop.score)}
                             <button
@@ -85,7 +86,7 @@ function renderLaptops(laptops, resetData = false) {
                                 <i class="bi bi-info-circle fs-5"></i>
                             </button>
                         </div>`,
-                        )}
+        )}
                         ${createPropertyItem("Price", laptop.price && laptop.price !== "0.00" ? `${laptop.price}€` : "N/D", "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
                         ${createPropertyItem("CPU", laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : "N/A", getCPUInfo(laptop.CPU))}
                         ${createPropertyItem("RAM", laptop.RAM ? `${laptop.RAM} GB` : "N/D")}
@@ -96,7 +97,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Marca", laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Anno di uscita", laptop.Year)}
                         ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), getInfoForWeight(laptop.ItemWeight))}
-                        ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
+                        ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements == "0.0x0.0x0.0" ? "N/D" : laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
                         ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
@@ -109,16 +110,16 @@ function renderLaptops(laptops, resetData = false) {
         </div>
     `;
 
-    card.innerHTML = cardHTML;
-    container.appendChild(card);
-  });
-  // Inizializza i tooltip dopo che gli elementi sono stati aggiunti al DOM
-  const tooltipTriggerList = [].slice.call(
-    document.querySelectorAll('[data-bs-toggle="tooltip"]'),
-  );
-  tooltipTriggerList.forEach((tooltipTriggerEl) => {
-    new bootstrap.Tooltip(tooltipTriggerEl, {
-      html: true, // Abilita HTML nei tooltip
+        card.innerHTML = cardHTML;
+        container.appendChild(card);
     });
-  });
+    // Inizializza i tooltip dopo che gli elementi sono stati aggiunti al DOM
+    const tooltipTriggerList = [].slice.call(
+        document.querySelectorAll('[data-bs-toggle="tooltip"]'),
+    );
+    tooltipTriggerList.forEach((tooltipTriggerEl) => {
+        new bootstrap.Tooltip(tooltipTriggerEl, {
+            html: true, // Abilita HTML nei tooltip
+        });
+    });
 }
