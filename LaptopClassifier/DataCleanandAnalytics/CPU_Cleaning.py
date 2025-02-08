@@ -3,20 +3,20 @@ import re
 import pandas as pd
 
 
-def pulisci_modelli_cpu(df):
+def pulisci_modelli_cpu(df, CPU_COLUM):
     """
     Pulisce e standardizza i nomi dei modelli CPU in un DataFrame.
 
     Args:
-        df (pd.DataFrame): DataFrame con colonna 'CPU Model'
+        df (pd.DataFrame): DataFrame con colonna CPU_COLUM
 
     Returns:
         pd.DataFrame: DataFrame con modelli CPU normalizzati
     """
     df = df.copy()
     # Gestisci i valori nulli: oppure rimuovili o sostituiscili con una stringa vuota
-    df = df.dropna(subset=['CPU Model'])
-    df['CPU Model'] = df['CPU Model'].astype(str).str.lower()
+    df = df.dropna(subset=[CPU_COLUM])
+    df[CPU_COLUM] = df[CPU_COLUM].astype(str).str.lower()
 
     sostituzioni = {
         r'\bi([3579])(\d{4}[A-Za-z]?)\b': r'i\1-\2',
@@ -49,12 +49,12 @@ def pulisci_modelli_cpu(df):
     }
 
     for pattern, replacement in sostituzioni.items():
-        df['CPU Model'] = df['CPU Model'].str.replace(pattern, replacement, regex=True)
+        df[CPU_COLUM] = df[CPU_COLUM].str.replace(pattern, replacement, regex=True)
 
-    df['CPU Model'] = df['CPU Model'].str.replace(r'-+', '-', regex=True).str.strip('-')
+    df[CPU_COLUM] = df[CPU_COLUM].str.replace(r'-+', '-', regex=True).str.strip('-')
 
     valori_non_validi = {'8032', 'intel-mobile-cpu', 'unknown'}
-    return df[~df['CPU Model'].isin(valori_non_validi)]
+    return df[~df[CPU_COLUM].isin(valori_non_validi)]
 
 
 def extract_cpu_from_title(title, current_cpu_model, brand):

@@ -26,13 +26,15 @@
     },
     "Length": {
       "compact": 0.9,
-      "ultra-compact": 0.6
+      "ultra-compact": 0.6,
+      "standard": 0.61
     },
     "Width": {
-      "narrow": 0.9
+      "narrow": 0.9,
+      "medium": 0.6
     },
     "Height": {
-      "thin": 0.9
+      "medium": 0.9
     },
     "DedicatedGPU": {
       "false": 0.9

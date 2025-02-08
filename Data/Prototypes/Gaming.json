@@ -112,8 +112,8 @@
       "medium": 0.9
     },
     "Height": {
-      "thick": 0.9,
-      "medium": 0.6
+      "thick": 0.6,
+      "medium": 0.9
     },
     "DedicatedGPU": {
       "true": 1
