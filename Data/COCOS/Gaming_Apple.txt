@@ -126,9 +126,9 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:78), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:79), m1, (prob: 0.62)
+  T(modifier),(index:79), apple-m1, (prob: 0.62)
   T(modifier),(index:80), intel-core-m, (prob: 0.62)
-  T(modifier),(index:81), m2, (prob: 0.6)
+  T(modifier),(index:81), apple-m2, (prob: 0.6)
 Col: DedicatedGPU
   T(modifier),(index:82), false, (prob: 0.9)
 Col: DiskCapacity

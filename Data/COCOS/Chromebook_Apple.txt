@@ -30,7 +30,7 @@ Col: CPU
   T(head),(index:12), amd-a6, (prob: 0.61)
   T(head),(index:13), mediatek-8317-dual-core, (prob: 0.6)
   T(head),(index:14), i3-8130u, (prob: 0.62)
-  T(head),(index:15), intelcorem3, (prob: 0.61)
+  T(head),(index:15), intel-core-m-3, (prob: 0.61)
   T(head),(index:16), celeron-n3450, (prob: 0.6)
   T(head),(index:17), celeron-n, (prob: 0.62)
   T(head),(index:18), mediatekintel-core-mt8127, (prob: 0.6)
@@ -70,9 +70,9 @@ Col: Width
 Col: CPU
   T(modifier),(index:40), i7, (prob: 0.87)
   T(modifier),(index:41), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:42), m1, (prob: 0.62)
+  T(modifier),(index:42), apple-m1, (prob: 0.62)
   T(modifier),(index:43), intel-core-m, (prob: 0.62)
-  T(modifier),(index:44), m2, (prob: 0.6)
+  T(modifier),(index:44), apple-m2, (prob: 0.6)
 Col: DiskCapacity
   T(modifier),(index:45), 256gb, (prob: 0.9)
   T(modifier),(index:46), 512gb, (prob: 0.89)

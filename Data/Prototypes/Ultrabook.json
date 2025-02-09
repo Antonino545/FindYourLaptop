@@ -27,7 +27,7 @@
       "i5-3317u": 0.61,
       "i7-1195g": 0.63,
       "i7-1051": 0.64,
-      "intelcorem5": 0.6
+      "intel-core-m-5": 0.6
     },
     "GPU": {
       "integrated": 0.9

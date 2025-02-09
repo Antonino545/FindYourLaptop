@@ -86,9 +86,9 @@ Col: Width
 Col: CPU
   T(modifier),(index:57), i7, (prob: 0.87)
   T(modifier),(index:58), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:59), m1, (prob: 0.62)
+  T(modifier),(index:59), apple-m1, (prob: 0.62)
   T(modifier),(index:60), intel-core-m, (prob: 0.62)
-  T(modifier),(index:61), m2, (prob: 0.6)
+  T(modifier),(index:61), apple-m2, (prob: 0.6)
 Col: Length
   T(modifier),(index:62), compact, (prob: 0.9)
   T(modifier),(index:63), ultra-compact, (prob: 0.62)

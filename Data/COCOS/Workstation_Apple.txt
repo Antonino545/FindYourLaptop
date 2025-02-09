@@ -117,9 +117,9 @@ Col: Width
 Col: CPU
   T(modifier),(index:69), i5, (prob: 0.9)
   T(modifier),(index:70), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:71), m1, (prob: 0.62)
+  T(modifier),(index:71), apple-m1, (prob: 0.62)
   T(modifier),(index:72), intel-core-m, (prob: 0.62)
-  T(modifier),(index:73), m2, (prob: 0.6)
+  T(modifier),(index:73), apple-m2, (prob: 0.6)
 Col: DiskCapacity
   T(modifier),(index:74), 128gb, (prob: 0.66)
 Col: Resolution

@@ -21,9 +21,9 @@ Col: Touchscreen
 Col: CPU
   T(head),(index:0), i7, (prob: 0.87)
   T(head),(index:1), intel-core-2-duo, (prob: 0.73)
-  T(head),(index:2), m1, (prob: 0.62)
+  T(head),(index:2), apple-m1, (prob: 0.62)
   T(head),(index:3), intel-core-m, (prob: 0.62)
-  T(head),(index:4), m2, (prob: 0.6)
+  T(head),(index:4), apple-m2, (prob: 0.6)
   T(head),(index:5), i5, (prob: 0.75)
 Col: DedicatedGPU
   T(head),(index:6), false, (prob: 0.9)
@@ -76,7 +76,7 @@ Col: CPU
   T(modifier),(index:41), amd-a6, (prob: 0.61)
   T(modifier),(index:42), mediatek-8317-dual-core, (prob: 0.6)
   T(modifier),(index:43), i3-8130u, (prob: 0.62)
-  T(modifier),(index:44), intelcorem3, (prob: 0.61)
+  T(modifier),(index:44), intel-core-m-3, (prob: 0.61)
   T(modifier),(index:45), celeron-n3450, (prob: 0.6)
   T(modifier),(index:46), celeron-n, (prob: 0.62)
   T(modifier),(index:47), mediatekintel-core-mt8127, (prob: 0.6)

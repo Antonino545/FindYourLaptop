@@ -22,7 +22,7 @@ Col: CPU
   T(head),(index:4), intel-atom, (prob: 0.61)
   T(head),(index:5), amd-a4, (prob: 0.63)
   T(head),(index:6), mediatek-8317-dual-core, (prob: 0.6)
-  T(head),(index:7), intelcorem3, (prob: 0.61)
+  T(head),(index:7), intel-core-m-3, (prob: 0.61)
   T(head),(index:8), celeron-n3450, (prob: 0.6)
   T(head),(index:9), celeron-n, (prob: 0.62)
   T(head),(index:10), mediatekintel-core-mt8127, (prob: 0.6)

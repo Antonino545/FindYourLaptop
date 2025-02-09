@@ -89,7 +89,7 @@ Col: CPU
   T(modifier),(index:55), i5-6200u, (prob: 0.61)
   T(modifier),(index:56), i5-7300u, (prob: 0.61)
   T(modifier),(index:57), i5-3317u, (prob: 0.61)
-  T(modifier),(index:58), intelcorem5, (prob: 0.6)
+  T(modifier),(index:58), intel-core-m-5, (prob: 0.6)
 Col: Convertable
   T(modifier),(index:59), false, (prob: 0.9)
 Col: ItemWeight

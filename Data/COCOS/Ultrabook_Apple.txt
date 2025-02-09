@@ -33,7 +33,7 @@ Col: CPU
   T(head),(index:15), i5-3317u, (prob: 0.61)
   T(head),(index:16), i7-1195g, (prob: 0.63)
   T(head),(index:17), i7-1051, (prob: 0.64)
-  T(head),(index:18), intelcorem5, (prob: 0.6)
+  T(head),(index:18), intel-core-m-5, (prob: 0.6)
   T(head),(index:19), i5, (prob: 0.89)
   T(head),(index:20), i7, (prob: 0.88)
 Col: DedicatedGPU
@@ -66,9 +66,9 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:37), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:38), m1, (prob: 0.62)
+  T(modifier),(index:38), apple-m1, (prob: 0.62)
   T(modifier),(index:39), intel-core-m, (prob: 0.62)
-  T(modifier),(index:40), m2, (prob: 0.6)
+  T(modifier),(index:40), apple-m2, (prob: 0.6)
 Col: Height
   T(modifier),(index:41), medium, (prob: 0.9)
 Col: ItemWeight
