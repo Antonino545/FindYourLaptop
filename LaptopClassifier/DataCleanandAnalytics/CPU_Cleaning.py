@@ -40,17 +40,8 @@ def pulisci_modelli_cpu(df, CPU_COLUM):
         r'amdathlongold(\d{4})u': r'amd-athlon-gold-\1u',
         r'intelpentiumsilvern(\d{4})': r'intel-pentium-silver-n\1',
         r'intelpentiumgold(\d{4})': r'intel-pentium-gold-\1',
-        r'applem([1-9])pro': r'm\1-pro',
-        r'applem([1-9])max': r'm\1-max',
-        r'applem([1-9])ultra': r'm\1-ultra',
-        r'applem([1-9])': r'm\1',
-        r'm([1-9])pro': r'm\1-pro',
-        r'm([1-9])max': r'm\1-max',
-        r'm([1-9])ultra': r'm\1-ultra',
-        r'M1pro': 'M1-Pro',
-        r'M1max': 'M1-Max',
-        r'M1ultra': 'M1-Ultra',
-        r'M1chip': 'M1',
+        r'intel\s*core\s*m([3579])': r'intel-core-m-\1',
+        r'\b(?:APPLE\s*)?M(\d+)\s*(MAX|PRO|ULTRA)?': r'Apple-M\1-\2'
 
     }
 
@@ -153,5 +144,5 @@ def extract_cpu_from_title(title, current_cpu_model, brand, year):
 
 if __name__ == '__main__':
     print(extract_cpu_from_title(
-        'Apple Late 2021 MacBook Pro M1 Pro chip 10-core CPU (16-inch, 16GB RAM, 512GB SSD Storage) (QWERTY English) Space Gray (Renewed Premium)',
+        '2021 Apple MacBook Pro with Apple M1 Max Chip (16-inch, 32GB RAM, 1TB SSD Storage) (QWERTY English) Silver (Renewed)',
         'i7', 'Apple', 2024))

@@ -150,7 +150,7 @@ Col: CPU
   T(modifier),(index:118), i7, (prob: 0.88)
   T(modifier),(index:119), i7-1195g, (prob: 0.63)
   T(modifier),(index:120), i7-1051, (prob: 0.64)
-  T(modifier),(index:121), intelcorem5, (prob: 0.6)
+  T(modifier),(index:121), intel-core-m-5, (prob: 0.6)
 Col: ItemWeight
   T(modifier),(index:122), light, (prob: 0.9)
 Col: Length

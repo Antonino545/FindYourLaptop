@@ -146,7 +146,7 @@ Col: CPU
   T(modifier),(index:114), celeron-2955u, (prob: 0.61)
   T(modifier),(index:115), intel-atom, (prob: 0.61)
   T(modifier),(index:116), mediatek-8317-dual-core, (prob: 0.6)
-  T(modifier),(index:117), intelcorem3, (prob: 0.61)
+  T(modifier),(index:117), intel-core-m-3, (prob: 0.61)
   T(modifier),(index:118), mediatekintel-core-mt8127, (prob: 0.6)
   T(modifier),(index:119), celeron-n3160, (prob: 0.61)
   T(modifier),(index:120), a4-9120c, (prob: 0.6)

@@ -27,7 +27,7 @@ Col: CPU
   T(head),(index:9), i5-3317u, (prob: 0.61)
   T(head),(index:10), i7-1195g, (prob: 0.63)
   T(head),(index:11), i7-1051, (prob: 0.64)
-  T(head),(index:12), intelcorem5, (prob: 0.6)
+  T(head),(index:12), intel-core-m-5, (prob: 0.6)
   T(head),(index:13), i5-7200u, (prob: 0.71)
   T(head),(index:14), i5, (prob: 0.79)
   T(head),(index:15), i5-8265u, (prob: 0.63)

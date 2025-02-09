@@ -21,9 +21,9 @@ Col: Touchscreen
 Col: CPU
   T(head),(index:0), i5, (prob: 0.9)
   T(head),(index:1), intel-core-2-duo, (prob: 0.73)
-  T(head),(index:2), m1, (prob: 0.62)
+  T(head),(index:2), apple-m1, (prob: 0.62)
   T(head),(index:3), intel-core-m, (prob: 0.62)
-  T(head),(index:4), m2, (prob: 0.6)
+  T(head),(index:4), apple-m2, (prob: 0.6)
   T(head),(index:5), i7, (prob: 0.89)
 Col: DedicatedGPU
   T(head),(index:6), false, (prob: 0.9)

@@ -85,9 +85,9 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:53), intel-core-2-duo, (prob: 0.73)
-  T(modifier),(index:54), m1, (prob: 0.62)
+  T(modifier),(index:54), apple-m1, (prob: 0.62)
   T(modifier),(index:55), intel-core-m, (prob: 0.62)
-  T(modifier),(index:56), m2, (prob: 0.6)
+  T(modifier),(index:56), apple-m2, (prob: 0.6)
 Col: Length
   T(modifier),(index:57), ultra-compact, (prob: 0.62)
 Col: Resolution

@@ -20,9 +20,9 @@ Col: Touchscreen
 #Head Typical Properties
 Col: CPU
   T(head),(index:0), intel-core-2-duo, (prob: 0.73)
-  T(head),(index:1), m1, (prob: 0.62)
+  T(head),(index:1), apple-m1, (prob: 0.62)
   T(head),(index:2), intel-core-m, (prob: 0.62)
-  T(head),(index:3), m2, (prob: 0.6)
+  T(head),(index:3), apple-m2, (prob: 0.6)
   T(head),(index:4), i5, (prob: 0.76)
   T(head),(index:5), i7, (prob: 0.88)
 Col: DedicatedGPU
