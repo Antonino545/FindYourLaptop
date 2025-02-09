@@ -47,11 +47,15 @@ def pulisci_modelli_cpu(df, CPU_COLUM):
         r'm([1-9])pro': r'm\1-pro',
         r'm([1-9])max': r'm\1-max',
         r'm([1-9])ultra': r'm\1-ultra',
+        r'M1pro': 'M1-Pro',
+        r'M1max': 'M1-Max',
+        r'M1ultra': 'M1-Ultra',
+        r'M1chip': 'M1',
 
     }
 
     for pattern, replacement in sostituzioni.items():
-        df[CPU_COLUM] = df[CPU_COLUM].str.replace(pattern, replacement, regex=True)
+        df[CPU_COLUM] = df[CPU_COLUM].str.replace(pattern, replacement, regex=True, case=False)
 
     df[CPU_COLUM] = df[CPU_COLUM].str.replace(r'-+', '-', regex=True).str.strip('-')
 
@@ -149,5 +153,5 @@ def extract_cpu_from_title(title, current_cpu_model, brand, year):
 
 if __name__ == '__main__':
     print(extract_cpu_from_title(
-        'Apple MacBook Air MJVM2LL/A 11.6-Inch Laptop (1.6 GHz Intel Core i5, 128 GB Hard Drive, Integ   rated Intel HD Graphics 6000, Mac OS X 10.10 Yosemite) (Renewed)',
-        'i7', 'Apple', 2015))
+        'Apple Late 2021 MacBook Pro M1 Pro chip 10-core CPU (16-inch, 16GB RAM, 512GB SSD Storage) (QWERTY English) Space Gray (Renewed Premium)',
+        'i7', 'Apple', 2024))
