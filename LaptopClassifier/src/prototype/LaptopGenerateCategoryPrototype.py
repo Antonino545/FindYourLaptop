@@ -23,6 +23,7 @@ class Conf:
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
+    YEAR_THRESHOLD = 2019
     OUTPUT_PATH = "../../../Data/Prototypes/"
 
     @staticmethod
@@ -111,7 +112,7 @@ class LaptopCategoryAnalyzer:
             row (pd.Series): A row from the dataset representing a laptop.
         """
         category = row['Category'].lower()
-
+        year = row['Year']
         for column in self.columns:
             col_value = str(row[column]) if not pd.isnull(row[column]) else ""
             word_tokens = [w.lower() for w in word_tokenize(col_value)]
@@ -123,6 +124,8 @@ class LaptopCategoryAnalyzer:
                     if word == '0.0':
                         self.laptop_dict[category][column][word] += 0
                     else:
+                        if year < Conf.YEAR_THRESHOLD or year == 0:
+                            self.laptop_dict[category][column][word] += 0.5
                         self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
