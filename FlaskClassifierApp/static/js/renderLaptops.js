@@ -90,21 +90,22 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Price", laptop.price && laptop.price !== "0.00" ? `${laptop.price}€` : "N/D", "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
                         ${createPropertyItem("CPU", laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : "N/A", getCPUInfo(laptop.CPU))}
                         ${createPropertyItem("RAM", laptop.RAM ? `${laptop.RAM} GB` : "N/D")}
-                        ${createPropertyItem("GPU", laptop.GPU ? laptop.GPU.slice(0, 1).toUpperCase() + laptop.GPU.slice(1) : "N/D")}
+                        ${createPropertyItem("GPU", laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace(/-/g, " ") : "N/D")}
                         ${createPropertyItem("GPU Dedicata", laptop.DedicatedGPU ? "Sì" : "No")}
                         ${createPropertyItem("Sistema Operativo", laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Risoluzione", laptop.Resolution && laptop.Resolution !== "Unknown Resolution" ? laptop.Resolution.replace("-", " ") : "N/D", "Qualità dell immagine piu e alta piu e dettagliata")}
                         ${createPropertyItem("Marca", laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Anno di uscita", laptop.Year)}
                         ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), getInfoForWeight(laptop.ItemWeight))}
-                        ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements == "0.0x0.0x0.0" ? "N/D" : laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
+                        ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements === "0x0x0" ? "N/D" : laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
                         ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
                         ${createPropertyItem("Categoria Originale", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
 
                     </div>
-                    <a href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" class="btn btn-primary mt-3">Cerca su Amazon</a>
+                    
+                   <a href="https://www.google.it/search?q=${laptop.title}" class="btn btn-primary mt-3">Cerca su Google</a>
                 </ul>
             </div>
         </div>
