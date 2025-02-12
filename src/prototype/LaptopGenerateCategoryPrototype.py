@@ -24,7 +24,7 @@ class Conf:
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
     YEAR_THRESHOLD = 2019
-    OUTPUT_PATH = "../../../Data/Prototypes/"
+    OUTPUT_PATH = "../../Data/Prototypes/"
 
     @staticmethod
     def get_ignore_characters() -> Set[str]:
@@ -232,7 +232,7 @@ def createPrototype():
         nltk.download('wordnet')
         print("Resources downloaded successfully!")
         print("Loading Laptop data...")
-        filepath = "../../../Data/LaptopDataCleanedCategory.parquet"
+        filepath = "../../Data/LaptopDataCleanedCategory.parquet"
 
         df = pd.read_parquet(os.path.abspath(filepath))
 

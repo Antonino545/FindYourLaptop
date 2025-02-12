@@ -3,8 +3,8 @@ import os
 import pandas as pd
 from tqdm import tqdm
 
-from LaptopClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
-from LaptopClassifier.src.Cocos.CocosReader import read_cocos_with_scene, logger
+from src.classifier.ScoreClassifier import ScoreClassifier
+from src.cocos.CocosReader import read_cocos_with_scene, logger
 
 notConsistent = []
 filetoremove = []
@@ -170,12 +170,12 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         df = classify(file, name, config, balanced, "../../../Data/LaptopDataCleanedCategory.parquet")
         df_total = pd.concat([df_total, df], ignore_index=True)
         if balanced:
-            output_dir = "../../../Data/ClassifiedBalancedThresholdBased"
+            output_dir = "../../Data/ClassifiedBalancedThresholdBased"
         else:
-            output_dir = "../../../Data/ClassifiedThresholdBased"
+            output_dir = "../../Data/ClassifiedThresholdBased"
         save_and_report(df, name, output_dir)
-    if os.path.exists("../../../Data/ClassificationAnalysis/") is False:
-        os.makedirs("../../../Data/ClassificationAnalysis/")
+    if os.path.exists("../../Data/ClassificationAnalysis/") is False:
+        os.makedirs("../../Data/ClassificationAnalysis/")
     if balanced:
         df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedBalancedThresholdBased.parquet",
                             index=False)
@@ -215,14 +215,14 @@ def main():
     """
     Main function to run the threshold-based classifier.
     """
-    prototype_dir = '../../../Data/COCOS'
+    prototype_dir = '../../Data/COCOS'
     config = ScoreClassifier()
     ClassifiedThresholdBased(prototype_dir, config, balanced=False)
     ClassifiedThresholdBased(prototype_dir, config, balanced=True)
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../../Data/COCOS/Workstation_Gaming.txt", False,
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Gaming.txt", False,
                                             '../../../Data/LaptopDataCleanedCategory.parquet')
     print(df)
 
