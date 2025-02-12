@@ -85,7 +85,7 @@ class TextCleaner:
         Returns:
             bool: True if the word should be kept, False otherwise.
         """
-        if len(word) <= 1 or word in self.ignore_word:
+        if word in self.ignore_word:
             return False
         return True
 
@@ -126,7 +126,8 @@ class LaptopCategoryAnalyzer:
                     else:
                         if year < Conf.YEAR_THRESHOLD or year == 0:
                             self.laptop_dict[category][column][word] += 0.5
-                        self.laptop_dict[category][column][word] += 1
+                        else:
+                            self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
@@ -213,6 +214,7 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     for word, count in word_freq.items():
         if len(word_freq) == 1:
             return {word: 1}
+
         freq = count / total_words
         if freq >= avg_freq:
             score = (Conf.MIN_SCORE +
