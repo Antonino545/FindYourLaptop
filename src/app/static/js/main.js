@@ -8,7 +8,7 @@ let isLoading = false;
 let hasMoreItems = true;
 let link = "";
 let budget = "";
-let classifitorDropdown = "";
+let classifierDropdown = "";
 
 function filterLaptopsByBudget(laptops, budget, rate) {
     // Convert prices to EUR
@@ -183,8 +183,8 @@ function createIntersectionObserver() {
 }
 
 function selectOption(option) {
-    classifitorDropdown = option;
-    console.log(option);
+    classifierDropdown = option;
+    console.log("The type of  classificator is: " + classifierDropdown);
     document.getElementById("option1").classList.remove("btn-primary");
     document.getElementById("option2").classList.remove("btn-primary");
     document.getElementById("option1").classList.add("btn-outline-primary");
@@ -206,22 +206,22 @@ function selectOption(option) {
 document.addEventListener("DOMContentLoaded", function () {
     createIntersectionObserver();
     selectOption('ClassifiedThresholdBased');
-    classifitorDropdown = "ClassifiedThresholdBased";
+    classifierDropdown = "ClassifiedThresholdBased";
     document
         .getElementById("submitBtn")
         .addEventListener("click", async function () {
             const selectedCategory1 = document.getElementById("headDropdown").value;
             const selectedCategory2 = document.getElementById("modfieDropdown").value;
 
-            if (!classifitorDropdown) {
+            if (!classifierDropdown) {
                 const container = document.getElementById("laptopContainer");
                 container.innerHTML = "";
                 showAlert("Seleziona una classificazione.", "danger");
                 return;
             }
-            if (classifitorDropdown === "ClassifiedThresholdBased") {
+            if (classifierDropdown === "ClassifiedThresholdBased") {
                 link = "/data/ClassifiedThresholdBased/";
-            } else if (classifitorDropdown === "ClassifiedBalancedThresholdBased") {
+            } else if (classifierDropdown === "ClassifiedBalancedThresholdBased") {
                 link = "/data/ClassifiedBalancedThresholdBased/";
             } else {
                 link = "/data/ClassifiedHighScore/";

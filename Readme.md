@@ -42,7 +42,7 @@ python LaptopClassifier/src/prototype/LaptopCatalogPrototype.py
 Run the following script to create the Cocos and Check consistency :
 
 ```bash
-python LaptopClassifier/src/Cocos/LaptopCheckConsistency.py
+python LaptopClassifier/src/cocos/LaptopCheckConsistency.py
 ```
 
 ### STEP 6: Run the 2 Classification Models
@@ -50,7 +50,7 @@ python LaptopClassifier/src/Cocos/LaptopCheckConsistency.py
 Run the following script to create the Classification Models:
 
 ```bash
-python LaptopClassifier/src/Classifier/ClassifiedThresholdBased.py
+python LaptopClassifier/src/classifier/ClassifiedThresholdBased.py
 ```
 
 ### STEP 7: For the visualization of the data use the Flask API

@@ -7,22 +7,28 @@ import os
 import shutil
 from typing import List, Dict, Tuple, Any
 
-from LaptopClassifier.src.Cocos.CocosGenerator import process_prototypes
-from LaptopClassifier.src.Cocos.CocosReader import read_cocos_file
-from LaptopClassifier.src.Onto.ManageOntology import ManageOntology
-from LaptopClassifier.src.common import logger
+from src.cocos.CocosGenerator import process_prototypes
+from src.cocos.CocosReader import read_cocos_file
+from src.common import logger
+from src.onto.ManageOntology import ManageOntology
 
 
-def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tuple]]:
+def extract_attributes(cocos):
     """
     Extracts typical and rigid attributes from concept data.
-    Returns (typical_attributes, rigid_attributes) tuple.
+
+    Returns:
+         tuple:
+            - typical_attributes: list of tuples with elements
+              Property(index, col:attribute, probability, is_head, -/+)
+            - rigid_attributes: list of tuples with elements
+              Property(col:attribute, is_head, -/+)
     """
     typical_attributes, rigid_attributes = [], []
 
     for concept in ['head_concept', 'modifier_concept']:
         # Process typical properties
-        for col, attrs in combined[concept]['typical_properties'].items():
+        for col, attrs in cocos[concept]['typical_properties'].items():
             for attr in attrs:
                 prefix = '-' if attr['attribute'].startswith('-') else '+'
 
@@ -38,7 +44,7 @@ def extract_attributes(combined: Dict[str, Any]) -> Tuple[List[Tuple], List[Tupl
                 ))
 
         # Process rigid properties
-        for col, attrs in combined[concept]['rigid_properties'].items():
+        for col, attrs in cocos[concept]['rigid_properties'].items():
             for attr in attrs:
                 prefix = '-' if attr.startswith('-') else '+'
                 rigid_attributes.append((
@@ -260,17 +266,17 @@ async def LaptopCheckConsistency():
     """
     Main function to check the consistency of the COCOS files and create the scene
     """
-    prototype_dir = '../../../Data/Prototypes/'
+    prototype_dir = '../../Data/Prototypes/'
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")
         return
 
-    process_all_cocos_files('../../../Data/COCOS')
+    process_all_cocos_files('../../Data/COCOS')
 
 
 def test():
-    file_path = "../../../Data/COCOS/Workstation_Gaming.txt"
+    file_path = "../../Data/COCOS/Workstation_Gaming.txt"
     data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
     laptop_check_consistency(data, "Apple_Chromebook.txt")
 

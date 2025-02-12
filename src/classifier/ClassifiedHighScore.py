@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from LaptopClassifier.src.Classifier.ScoreClassifier import ScoreClassifier
-from LaptopClassifier.src.Cocos.CocosReader import read_cocos_with_scene
+from src.classifier.ScoreClassifier import ScoreClassifier
+from src.cocos.CocosReader import read_cocos_with_scene
 
 
 def apply_typical_score(df: pd.DataFrame, property_column: str, attribute: str, score: float, category: str) -> None:
@@ -105,7 +105,7 @@ def save_categorized_results(df: pd.DataFrame, output_dir: str = "../../../Data/
     )
 
     # Remove intermediate score columns
-    df.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedHighScore.parquet", index=False)
+    df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedHighScore.parquet", index=False)
     categories = df['Classification'].unique()
     categoriesinthefolder = [f.replace('.parquet', '') for f in os.listdir(output_dir)]
     removeoldcategories = [f for f in categoriesinthefolder if f not in categories]
@@ -124,7 +124,7 @@ def run_high_score_classifier(data_path: str, config) -> None:
     Main classification process that reads input data and processes all concept files
     """
     # Load dataset
-    df = pd.read_parquet('../../../Data/LaptopDataCleanedCategory.parquet')
+    df = pd.read_parquet('../../Data/LaptopDataCleanedCategory.parquet')
 
     # Process each concept file
     for file in tqdm(os.listdir(data_path), desc="Processing concept files"):
@@ -143,7 +143,7 @@ def run_high_score_classifier(data_path: str, config) -> None:
 def main():
     config = ScoreClassifier()
 
-    run_high_score_classifier('../../../Data/COCOS', config)
+    run_high_score_classifier('../../Data/COCOS', config)
 
 
 if __name__ == '__main__':

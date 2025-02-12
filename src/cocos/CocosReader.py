@@ -1,8 +1,7 @@
 import os
 import re
 
-from LaptopClassifier.src.Property import Property
-from LaptopClassifier.src.common import logger
+from src.common import logger
 
 
 def parse_property_line(line: str, current_column=None):
@@ -18,7 +17,7 @@ def parse_property_line(line: str, current_column=None):
         current_column (str, optional): The current column name. Defaults to "unknown".
 
     Returns:
-        Property: Parsed property object or None if parsing fails.
+        dict: Parsed property object or None if parsing fails.
     """
     # Updated regex to match optional (index:X) and T() patterns
     property_pattern = re.compile(
@@ -33,13 +32,13 @@ def parse_property_line(line: str, current_column=None):
             attribute = match.group(3).strip()  # e.g., "i7-8650u"
             prob = float(match.group(4))  # e.g., 0.64
 
-            # Return the parsed Property object
-            return Property(
-                attribute=attribute,
-                prob=prob,
-                column=current_column or "unknown",
-                index=index
-            )
+            # Return the parsed property as a dictionary
+            return {
+                "attribute": attribute,
+                "prob": prob,
+                "column": current_column or "unknown",
+                "index": index
+            }
         except (ValueError, IndexError) as e:
             logger.warning(f"Error parsing property line: {line}. Error: {e}")
 
@@ -149,7 +148,7 @@ def read_cocos_file(file_path: str):
                             if current_column not in target:
                                 target[current_column] = []
 
-                            target[current_column].append(prop.to_dict(include_column=False))
+                            target[current_column].append(prop)
 
                 except Exception as parse_error:
                     logger.warning(f"Error parsing line: {line}. Error: {parse_error}")
@@ -230,6 +229,6 @@ def filter_zero_value_properties(data: dict, scene: list[str]) -> None:
 
 if __name__ == '__main__':
     # Example Usage
-    file_path = "../../../Data/COCOS/Apple_Gaming.txt"
+    file_path = "../../Data/COCOS/Apple_Gaming.txt"
     cocos_data = read_cocos_with_scene(file_path)
     print(cocos_data)

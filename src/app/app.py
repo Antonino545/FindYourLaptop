@@ -3,7 +3,7 @@ import os
 import pandas as pd
 from flask import Flask, render_template, jsonify
 
-from LaptopClassifier.src.Classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSingleData
+from src.classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSingleData
 
 app = Flask(__name__)
 
@@ -29,8 +29,8 @@ def ClassifiedHighScore(name):
 @app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
 def ClassifiedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    laptoppath = os.path.join(base_dir, f'../Data/LaptopDataCleanedCategory.parquet')
-    CocosPath = os.path.join(base_dir, f'../Data/COCOS/{name}.txt')
+    laptoppath = os.path.join(base_dir, f'../../Data/LaptopDataCleanedCategory.parquet')
+    CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
     try:
         df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath)
         return df.to_json(orient='records')
@@ -42,8 +42,8 @@ def ClassifiedThresholdBased(name):
 @app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
 def ClassifiedBalancedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    laptoppath = os.path.join(base_dir, f'../Data/LaptopDataCleanedCategory.parquet')
-    CocosPath = os.path.join(base_dir, f'../Data/COCOS/{name}.txt')
+    laptoppath = os.path.join(base_dir, f'../..//Data/LaptopDataCleanedCategory.parquet')
+    CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
     try:
         df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptoppath)
         return df.to_json(orient='records')
