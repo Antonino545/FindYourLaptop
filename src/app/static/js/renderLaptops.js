@@ -97,7 +97,11 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Marca", laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Anno di uscita", laptop.Year)}
                         ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), getInfoForWeight(laptop.ItemWeight))}
-                        ${createPropertyItem("Dimensioni", laptop.LaptopMeasurements === "0x0x0" ? "N/D" : laptop.LaptopMeasurements, "Lunghezza x Larghezza x Altezza in cm")}
+${createPropertyItem(
+            "Dimensioni",
+            laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? "N/D" : laptop.LaptopMeasurements,
+            "Lunghezza x Larghezza x Altezza in cm"
+        )}
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
                         ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
                         ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}

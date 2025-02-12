@@ -167,7 +167,7 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, config, balanced, "../../../Data/LaptopDataCleanedCategory.parquet")
+        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleanedCategory.parquet")
         df_total = pd.concat([df_total, df], ignore_index=True)
         if balanced:
             output_dir = "../../Data/ClassifiedBalancedThresholdBased"
@@ -176,11 +176,13 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         save_and_report(df, name, output_dir)
     if os.path.exists("../../Data/ClassificationAnalysis/") is False:
         os.makedirs("../../Data/ClassificationAnalysis/")
+
+    df_total = df_total[df_total['Classification'] != 'not classified']
     if balanced:
-        df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedBalancedThresholdBased.parquet",
+        df_total.to_parquet("../../Data/ClassificationAnalysis/ClassifiedBalancedThresholdBased.parquet",
                             index=False)
     else:
-        df_total.to_parquet("../../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
+        df_total.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
     logger.info("Finished processing all files")
     print("Not consistent files:")
     for file in notConsistent:
@@ -189,6 +191,8 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         print("Files removed:")
         for file in filetoremove:
             print(file)
+    notConsistent.clear()
+    filetoremove.clear()
     if balanced:
         logger.info("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
     else:
@@ -218,12 +222,13 @@ def main():
     prototype_dir = '../../Data/COCOS'
     config = ScoreClassifier()
     ClassifiedThresholdBased(prototype_dir, config, balanced=False)
+
     ClassifiedThresholdBased(prototype_dir, config, balanced=True)
 
 
 def test():
     df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Gaming.txt", False,
-                                            '../../../Data/LaptopDataCleanedCategory.parquet')
+                                            '../../Data/LaptopDataCleanedCategory.parquet')
     print(df)
 
 

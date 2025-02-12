@@ -1,35 +1,33 @@
 {
   "Chromebook": {
     "DiskCapacity": {
-      "16gb": 0.81,
-      "64gb": 0.69,
+      "16gb": 0.73,
+      "64gb": 0.77,
       "32gb": 0.9,
-      "128gb": 0.6
+      "128gb": 0.7,
+      "256gb": 0.6
     },
     "CPU": {
-      "celeron": 0.9,
-      "pentium": 0.62,
-      "celeron-n4500": 0.62,
-      "celeron-n4000": 0.75,
-      "mediatek-mt8183": 0.66,
-      "celeron-2955u": 0.61,
-      "celeron-n4020": 0.7,
-      "celeron-n2840": 0.63,
-      "celeron-n3060": 0.73,
+      "celeron": 0.86,
+      "pentium": 0.63,
+      "celeron-n4500": 0.64,
+      "celeron-n4000": 0.87,
+      "mediatek-mt8183": 0.71,
+      "celeron-n4020": 0.79,
+      "celeron-n2840": 0.62,
+      "celeron-n3060": 0.74,
       "intel-atom": 0.61,
-      "amd-a4": 0.63,
-      "celeron-n3350": 0.8,
-      "amd-a6": 0.61,
+      "amd-a4": 0.66,
+      "celeron-n3350": 0.9,
+      "amd-a6": 0.62,
       "mediatek-8317-dual-core": 0.6,
-      "i3-8130u": 0.62,
-      "intel-core-m-3": 0.61,
+      "i3-8130u": 0.64,
+      "intel-core-m-3": 0.62,
       "celeron-n3450": 0.6,
-      "i5": 0.6,
-      "celeron-n": 0.62,
-      "mediatekintel-core-mt8127": 0.6,
-      "celeron-n3160": 0.61,
-      "a4-9120c": 0.6,
-      "i3-1011": 0.61
+      "celeron-n": 0.63,
+      "mediatekintel-core-mt8127": 0.61,
+      "a4-9120c": 0.61,
+      "i3-1011": 0.63
     },
     "GPU": {
       "integrated": 0.9
@@ -38,11 +36,15 @@
       "chrome-os": 1
     },
     "ItemWeight": {
+      "medium": 0.6,
       "light": 0.9
     },
     "Resolution": {
       "1366x768": 0.9,
       "1920x1080": 0.6
+    },
+    "RAM": {
+      "4": 0.9
     },
     "Length": {
       "ultra-compact": 0.9,
@@ -59,7 +61,7 @@
     },
     "ScreenSize": {
       "11.6": 0.9,
-      "15.6": 0.66,
+      "15.6": 0.68,
       "13.3": 0.6
     },
     "Touchscreen": {
@@ -67,9 +69,6 @@
     },
     "Convertable": {
       "false": 0.9
-    },
-    "RAM": {
-      "16": 0.9
     }
   }
 }
