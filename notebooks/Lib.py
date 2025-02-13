@@ -188,6 +188,11 @@ def categorize_measurement(value, thresholds, categories):
     return categories[-1]  # Restituisce l'ultima categoria se il valore supera tutti i limiti.
 
 
+def to_percentage(score):
+    capped = min(score, 1.4)
+    return (capped / 1.4) * 100
+
+
 if __name__ == '__main__':
     print(extract_ram_from_title(
         'NewLenovo ThinkPad P17 Gen 2 Mobile Workstation Laptop, 17.3" 4K UHD IPS Non-Touch 500nits, Intel Xeon W-11855M, 128GB RAM 4TB SSD, RTX A4000 8GB, Win11 Pro Webcam Fingerprint Thunderbolt',

@@ -146,10 +146,11 @@ class LaptopCategoryAnalyzer:
                     if scores:
                         data_to_write[attribute] = scores
                 if (category == 'workstation' or category == 'gaming') and attribute == 'CPU':
-                    scores['-i5'] = 1
+                    if category == 'workstation':
+                        scores['-i5'] = 1
+                        scores['-r5'] = 1
                     scores['-i3'] = 1
                     scores['-r3'] = 1
-                    scores['-r5'] = 1
                     scores['-pentium'] = 1
                     scores['-celeron'] = 1
                     scores['-amd-a'] = 1
