@@ -134,10 +134,8 @@ Col: Width
 
 #Modifier Rigid Properties
 Col: CPU
-  modifier, -i5
   modifier, -i3
   modifier, -r3
-  modifier, -r5
   modifier, -pentium
   modifier, -celeron
   modifier, -amd-a
@@ -152,6 +150,16 @@ Col: CPU
   modifier, -a10
   modifier, -a12
   modifier, -Intel-core-2-duo
+  modifier, -i5
+  modifier, -r5
+Col: RAM
+  modifier, -1
+  modifier, -2
+  modifier, -3
+  modifier, -4
+  modifier, -5
+  modifier, -6
+  modifier, -7
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Workstation consistency check:

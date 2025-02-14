@@ -11,10 +11,8 @@ Modifier Concept Count : 1
 
 #Head Rigid Properties
 Col: CPU
-  head, -i5
   head, -i3
   head, -r3
-  head, -r5
   head, -pentium
   head, -celeron
   head, -amd-a
@@ -29,6 +27,16 @@ Col: CPU
   head, -a10
   head, -a12
   head, -Intel-core-2-duo
+  head, -i5
+  head, -r5
+Col: RAM
+  head, -1
+  head, -2
+  head, -3
+  head, -4
+  head, -5
+  head, -6
+  head, -7
 
 #Head Typical Properties
 Col: CPU
@@ -178,10 +186,8 @@ Col: Resolution
 
 #Modifier Rigid Properties
 Col: CPU
-  modifier, -i5
   modifier, -i3
   modifier, -r3
-  modifier, -r5
   modifier, -pentium
   modifier, -celeron
   modifier, -amd-a
@@ -198,6 +204,14 @@ Col: CPU
   modifier, -Intel-core-2-duo
 Col: DedicatedGPU
   modifier, true
+Col: RAM
+  modifier, -1
+  modifier, -2
+  modifier, -3
+  modifier, -4
+  modifier, -5
+  modifier, -6
+  modifier, -7
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Workstation_Gaming consistency check:
