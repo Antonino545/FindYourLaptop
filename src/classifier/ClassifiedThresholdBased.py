@@ -227,7 +227,7 @@ def main():
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Gaming.txt", False,
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Chromebook.txt", False,
                                             '../../Data/LaptopDataCleanedCategory.parquet')
     print(df)
 

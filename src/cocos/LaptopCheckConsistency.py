@@ -116,19 +116,22 @@ def check_conflicts(typical_attributes, rigid_attributes):
 
         for t in typical_attributes:
             col_typ, name_typ = t[1].split(':')
-
             # Negative rigid attribute conflicts with typical attribute
-            if r[2] == '-' and col_ryg == col_typ and name_ryg in name_typ:
-                typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
-                conflicts.setdefault(col_typ, set()).add(typical_conflict)
-
-            # Positive rigid attribute with different typical attribute
-            elif (r[2] == '+' and
-                  col_typ == col_ryg and
-                  name_typ != name_ryg and
-                  t[3] != r[1]):
-                typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
-                conflicts.setdefault(col_typ, set()).add(typical_conflict)
+            if r[2] == '-' and col_ryg == col_typ and col_typ == 'RAM':
+                if name_ryg == name_typ:
+                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    conflicts.setdefault(col_typ, set()).add(typical_conflict)
+            else:
+                if r[2] == '-' and col_ryg == col_typ and name_ryg in name_typ:
+                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    conflicts.setdefault(col_typ, set()).add(typical_conflict)
+                # Positive rigid attribute with different typical attribute
+                elif (r[2] == '+' and
+                      col_typ == col_ryg and
+                      name_typ != name_ryg and
+                      t[3] != r[1]):
+                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    conflicts.setdefault(col_typ, set()).add(typical_conflict)
 
     # Convert sets to lists for final output
     return {col: list(col_conflicts) for col, col_conflicts in conflicts.items()}
@@ -278,7 +281,7 @@ async def LaptopCheckConsistency():
 def test():
     file_path = "../../Data/COCOS/Workstation_Gaming.txt"
     data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-    laptop_check_consistency(data, "Apple_Chromebook.txt")
+    laptop_check_consistency(data, "Workstation_Gaming.txt")
 
 
 if __name__ == '__main__':

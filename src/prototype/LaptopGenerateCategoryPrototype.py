@@ -131,45 +131,36 @@ class LaptopCategoryAnalyzer:
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
-        global scores
         os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
+
+        def add_negative_scores(category: str, attribute: str, scores: dict):
+            """Adds predefined negative scores based on category and attribute."""
+            if attribute == 'CPU' and (category == 'gaming' or category == 'workstation'):
+                scores.update({
+                    '-i3': 1, '-r3': 1, '-pentium': 1, '-celeron': 1,
+                    '-amd-a': 1, '-athlon': 1, '-intel-core-m': 1, '-atom': 1,
+                    '-mediatek': 1, '-a4': 1, '-a6': 1, '-a8': 1, '-a9': 1,
+                    '-a10': 1, '-a12': 1, '-Intel-core-2-duo': 1
+                })
+                if category == 'workstation':
+                    scores.update({'-i5': 1, '-r5': 1})
+
+            if attribute == 'RAM' and (category == 'gaming' or category == 'workstation'):
+                for i in range(1, 8):
+                    scores[f'-{i}'] = 1
 
         for category, attributes in self.laptop_dict.items():
             data_to_write = {}
 
             for attribute, word_freq in attributes.items():
                 total_words = sum(word_freq.values())
-
                 if total_words > 0:
-
                     scores = calculate_scores(word_freq, total_words)
                     if scores:
+                        add_negative_scores(category, attribute, scores)
                         data_to_write[attribute] = scores
-                if (category == 'workstation' or category == 'gaming') and attribute == 'CPU':
-                    if category == 'workstation':
-                        scores['-i5'] = 1
-                        scores['-r5'] = 1
-                    scores['-i3'] = 1
-                    scores['-r3'] = 1
-                    scores['-pentium'] = 1
-                    scores['-celeron'] = 1
-                    scores['-amd-a'] = 1
-                    scores['-athlon'] = 1
-                    scores['-intel-core-m'] = 1
-                    scores['-atom'] = 1
-                    scores['-mediatek'] = 1
-                    scores['-a4'] = 1
-                    scores['-a6'] = 1
-                    scores['-a8'] = 1
-                    scores['-a9'] = 1
-                    scores['-a10'] = 1
-                    scores['-a12'] = 1
-                    scores['-Intel-core-2-duo'] = 1
 
-            file_path = os.path.join(
-                Conf.OUTPUT_PATH,
-                f"{category.capitalize()}.json"
-            )
+            file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
             with open(file_path, "w", encoding="utf-8") as file:
                 json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
