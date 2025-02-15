@@ -18,86 +18,86 @@ Col: ItemWeight
 #Head Typical Properties
 Col: CPU
   T(head),(index:0), i7, (prob: 0.9)
-  T(head),(index:1), celeron, (prob: 0.65)
-  T(head),(index:2), i5, (prob: 0.83)
+  T(head),(index:1), celeron, (prob: 0.64)
+  T(head),(index:2), i5, (prob: 0.84)
 Col: Convertable
   T(head),(index:3), false, (prob: 0.9)
 Col: DedicatedGPU
   T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:5), 512gb, (prob: 0.82)
+  T(head),(index:5), 512gb, (prob: 0.79)
   T(head),(index:6), 256gb, (prob: 0.9)
-  T(head),(index:7), 1tb, (prob: 0.75)
+  T(head),(index:7), 1tb, (prob: 0.74)
   T(head),(index:8), 128gb, (prob: 0.67)
 Col: GPU
   T(head),(index:9), integrated, (prob: 0.9)
 Col: Length
-  T(head),(index:10), ultra-compact, (prob: 0.6)
-  T(head),(index:11), compact, (prob: 0.75)
+  T(head),(index:10), compact, (prob: 0.9)
+  T(head),(index:11), ultra-compact, (prob: 0.6)
 Col: OS
   T(head),(index:12), windows-10, (prob: 0.9)
-  T(head),(index:13), windows-11, (prob: 0.63)
+  T(head),(index:13), windows-11, (prob: 0.61)
 Col: RAM
-  T(head),(index:14), 8, (prob: 0.9)
-  T(head),(index:15), 16, (prob: 0.6)
+  T(head),(index:14), 4, (prob: 0.64)
+  T(head),(index:15), 8, (prob: 0.9)
+  T(head),(index:16), 16, (prob: 0.67)
 Col: Resolution
-  T(head),(index:16), 1920x1200, (prob: 0.6)
-  T(head),(index:17), 3840x2160, (prob: 0.61)
-  T(head),(index:18), 1920x1080, (prob: 0.89)
+  T(head),(index:17), 1920x1200, (prob: 0.6)
+  T(head),(index:18), 3840x2160, (prob: 0.61)
+  T(head),(index:19), 1920x1080, (prob: 0.86)
 Col: ScreenSize
-  T(head),(index:19), 13.5, (prob: 0.6)
-  T(head),(index:20), 13.3, (prob: 0.75)
+  T(head),(index:20), 13.5, (prob: 0.6)
+  T(head),(index:21), 13.3, (prob: 0.75)
 Col: Touchscreen
-  T(head),(index:21), false, (prob: 0.9)
+  T(head),(index:22), false, (prob: 0.9)
 Col: Width
-  T(head),(index:22), narrow, (prob: 0.9)
+  T(head),(index:23), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:23), pentium, (prob: 0.63)
-  T(modifier),(index:24), r5, (prob: 0.65)
-  T(modifier),(index:25), i3, (prob: 0.7)
-  T(modifier),(index:26), amd-a-series, (prob: 0.6)
-  T(modifier),(index:27), amd-a6, (prob: 0.61)
-  T(modifier),(index:28), amd-athlon-gold-3150u, (prob: 0.6)
-  T(modifier),(index:29), intel-pentium-silver-n5030, (prob: 0.6)
-  T(modifier),(index:30), amd-a4, (prob: 0.6)
-  T(modifier),(index:31), amd-athlon-silver-3050u, (prob: 0.6)
-  T(modifier),(index:32), amd-a9, (prob: 0.6)
-  T(modifier),(index:33), r3, (prob: 0.63)
+  T(modifier),(index:24), pentium, (prob: 0.63)
+  T(modifier),(index:25), r5, (prob: 0.64)
+  T(modifier),(index:26), i3, (prob: 0.69)
+  T(modifier),(index:27), amd-a-series, (prob: 0.6)
+  T(modifier),(index:28), amd-a6, (prob: 0.61)
+  T(modifier),(index:29), amd-a8, (prob: 0.6)
+  T(modifier),(index:30), amd-athlon-gold-3150u, (prob: 0.6)
+  T(modifier),(index:31), amd-a10, (prob: 0.6)
+  T(modifier),(index:32), intel-pentium-silver-n5030, (prob: 0.6)
+  T(modifier),(index:33), amd-a4, (prob: 0.6)
+  T(modifier),(index:34), amd-athlon-silver-3050u, (prob: 0.6)
+  T(modifier),(index:35), amd-a9, (prob: 0.6)
+  T(modifier),(index:36), r3, (prob: 0.62)
 Col: DiskCapacity
-  T(modifier),(index:34), 2tb, (prob: 0.61)
-  T(modifier),(index:35), 128gb+1tb, (prob: 0.6)
-  T(modifier),(index:36), 500gb, (prob: 0.68)
-  T(modifier),(index:37), 32gb, (prob: 0.6)
-  T(modifier),(index:38), 64gb, (prob: 0.63)
-  T(modifier),(index:39), 256gb+1tb, (prob: 0.6)
-  T(modifier),(index:40), 320gb, (prob: 0.61)
-  T(modifier),(index:41), 750gb, (prob: 0.6)
+  T(modifier),(index:37), 2tb, (prob: 0.61)
+  T(modifier),(index:38), 128gb+1tb, (prob: 0.6)
+  T(modifier),(index:39), 500gb, (prob: 0.72)
+  T(modifier),(index:40), 32gb, (prob: 0.61)
+  T(modifier),(index:41), 64gb, (prob: 0.63)
+  T(modifier),(index:42), 256gb+1tb, (prob: 0.6)
+  T(modifier),(index:43), 320gb, (prob: 0.62)
+  T(modifier),(index:44), 750gb, (prob: 0.61)
 Col: Height
-  T(modifier),(index:42), medium, (prob: 0.9)
+  T(modifier),(index:45), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:43), medium, (prob: 0.6)
-  T(modifier),(index:44), heavy, (prob: 0.9)
+  T(modifier),(index:46), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:45), standard, (prob: 0.9)
+  T(modifier),(index:47), standard, (prob: 0.9)
 Col: OS
-  T(modifier),(index:46), windows-8, (prob: 0.6)
-Col: RAM
-  T(modifier),(index:47), 4, (prob: 0.6)
+  T(modifier),(index:48), windows-8, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:48), 1600x900, (prob: 0.6)
-  T(modifier),(index:49), 1366x768, (prob: 0.9)
+  T(modifier),(index:49), 1600x900, (prob: 0.6)
+  T(modifier),(index:50), 1366x768, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:50), 15.6, (prob: 0.9)
-  T(modifier),(index:51), 17.3, (prob: 0.67)
-  T(modifier),(index:52), 11.6, (prob: 0.6)
+  T(modifier),(index:51), 15.6, (prob: 0.9)
+  T(modifier),(index:52), 17.3, (prob: 0.66)
+  T(modifier),(index:53), 11.6, (prob: 0.6)
 Col: Width
-  T(modifier),(index:53), medium, (prob: 0.6)
+  T(modifier),(index:54), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Notebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']

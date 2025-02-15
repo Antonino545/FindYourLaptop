@@ -1,23 +1,21 @@
 {
   "Chromebook": {
     "DiskCapacity": {
-      "16gb": 0.73,
-      "64gb": 0.77,
+      "16gb": 0.74,
+      "64gb": 0.7,
       "32gb": 0.9,
-      "128gb": 0.7,
-      "256gb": 0.6
+      "128gb": 0.6
     },
     "CPU": {
       "celeron": 0.9,
       "pentium": 0.61,
       "mediatek-mt8183": 0.62,
-      "i3": 0.63,
-      "i5": 0.61,
+      "i3": 0.62,
+      "i5": 0.6,
       "intel-atom": 0.6,
       "amd-a4": 0.61,
       "amd-a6": 0.6,
-      "intel-core-m-3": 0.6,
-      "a4-9120c": 0.6
+      "intel-core-m-3": 0.6
     },
     "GPU": {
       "integrated": 0.9
@@ -26,7 +24,6 @@
       "chrome-os": 1
     },
     "ItemWeight": {
-      "medium": 0.6,
       "light": 0.9
     },
     "Resolution": {
@@ -51,7 +48,7 @@
     },
     "ScreenSize": {
       "11.6": 0.9,
-      "15.6": 0.68,
+      "15.6": 0.67,
       "13.3": 0.6
     },
     "Touchscreen": {

@@ -17,19 +17,19 @@ Col: Touchscreen
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i3, (prob: 0.61)
+  T(head),(index:0), i3, (prob: 0.6)
   T(head),(index:1), celeron, (prob: 0.6)
   T(head),(index:2), i5, (prob: 0.77)
   T(head),(index:3), i7, (prob: 0.86)
-  T(head),(index:4), r7, (prob: 0.65)
-  T(head),(index:5), r5, (prob: 0.64)
+  T(head),(index:4), r7, (prob: 0.64)
+  T(head),(index:5), r5, (prob: 0.63)
 Col: DedicatedGPU
   T(head),(index:6), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:7), 128gb, (prob: 0.62)
-  T(head),(index:8), 1tb, (prob: 0.88)
-  T(head),(index:9), 512gb, (prob: 0.84)
-  T(head),(index:10), 256gb, (prob: 0.71)
+  T(head),(index:7), 128gb, (prob: 0.63)
+  T(head),(index:8), 1tb, (prob: 0.89)
+  T(head),(index:9), 512gb, (prob: 0.83)
+  T(head),(index:10), 256gb, (prob: 0.72)
   T(head),(index:11), 2tb, (prob: 0.64)
 Col: GPU
   T(head),(index:12), integrated, (prob: 0.9)
@@ -44,10 +44,10 @@ Col: OS
   T(head),(index:17), windows-11, (prob: 0.6)
   T(head),(index:18), windows-10, (prob: 0.9)
 Col: RAM
-  T(head),(index:19), 4, (prob: 0.6)
-  T(head),(index:20), 8, (prob: 0.76)
+  T(head),(index:19), 4, (prob: 0.61)
+  T(head),(index:20), 8, (prob: 0.78)
   T(head),(index:21), 16, (prob: 0.9)
-  T(head),(index:22), 32, (prob: 0.69)
+  T(head),(index:22), 32, (prob: 0.67)
 Col: Resolution
   T(head),(index:23), 1366x768, (prob: 0.6)
   T(head),(index:24), 1920x1080, (prob: 0.9)
@@ -65,46 +65,50 @@ Col: CPU
 Col: Convertable
   T(modifier),(index:31), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:32), 256gb+1tb, (prob: 0.62)
-  T(modifier),(index:33), 128gb+1tb, (prob: 0.6)
+  T(modifier),(index:32), 256gb+1tb, (prob: 0.64)
+  T(modifier),(index:33), 128gb+1tb, (prob: 0.61)
   T(modifier),(index:34), 1tb+1tb, (prob: 0.6)
   T(modifier),(index:35), 512gb+1tb, (prob: 0.62)
+  T(modifier),(index:36), 1tb+256gb, (prob: 0.6)
+  T(modifier),(index:37), 1tb+128gb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:36), nvidia-gtx-1050, (prob: 0.66)
-  T(modifier),(index:37), nvidia-gtx-1650, (prob: 0.9)
-  T(modifier),(index:38), nvidia-gtx-1070, (prob: 0.63)
-  T(modifier),(index:39), nvidia-gtx-1650-ti, (prob: 0.65)
-  T(modifier),(index:40), nvidia-rtx-2060, (prob: 0.8)
-  T(modifier),(index:41), nvidia-rtx-3050-ti, (prob: 0.75)
-  T(modifier),(index:42), nvidia-rtx-2070, (prob: 0.7)
-  T(modifier),(index:43), nvidia-rtx-3060, (prob: 0.88)
-  T(modifier),(index:44), nvidia-gtx-1660-ti, (prob: 0.75)
-  T(modifier),(index:45), nvidia-gtx-1050-ti, (prob: 0.65)
-  T(modifier),(index:46), nvidia-gtx-1060, (prob: 0.68)
-  T(modifier),(index:47), nvidia-rtx-3080, (prob: 0.66)
-  T(modifier),(index:48), nvidia-rtx-3070, (prob: 0.75)
-  T(modifier),(index:49), nvidia-rtx-2070-super, (prob: 0.63)
-  T(modifier),(index:50), nvidia-gtx-1080, (prob: 0.6)
-  T(modifier),(index:51), nvidia-gtx-960m, (prob: 0.63)
-  T(modifier),(index:52), nvidia-rtx-3070-ti, (prob: 0.64)
-  T(modifier),(index:53), nvidia-gtx-970m, (prob: 0.61)
-  T(modifier),(index:54), nvidia-rtx-3080-ti, (prob: 0.61)
-  T(modifier),(index:55), nvidia-rtx-2080, (prob: 0.61)
-  T(modifier),(index:56), nvidia-rtx-3050, (prob: 0.69)
+  T(modifier),(index:38), nvidia-gtx-1050, (prob: 0.7)
+  T(modifier),(index:39), nvidia-gtx-1650, (prob: 0.9)
+  T(modifier),(index:40), nvidia-gtx-1070, (prob: 0.67)
+  T(modifier),(index:41), nvidia-gtx-1650-ti, (prob: 0.65)
+  T(modifier),(index:42), nvidia-rtx-2060, (prob: 0.79)
+  T(modifier),(index:43), nvidia-rtx-3050-ti, (prob: 0.75)
+  T(modifier),(index:44), nvidia-rtx-2070, (prob: 0.7)
+  T(modifier),(index:45), nvidia-rtx-3060, (prob: 0.88)
+  T(modifier),(index:46), nvidia-gtx-1660-ti, (prob: 0.75)
+  T(modifier),(index:47), nvidia-gtx-1050-ti, (prob: 0.69)
+  T(modifier),(index:48), nvidia-gtx-1060, (prob: 0.75)
+  T(modifier),(index:49), nvidia-rtx-3080, (prob: 0.66)
+  T(modifier),(index:50), nvidia-rtx-3070, (prob: 0.75)
+  T(modifier),(index:51), nvidia-rtx-2070-super, (prob: 0.62)
+  T(modifier),(index:52), nvidia-gtx-1080, (prob: 0.61)
+  T(modifier),(index:53), nvidia-gtx-960m, (prob: 0.67)
+  T(modifier),(index:54), nvidia-gtx-980m, (prob: 0.6)
+  T(modifier),(index:55), nvidia-rtx-3070-ti, (prob: 0.64)
+  T(modifier),(index:56), nvidia-gtx-970m, (prob: 0.64)
+  T(modifier),(index:57), nvidia-rtx-3080-ti, (prob: 0.61)
+  T(modifier),(index:58), nvidia-rtx-2080, (prob: 0.61)
+  T(modifier),(index:59), nvidia-rtx-3050, (prob: 0.69)
+  T(modifier),(index:60), nvidia-gtx-950m, (prob: 0.6)
 Col: Height
-  T(modifier),(index:57), thick, (prob: 0.6)
+  T(modifier),(index:61), thick, (prob: 0.6)
 Col: ItemWeight
-  T(modifier),(index:58), heavy, (prob: 0.9)
+  T(modifier),(index:62), heavy, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:59), 64, (prob: 0.6)
+  T(modifier),(index:63), 64, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:60), 2560x1440, (prob: 0.6)
+  T(modifier),(index:64), 2560x1440, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:61), 17.3, (prob: 0.6)
+  T(modifier),(index:65), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:62), false, (prob: 0.9)
+  T(modifier),(index:66), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:63), medium, (prob: 0.9)
+  T(modifier),(index:67), medium, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: CPU
@@ -138,4 +142,4 @@ Col: RAM
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Convertible_Gaming consistency check:
 Consistency check result: True
-Scene: ['0', '0', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1']
+Scene: ['0', '0', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1']
