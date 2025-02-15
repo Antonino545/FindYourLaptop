@@ -19,7 +19,7 @@ Col: Touchscreen
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), i7, (prob: 0.86)
+  T(head),(index:0), i7, (prob: 0.85)
   T(head),(index:1), intel-core-2-duo, (prob: 0.68)
   T(head),(index:2), apple-m1, (prob: 0.6)
   T(head),(index:3), i5, (prob: 0.9)
@@ -46,9 +46,9 @@ Col: RAM
 Col: Resolution
   T(head),(index:17), 2880x1800, (prob: 0.6)
   T(head),(index:18), 2560x1600, (prob: 0.9)
-  T(head),(index:19), 1280x800, (prob: 0.67)
+  T(head),(index:19), 1280x800, (prob: 0.68)
   T(head),(index:20), 2736x1824, (prob: 0.63)
-  T(head),(index:21), 1440x900, (prob: 0.65)
+  T(head),(index:21), 1440x900, (prob: 0.66)
   T(head),(index:22), 1920x1080, (prob: 0.72)
 Col: ScreenSize
   T(head),(index:23), 15.4, (prob: 0.6)
@@ -76,7 +76,7 @@ Col: CPU
 Col: DiskCapacity
   T(modifier),(index:41), 2tb, (prob: 0.61)
   T(modifier),(index:42), 128gb+1tb, (prob: 0.6)
-  T(modifier),(index:43), 500gb, (prob: 0.72)
+  T(modifier),(index:43), 500gb, (prob: 0.73)
   T(modifier),(index:44), 32gb, (prob: 0.61)
   T(modifier),(index:45), 64gb, (prob: 0.63)
   T(modifier),(index:46), 256gb+1tb, (prob: 0.6)

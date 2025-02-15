@@ -56,7 +56,7 @@ Col: DiskCapacity
   T(head),(index:12), 1tb+128gb, (prob: 0.6)
   T(head),(index:13), 1tb, (prob: 0.75)
   T(head),(index:14), 512gb, (prob: 0.83)
-  T(head),(index:15), 256gb, (prob: 0.76)
+  T(head),(index:15), 256gb, (prob: 0.75)
 Col: GPU
   T(head),(index:16), nvidia-gtx-1050, (prob: 0.7)
   T(head),(index:17), nvidia-gtx-1650, (prob: 0.9)
@@ -94,7 +94,7 @@ Col: OS
 Col: RAM
   T(head),(index:45), 64, (prob: 0.6)
   T(head),(index:46), 32, (prob: 0.74)
-  T(head),(index:47), 16, (prob: 0.82)
+  T(head),(index:47), 16, (prob: 0.81)
   T(head),(index:48), 8, (prob: 0.78)
 Col: Resolution
   T(head),(index:49), 2560x1440, (prob: 0.6)
@@ -122,9 +122,9 @@ Col: RAM
 Col: Resolution
   T(modifier),(index:61), 2880x1800, (prob: 0.6)
   T(modifier),(index:62), 2560x1600, (prob: 0.9)
-  T(modifier),(index:63), 1280x800, (prob: 0.67)
+  T(modifier),(index:63), 1280x800, (prob: 0.68)
   T(modifier),(index:64), 2736x1824, (prob: 0.63)
-  T(modifier),(index:65), 1440x900, (prob: 0.65)
+  T(modifier),(index:65), 1440x900, (prob: 0.66)
 Col: ScreenSize
   T(modifier),(index:66), 13.3, (prob: 0.9)
   T(modifier),(index:67), 15.4, (prob: 0.6)

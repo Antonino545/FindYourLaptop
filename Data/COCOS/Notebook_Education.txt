@@ -40,7 +40,7 @@ Col: DiskCapacity
   T(head),(index:21), 750gb, (prob: 0.61)
   T(head),(index:22), 128gb, (prob: 0.71)
   T(head),(index:23), 512gb, (prob: 0.78)
-  T(head),(index:24), 500gb, (prob: 0.66)
+  T(head),(index:24), 500gb, (prob: 0.67)
   T(head),(index:25), 256gb, (prob: 0.82)
   T(head),(index:26), 32gb, (prob: 0.6)
   T(head),(index:27), 1tb, (prob: 0.89)

@@ -75,7 +75,7 @@ Col: Convertable
   T(modifier),(index:40), false, (prob: 0.9)
 Col: DiskCapacity
   T(modifier),(index:41), 128gb+1tb, (prob: 0.6)
-  T(modifier),(index:42), 500gb, (prob: 0.72)
+  T(modifier),(index:42), 500gb, (prob: 0.73)
   T(modifier),(index:43), 32gb, (prob: 0.61)
   T(modifier),(index:44), 64gb, (prob: 0.63)
   T(modifier),(index:45), 256gb+1tb, (prob: 0.6)

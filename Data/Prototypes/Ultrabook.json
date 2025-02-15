@@ -1,14 +1,14 @@
 {
   "Ultrabook": {
     "DiskCapacity": {
-      "512gb": 0.8,
+      "512gb": 0.79,
+      "1tb": 0.6,
       "256gb": 0.9,
-      "1tb": 0.62,
       "128gb": 0.6
     },
     "CPU": {
-      "celeron": 0.6,
       "i7": 0.9,
+      "celeron": 0.6,
       "i5": 0.78
     },
     "GPU": {
@@ -19,17 +19,26 @@
       "windows-11": 0.6
     },
     "ItemWeight": {
-      "light": 1
+      "light": 0.9
     },
     "Resolution": {
+      "2560x1600": 0.6,
+      "1366x768": 0.6,
+      "3840x2160": 0.61,
       "1920x1080": 0.9,
-      "1920x1200": 0.6,
-      "3840x2160": 0.61
+      "1920x1200": 0.61
     },
     "RAM": {
-      "4": 0.6,
       "8": 0.9,
-      "16": 0.74
+      "4": 0.6,
+      "16": 0.75
+    },
+    "Length": {
+      "ultra-compact": 0.6,
+      "compact": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
     },
     "Height": {
       "thin": 1
@@ -37,22 +46,17 @@
     "DedicatedGPU": {
       "false": 0.9
     },
+    "ScreenSize": {
+      "13.3": 0.9,
+      "15.6": 0.63,
+      "13.5": 0.6,
+      "12.5": 0.6
+    },
     "Touchscreen": {
       "false": 0.9
     },
     "Convertable": {
       "false": 0.9
-    },
-    "Length": {
-      "compact": 0.9,
-      "ultra-compact": 0.6
-    },
-    "Width": {
-      "narrow": 0.9
-    },
-    "ScreenSize": {
-      "13.5": 0.6,
-      "13.3": 0.9
     }
   }
 }

@@ -71,7 +71,7 @@ Col: DiskCapacity
   T(modifier),(index:37), 2tb, (prob: 0.61)
   T(modifier),(index:38), 512gb, (prob: 0.78)
   T(modifier),(index:39), 128gb+1tb, (prob: 0.6)
-  T(modifier),(index:40), 500gb, (prob: 0.72)
+  T(modifier),(index:40), 500gb, (prob: 0.73)
   T(modifier),(index:41), 256gb, (prob: 0.9)
   T(modifier),(index:42), 1tb, (prob: 0.87)
   T(modifier),(index:43), 256gb+1tb, (prob: 0.6)

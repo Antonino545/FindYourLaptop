@@ -33,7 +33,7 @@ Col: DedicatedGPU
 Col: DiskCapacity
   T(head),(index:16), 2tb, (prob: 0.61)
   T(head),(index:17), 128gb+1tb, (prob: 0.6)
-  T(head),(index:18), 500gb, (prob: 0.72)
+  T(head),(index:18), 500gb, (prob: 0.73)
   T(head),(index:19), 32gb, (prob: 0.61)
   T(head),(index:20), 64gb, (prob: 0.63)
   T(head),(index:21), 256gb+1tb, (prob: 0.6)
@@ -74,7 +74,7 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:47), i7, (prob: 0.86)
+  T(modifier),(index:47), i7, (prob: 0.85)
   T(modifier),(index:48), intel-core-2-duo, (prob: 0.68)
   T(modifier),(index:49), apple-m1, (prob: 0.6)
 Col: Length
@@ -82,9 +82,9 @@ Col: Length
 Col: Resolution
   T(modifier),(index:51), 2880x1800, (prob: 0.6)
   T(modifier),(index:52), 2560x1600, (prob: 0.9)
-  T(modifier),(index:53), 1280x800, (prob: 0.67)
+  T(modifier),(index:53), 1280x800, (prob: 0.68)
   T(modifier),(index:54), 2736x1824, (prob: 0.63)
-  T(modifier),(index:55), 1440x900, (prob: 0.65)
+  T(modifier),(index:55), 1440x900, (prob: 0.66)
 Col: ScreenSize
   T(modifier),(index:56), 15.4, (prob: 0.6)
 
