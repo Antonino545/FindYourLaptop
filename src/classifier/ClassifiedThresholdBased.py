@@ -46,6 +46,8 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         df.loc[~mask, 'head_score'] = -1000
         df.loc[~mask, 'modifier_score'] = -1000
     if not prop.startswith('-'):
+        if prop_type == 'CPU' or prop_type == 'GPU':
+            score = score * 2
         df.loc[mask, score_type] += score
 
 

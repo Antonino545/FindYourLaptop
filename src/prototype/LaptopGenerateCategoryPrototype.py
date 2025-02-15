@@ -23,7 +23,7 @@ class Conf:
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
-    YEAR_THRESHOLD = 2019
+    # YEAR_THRESHOLD = 2019
     OUTPUT_PATH = "../../Data/Prototypes/"
 
     @staticmethod
@@ -58,10 +58,12 @@ def clean_word(word: str) -> str:
     """
     word = word.split("'")[1] if "'" in word else word
     word = word.lower()
-
-    # Espressione regolare per riconoscere CPU come "r7-5700u", "i7-1165g7" e restituire solo "r7" o "i7"
+    # Match per CPU (r7-5700u → r7, i7-1165g7 → i7)
     match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
-    return match.group(0) if match else word
+    if match:
+        return match.group(0)
+
+    return word
 
 
 class TextCleaner:
@@ -119,7 +121,7 @@ class LaptopCategoryAnalyzer:
             row (pd.Series): A row from the dataset representing a laptop.
         """
         category = row['Category'].lower()
-        year = row['Year']
+        # year = row['Year']
         for column in self.columns:
             col_value = str(row[column]) if not pd.isnull(row[column]) else ""
             word_tokens = [w.lower() for w in word_tokenize(col_value)]
@@ -131,10 +133,10 @@ class LaptopCategoryAnalyzer:
                     if word == '0.0':
                         self.laptop_dict[category][column][word] += 0
                     else:
-                        if year < Conf.YEAR_THRESHOLD or year == 0:
-                            self.laptop_dict[category][column][word] += 0.5
-                        else:
-                            self.laptop_dict[category][column][word] += 1
+                        # if year < Conf.YEAR_THRESHOLD or year == 0:
+                        #   self.laptop_dict[category][column][word] += 0.5
+                        # else:
+                        self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:
         """Saves the analysis results to JSON files."""
