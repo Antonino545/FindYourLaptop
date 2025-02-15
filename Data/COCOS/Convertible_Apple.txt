@@ -29,7 +29,7 @@ Col: DiskCapacity
   T(head),(index:7), 2tb, (prob: 0.6)
   T(head),(index:8), 1tb, (prob: 0.73)
   T(head),(index:9), 512gb, (prob: 0.9)
-  T(head),(index:10), 256gb, (prob: 0.82)
+  T(head),(index:10), 256gb, (prob: 0.81)
   T(head),(index:11), 128gb, (prob: 0.63)
 Col: GPU
   T(head),(index:12), integrated, (prob: 0.9)
@@ -47,7 +47,7 @@ Col: RAM
   T(head),(index:19), 32, (prob: 0.6)
   T(head),(index:20), 8, (prob: 0.9)
   T(head),(index:21), 4, (prob: 0.6)
-  T(head),(index:22), 16, (prob: 0.82)
+  T(head),(index:22), 16, (prob: 0.81)
 Col: Resolution
   T(head),(index:23), 1366x768, (prob: 0.6)
   T(head),(index:24), 1920x1080, (prob: 0.76)
@@ -67,9 +67,9 @@ Col: ItemWeight
 Col: Resolution
   T(modifier),(index:32), 2880x1800, (prob: 0.6)
   T(modifier),(index:33), 2560x1600, (prob: 0.9)
-  T(modifier),(index:34), 1280x800, (prob: 0.67)
+  T(modifier),(index:34), 1280x800, (prob: 0.68)
   T(modifier),(index:35), 2736x1824, (prob: 0.63)
-  T(modifier),(index:36), 1440x900, (prob: 0.65)
+  T(modifier),(index:36), 1440x900, (prob: 0.66)
 Col: ScreenSize
   T(modifier),(index:37), 15.4, (prob: 0.6)
 Col: Width

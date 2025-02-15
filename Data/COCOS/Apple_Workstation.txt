@@ -42,13 +42,13 @@ Col: Length
 Col: RAM
   T(head),(index:14), 4, (prob: 0.6)
   T(head),(index:15), 8, (prob: 0.79)
-  T(head),(index:16), 16, (prob: 0.82)
+  T(head),(index:16), 16, (prob: 0.81)
 Col: Resolution
   T(head),(index:17), 2880x1800, (prob: 0.6)
   T(head),(index:18), 2560x1600, (prob: 0.9)
-  T(head),(index:19), 1280x800, (prob: 0.67)
+  T(head),(index:19), 1280x800, (prob: 0.68)
   T(head),(index:20), 2736x1824, (prob: 0.63)
-  T(head),(index:21), 1440x900, (prob: 0.65)
+  T(head),(index:21), 1440x900, (prob: 0.66)
   T(head),(index:22), 1920x1080, (prob: 0.76)
 Col: ScreenSize
   T(head),(index:23), 13.3, (prob: 0.9)
@@ -108,8 +108,6 @@ Col: CPU
   modifier, -a10
   modifier, -a12
   modifier, -Intel-core-2-duo
-  modifier, -i5
-  modifier, -r5
 Col: RAM
   modifier, -1
   modifier, -2
@@ -122,4 +120,4 @@ Col: RAM
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Workstation consistency check:
 Consistency check result: True
-Scene: ['0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']

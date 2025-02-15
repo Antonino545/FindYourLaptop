@@ -34,7 +34,7 @@ Col: DedicatedGPU
   T(head),(index:16), false, (prob: 0.9)
 Col: DiskCapacity
   T(head),(index:17), 128gb, (prob: 0.74)
-  T(head),(index:18), 500gb, (prob: 0.72)
+  T(head),(index:18), 500gb, (prob: 0.73)
   T(head),(index:19), 32gb, (prob: 0.61)
   T(head),(index:20), 64gb, (prob: 0.63)
   T(head),(index:21), 320gb, (prob: 0.62)

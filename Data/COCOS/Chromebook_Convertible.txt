@@ -64,7 +64,7 @@ Col: CPU
 Col: DiskCapacity
   T(modifier),(index:31), 1tb, (prob: 0.87)
   T(modifier),(index:32), 512gb, (prob: 0.9)
-  T(modifier),(index:33), 256gb, (prob: 0.79)
+  T(modifier),(index:33), 256gb, (prob: 0.78)
   T(modifier),(index:34), 2tb, (prob: 0.6)
 Col: ItemWeight
   T(modifier),(index:35), medium, (prob: 0.9)

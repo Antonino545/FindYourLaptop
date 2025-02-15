@@ -27,8 +27,8 @@ Col: DedicatedGPU
   T(head),(index:4), false, (prob: 0.9)
 Col: DiskCapacity
   T(head),(index:5), 256gb, (prob: 0.88)
-  T(head),(index:6), 512gb, (prob: 0.85)
-  T(head),(index:7), 1tb, (prob: 0.61)
+  T(head),(index:6), 512gb, (prob: 0.84)
+  T(head),(index:7), 1tb, (prob: 0.6)
   T(head),(index:8), 128gb, (prob: 0.61)
 Col: GPU
   T(head),(index:9), integrated, (prob: 0.9)
@@ -45,10 +45,10 @@ Col: RAM
   T(head),(index:16), 4, (prob: 0.6)
 Col: Resolution
   T(head),(index:17), 2880x1800, (prob: 0.6)
-  T(head),(index:18), 2560x1600, (prob: 0.9)
-  T(head),(index:19), 1280x800, (prob: 0.67)
-  T(head),(index:20), 2736x1824, (prob: 0.63)
-  T(head),(index:21), 1440x900, (prob: 0.65)
+  T(head),(index:18), 1280x800, (prob: 0.68)
+  T(head),(index:19), 2736x1824, (prob: 0.63)
+  T(head),(index:20), 1440x900, (prob: 0.66)
+  T(head),(index:21), 2560x1600, (prob: 0.75)
   T(head),(index:22), 1920x1080, (prob: 0.76)
 Col: ScreenSize
   T(head),(index:23), 15.4, (prob: 0.6)
@@ -60,24 +60,27 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:27), celeron, (prob: 0.6)
+Col: ItemWeight
+  T(modifier),(index:28), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:28), ultra-compact, (prob: 0.6)
+  T(modifier),(index:29), ultra-compact, (prob: 0.6)
 Col: OS
-  T(modifier),(index:29), windows-10, (prob: 0.9)
-  T(modifier),(index:30), windows-11, (prob: 0.6)
+  T(modifier),(index:30), windows-10, (prob: 0.9)
+  T(modifier),(index:31), windows-11, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:31), 1920x1200, (prob: 0.6)
-  T(modifier),(index:32), 3840x2160, (prob: 0.61)
+  T(modifier),(index:32), 1366x768, (prob: 0.6)
+  T(modifier),(index:33), 3840x2160, (prob: 0.61)
+  T(modifier),(index:34), 1920x1200, (prob: 0.61)
 Col: ScreenSize
-  T(modifier),(index:33), 13.5, (prob: 0.6)
+  T(modifier),(index:35), 15.6, (prob: 0.63)
+  T(modifier),(index:36), 13.5, (prob: 0.6)
+  T(modifier),(index:37), 12.5, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Height
   modifier, thin
-Col: ItemWeight
-  modifier, light
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1']

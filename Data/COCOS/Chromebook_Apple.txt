@@ -54,11 +54,11 @@ Col: Width
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:26), i7, (prob: 0.86)
+  T(modifier),(index:26), i7, (prob: 0.85)
   T(modifier),(index:27), intel-core-2-duo, (prob: 0.68)
   T(modifier),(index:28), apple-m1, (prob: 0.6)
 Col: DiskCapacity
-  T(modifier),(index:29), 256gb, (prob: 0.86)
+  T(modifier),(index:29), 256gb, (prob: 0.85)
   T(modifier),(index:30), 512gb, (prob: 0.9)
   T(modifier),(index:31), 1tb, (prob: 0.6)
 Col: ItemWeight
@@ -67,13 +67,13 @@ Col: Length
   T(modifier),(index:33), standard, (prob: 0.6)
 Col: RAM
   T(modifier),(index:34), 8, (prob: 0.9)
-  T(modifier),(index:35), 16, (prob: 0.74)
+  T(modifier),(index:35), 16, (prob: 0.73)
 Col: Resolution
   T(modifier),(index:36), 2880x1800, (prob: 0.6)
   T(modifier),(index:37), 2560x1600, (prob: 0.9)
-  T(modifier),(index:38), 1280x800, (prob: 0.67)
+  T(modifier),(index:38), 1280x800, (prob: 0.68)
   T(modifier),(index:39), 2736x1824, (prob: 0.63)
-  T(modifier),(index:40), 1440x900, (prob: 0.65)
+  T(modifier),(index:40), 1440x900, (prob: 0.66)
 Col: ScreenSize
   T(modifier),(index:41), 15.4, (prob: 0.6)
 Col: Width

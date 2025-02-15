@@ -17,9 +17,7 @@
       "-a9": 1,
       "-a10": 1,
       "-a12": 1,
-      "-Intel-core-2-duo": 1,
-      "-i5": 1,
-      "-r5": 1
+      "-Intel-core-2-duo": 1
     },
     "GPU": {
       "nvidia-quadro-t2000": 0.6,

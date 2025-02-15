@@ -35,7 +35,7 @@ Col: DedicatedGPU
 Col: DiskCapacity
   T(head),(index:17), 2tb, (prob: 0.61)
   T(head),(index:18), 128gb+1tb, (prob: 0.6)
-  T(head),(index:19), 500gb, (prob: 0.72)
+  T(head),(index:19), 500gb, (prob: 0.73)
   T(head),(index:20), 32gb, (prob: 0.61)
   T(head),(index:21), 64gb, (prob: 0.63)
   T(head),(index:22), 256gb+1tb, (prob: 0.6)
@@ -44,7 +44,7 @@ Col: DiskCapacity
   T(head),(index:25), 128gb, (prob: 0.67)
   T(head),(index:26), 512gb, (prob: 0.79)
   T(head),(index:27), 256gb, (prob: 0.9)
-  T(head),(index:28), 1tb, (prob: 0.74)
+  T(head),(index:28), 1tb, (prob: 0.73)
 Col: GPU
   T(head),(index:29), integrated, (prob: 0.9)
 Col: Height
@@ -59,16 +59,16 @@ Col: OS
   T(head),(index:35), windows-11, (prob: 0.61)
 Col: RAM
   T(head),(index:36), 4, (prob: 0.64)
-  T(head),(index:37), 16, (prob: 0.67)
+  T(head),(index:37), 16, (prob: 0.68)
   T(head),(index:38), 8, (prob: 0.9)
 Col: Resolution
   T(head),(index:39), 1600x900, (prob: 0.6)
-  T(head),(index:40), 1366x768, (prob: 0.9)
-  T(head),(index:41), 1920x1080, (prob: 0.86)
+  T(head),(index:40), 1920x1080, (prob: 0.86)
+  T(head),(index:41), 1366x768, (prob: 0.75)
 Col: ScreenSize
-  T(head),(index:42), 15.6, (prob: 0.9)
-  T(head),(index:43), 17.3, (prob: 0.66)
-  T(head),(index:44), 11.6, (prob: 0.6)
+  T(head),(index:42), 17.3, (prob: 0.66)
+  T(head),(index:43), 11.6, (prob: 0.6)
+  T(head),(index:44), 15.6, (prob: 0.77)
   T(head),(index:45), 13.3, (prob: 0.75)
 Col: Touchscreen
   T(head),(index:46), false, (prob: 0.9)
@@ -79,22 +79,24 @@ Col: Width
 #Modifier Typical Properties
 Col: CPU
   T(modifier),(index:49), i7, (prob: 0.9)
+Col: ItemWeight
+  T(modifier),(index:50), light, (prob: 0.9)
 Col: Length
-  T(modifier),(index:50), compact, (prob: 0.9)
   T(modifier),(index:51), ultra-compact, (prob: 0.6)
+  T(modifier),(index:52), compact, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:52), 1920x1200, (prob: 0.6)
-  T(modifier),(index:53), 3840x2160, (prob: 0.61)
+  T(modifier),(index:53), 2560x1600, (prob: 0.6)
+  T(modifier),(index:54), 3840x2160, (prob: 0.61)
+  T(modifier),(index:55), 1920x1200, (prob: 0.61)
 Col: ScreenSize
-  T(modifier),(index:54), 13.5, (prob: 0.6)
+  T(modifier),(index:56), 13.5, (prob: 0.6)
+  T(modifier),(index:57), 12.5, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Height
   modifier, thin
-Col: ItemWeight
-  modifier, light
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Notebook_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

@@ -28,7 +28,7 @@ Col: DedicatedGPU
 Col: DiskCapacity
   T(head),(index:7), 1tb, (prob: 0.87)
   T(head),(index:8), 512gb, (prob: 0.9)
-  T(head),(index:9), 256gb, (prob: 0.79)
+  T(head),(index:9), 256gb, (prob: 0.78)
   T(head),(index:10), 2tb, (prob: 0.6)
   T(head),(index:11), 128gb, (prob: 0.61)
 Col: GPU

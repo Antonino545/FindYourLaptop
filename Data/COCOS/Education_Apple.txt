@@ -21,7 +21,7 @@ Col: CPU
   T(head),(index:5), r7, (prob: 0.62)
   T(head),(index:6), pentium, (prob: 0.64)
   T(head),(index:7), amd-a6, (prob: 0.61)
-  T(head),(index:8), i7, (prob: 0.82)
+  T(head),(index:8), i7, (prob: 0.81)
   T(head),(index:9), i5, (prob: 0.9)
 Col: DedicatedGPU
   T(head),(index:10), false, (prob: 0.9)
@@ -70,9 +70,9 @@ Col: Length
 Col: Resolution
   T(modifier),(index:39), 2880x1800, (prob: 0.6)
   T(modifier),(index:40), 2560x1600, (prob: 0.9)
-  T(modifier),(index:41), 1280x800, (prob: 0.67)
+  T(modifier),(index:41), 1280x800, (prob: 0.68)
   T(modifier),(index:42), 2736x1824, (prob: 0.63)
-  T(modifier),(index:43), 1440x900, (prob: 0.65)
+  T(modifier),(index:43), 1440x900, (prob: 0.66)
 Col: ScreenSize
   T(modifier),(index:44), 13.3, (prob: 0.9)
   T(modifier),(index:45), 15.4, (prob: 0.6)

@@ -83,6 +83,7 @@ class TextCleaner:
         Returns:
             str: The lemmatized word.
         """
+
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
     def should_keep_word(self, word: str) -> bool:
@@ -151,8 +152,6 @@ class LaptopCategoryAnalyzer:
                     '-mediatek': 1, '-a4': 1, '-a6': 1, '-a8': 1, '-a9': 1,
                     '-a10': 1, '-a12': 1, '-Intel-core-2-duo': 1
                 })
-                if category == 'workstation':
-                    scores.update({'-i5': 1, '-r5': 1})
 
             if attribute == 'RAM' and (category == 'gaming' or category == 'workstation'):
                 for i in range(1, 8):

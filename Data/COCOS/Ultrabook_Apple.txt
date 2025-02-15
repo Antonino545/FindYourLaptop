@@ -12,8 +12,6 @@ Modifier Concept Count : 1
 #Head Rigid Properties
 Col: Height
   head, thin
-Col: ItemWeight
-  head, light
 
 #Head Typical Properties
 Col: CPU
@@ -23,52 +21,57 @@ Col: CPU
 Col: DedicatedGPU
   T(head),(index:3), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:4), 512gb, (prob: 0.85)
-  T(head),(index:5), 256gb, (prob: 0.88)
-  T(head),(index:6), 1tb, (prob: 0.61)
+  T(head),(index:4), 512gb, (prob: 0.84)
+  T(head),(index:5), 1tb, (prob: 0.6)
+  T(head),(index:6), 256gb, (prob: 0.88)
   T(head),(index:7), 128gb, (prob: 0.61)
 Col: GPU
   T(head),(index:8), integrated, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:9), light, (prob: 0.9)
 Col: Length
-  T(head),(index:9), ultra-compact, (prob: 0.6)
-  T(head),(index:10), compact, (prob: 0.9)
+  T(head),(index:10), ultra-compact, (prob: 0.6)
+  T(head),(index:11), compact, (prob: 0.9)
 Col: OS
-  T(head),(index:11), windows-10, (prob: 0.9)
-  T(head),(index:12), windows-11, (prob: 0.6)
+  T(head),(index:12), windows-10, (prob: 0.9)
+  T(head),(index:13), windows-11, (prob: 0.6)
 Col: RAM
-  T(head),(index:13), 4, (prob: 0.6)
   T(head),(index:14), 8, (prob: 0.9)
-  T(head),(index:15), 16, (prob: 0.74)
+  T(head),(index:15), 4, (prob: 0.6)
+  T(head),(index:16), 16, (prob: 0.74)
 Col: Resolution
-  T(head),(index:16), 1920x1200, (prob: 0.6)
-  T(head),(index:17), 3840x2160, (prob: 0.61)
-  T(head),(index:18), 1920x1080, (prob: 0.76)
+  T(head),(index:17), 1366x768, (prob: 0.6)
+  T(head),(index:18), 3840x2160, (prob: 0.61)
+  T(head),(index:19), 1920x1200, (prob: 0.61)
+  T(head),(index:20), 2560x1600, (prob: 0.75)
+  T(head),(index:21), 1920x1080, (prob: 0.76)
 Col: ScreenSize
-  T(head),(index:19), 13.5, (prob: 0.6)
-  T(head),(index:20), 13.3, (prob: 0.9)
+  T(head),(index:22), 15.6, (prob: 0.63)
+  T(head),(index:23), 13.5, (prob: 0.6)
+  T(head),(index:24), 12.5, (prob: 0.6)
+  T(head),(index:25), 13.3, (prob: 0.9)
 Col: Width
-  T(head),(index:21), narrow, (prob: 0.9)
+  T(head),(index:26), narrow, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:22), intel-core-2-duo, (prob: 0.68)
-  T(modifier),(index:23), apple-m1, (prob: 0.6)
+  T(modifier),(index:27), intel-core-2-duo, (prob: 0.68)
+  T(modifier),(index:28), apple-m1, (prob: 0.6)
 Col: Height
-  T(modifier),(index:24), medium, (prob: 0.9)
+  T(modifier),(index:29), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:25), heavy, (prob: 0.9)
+  T(modifier),(index:30), heavy, (prob: 0.9)
 Col: Length
-  T(modifier),(index:26), standard, (prob: 0.6)
+  T(modifier),(index:31), standard, (prob: 0.6)
 Col: Resolution
-  T(modifier),(index:27), 2880x1800, (prob: 0.6)
-  T(modifier),(index:28), 2560x1600, (prob: 0.9)
-  T(modifier),(index:29), 1280x800, (prob: 0.67)
-  T(modifier),(index:30), 2736x1824, (prob: 0.63)
-  T(modifier),(index:31), 1440x900, (prob: 0.65)
+  T(modifier),(index:32), 2880x1800, (prob: 0.6)
+  T(modifier),(index:33), 1280x800, (prob: 0.68)
+  T(modifier),(index:34), 2736x1824, (prob: 0.63)
+  T(modifier),(index:35), 1440x900, (prob: 0.66)
 Col: ScreenSize
-  T(modifier),(index:32), 15.4, (prob: 0.6)
+  T(modifier),(index:36), 15.4, (prob: 0.6)
 Col: Width
-  T(modifier),(index:33), medium, (prob: 0.6)
+  T(modifier),(index:37), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Convertable
@@ -81,4 +84,4 @@ Col: Touchscreen
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Apple consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1']
