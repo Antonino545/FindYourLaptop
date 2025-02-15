@@ -37,8 +37,10 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         score_type (str): The type of score to update.
     """
     mask = df[prop_type].astype(str).str.contains(str(prop.lstrip('-')), na=False, case=False)
-
     if is_rigid:
+        if prop_type == 'RAM':
+            prop_value = int(prop.lstrip('-'))
+            mask = (df['RAM'] == prop_value)
         if prop.startswith('-'):
             mask = ~mask
         df.loc[~mask, 'head_score'] = -1000
@@ -227,8 +229,10 @@ def main():
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Chromebook.txt", False,
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Gaming.txt", False,
                                             '../../Data/LaptopDataCleanedCategory.parquet')
+
+    df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBasedSingleData.parquet", index=False)
     print(df)
 
 

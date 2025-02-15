@@ -119,11 +119,11 @@ def check_conflicts(typical_attributes, rigid_attributes):
             # Negative rigid attribute conflicts with typical attribute
             if r[2] == '-' and col_ryg == col_typ and col_typ == 'RAM':
                 if name_ryg == name_typ:
-                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], "-" + name_ryg)
                     conflicts.setdefault(col_typ, set()).add(typical_conflict)
             else:
                 if r[2] == '-' and col_ryg == col_typ and name_ryg in name_typ:
-                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], "-" + name_ryg)
                     conflicts.setdefault(col_typ, set()).add(typical_conflict)
                 # Positive rigid attribute with different typical attribute
                 elif (r[2] == '+' and
