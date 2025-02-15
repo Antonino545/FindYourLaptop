@@ -8,13 +8,10 @@
     },
     "CPU": {
       "i5": 0.9,
-      "i7": 0.88,
-      "apple-m1-pro": 0.61,
-      "intel-core-2-duo": 0.68,
-      "apple-m1": 0.66,
-      "apple-m2": 0.62,
-      "i9": 0.61,
-      "intel-core-m": 0.6
+      "i7": 0.87,
+      "intel-core-2-duo": 0.65,
+      "apple-m1": 0.63,
+      "apple-m2": 0.6
     },
     "GPU": {
       "integrated": 0.9

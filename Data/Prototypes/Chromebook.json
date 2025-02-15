@@ -8,26 +8,16 @@
       "256gb": 0.6
     },
     "CPU": {
-      "celeron": 0.86,
-      "pentium": 0.63,
-      "celeron-n4500": 0.64,
-      "celeron-n4000": 0.87,
-      "mediatek-mt8183": 0.71,
-      "celeron-n4020": 0.79,
-      "celeron-n2840": 0.62,
-      "celeron-n3060": 0.74,
-      "intel-atom": 0.61,
-      "amd-a4": 0.66,
-      "celeron-n3350": 0.9,
-      "amd-a6": 0.62,
-      "mediatek-8317-dual-core": 0.6,
-      "i3-8130u": 0.64,
-      "intel-core-m-3": 0.62,
-      "celeron-n3450": 0.6,
-      "celeron-n": 0.63,
-      "mediatekintel-core-mt8127": 0.61,
-      "a4-9120c": 0.61,
-      "i3-1011": 0.63
+      "celeron": 0.9,
+      "pentium": 0.61,
+      "mediatek-mt8183": 0.62,
+      "i3": 0.63,
+      "i5": 0.61,
+      "intel-atom": 0.6,
+      "amd-a4": 0.61,
+      "amd-a6": 0.6,
+      "intel-core-m-3": 0.6,
+      "a4-9120c": 0.6
     },
     "GPU": {
       "integrated": 0.9

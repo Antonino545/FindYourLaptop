@@ -44,6 +44,9 @@ class Conf:
         }
 
 
+import re
+
+
 def clean_word(word: str) -> str:
     """Cleans and normalizes a single word.
 
@@ -54,7 +57,11 @@ def clean_word(word: str) -> str:
         str: The cleaned word.
     """
     word = word.split("'")[1] if "'" in word else word
-    return word.lower()
+    word = word.lower()
+
+    # Espressione regolare per riconoscere CPU come "r7-5700u", "i7-1165g7" e restituire solo "r7" o "i7"
+    match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
+    return match.group(0) if match else word
 
 
 class TextCleaner:
