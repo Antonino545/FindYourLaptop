@@ -36,7 +36,9 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         probabilation (float): The probability of the property.
         score_type (str): The type of score to update.
     """
-    mask = df[prop_type].astype(str).str.contains(str(prop.lstrip('-')), na=False, case=False)
+    if f'column_score_{prop_type}' not in df.columns:
+        df[f'column_score_{prop_type}'] = 0.0
+    mask = df[prop_type].astype(str).str.contains(prop.lstrip('-'), na=False, case=False)
     if is_rigid:
         if prop_type == 'RAM':
             prop_value = int(prop.lstrip('-'))
@@ -46,10 +48,9 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         df.loc[~mask, 'head_score'] = -1000
         df.loc[~mask, 'modifier_score'] = -1000
     if not prop.startswith('-'):
-        if prop_type == 'CPU' or prop_type == 'GPU':
-            score = score * 2
-
+        mask = mask & (df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN)
         df.loc[mask, score_type] += score
+        df.loc[mask, f'column_score_{prop_type}'] += score
 
 
 def process_properties(df, property_type, properties, score_value, score_type):
@@ -109,7 +110,7 @@ def classify(file_path, name, config, balanced, laptoppath):
     df['head_score'] = df['head_score'].round(2)
     df['modifier_score'] = df['modifier_score'].round(2)
     df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
-    df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 1.4 else x / 1.4)
+    df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 2.4 else x / 2.4)
     df['score'] = df['score'].round(2) * 100
     if balanced:
         df['Classification'] = df.apply(

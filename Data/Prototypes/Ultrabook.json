@@ -15,8 +15,7 @@
       "integrated": 0.9
     },
     "OS": {
-      "windows-10": 0.9,
-      "windows-11": 0.6
+      "windows": 0.9
     },
     "ItemWeight": {
       "light": 0.9

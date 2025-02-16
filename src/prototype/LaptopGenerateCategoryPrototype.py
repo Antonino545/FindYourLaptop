@@ -62,7 +62,10 @@ def clean_word(word: str) -> str:
     match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
     if match:
         return match.group(0)
-
+    else:
+        match = re.match(r'\b(amd-athlon-gold|intel-pentium-silver|amd-athlon-silver)\b', word)
+        if match:
+            return match.group(0)
     return word
 
 
@@ -83,7 +86,8 @@ class TextCleaner:
         Returns:
             str: The lemmatized word.
         """
-
+        if word.startswith('windows'):
+            return 'windows'
         return word if word.isdigit() else self.lemmatizer.lemmatize(word)
 
     def should_keep_word(self, word: str) -> bool:
@@ -134,9 +138,6 @@ class LaptopCategoryAnalyzer:
                     if word == '0.0':
                         self.laptop_dict[category][column][word] += 0
                     else:
-                        # if year < Conf.YEAR_THRESHOLD or year == 0:
-                        #   self.laptop_dict[category][column][word] += 0.5
-                        # else:
                         self.laptop_dict[category][column][word] += 1
 
     def save_results(self) -> None:

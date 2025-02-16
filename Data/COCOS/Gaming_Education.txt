@@ -40,25 +40,25 @@ Col: RAM
 
 #Head Typical Properties
 Col: CPU
-  T(head),(index:0), r9, (prob: 0.6)
-  T(head),(index:1), i9, (prob: 0.6)
-  T(head),(index:2), i7, (prob: 0.84)
-  T(head),(index:3), r7, (prob: 0.62)
-  T(head),(index:4), r5, (prob: 0.62)
-  T(head),(index:5), i5, (prob: 0.77)
+  T(head),(index:0), i7, (prob: 0.9)
+  T(head),(index:1), r7, (prob: 0.63)
+  T(head),(index:2), r5, (prob: 0.6)
+  T(head),(index:3), r9, (prob: 0.6)
+  T(head),(index:4), i5, (prob: 0.64)
+  T(head),(index:5), i9, (prob: 0.6)
 Col: Convertable
   T(head),(index:6), false, (prob: 0.9)
 Col: DiskCapacity
-  T(head),(index:7), 2tb, (prob: 0.67)
-  T(head),(index:8), 256gb+1tb, (prob: 0.64)
-  T(head),(index:9), 128gb+1tb, (prob: 0.61)
-  T(head),(index:10), 1tb+1tb, (prob: 0.6)
-  T(head),(index:11), 512gb+1tb, (prob: 0.62)
-  T(head),(index:12), 1tb+256gb, (prob: 0.6)
-  T(head),(index:13), 1tb+128gb, (prob: 0.6)
-  T(head),(index:14), 1tb, (prob: 0.9)
-  T(head),(index:15), 512gb, (prob: 0.78)
-  T(head),(index:16), 256gb, (prob: 0.7)
+  T(head),(index:7), 1tb, (prob: 0.9)
+  T(head),(index:8), 512gb, (prob: 0.77)
+  T(head),(index:9), 256gb, (prob: 0.65)
+  T(head),(index:10), 2tb, (prob: 0.67)
+  T(head),(index:11), 256gb+1tb, (prob: 0.64)
+  T(head),(index:12), 128gb+1tb, (prob: 0.61)
+  T(head),(index:13), 1tb+1tb, (prob: 0.6)
+  T(head),(index:14), 512gb+1tb, (prob: 0.62)
+  T(head),(index:15), 1tb+256gb, (prob: 0.6)
+  T(head),(index:16), 1tb+128gb, (prob: 0.6)
 Col: GPU
   T(head),(index:17), nvidia-gtx-1050, (prob: 0.7)
   T(head),(index:18), nvidia-gtx-1650, (prob: 0.9)
@@ -91,56 +91,79 @@ Col: ItemWeight
 Col: Length
   T(head),(index:43), standard, (prob: 0.9)
 Col: OS
-  T(head),(index:44), windows-10, (prob: 0.9)
-  T(head),(index:45), windows-11, (prob: 0.6)
+  T(head),(index:44), windows, (prob: 0.9)
 Col: RAM
-  T(head),(index:46), 64, (prob: 0.6)
-  T(head),(index:47), 32, (prob: 0.74)
-  T(head),(index:48), 16, (prob: 0.78)
-  T(head),(index:49), 8, (prob: 0.78)
+  T(head),(index:45), 16, (prob: 0.9)
+  T(head),(index:46), 8, (prob: 0.66)
+  T(head),(index:47), 64, (prob: 0.6)
+  T(head),(index:48), 32, (prob: 0.74)
 Col: Resolution
+  T(head),(index:49), 1920x1080, (prob: 0.9)
   T(head),(index:50), 2560x1440, (prob: 0.6)
-  T(head),(index:51), 1920x1080, (prob: 0.9)
 Col: ScreenSize
-  T(head),(index:52), 17.3, (prob: 0.6)
-  T(head),(index:53), 15.6, (prob: 0.9)
+  T(head),(index:51), 17.3, (prob: 0.6)
+  T(head),(index:52), 15.6, (prob: 0.9)
 Col: Touchscreen
-  T(head),(index:54), false, (prob: 0.9)
+  T(head),(index:53), false, (prob: 0.9)
 Col: Width
-  T(head),(index:55), medium, (prob: 0.75)
+  T(head),(index:54), medium, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: CPU
-  T(modifier),(index:56), celeron, (prob: 0.84)
-  T(modifier),(index:57), r3, (prob: 0.65)
-  T(modifier),(index:58), i3, (prob: 0.81)
-  T(modifier),(index:59), amd-a9, (prob: 0.6)
-  T(modifier),(index:60), pentium, (prob: 0.64)
-  T(modifier),(index:61), amd-a6, (prob: 0.61)
+  T(modifier),(index:55), i7, (prob: 0.78)
+  T(modifier),(index:56), i5, (prob: 0.9)
+  T(modifier),(index:57), celeron, (prob: 0.84)
+  T(modifier),(index:58), r3, (prob: 0.65)
+  T(modifier),(index:59), r5, (prob: 0.65)
+  T(modifier),(index:60), i3, (prob: 0.81)
+  T(modifier),(index:61), amd-a9, (prob: 0.6)
+  T(modifier),(index:62), r7, (prob: 0.62)
+  T(modifier),(index:63), pentium, (prob: 0.64)
+  T(modifier),(index:64), amd-a6, (prob: 0.61)
+Col: Convertable
+  T(modifier),(index:65), false, (prob: 0.9)
 Col: DedicatedGPU
-  T(modifier),(index:62), false, (prob: 0.9)
+  T(modifier),(index:66), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:63), 64gb, (prob: 0.61)
-  T(modifier),(index:64), 128gb, (prob: 0.69)
-  T(modifier),(index:65), 32gb, (prob: 0.6)
-  T(modifier),(index:66), 500gb, (prob: 0.6)
+  T(modifier),(index:67), 1tb, (prob: 0.9)
+  T(modifier),(index:68), 512gb, (prob: 0.78)
+  T(modifier),(index:69), 64gb, (prob: 0.61)
+  T(modifier),(index:70), 256gb, (prob: 0.75)
+  T(modifier),(index:71), 128gb, (prob: 0.69)
+  T(modifier),(index:72), 32gb, (prob: 0.6)
+  T(modifier),(index:73), 500gb, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:67), integrated, (prob: 0.9)
+  T(modifier),(index:74), integrated, (prob: 0.9)
+Col: Height
+  T(modifier),(index:75), medium, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:68), medium, (prob: 0.6)
+  T(modifier),(index:76), heavy, (prob: 0.9)
+  T(modifier),(index:77), medium, (prob: 0.6)
+Col: Length
+  T(modifier),(index:78), standard, (prob: 0.9)
+Col: OS
+  T(modifier),(index:79), windows, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:69), 12, (prob: 0.6)
-  T(modifier),(index:70), 4, (prob: 0.81)
+  T(modifier),(index:80), 12, (prob: 0.6)
+  T(modifier),(index:81), 4, (prob: 0.81)
+  T(modifier),(index:82), 8, (prob: 0.9)
+  T(modifier),(index:83), 16, (prob: 0.66)
 Col: Resolution
-  T(modifier),(index:71), 1366x768, (prob: 0.6)
+  T(modifier),(index:84), 1920x1080, (prob: 0.9)
+  T(modifier),(index:85), 1366x768, (prob: 0.6)
 Col: ScreenSize
-  T(modifier),(index:72), 11.6, (prob: 0.6)
+  T(modifier),(index:86), 15.6, (prob: 0.9)
+  T(modifier),(index:87), 17.3, (prob: 0.61)
+  T(modifier),(index:88), 11.6, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:89), false, (prob: 0.9)
 Col: Width
-  T(modifier),(index:73), narrow, (prob: 0.9)
+  T(modifier),(index:90), medium, (prob: 0.6)
+  T(modifier),(index:91), narrow, (prob: 0.9)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Gaming_Education consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '0', '0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '0', '0', '1', '0', '0', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

@@ -1,12 +1,11 @@
 import asyncio
 import json
 import os
-from typing import List, Tuple, Dict, Any
 
 from src.common import logger
 
 
-def read_json(file_path: str) -> Dict[str, Any]:
+def read_json(file_path):
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
             return json.load(f)
@@ -15,7 +14,7 @@ def read_json(file_path: str) -> Dict[str, Any]:
     return {}
 
 
-def get_properties(file_path: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int]:
+def get_properties(file_path):
     data = read_json(file_path)
     if not data:
         return [], [], 0
@@ -45,45 +44,69 @@ def get_properties(file_path: str) -> Tuple[List[Dict[str, Any]], List[Dict[str,
 
 
 def identify_common_properties(head_typical, modifier_typical, head_rigid, modifier_rigid):
+    """
+    Indentify common properties between head and modifier, and separate unmatched properties.
+
+    Args:
+        head_typical (list): List of typical properties of head.
+        modifier_typical (list): List of typical properties of modifier.
+        head_rigid (list): List of rigid properties of head.
+        modifier_rigid (list): List of rigid properties of modifier.
+    returns:
+        tuple: unique_head, unique_modifier, common_properties
+        unique_head (list): List of uniche properties of head.
+        unique_modifier (list): List of uniche properties of modifier.
+        common_properties (list): List of common properties between head and modifier.
+    """
     common_properties = []
-    unmatched_head = []
-    unmatched_modifier = modifier_typical.copy()
+    unique_head = []
 
+    # Costruisci un dizionario per le proprietà tipiche del modificatore, indicizzato per (column, attribute)
+    modifier_dict = {
+        (prop["column"], prop["attribute"]): prop for prop in modifier_typical
+    }
+
+    # Verifica per ogni proprietà tipica del head se esiste una corrispondenza nel dizionario
     for head in head_typical:
-        matched = False
-        for modifier in unmatched_modifier:
-            if head["column"] == modifier["column"] and head["attribute"] == modifier["attribute"]:
-                newprob = head["prob"] if head["prob"] == modifier["prob"] else (head["prob"] + modifier["prob"]) / 2
-                common_properties.append({
-                    "attribute": head["attribute"],
-                    "prob": round(newprob, 2),
-                    "column": head["column"],
-                    "index": head["index"]
-                })
-                unmatched_modifier.remove(modifier)
-                matched = True
-                break
-        if not matched:
-            unmatched_head.append(head)
-    unmatched_modifier = [mod for mod in unmatched_modifier if not any(
-        rigidhead["column"] == mod["column"] and rigidhead["attribute"] == mod["attribute"] for rigidhead in
-        head_rigid)]
-    unmatched_head = [head for head in unmatched_head if not any(
-        rigidmodifier["column"] == head["column"] and rigidmodifier["attribute"] == head["attribute"] for rigidmodifier
-        in
-        modifier_rigid)]
+        key = (head["column"], head["attribute"])
+        if key in modifier_dict:
+            mod = modifier_dict.pop(key)
+            newprob = head["prob"] if head["prob"] == mod["prob"] else (head["prob"] + mod["prob"]) / 2
+            common_properties.append({
+                "attribute": head["attribute"],
+                "prob": round(newprob, 2),
+                "column": head["column"],
+                "index": head["index"]
+            })
+        else:
+            unique_head.append(head)
 
-    return unmatched_head, unmatched_modifier, common_properties
+    # Le proprietà rimaste nel dizionario sono quelle non abbinate del modificatore
+    unique_modifier = list(modifier_dict.values())
+
+    # Escludi da unique_modifier quelle che appaiono anche nelle proprietà rigide di head
+    unique_modifier = [
+        mod for mod in unique_modifier
+        if not any((rigid["column"], rigid["attribute"]) == (mod["column"], mod["attribute"]) for rigid in head_rigid)
+    ]
+
+    # Escludi da unique_head quelle che appaiono anche nelle proprietà rigide di modifier
+    unique_head = [
+        head for head in unique_head
+        if not any(
+            (rigid["column"], rigid["attribute"]) == (head["column"], head["attribute"]) for rigid in modifier_rigid)
+    ]
+
+    return unique_head, unique_modifier, common_properties
 
 
-def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Data/COCOS') -> None:
+def create_cocos(head_file, modifier_file, output_dir='../../Data/COCOS'):
     head_name = os.path.splitext(os.path.basename(head_file))[0]
     modifier_name = os.path.splitext(os.path.basename(modifier_file))[0]
 
     head_rigid, head_typical, n_head = get_properties(head_file)
     modifier_rigid, modifier_typical, n_modifier = get_properties(modifier_file)
-    head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical,
-                                                                                         head_rigid, modifier_rigid)
+    # head_typical, modifier_typical, commonTypicalProperties = identify_common_properties(head_typical, modifier_typical,head_rigid, modifier_rigid)
     os.makedirs(output_dir, exist_ok=True)
     output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
     modifier_typical.sort(key=lambda x: x["column"])
@@ -91,7 +114,7 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
     modifier_rigid.sort(key=lambda x: x["column"])
     head_typical.sort(key=lambda x: x["column"])
     with open(output_file, "w", encoding='utf-8') as f:
-        def write_section(title: str, content: Dict[str, Any]):
+        def write_section(title, content):
             f.write(f"#{title}\n")
             for key, value in content.items():
                 f.write(f"{key} : {value}\n")
@@ -101,7 +124,7 @@ def create_cocos(head_file: str, modifier_file: str, output_dir: str = '../../Da
         write_section("Concetto Principale", {"Head Concept Name": head_name, "Head Concept Count": n_head})
         write_section("Concetto Modificatore",
                       {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
-        head_typical.extend(commonTypicalProperties)
+        # head_typical.extend(commonTypicalProperties)
         head_typical.sort(key=lambda x: x["column"])
         head_rigid.sort(key=lambda x: x["column"])
         modifier_typical.sort(key=lambda x: x["column"])

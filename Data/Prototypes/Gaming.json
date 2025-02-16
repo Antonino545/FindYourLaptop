@@ -62,8 +62,7 @@
       "nvidia-gtx-950m": 0.6
     },
     "OS": {
-      "windows-10": 0.9,
-      "windows-11": 0.6
+      "windows": 0.9
     },
     "ItemWeight": {
       "heavy": 0.9
