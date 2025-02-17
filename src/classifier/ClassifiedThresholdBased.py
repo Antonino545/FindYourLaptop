@@ -39,10 +39,15 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
     if f'column_score_{prop_type}' not in df.columns:
         df[f'column_score_{prop_type}'] = 0.0
     mask = df[prop_type].astype(str).str.contains(prop.lstrip('-'), na=False, case=False)
+    if prop_type == 'RAM' or prop_type == 'ScreenSize':
+        prop_value = float(prop.lstrip('-'))
+        mask = (df[prop_type] == prop_value)
+        
+    elif prop_type in ['Width', 'Height', 'Length']:
+        prop_value = prop.lstrip('-').strip().lower()  # Rimuove il segno '-' iniziale, spazi e ignora il case
+        mask = df[prop_type].astype(str).str.strip().str.lower() == prop_value
+
     if is_rigid:
-        if prop_type == 'RAM':
-            prop_value = int(prop.lstrip('-'))
-            mask = (df['RAM'] == prop_value)
         if prop.startswith('-'):
             mask = ~mask
         df.loc[~mask, 'head_score'] = -1000
@@ -207,7 +212,7 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("The results are saved in the folder 'ClassifiedThresholdBased'")
 
 
-def ClassifiedThresholdBasedSingleData(cocos_path, balanced, laptop_path,config):
+def ClassifiedThresholdBasedSingleData(cocos_path, balanced, laptop_path, config):
     """
     Classifies a single file based on a threshold.
 
