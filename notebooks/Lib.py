@@ -188,9 +188,6 @@ def categorize_measurement(value, thresholds, categories):
     return categories[-1]  # Restituisce l'ultima categoria se il valore supera tutti i limiti.
 
 
-def to_percentage(score):
-    capped = min(score, 1.4)
-    return (capped / 1.4) * 100
 
 
 if __name__ == '__main__':
