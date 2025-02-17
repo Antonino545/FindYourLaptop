@@ -23,7 +23,7 @@ def read_cocos_data(file_path):
     return read_cocos_with_scene(file_path)
 
 
-def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type):
+def update_score(df, prop_type, prop, score, is_rigid, score_type):
     """
     Updates the score in the DataFrame based on the given properties.
 
@@ -33,29 +33,29 @@ def update_score(df, prop_type, prop, score, is_rigid, probabilation, score_type
         prop (str): The property to check.
         score (float): The score to add.
         is_rigid (bool): Whether the property is rigid.
-        probabilation (float): The probability of the property.
         score_type (str): The type of score to update.
     """
     if f'column_score_{prop_type}' not in df.columns:
         df[f'column_score_{prop_type}'] = 0.0
-    mask = df[prop_type].astype(str).str.contains(prop.lstrip('-'), na=False, case=False)
-    if prop_type == 'RAM' or prop_type == 'ScreenSize':
-        prop_value = float(prop.lstrip('-'))
-        mask = (df[prop_type] == prop_value)
-        
-    elif prop_type in ['Width', 'Height', 'Length']:
+    if prop_type == 'CPU' or prop_type == 'GPU' or prop_type == 'DiskCapacity' or prop_type == 'OS':
+        mask = df[prop_type].astype(str).str.contains(prop.lstrip('-'), na=False, case=False)
+    else:
         prop_value = prop.lstrip('-').strip().lower()  # Rimuove il segno '-' iniziale, spazi e ignora il case
         mask = df[prop_type].astype(str).str.strip().str.lower() == prop_value
 
+    if prop_type == 'RAM' or prop_type == 'ScreenSize':
+        prop_value = float(prop.lstrip('-'))
+        mask = (df[prop_type] == prop_value)
+
+    if is_rigid and prop.startswith('-'):
+        mask = ~mask
+
     if is_rigid:
-        if prop.startswith('-'):
-            mask = ~mask
-        df.loc[~mask, 'head_score'] = -1000
-        df.loc[~mask, 'modifier_score'] = -1000
+        df.loc[~mask, ['head_score', 'modifier_score']] = -1000
+
     if not prop.startswith('-'):
-        mask = mask & (df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN)
-        df.loc[mask, score_type] += score
-        df.loc[mask, f'column_score_{prop_type}'] += score
+        mask &= df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN
+        df.loc[mask, [score_type, f'column_score_{prop_type}']] += score
 
 
 def process_properties(df, property_type, properties, score_value, score_type):
@@ -75,11 +75,17 @@ def process_properties(df, property_type, properties, score_value, score_type):
             continue
         for prop in props:
             attribute = prop['attribute'] if isinstance(prop, dict) else prop
-            if not is_rigid:
-                probabilation = prop['prob'] if isinstance(prop, dict) else 0
-            else:
-                probabilation = 1
-            update_score(df, prop_type, attribute, score_value, is_rigid, probabilation, score_type)
+            update_score(df, prop_type, attribute, score_value, is_rigid, score_type)
+
+
+def classify_row(row, name, config):
+    if row['total_score'] > config.CLASSIFICATION_THRESHOLD:
+        if (row['head_score'] >= 0.4 * row['total_score'] and
+                row['head_score'] >= config.CLASSIFICATION_HEAD_THRESHOLD and
+                row['modifier_score'] >= 0.4 * row['total_score'] and
+                row['modifier_score'] >= config.CLASSIFICATION_MODIFIER_THRESHOLD):
+            return name
+    return 'not classified'
 
 
 def classify(file_path, name, config, balanced, laptoppath):
@@ -111,7 +117,7 @@ def classify(file_path, name, config, balanced, laptoppath):
                        'head_score')
     process_properties(df, 'rigid', cocos_data['modifier_concept']['rigid_properties'], config.MODIFIER_TYPICAL_WEIGHT,
                        'modifier_score')
-
+    df.drop(columns=[col for col in df.columns if 'column_score_' in col], inplace=True)
     df['head_score'] = df['head_score'].round(2)
     df['modifier_score'] = df['modifier_score'].round(2)
     df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
@@ -119,8 +125,7 @@ def classify(file_path, name, config, balanced, laptoppath):
     df['score'] = df['score'].round(2) * 100
     if balanced:
         df['Classification'] = df.apply(
-            lambda row: name if row['total_score'] > config.CLASSIFICATION_THRESHOLD and row['head_score'] >= 0.4 * row[
-                'total_score'] and row['modifier_score'] >= 0.4 * row['total_score'] else 'not classified', axis=1)
+            lambda row: classify_row(row, name, config), axis=1)
     else:
         df['Classification'] = df.apply(
             lambda row: name if row['head_score'] >= config.CLASSIFICATION_HEAD_THRESHOLD and row[
