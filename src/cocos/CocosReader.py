@@ -48,7 +48,12 @@ def parse_property_line(line: str, current_column=None):
 
 def read_cocos_file(file_path: str):
     """
-    Read and parse a COCOS file with improved error handling and structure.
+    Read and parse a COCOS file.
+    Args:
+        file_path: The path to the COCOS file.
+
+    Returns:
+        data: The parsed COCOS data.
     """
     # Initialize data structure with clear default values
     data = {
@@ -192,7 +197,14 @@ def read_cocos_with_scene(file_path: str) -> dict | None:
 
 
 def parse_scene_from_file(file_path: str) -> list[str] | None:
-    """Parse scene information from the COCOS file."""
+    """
+    Parse the scene information from a COCOS file.
+    Args:
+        file_path: The path to the COCOS file.
+
+    Returns:
+        data: The parsed scene information.
+    """
     with open(file_path, 'r', encoding='utf-8') as file:
         for line in file:
             line = line.strip()
@@ -210,7 +222,15 @@ def parse_scene_from_file(file_path: str) -> list[str] | None:
 
 
 def filter_zero_value_properties(data: dict, scene: list[str]) -> None:
-    """Filter out properties that have zero values in the scene."""
+    """
+    Filter out zero-valued properties from the COCOS data based on the scene information.
+    Args:
+        data: The COCOS data to filter.
+        scene: The scene information to use for filtering.
+
+    Returns:
+        None: The function modifies the data in place.
+    """
     concepts = ['head_concept', 'modifier_concept']
     for concept in concepts:
         if concept not in data:

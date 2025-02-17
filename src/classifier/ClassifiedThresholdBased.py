@@ -175,11 +175,13 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         name = os.path.basename(file).split('.')[0]
         df = classify(file, name, config, balanced, "../../Data/LaptopDataCleanedCategory.parquet")
         df_total = pd.concat([df_total, df], ignore_index=True)
+    """
         if balanced:
             output_dir = "../../Data/ClassifiedBalancedThresholdBased"
         else:
             output_dir = "../../Data/ClassifiedThresholdBased"
         save_and_report(df, name, output_dir)
+    """
     if os.path.exists("../../Data/ClassificationAnalysis/") is False:
         os.makedirs("../../Data/ClassificationAnalysis/")
 
@@ -205,18 +207,18 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("The results are saved in the folder 'ClassifiedThresholdBased'")
 
 
-def ClassifiedThresholdBasedSingleData(file_path, balanced, laptoppath):
+def ClassifiedThresholdBasedSingleData(cocos_path, balanced, laptop_path,config):
     """
     Classifies a single file based on a threshold.
 
     Args:
-        file_path (str): The path to the data file.
+        laptop_path: The path to the laptop data.
+        cocos_path (str): The path of the COCOS file.
         config (ScoreClassifier): The configuration for scoring.
         balanced (bool): Whether to use balanced classification.
     """
-    config = ScoreClassifier()
-    name = os.path.basename(file_path).split('.')[0]
-    df = classify(file_path, name, config, balanced, laptoppath)
+    name = os.path.basename(cocos_path).split('.')[0]
+    df = classify(cocos_path, name, config, balanced, laptop_path)
     df = df[df['Classification'] == name]
     return df
 

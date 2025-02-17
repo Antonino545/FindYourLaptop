@@ -31,7 +31,7 @@ function renderLaptops(laptops, resetData = false) {
 
         return `
 <div class="d-flex ">
-        <li class="list-group-item col">
+        <li class="list-group-item col list-components">
             <strong>${label}:</strong><br> ${value || "N/A"} ${tooltipButton}
         </li>
 </div>`;
