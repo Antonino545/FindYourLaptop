@@ -117,7 +117,9 @@ img {
 li.list-group-item {
     border: none;
 }
-
+.list-components{
+    height: 96px;
+}
 .affinity-score-container {
     margin-top: 10px;
     background-color: var(--bs-primary);
