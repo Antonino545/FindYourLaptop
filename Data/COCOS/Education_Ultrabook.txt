@@ -66,14 +66,14 @@ Col: Length
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:37), 512gb, (prob: 0.79)
+  T(modifier),(index:37), 512gb, (prob: 0.8)
   T(modifier),(index:38), 1tb, (prob: 0.6)
   T(modifier),(index:39), 256gb, (prob: 0.9)
   T(modifier),(index:40), 128gb, (prob: 0.6)
 Col: CPU
   T(modifier),(index:41), i7, (prob: 0.9)
   T(modifier),(index:42), celeron, (prob: 0.6)
-  T(modifier),(index:43), i5, (prob: 0.78)
+  T(modifier),(index:43), i5, (prob: 0.77)
 Col: GPU
   T(modifier),(index:44), integrated, (prob: 0.9)
 Col: OS
@@ -81,31 +81,30 @@ Col: OS
 Col: ItemWeight
   T(modifier),(index:46), light, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:47), 2560x1600, (prob: 0.6)
-  T(modifier),(index:48), 1366x768, (prob: 0.6)
-  T(modifier),(index:49), 3840x2160, (prob: 0.61)
-  T(modifier),(index:50), 1920x1080, (prob: 0.9)
-  T(modifier),(index:51), 1920x1200, (prob: 0.61)
+  T(modifier),(index:47), 1366x768, (prob: 0.6)
+  T(modifier),(index:48), 3840x2160, (prob: 0.61)
+  T(modifier),(index:49), 1920x1080, (prob: 0.9)
+  T(modifier),(index:50), 1920x1200, (prob: 0.61)
 Col: RAM
-  T(modifier),(index:52), 8, (prob: 0.9)
-  T(modifier),(index:53), 4, (prob: 0.6)
-  T(modifier),(index:54), 16, (prob: 0.75)
+  T(modifier),(index:51), 8, (prob: 0.9)
+  T(modifier),(index:52), 4, (prob: 0.6)
+  T(modifier),(index:53), 16, (prob: 0.74)
 Col: Length
+  T(modifier),(index:54), compact, (prob: 0.9)
   T(modifier),(index:55), ultra-compact, (prob: 0.6)
-  T(modifier),(index:56), compact, (prob: 0.9)
 Col: Width
-  T(modifier),(index:57), narrow, (prob: 0.9)
+  T(modifier),(index:56), narrow, (prob: 0.9)
 Col: DedicatedGPU
-  T(modifier),(index:58), false, (prob: 0.9)
+  T(modifier),(index:57), false, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:59), 13.3, (prob: 0.9)
-  T(modifier),(index:60), 15.6, (prob: 0.63)
-  T(modifier),(index:61), 13.5, (prob: 0.6)
-  T(modifier),(index:62), 12.5, (prob: 0.6)
+  T(modifier),(index:58), 15.6, (prob: 0.64)
+  T(modifier),(index:59), 13.5, (prob: 0.6)
+  T(modifier),(index:60), 13.3, (prob: 0.9)
+  T(modifier),(index:61), 12.5, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:63), false, (prob: 0.9)
+  T(modifier),(index:62), false, (prob: 0.9)
 Col: Convertable
-  T(modifier),(index:64), false, (prob: 0.9)
+  T(modifier),(index:63), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: Height
@@ -114,4 +113,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
