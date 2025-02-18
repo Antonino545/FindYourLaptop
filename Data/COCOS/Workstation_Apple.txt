@@ -95,14 +95,14 @@ Col: Width
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:41), 256gb, (prob: 0.85)
+  T(modifier),(index:41), 256gb, (prob: 0.88)
   T(modifier),(index:42), 512gb, (prob: 0.9)
   T(modifier),(index:43), 1tb, (prob: 0.6)
-  T(modifier),(index:44), 128gb, (prob: 0.63)
+  T(modifier),(index:44), 128gb, (prob: 0.62)
 Col: CPU
   T(modifier),(index:45), i5, (prob: 0.9)
   T(modifier),(index:46), i7, (prob: 0.85)
-  T(modifier),(index:47), intel-core-2-duo, (prob: 0.68)
+  T(modifier),(index:47), intel-core-2-duo, (prob: 0.67)
   T(modifier),(index:48), apple-m1, (prob: 0.6)
 Col: GPU
   T(modifier),(index:49), integrated, (prob: 0.9)
@@ -110,7 +110,7 @@ Col: ItemWeight
   T(modifier),(index:50), heavy, (prob: 0.9)
 Col: RAM
   T(modifier),(index:51), 8, (prob: 0.9)
-  T(modifier),(index:52), 16, (prob: 0.73)
+  T(modifier),(index:52), 16, (prob: 0.74)
   T(modifier),(index:53), 4, (prob: 0.6)
 Col: Length
   T(modifier),(index:54), compact, (prob: 0.9)
@@ -125,10 +125,10 @@ Col: DedicatedGPU
 Col: Resolution
   T(modifier),(index:60), 2880x1800, (prob: 0.6)
   T(modifier),(index:61), 2560x1600, (prob: 0.9)
-  T(modifier),(index:62), 1280x800, (prob: 0.68)
+  T(modifier),(index:62), 1280x800, (prob: 0.67)
   T(modifier),(index:63), 2736x1824, (prob: 0.63)
   T(modifier),(index:64), 1920x1080, (prob: 0.62)
-  T(modifier),(index:65), 1440x900, (prob: 0.66)
+  T(modifier),(index:65), 1440x900, (prob: 0.65)
 Col: ScreenSize
   T(modifier),(index:66), 13.3, (prob: 0.9)
   T(modifier),(index:67), 15.4, (prob: 0.6)

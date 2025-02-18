@@ -19,14 +19,14 @@ Col: Convertable
 
 #Head Typical Properties
 Col: DiskCapacity
-  T(head),(index:0), 256gb, (prob: 0.85)
+  T(head),(index:0), 256gb, (prob: 0.88)
   T(head),(index:1), 512gb, (prob: 0.9)
   T(head),(index:2), 1tb, (prob: 0.6)
-  T(head),(index:3), 128gb, (prob: 0.63)
+  T(head),(index:3), 128gb, (prob: 0.62)
 Col: CPU
   T(head),(index:4), i5, (prob: 0.9)
   T(head),(index:5), i7, (prob: 0.85)
-  T(head),(index:6), intel-core-2-duo, (prob: 0.68)
+  T(head),(index:6), intel-core-2-duo, (prob: 0.67)
   T(head),(index:7), apple-m1, (prob: 0.6)
 Col: GPU
   T(head),(index:8), integrated, (prob: 0.9)
@@ -34,7 +34,7 @@ Col: ItemWeight
   T(head),(index:9), heavy, (prob: 0.9)
 Col: RAM
   T(head),(index:10), 8, (prob: 0.9)
-  T(head),(index:11), 16, (prob: 0.73)
+  T(head),(index:11), 16, (prob: 0.74)
   T(head),(index:12), 4, (prob: 0.6)
 Col: Length
   T(head),(index:13), compact, (prob: 0.9)
@@ -49,10 +49,10 @@ Col: DedicatedGPU
 Col: Resolution
   T(head),(index:19), 2880x1800, (prob: 0.6)
   T(head),(index:20), 2560x1600, (prob: 0.9)
-  T(head),(index:21), 1280x800, (prob: 0.68)
+  T(head),(index:21), 1280x800, (prob: 0.67)
   T(head),(index:22), 2736x1824, (prob: 0.63)
   T(head),(index:23), 1920x1080, (prob: 0.62)
-  T(head),(index:24), 1440x900, (prob: 0.66)
+  T(head),(index:24), 1440x900, (prob: 0.65)
 Col: ScreenSize
   T(head),(index:25), 13.3, (prob: 0.9)
   T(head),(index:26), 15.4, (prob: 0.6)
