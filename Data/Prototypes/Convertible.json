@@ -3,7 +3,7 @@
     "DiskCapacity": {
       "1tb": 0.87,
       "512gb": 0.9,
-      "256gb": 0.78,
+      "256gb": 0.79,
       "128gb": 0.63,
       "2tb": 0.6
     },
@@ -22,6 +22,7 @@
       "windows": 0.9
     },
     "ItemWeight": {
+      "heavy": 0.6,
       "medium": 0.9
     },
     "RAM": {

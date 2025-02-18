@@ -24,6 +24,7 @@
       "chrome-os": 1
     },
     "ItemWeight": {
+      "medium": 0.6,
       "light": 0.9
     },
     "Resolution": {
