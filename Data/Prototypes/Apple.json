@@ -19,7 +19,7 @@
       "mac-os": 1
     },
     "ItemWeight": {
-      "heavy": 0.9
+      "light": 0.9
     },
     "RAM": {
       "8": 0.9,
@@ -35,7 +35,8 @@
       "medium": 0.6
     },
     "Height": {
-      "medium": 0.9
+      "medium": 0.9,
+      "very-thick": 0.6
     },
     "DedicatedGPU": {
       "false": 0.9

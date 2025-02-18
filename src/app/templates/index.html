@@ -23,14 +23,11 @@
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
 </head>
 <body class="bg-light">
-<div class="container my-4">
+<div class="container my-1">
     <div class="text-center mb-4">
         <h1 class="fs-1 fw-bold">
             FindYourLaptop <i class="bi bi-laptop"></i>
         </h1>
-        <p class="lead text-muted">
-            Il tuo assistente intelligente per scegliere il laptop perfetto
-        </p>
     </div>
 
     <div class="alert alert-info shadow-sm" role="alert">
@@ -40,17 +37,18 @@
             </div>
             <div>
                 <h4 class="alert-heading">Come Funziona?</h4>
-                <p>Segui questi semplici passaggi:</p>
+                <p>Trova il laptop ideale in pochi semplici passi:</p>
                 <ol>
-                    <li>Seleziona due categorie di categorie di laptop</li>
-                    <li>Scegli il metodo di ricerca preferito</li>
-                    <li>
-                        Lascia che FindYourLaptop trovi il computer perfetto per te
-                    </li>
+                    <li>Seleziona due categorie di laptop</li>
+                    <li>Scegli il metodo di ricerca che preferisci</li>
+                    <li>Lascia che FindYourLaptop trovi il modello perfetto per te</li>
                 </ol>
                 <p>
-                    <strong>Nota:</strong> Questo é un prototipo accademico e i dati
-                    sono aggiornati al 2023.
+                    <strong>Nota:</strong>
+                    Le categorie <em>MacBook</em> e <em>Chromebook</em> sono state incluse perché sono le uniche con un
+                    sistema operativo diverso da Windows.
+                    <br>
+                    Questo è un prototipo accademico e i dati sono aggiornati al 2023.
                 </p>
             </div>
         </div>
@@ -73,10 +71,7 @@
                             <label for="headDropdown" class="form-label fw-bold">
                                 <i class="bi bi-star-fill text-warning"></i> Categoria Principale
                             </label>
-                            <select
-                                    id="headDropdown"
-                                    class="form-select form-select-lg stylish-dropdown"
-                            >
+                            <select id="headDropdown" class="form-select form-select-lg stylish-dropdown">
                                 <option value="" selected>
                                     Seleziona categoria principale
                                 </option>
@@ -184,7 +179,7 @@
         </div>
         <div class="card-body">
             <label class="form-label fs-5 fw-bold text-primary">
-                Seleziona la tua opzione
+                Seleziona la tua modalità di ricerca
             </label>
             <div class="row g-2">
                 <div class="col-12 col-md-6">

@@ -65,7 +65,8 @@
       "windows": 0.9
     },
     "ItemWeight": {
-      "heavy": 0.9
+      "very-heavy": 0.9,
+      "heavy": 0.6
     },
     "Resolution": {
       "1920x1080": 0.9,
@@ -91,8 +92,8 @@
       "medium": 0.9
     },
     "Height": {
-      "thick": 0.6,
-      "medium": 0.9
+      "very-thick": 0.9,
+      "medium": 0.6
     },
     "DedicatedGPU": {
       "true": 1

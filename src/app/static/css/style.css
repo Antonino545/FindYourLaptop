@@ -19,10 +19,12 @@ body {
     background-color: #007bff;
     border: none;
 }
-.btn-outline-primary{
+
+.btn-outline-primary {
     color: #007bff;
     border: 1px solid #007bff;
 }
+
 .btn-primary:hover {
     background-color: #0056b3;
 }
@@ -117,9 +119,11 @@ img {
 li.list-group-item {
     border: none;
 }
-.list-components{
-    height: 96px;
+
+.list-components {
+    height: 88px;
 }
+
 .affinity-score-container {
     margin-top: 10px;
     background-color: var(--bs-primary);
