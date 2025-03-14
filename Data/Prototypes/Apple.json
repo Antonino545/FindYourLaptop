@@ -16,7 +16,7 @@
       "integrated": 0.9
     },
     "OS": {
-      "mac-os": 1
+      "mac-os": 1.0
     },
     "ItemWeight": {
       "light": 0.9
@@ -42,10 +42,10 @@
       "false": 0.9
     },
     "Touchscreen": {
-      "false": 1
+      "false": 1.0
     },
     "Convertable": {
-      "false": 1
+      "false": 1.0
     },
     "Resolution": {
       "2880x1800": 0.6,

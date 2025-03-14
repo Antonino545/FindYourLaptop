@@ -46,10 +46,10 @@
       "false": 0.9
     },
     "Touchscreen": {
-      "true": 1
+      "true": 1.0
     },
     "Convertable": {
-      "true": 1
+      "true": 1.0
     },
     "ScreenSize": {
       "15.6": 0.9,

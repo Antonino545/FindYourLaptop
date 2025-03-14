@@ -26,7 +26,7 @@ Col: CPU
   head, -a9
   head, -a10
   head, -a12
-  head, -Intel-core-2-duo
+  head, -intel-core-2-duo
 Col: RAM
   head, -1
   head, -2

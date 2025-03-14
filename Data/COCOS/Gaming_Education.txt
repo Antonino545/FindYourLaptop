@@ -26,7 +26,7 @@ Col: CPU
   head, -a9
   head, -a10
   head, -a12
-  head, -Intel-core-2-duo
+  head, -intel-core-2-duo
 Col: RAM
   head, -1
   head, -2
@@ -111,60 +111,59 @@ Col: Convertable
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:56), 1tb, (prob: 0.9)
-  T(modifier),(index:57), 512gb, (prob: 0.78)
-  T(modifier),(index:58), 64gb, (prob: 0.61)
-  T(modifier),(index:59), 256gb, (prob: 0.75)
-  T(modifier),(index:60), 128gb, (prob: 0.69)
+  T(modifier),(index:56), 512gb, (prob: 0.74)
+  T(modifier),(index:57), 64gb, (prob: 0.62)
+  T(modifier),(index:58), 1tb, (prob: 0.9)
+  T(modifier),(index:59), 256gb, (prob: 0.8)
+  T(modifier),(index:60), 128gb, (prob: 0.74)
   T(modifier),(index:61), 32gb, (prob: 0.6)
   T(modifier),(index:62), 500gb, (prob: 0.6)
 Col: CPU
-  T(modifier),(index:63), i7, (prob: 0.78)
-  T(modifier),(index:64), i5, (prob: 0.9)
-  T(modifier),(index:65), celeron, (prob: 0.84)
-  T(modifier),(index:66), r3, (prob: 0.65)
-  T(modifier),(index:67), r5, (prob: 0.65)
-  T(modifier),(index:68), i3, (prob: 0.81)
-  T(modifier),(index:69), amd-a9, (prob: 0.6)
-  T(modifier),(index:70), r7, (prob: 0.62)
-  T(modifier),(index:71), pentium, (prob: 0.64)
-  T(modifier),(index:72), amd-a6, (prob: 0.61)
+  T(modifier),(index:63), i5, (prob: 0.9)
+  T(modifier),(index:64), celeron, (prob: 0.9)
+  T(modifier),(index:65), r3, (prob: 0.66)
+  T(modifier),(index:66), r5, (prob: 0.65)
+  T(modifier),(index:67), i3, (prob: 0.84)
+  T(modifier),(index:68), amd-a9, (prob: 0.6)
+  T(modifier),(index:69), pentium, (prob: 0.64)
+  T(modifier),(index:70), amd-a6, (prob: 0.61)
 Col: GPU
-  T(modifier),(index:73), integrated, (prob: 0.9)
+  T(modifier),(index:71), integrated, (prob: 0.9)
 Col: OS
-  T(modifier),(index:74), windows, (prob: 0.9)
+  T(modifier),(index:72), windows, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:75), heavy, (prob: 0.6)
-  T(modifier),(index:76), medium, (prob: 0.9)
-Col: RAM
-  T(modifier),(index:77), 12, (prob: 0.6)
-  T(modifier),(index:78), 4, (prob: 0.81)
-  T(modifier),(index:79), 8, (prob: 0.9)
-  T(modifier),(index:80), 16, (prob: 0.66)
-Col: Width
-  T(modifier),(index:81), medium, (prob: 0.6)
-  T(modifier),(index:82), narrow, (prob: 0.9)
-Col: Height
-  T(modifier),(index:83), medium, (prob: 0.9)
-Col: DedicatedGPU
-  T(modifier),(index:84), false, (prob: 0.9)
-Col: ScreenSize
-  T(modifier),(index:85), 15.6, (prob: 0.9)
-  T(modifier),(index:86), 17.3, (prob: 0.61)
-  T(modifier),(index:87), 11.6, (prob: 0.6)
-Col: Touchscreen
-  T(modifier),(index:88), false, (prob: 0.9)
-Col: Convertable
-  T(modifier),(index:89), false, (prob: 0.9)
+  T(modifier),(index:73), heavy, (prob: 0.6)
+  T(modifier),(index:74), medium, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:90), 1920x1080, (prob: 0.9)
-  T(modifier),(index:91), 1366x768, (prob: 0.6)
+  T(modifier),(index:75), 1920x1080, (prob: 0.6)
+  T(modifier),(index:76), 1366x768, (prob: 0.9)
+Col: RAM
+  T(modifier),(index:77), 4, (prob: 0.9)
+  T(modifier),(index:78), 8, (prob: 0.9)
+  T(modifier),(index:79), 16, (prob: 0.6)
+  T(modifier),(index:80), 12, (prob: 0.61)
+Col: DedicatedGPU
+  T(modifier),(index:81), false, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:82), 17.3, (prob: 0.6)
+  T(modifier),(index:83), 11.6, (prob: 0.62)
+  T(modifier),(index:84), 15.6, (prob: 0.9)
+Col: Touchscreen
+  T(modifier),(index:85), false, (prob: 0.9)
+Col: Convertable
+  T(modifier),(index:86), false, (prob: 0.9)
+Col: Height
+  T(modifier),(index:87), medium, (prob: 0.9)
 Col: Length
-  T(modifier),(index:92), standard, (prob: 0.9)
+  T(modifier),(index:88), compact, (prob: 0.6)
+  T(modifier),(index:89), standard, (prob: 0.9)
+Col: Width
+  T(modifier),(index:90), narrow, (prob: 0.9)
+  T(modifier),(index:91), medium, (prob: 0.6)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Gaming_Education consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '0', '0', '1', '0', '0', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

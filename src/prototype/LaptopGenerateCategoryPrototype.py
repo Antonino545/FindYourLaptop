@@ -1,20 +1,16 @@
 import json
 import os
-import string
+import re
 from collections import defaultdict
 from typing import Dict, Set
 
-import nltk
 import pandas as pd
-from nltk.corpus import stopwords
-from nltk.stem import WordNetLemmatizer
-from nltk.tokenize import word_tokenize
-from tqdm import tqdm
 
 
+# ===========================
+# Configurazioni e Costanti
+# ===========================
 class Conf:
-    """Contains all the configurations and constants for the program."""
-
     LANGUAGE = "english"
     LAPTOP_CLASSES = [
         'workstation', 'convertible', 'ultrabook', 'professional',
@@ -23,184 +19,53 @@ class Conf:
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
-    # YEAR_THRESHOLD = 2019
     OUTPUT_PATH = "../../Data/Prototypes/"
 
     @staticmethod
     def get_ignore_characters() -> Set[str]:
-        """Initializes and returns the set of stop words and punctuation.
-
-        Returns:
-            Set[str]: A set of characters and words to ignore.
-        """
-        stop_words = set(stopwords.words(Conf.LANGUAGE))
-        punctuation = set(string.punctuation + "...")
-        return stop_words | punctuation | {
+        """Restituisce l'insieme dei caratteri e parole da ignorare."""
+        return {
             'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
             'catalina', 'el', 'capitan', 'resolution', 'ssd', 'hdd', 'hd',
             'fhd', 'uhd', 'qhd', 'wqhd', 'hybrid', 'no', 'yes', 'pcie',
-            'graphic', 'cpu', 'gma', '--', 'see-more', 'unknown', 'no-information', 'unknown-gpu', 'mobilecpu'
-            , 'intelmobilecpu', '8032'
+            'graphic', 'cpu', 'gma', '--', 'see-more', 'unknown', 'no-information',
+            'unknown-gpu', 'mobilecpu', 'intelmobilecpu', '8032'
         }
 
 
-import re
-
-
+# ===========================
+# Funzioni di Utilità
+# ===========================
 def clean_word(word: str) -> str:
-    """Cleans and normalizes a single word.
-
-    Args:
-        word (str): The word to clean.
-
-    Returns:
-        str: The cleaned word.
     """
-    word = word.split("'")[1] if "'" in word else word
+    Pulisce e normalizza una parola:
+      - Se contiene un apostrofo, ne estrae la parte successiva.
+      - Converte in minuscolo.
+      - Per parole che rappresentano CPU (es. r7, i7, celeron, pentium, ryzen),
+        restituisce il match.
+    """
+    if "'" in word:
+        word = word.split("'")[1]
     word = word.lower()
-    # Match per CPU (r7-5700u → r7, i7-1165g7 → i7)
+
+    # Pattern per identificare termini specifici di CPU
     match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
     if match:
         return match.group(0)
-    else:
-        match = re.match(r'\b(amd-athlon-gold|intel-pentium-silver|amd-athlon-silver)\b', word)
-        if match:
-            return match.group(0)
+    match = re.match(r'\b(amd-athlon-gold|intel-pentium-silver|amd-athlon-silver)\b', word)
+    if match:
+        return match.group(0)
     return word
-
-
-class TextCleaner:
-    """Handles text preprocessing and cleaning."""
-
-    def __init__(self):
-        """Initializes the TextCleaner with a lemmatizer and ignore words."""
-        self.lemmatizer = WordNetLemmatizer()
-        self.ignore_word = Conf.get_ignore_characters()
-
-    def lemmatize(self, word: str) -> str:
-        """Lemmatizes a word if it is not a number.
-
-        Args:
-            word (str): The word to lemmatize.
-
-        Returns:
-            str: The lemmatized word.
-        """
-        if word.startswith('windows'):
-            return 'windows'
-        return word if word.isdigit() else self.lemmatizer.lemmatize(word)
-
-    def should_keep_word(self, word: str) -> bool:
-        """Determines if a word should be kept.
-
-        Args:
-            word (str): The word to check.
-
-        Returns:
-            bool: True if the word should be kept, False otherwise.
-        """
-        if word in self.ignore_word:
-            return False
-        return True
-
-
-class LaptopCategoryAnalyzer:
-    """Main class for analyzing laptop categories."""
-
-    def __init__(self):
-        """Initializes the analyzer with a text cleaner and a default dictionary."""
-        self.text_cleaner = TextCleaner()
-        self.laptop_dict = defaultdict(
-            lambda: defaultdict(lambda: defaultdict(int))
-        )
-        self.columns = [
-            'DiskCapacity', 'CPU', 'GPU', 'OS',
-            'ItemWeight', 'Resolution', 'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize', 'Touchscreen',
-            'Convertable'
-        ]
-
-    def process_laptop(self, row: pd.Series) -> None:
-        """Processes a single laptop record.
-
-        Args:
-            row (pd.Series): A row from the dataset representing a laptop.
-        """
-        category = row['Category'].lower()
-        # year = row['Year']
-        for column in self.columns:
-            col_value = str(row[column]) if not pd.isnull(row[column]) else ""
-            word_tokens = [w.lower() for w in word_tokenize(col_value)]
-
-            for word in word_tokens:
-                word = clean_word(word)
-                if self.text_cleaner.should_keep_word(word):
-                    word = self.text_cleaner.lemmatize(word)
-                    if word == '0.0':
-                        self.laptop_dict[category][column][word] += 0
-                    else:
-                        self.laptop_dict[category][column][word] += 1
-
-    def save_results(self) -> None:
-        """Saves the analysis results to JSON files."""
-        os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
-
-        def add_negative_scores(category: str, attribute: str, scores: dict):
-            """Adds predefined negative scores based on category and attribute."""
-            if attribute == 'CPU' and (category == 'gaming' or category == 'workstation'):
-                scores.update({
-                    '-i3': 1, '-r3': 1, '-pentium': 1, '-celeron': 1,
-                    '-amd-a': 1, '-athlon': 1, '-intel-core-m': 1, '-atom': 1,
-                    '-mediatek': 1, '-a4': 1, '-a6': 1, '-a8': 1, '-a9': 1,
-                    '-a10': 1, '-a12': 1, '-Intel-core-2-duo': 1
-                })
-
-            if attribute == 'RAM' and (category == 'gaming' or category == 'workstation'):
-                for i in range(1, 8):
-                    scores[f'-{i}'] = 1
-
-        for category, attributes in self.laptop_dict.items():
-            data_to_write = {}
-
-            for attribute, word_freq in attributes.items():
-                total_words = sum(word_freq.values())
-                if total_words > 0:
-                    scores = calculate_scores(word_freq, total_words)
-                    if scores:
-                        add_negative_scores(category, attribute, scores)
-                        data_to_write[attribute] = scores
-
-            file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
-            with open(file_path, "w", encoding="utf-8") as file:
-                json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
 
 def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, float]:
     """
-    Calculates normalized scores for words based on their frequency in a category.
-    The function implements a scoring system where:
-    1. Words with frequencies below average are filtered out
-    2. Remaining words are scored on a scale from MIN_SCORE to MAX_SCORE
-    3. Scores are calculated using min-max normalization: score = MIN_SCORE + (range_score * (freq - min_freq) / range_freq)
-
-    Args:
-        word_freq (Dict[str, int]): Dictionary mapping words to their frequency counts
-            Example: {'laptop': 10, 'computer': 5, 'device': 2}
-        total_words (int): Total number of words in the category, used for frequency normalization
-            Examples: 17
-
-    Returns:
-        Dict[str, float]: Dictionary mapping words to their normalized scores (rounded to 2 decimals)
-
-
-    Example:
-        >>> word_freq = {'laptop': 10, 'computer': 5, 'device': 2}
-        >>> total_words = 17
-        >>> calculate_scores(word_freq, total_words)
-        {'laptop': 0.9}
+    Calcola i punteggi normalizzati per ogni parola in base alla loro frequenza.
+    - Filtra le parole con frequenza inferiore alla media.
+    - Applica la normalizzazione min-max per mappare i valori nel range [MIN_SCORE, MAX_SCORE].
     """
     frequencies = [count / total_words for count in word_freq.values()]
     avg_freq = sum(frequencies) / len(word_freq)
-
     valid_freqs = [f for f in frequencies if f >= avg_freq]
     if not valid_freqs:
         return {}
@@ -211,48 +76,124 @@ def calculate_scores(word_freq: Dict[str, int], total_words: int) -> Dict[str, f
     range_score = Conf.MAX_SCORE - Conf.MIN_SCORE
 
     scores = {}
-
     for word, count in word_freq.items():
+        # Se c'è solo una parola, restituisce un punteggio 1.0
         if len(word_freq) == 1:
-            return {word: 1}
-
+            return {word: 1.0}
         freq = count / total_words
         if freq >= avg_freq:
             score = (Conf.MIN_SCORE +
                      (range_score * (freq - min_freq) / range_freq)
                      if range_freq > 0 else Conf.MAX_SCORE)
             scores[word] = round(score, 2)
-
     return scores
 
 
-def createPrototype():
-    """Main function of the program."""
+# ===========================
+# Classe per la Pulizia del Testo
+# ===========================
+class TextCleaner:
+    def __init__(self):
+        self.ignore_words = Conf.get_ignore_characters()
+
+    def should_keep_word(self, word: str) -> bool:
+        """Restituisce True se la parola non è tra quelle da ignorare."""
+        return word not in self.ignore_words
+
+
+# ===========================
+# Classe per l'Analisi delle Categorie dei Laptop
+# ===========================
+class LaptopCategoryAnalyzer:
+    def __init__(self):
+        self.text_cleaner = TextCleaner()
+        # Struttura dati: categoria -> attributo -> parola -> frequenza
+        self.laptop_dict = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+        self.columns = [
+            'DiskCapacity', 'CPU', 'GPU', 'OS', 'ItemWeight', 'Resolution',
+            'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize',
+            'Touchscreen', 'Convertable'
+        ]
+
+    def process_laptop(self, row: pd.Series) -> None:
+        """Processa una singola riga del dataset, aggiornando le frequenze per ogni attributo."""
+        category = row['Category'].lower()
+        for column in self.columns:
+            col_value = str(row[column]) if not pd.isnull(row[column]) else ""
+            for word in col_value.split():
+                word = clean_word(word)
+                if self.text_cleaner.should_keep_word(word):
+                    # Normalizza tutte le varianti di 'windows'
+                    if word.startswith('windows'):
+                        word = 'windows'
+                    # Gestione speciale per '0.0'
+                    if word == '0.0':
+                        self.laptop_dict[category][column][word] += 0
+                    else:
+                        self.laptop_dict[category][column][word] += 1
+
+    def add_negative_scores(self, category: str, attribute: str, scores: dict) -> None:
+        """
+        Aggiunge punteggi negativi per determinati attributi e categorie.
+        Ad esempio, per 'CPU' e 'RAM' in categorie come 'gaming' e 'workstation'.
+        """
+        if attribute == 'CPU' and category in ['gaming', 'workstation']:
+            scores.update({
+                '-i3': 1, '-r3': 1, '-pentium': 1, '-celeron': 1,
+                '-amd-a': 1, '-athlon': 1, '-intel-core-m': 1, '-atom': 1,
+                '-mediatek': 1, '-a4': 1, '-a6': 1, '-a8': 1, '-a9': 1,
+                '-a10': 1, '-a12': 1, '-intel-core-2-duo': 1
+            })
+        if attribute == 'CPU' and category in ['notebook']:
+            scores.update({
+                '-i7': 1, '-r7': 1, '-i9': 1, '-r9': 1,
+            })
+        if attribute == 'RAM' and category in ['gaming', 'workstation']:
+            for i in range(1, 8):
+                scores[f'-{i}'] = 1
+
+    def save_results(self) -> None:
+        """
+        Calcola i punteggi per ogni attributo e salva i risultati in file JSON,
+        uno per ogni categoria.
+        """
+        os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
+        for category, attributes in self.laptop_dict.items():
+            data_to_write = {}
+            for attribute, word_freq in attributes.items():
+                total_words = sum(word_freq.values())
+                if total_words > 0:
+                    scores = calculate_scores(word_freq, total_words)
+                    if scores:
+                        self.add_negative_scores(category, attribute, scores)
+                        data_to_write[attribute] = scores
+            file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
+            with open(file_path, "w", encoding="utf-8") as file:
+                json.dump({category.capitalize(): data_to_write}, file, indent=2)
+
+
+# ===========================
+# Funzione Principale
+# ===========================
+def create_prototype():
+    """Carica i dati, processa ogni laptop e salva i prototipi per categoria."""
     try:
-        print("Downloading NLTK resources...")
-        nltk.download('stopwords')
-        nltk.download('punkt_tab')
-        nltk.download('wordnet')
-        print("Resources downloaded successfully!")
-        print("Loading Laptop data...")
-        filepath = "../../Data/LaptopDataCleanedCategory.parquet"
-
-        df = pd.read_parquet(os.path.abspath(filepath))
-
-        print("Data loaded or Updated successfully!")
-        print(f"Starting processing... Total: {len(df)} Laptops")
+        print("Caricamento dati dei laptop...")
+        filepath = os.path.abspath("../../Data/LaptopDataCleanedCategory.parquet")
+        df = pd.read_parquet(filepath)
+        print("Dati caricati con successo!")
+        print(f"Elaborazione in corso... Totale laptop: {len(df)}")
 
         analyzer = LaptopCategoryAnalyzer()
-        for _, row in tqdm(df.iterrows(), total=len(df), desc="Processing laptops", unit=" Laptop"):
+        for _, row in df.iterrows():
             analyzer.process_laptop(row)
 
-        print("Saving laptop category prototypes...")
+        print("Salvataggio dei prototipi delle categorie...")
         analyzer.save_results()
-        print(f"Category prototypes saved in '{Conf.OUTPUT_PATH}'")
-
+        print(f"Prototipi salvati in '{Conf.OUTPUT_PATH}'")
     except Exception as e:
-        print(f"An error occurred: {e}")
+        print(f"Si è verificato un errore: {e}")
 
 
 if __name__ == "__main__":
-    createPrototype()
+    create_prototype()
