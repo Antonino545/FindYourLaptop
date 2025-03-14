@@ -29,8 +29,8 @@
       "nvidia-quadro-m1000": 0.61,
       "nvidia-quadro-m1200": 0.6,
       "nvidia-quadro-t1000": 0.6,
-      "nvidia-gtx-1650-ti": 0.6,
       "nvidia-quadro-p520": 0.6,
+      "nvidia-gtx-1650-ti": 0.6,
       "nvidia-quadro-p620": 0.6,
       "nvidia-quadro-t500": 0.6,
       "nvidia-quadro-m2000": 0.6,
@@ -69,8 +69,7 @@
     },
     "ScreenSize": {
       "15.6": 0.9,
-      "17.3": 0.62,
-      "12.5": 0.6
+      "17.3": 0.6
     },
     "Touchscreen": {
       "false": 0.9
@@ -87,7 +86,7 @@
     },
     "Length": {
       "standard": 0.9,
-      "ultra-compact": 0.88,
+      "ultra-compact": 0.89,
       "compact": 0.6
     },
     "Width": {
