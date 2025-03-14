@@ -34,7 +34,7 @@
       "-a9": 1,
       "-a10": 1,
       "-a12": 1,
-      "-Intel-core-2-duo": 1
+      "-intel-core-2-duo": 1
     },
     "GPU": {
       "nvidia-gtx-1050": 0.7,
@@ -96,7 +96,7 @@
       "medium": 0.6
     },
     "DedicatedGPU": {
-      "true": 1
+      "true": 1.0
     },
     "ScreenSize": {
       "17.3": 0.6,

@@ -51,22 +51,22 @@ Col: Width
 Col: ScreenSize
   T(head),(index:21), 13.5, (prob: 0.6)
   T(head),(index:22), 13.3, (prob: 0.9)
-  T(head),(index:23), 12.5, (prob: 0.6)
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:24), 1tb, (prob: 0.87)
-  T(modifier),(index:25), 512gb, (prob: 0.9)
-  T(modifier),(index:26), 256gb, (prob: 0.79)
-  T(modifier),(index:27), 128gb, (prob: 0.63)
-  T(modifier),(index:28), 2tb, (prob: 0.6)
+  T(modifier),(index:23), 1tb, (prob: 0.86)
+  T(modifier),(index:24), 512gb, (prob: 0.9)
+  T(modifier),(index:25), 256gb, (prob: 0.76)
+  T(modifier),(index:26), 2tb, (prob: 0.6)
+  T(modifier),(index:27), 128gb, (prob: 0.62)
 Col: CPU
-  T(modifier),(index:29), i5, (prob: 0.9)
-  T(modifier),(index:30), i7, (prob: 0.83)
-  T(modifier),(index:31), r7, (prob: 0.64)
-  T(modifier),(index:32), i3, (prob: 0.6)
-  T(modifier),(index:33), r5, (prob: 0.66)
-  T(modifier),(index:34), celeron, (prob: 0.6)
+  T(modifier),(index:28), i5, (prob: 0.88)
+  T(modifier),(index:29), i7, (prob: 0.9)
+  T(modifier),(index:30), r7, (prob: 0.66)
+  T(modifier),(index:31), pentium, (prob: 0.6)
+  T(modifier),(index:32), r5, (prob: 0.68)
+  T(modifier),(index:33), i3, (prob: 0.63)
+  T(modifier),(index:34), celeron, (prob: 0.62)
 Col: GPU
   T(modifier),(index:35), integrated, (prob: 0.9)
 Col: OS
@@ -75,10 +75,10 @@ Col: ItemWeight
   T(modifier),(index:37), heavy, (prob: 0.6)
   T(modifier),(index:38), medium, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:39), 8, (prob: 0.89)
-  T(modifier),(index:40), 4, (prob: 0.61)
-  T(modifier),(index:41), 16, (prob: 0.9)
-  T(modifier),(index:42), 32, (prob: 0.6)
+  T(modifier),(index:39), 8, (prob: 0.85)
+  T(modifier),(index:40), 32, (prob: 0.61)
+  T(modifier),(index:41), 4, (prob: 0.6)
+  T(modifier),(index:42), 16, (prob: 0.9)
 Col: Length
   T(modifier),(index:43), compact, (prob: 0.6)
   T(modifier),(index:44), standard, (prob: 0.9)
@@ -91,10 +91,11 @@ Col: DedicatedGPU
 Col: ScreenSize
   T(modifier),(index:48), 15.6, (prob: 0.9)
   T(modifier),(index:49), 11.6, (prob: 0.6)
-  T(modifier),(index:50), 13.3, (prob: 0.61)
+  T(modifier),(index:50), 13.3, (prob: 0.64)
 Col: Resolution
-  T(modifier),(index:51), 1366x768, (prob: 0.6)
+  T(modifier),(index:51), 1366x768, (prob: 0.63)
   T(modifier),(index:52), 1920x1080, (prob: 0.9)
+  T(modifier),(index:53), 3840x2160, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Touchscreen
@@ -105,4 +106,4 @@ Col: Convertable
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1']

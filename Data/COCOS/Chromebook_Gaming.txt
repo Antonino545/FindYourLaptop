@@ -145,7 +145,7 @@ Col: CPU
   modifier, -a9
   modifier, -a10
   modifier, -a12
-  modifier, -Intel-core-2-duo
+  modifier, -intel-core-2-duo
 Col: RAM
   modifier, -1
   modifier, -2
