@@ -138,41 +138,38 @@ class ManageOntology:
             col, attrs = name.split(':')
             attr_name = attrs.lstrip('-')
 
-            # Skip if conflicts with rigid attributes
-            if self._check_conflicts(col, attrs):
-                continue
-
             # Create the combined attribute
             tmp_attr = self.create_class(
-                attr_name.replace(' ', '_'),
+                f"{attr_name.replace(' ', '_')}_{i}",
                 parent=self.colum_class[self.columns.index(col)][1]
             )
 
-            if attrs.startswith('-'):
-                tmp_attr = Not(tmp_attr)
-
-            # Create combined classes
+            # Create unique classes for each attribute to prevent collisions
             combined1 = self.create_class('combined1')
             combineds = self.create_class('combineds')
             not_combined1 = self.create_class('not_combined1')
+            combined_r = self.create_property('combined_R')
 
+            # Apply negation if needed
+            if attrs.startswith('-'):
+                tmp_attr = Not(tmp_attr)
+            else:
+                # Check for conflicts with rigid attributes
+                for namerig, isheadrig in self.rigid_attrs:
+                    colrig, attrsrig = namerig.split(':')
+                    if attrsrig.startswith('-') and colrig == col:
+                        attrsrig = attrsrig[1:]
+                        if attrs.startswith(attrsrig):
+                            tmp_attr = Not(tmp_attr)
+                            break
+
+            # Set up the probabilistic reasoning structure
             combineds.equivalent_to.append(self.combined & combined1)
             not_combined1.equivalent_to.append(Not(combined1))
-            combined_r = self.create_property('combined_R')
 
             combineds.is_a.append(tmp_attr)
             combined1.is_a.append(combined_r.only(Not(self.combined) & combined1))
             not_combined1.is_a.append(combined_r.some(self.combined & combined1))
-
-    def _check_conflicts(self, col, attrs):
-        """Helper method to check for conflicts with rigid attributes"""
-        for rigid_name, _ in self.rigid_attrs:
-            rigid_col, rigid_attrs = rigid_name.split(':')
-            if col == rigid_col:
-                if rigid_attrs.startswith('-') == attrs.startswith('-'):
-                    if rigid_attrs.lstrip('-') == attrs.lstrip('-'):
-                        return True
-        return False
 
     def create_class(self, name, parent=Thing):
         with self.onto:
@@ -203,10 +200,11 @@ class ManageOntology:
 if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
-    typical = [('CPU:i3', 0.9, True), ('CPU:i7-8665u', 0.6, True)]
-    rigid = [('CPU:-i5', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
-    _scene = ['0', '1']
+    typical = [('CPU:i5-8i75u', 0.6, True)]
+    rigid = [('CPU:-i7', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
+    _scene = ['1']
 
     onto = ManageOntology(typical, rigid, _scene)
     consistency = onto.is_consistent()
+    onto.save("onto.owl")
     print(f"Consistency check result: {consistency}")
