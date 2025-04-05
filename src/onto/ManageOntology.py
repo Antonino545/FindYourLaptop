@@ -153,15 +153,6 @@ class ManageOntology:
             # Apply negation if needed
             if attrs.startswith('-'):
                 tmp_attr = Not(tmp_attr)
-            else:
-                # Check for conflicts with rigid attributes
-                for namerig, isheadrig in self.rigid_attrs:
-                    colrig, attrsrig = namerig.split(':')
-                    if attrsrig.startswith('-') and colrig == col:
-                        attrsrig = attrsrig[1:]
-                        if attrs.startswith(attrsrig):
-                            tmp_attr = Not(tmp_attr)
-                            break
 
             # Set up the probabilistic reasoning structure
             combineds.equivalent_to.append(self.combined & combined1)
@@ -170,6 +161,19 @@ class ManageOntology:
             combineds.is_a.append(tmp_attr)
             combined1.is_a.append(combined_r.only(Not(self.combined) & combined1))
             not_combined1.is_a.append(combined_r.some(self.combined & combined1))
+
+            if not attrs.startswith('-'):
+                # Check for conflicts with rigid attributes
+                for namerig, isheadrig in self.rigid_attrs:
+                    colrig, attrsrig = namerig.split(':')
+                    if attrsrig.startswith('-') and colrig == col:
+                        attrsrig = attrsrig[1:]
+                        if attrs.startswith(attrsrig):
+                            not_tmp = Not(tmp_attr)
+                            # Set up the probabilistic reasoning structure
+                            combineds.is_a.append(not_tmp)
+
+                            break
 
     def create_class(self, name, parent=Thing):
         with self.onto:
@@ -200,7 +204,7 @@ class ManageOntology:
 if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
-    typical = [('CPU:i5-8i75u', 0.6, True)]
+    typical = [('CPU:i7-8i75u', 0.6, True)]
     rigid = [('CPU:-i7', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
     _scene = ['1']
 
