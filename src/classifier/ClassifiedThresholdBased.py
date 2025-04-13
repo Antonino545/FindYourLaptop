@@ -51,8 +51,7 @@ def update_score(df, prop_type, prop, score, is_rigid, score_type):
         mask = ~mask
 
     if is_rigid:
-        df.loc[~mask, ['head_score', 'modifier_score']] = -1000
-
+        df.loc[(~mask) & (df[prop_type] != 'Unknown'), ['head_score', 'modifier_score']] = -1000
     if not prop.startswith('-'):
         mask &= df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN
         df.loc[mask, [score_type, f'column_score_{prop_type}']] += score
@@ -183,7 +182,7 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleanedCategory.parquet")
+        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleaned.csv")
         df_total = pd.concat([df_total, df], ignore_index=True)
     """
         if balanced:
