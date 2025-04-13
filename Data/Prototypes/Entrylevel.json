@@ -1,5 +1,5 @@
 {
-  "Notebook": {
+  "Entrylevel": {
     "DiskCapacity": {
       "128gb": 0.78,
       "128gb+1tb": 0.6,
@@ -28,11 +28,7 @@
       "amd-a4": 0.6,
       "amd-athlon-silver": 0.6,
       "amd-a9": 0.61,
-      "r3": 0.62,
-      "-i7": 1,
-      "-r7": 1,
-      "-i9": 1,
-      "-r9": 1
+      "r3": 0.62
     },
     "GPU": {
       "integrated": 0.9

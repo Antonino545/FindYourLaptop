@@ -16,5 +16,5 @@ Data/ClassificationAnalysis/
 Data/Cleaning/
 Data/ClassifiedThresholdBased
 Data/ClassifiedBalancedThresholdBased
-notebooks/__pycache__/
+EntryLevels/__pycache__/
 /Data/ClassifiedHighScore/

@@ -15,7 +15,7 @@ class Conf:
     LAPTOP_CLASSES = [
         'workstation', 'convertible', 'ultrabook', 'professional',
         'education', 'gaming', 'chromebook', 'Apple', 'netbook',
-        'Notebook'
+        'EntryLevel'
     ]
     MIN_SCORE = 0.6
     MAX_SCORE = 0.9
@@ -144,7 +144,7 @@ class LaptopCategoryAnalyzer:
                 '-mediatek': 1, '-a4': 1, '-a6': 1, '-a8': 1, '-a9': 1,
                 '-a10': 1, '-a12': 1, '-intel-core-2-duo': 1
             })
-        if attribute == 'CPU' and category in ['notebook']:
+        if attribute == 'CPU' and category in ['EntryLevel']:
             scores.update({
                 '-i7': 1, '-r7': 1, '-i9': 1, '-r9': 1,
             })

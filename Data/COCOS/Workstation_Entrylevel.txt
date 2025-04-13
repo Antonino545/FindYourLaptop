@@ -1,12 +1,12 @@
 #Title composizione
-Title : Workstation#Notebook
+Title : Workstation#Entrylevel
 
 #Concetto Principale
 Head Concept Name : Workstation
 Head Concept Count : 1
 
 #Concetto Modificatore
-Modifier Concept Name : Notebook
+Modifier Concept Name : Entrylevel
 Modifier Concept Count : 1
 
 #Head Rigid Properties
@@ -160,13 +160,8 @@ Col: Convertable
   T(modifier),(index:90), false, (prob: 0.9)
 
 #Modifier Rigid Properties
-Col: CPU
-  modifier, -i7
-  modifier, -r7
-  modifier, -i9
-  modifier, -r9
 
 ----------------------------------------------------------------------------------------------------
-Result of COCOS Workstation_Notebook consistency check:
-Consistency check result: True
-Scene: ['0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '0', '0', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Result of COCOS Workstation_Entrylevel consistency check:
+Consistency check result: False
+Scene: []
