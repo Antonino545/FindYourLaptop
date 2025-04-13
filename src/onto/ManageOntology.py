@@ -168,8 +168,8 @@ class ManageOntology:
                     colrig, attrsrig = namerig.split(':')
                     if attrsrig.startswith('-') and colrig == col:
                         attrsrig = attrsrig[1:]
-                        if colrig != 'RAM':
-                            if attrs.startswith(attrsrig):
+                        if colrig == 'RAM' or colrig == 'ScreenSize':
+                            if attrs == attrsrig:
                                 print(
                                     f"Conflict detected with rigid attribute for column:{col} from rigid atribute {namerig} and typical attribute {name}")
                                 not_tmp = Not(tmp_attr)
@@ -178,7 +178,7 @@ class ManageOntology:
 
                                 break
                         else:
-                            if attrs == attrsrig:
+                            if attrs.startswith(attrsrig):
                                 print(
                                     f"Conflict detected with rigid attribute for column:{col} from rigid atribute {namerig} and typical attribute {name}")
                                 not_tmp = Not(tmp_attr)
