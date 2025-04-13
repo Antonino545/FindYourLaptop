@@ -244,12 +244,12 @@ def main():
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Workstation_Gaming.txt", False,
-                                            '../../Data/LaptopDataCleanedCategory.parquet')
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Ultrabook.txt", False,
+                                            '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
 
     df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBasedSingleData.parquet", index=False)
     print(df)
 
 
 if __name__ == '__main__':
-    main()
+    test()

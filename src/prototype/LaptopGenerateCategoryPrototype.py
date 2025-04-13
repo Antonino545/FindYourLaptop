@@ -151,6 +151,10 @@ class LaptopCategoryAnalyzer:
         if attribute == 'RAM' and category in ['gaming', 'workstation']:
             for i in range(1, 8):
                 scores[f'-{i}'] = 1
+        if attribute == 'ItemWeight' and category in ['ultrabook']:
+            scores.update({
+                '-Heavy': 1, '-Very-Heavy': 1,
+            })
 
     def save_results(self) -> None:
         """

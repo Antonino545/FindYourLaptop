@@ -109,22 +109,23 @@ Col: Width
   T(modifier),(index:66), medium, (prob: 0.6)
 Col: Height
   T(modifier),(index:67), medium, (prob: 0.9)
+  T(modifier),(index:68), very-thick, (prob: 0.6)
 Col: DedicatedGPU
-  T(modifier),(index:68), false, (prob: 0.9)
+  T(modifier),(index:69), false, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:69), 15.6, (prob: 0.9)
-  T(modifier),(index:70), 12.5, (prob: 0.6)
-  T(modifier),(index:71), 11.6, (prob: 0.62)
-  T(modifier),(index:72), 17.3, (prob: 0.65)
-  T(modifier),(index:73), 13.3, (prob: 0.61)
+  T(modifier),(index:70), 15.6, (prob: 0.9)
+  T(modifier),(index:71), 12.5, (prob: 0.6)
+  T(modifier),(index:72), 11.6, (prob: 0.62)
+  T(modifier),(index:73), 17.3, (prob: 0.65)
+  T(modifier),(index:74), 13.3, (prob: 0.61)
 Col: Touchscreen
-  T(modifier),(index:74), false, (prob: 0.9)
-Col: Convertable
   T(modifier),(index:75), false, (prob: 0.9)
+Col: Convertable
+  T(modifier),(index:76), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Entrylevel consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

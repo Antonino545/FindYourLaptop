@@ -7,7 +7,8 @@ from src.classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSing
 from src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
-conf=ScoreClassifier()
+conf = ScoreClassifier()
+
 
 # Rotta per la pagina principale
 @app.route('/')
@@ -33,7 +34,7 @@ def ClassifiedThresholdBased(name):
     laptoppath = os.path.join(base_dir, f'../../Data/LaptopDataCleanedCategory.parquet')
     CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
     try:
-        df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath,conf)
+        df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath, conf)
         return df.to_json(orient='records')
     except Exception as e:
         print(e)
@@ -43,11 +44,11 @@ def ClassifiedThresholdBased(name):
 @app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
 def ClassifiedBalancedThresholdBased(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    laptop_path = os.path.join(base_dir, f'../..//Data/LaptopDataCleanedCategory.parquet')
+    laptop_path = os.path.join(base_dir, f'../../Data/LaptopDataCleanedCategory.parquet')
     CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
 
     try:
-        df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptop_path,conf)
+        df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptop_path, conf)
         return df.to_json(orient='records')
     except Exception as e:
         print(e)
