@@ -10,91 +10,94 @@ Modifier Concept Name : Chromebook
 Modifier Concept Count : 1
 
 #Head Rigid Properties
-Col: ItemWeight
-  head, light
 Col: Height
   head, thin
 
 #Head Typical Properties
 Col: DiskCapacity
   T(head),(index:0), 512gb, (prob: 0.8)
-  T(head),(index:1), 256gb, (prob: 0.9)
-  T(head),(index:2), 1tb, (prob: 0.61)
+  T(head),(index:1), 1tb, (prob: 0.6)
+  T(head),(index:2), 256gb, (prob: 0.9)
   T(head),(index:3), 128gb, (prob: 0.6)
 Col: CPU
-  T(head),(index:4), celeron, (prob: 0.6)
-  T(head),(index:5), i7, (prob: 0.9)
+  T(head),(index:4), i7, (prob: 0.9)
+  T(head),(index:5), celeron, (prob: 0.6)
   T(head),(index:6), i5, (prob: 0.76)
 Col: GPU
   T(head),(index:7), integrated, (prob: 0.9)
 Col: OS
   T(head),(index:8), windows, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:9), light, (prob: 0.9)
 Col: Resolution
-  T(head),(index:9), 1920x1080, (prob: 0.9)
-  T(head),(index:10), 1920x1200, (prob: 0.6)
-  T(head),(index:11), 3840x2160, (prob: 0.61)
+  T(head),(index:10), 1366x768, (prob: 0.6)
+  T(head),(index:11), 3840x2160, (prob: 0.62)
+  T(head),(index:12), 1920x1080, (prob: 0.9)
+  T(head),(index:13), 1920x1200, (prob: 0.61)
 Col: RAM
-  T(head),(index:12), 4, (prob: 0.6)
-  T(head),(index:13), 8, (prob: 0.9)
-  T(head),(index:14), 16, (prob: 0.74)
-Col: DedicatedGPU
-  T(head),(index:15), false, (prob: 0.9)
-Col: Touchscreen
-  T(head),(index:16), false, (prob: 0.9)
-Col: Convertable
-  T(head),(index:17), false, (prob: 0.9)
+  T(head),(index:14), 8, (prob: 0.9)
+  T(head),(index:15), 4, (prob: 0.6)
+  T(head),(index:16), 16, (prob: 0.74)
 Col: Length
-  T(head),(index:18), compact, (prob: 0.9)
-  T(head),(index:19), ultra-compact, (prob: 0.6)
+  T(head),(index:17), compact, (prob: 0.9)
+  T(head),(index:18), ultra-compact, (prob: 0.6)
 Col: Width
-  T(head),(index:20), narrow, (prob: 0.9)
+  T(head),(index:19), narrow, (prob: 0.9)
+Col: DedicatedGPU
+  T(head),(index:20), false, (prob: 0.9)
 Col: ScreenSize
-  T(head),(index:21), 13.5, (prob: 0.6)
-  T(head),(index:22), 13.3, (prob: 0.9)
+  T(head),(index:21), 15.6, (prob: 0.64)
+  T(head),(index:22), 13.5, (prob: 0.6)
+  T(head),(index:23), 13.3, (prob: 0.9)
+  T(head),(index:24), 12.5, (prob: 0.6)
+Col: Touchscreen
+  T(head),(index:25), false, (prob: 0.9)
+Col: Convertable
+  T(head),(index:26), false, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:23), 16gb, (prob: 0.74)
-  T(modifier),(index:24), 64gb, (prob: 0.7)
-  T(modifier),(index:25), 32gb, (prob: 0.9)
-  T(modifier),(index:26), 128gb, (prob: 0.6)
+  T(modifier),(index:27), 16gb, (prob: 0.74)
+  T(modifier),(index:28), 64gb, (prob: 0.7)
+  T(modifier),(index:29), 32gb, (prob: 0.9)
+  T(modifier),(index:30), 128gb, (prob: 0.6)
 Col: CPU
-  T(modifier),(index:27), celeron, (prob: 0.9)
-  T(modifier),(index:28), pentium, (prob: 0.61)
-  T(modifier),(index:29), mediatek-mt8183, (prob: 0.62)
-  T(modifier),(index:30), i3, (prob: 0.62)
-  T(modifier),(index:31), i5, (prob: 0.6)
-  T(modifier),(index:32), intel-atom, (prob: 0.6)
-  T(modifier),(index:33), amd-a4, (prob: 0.61)
-  T(modifier),(index:34), amd-a6, (prob: 0.6)
-  T(modifier),(index:35), intel-core-m-3, (prob: 0.6)
+  T(modifier),(index:31), celeron, (prob: 0.9)
+  T(modifier),(index:32), pentium, (prob: 0.61)
+  T(modifier),(index:33), mediatek-mt8183, (prob: 0.62)
+  T(modifier),(index:34), i3, (prob: 0.62)
+  T(modifier),(index:35), i5, (prob: 0.6)
+  T(modifier),(index:36), intel-atom, (prob: 0.6)
+  T(modifier),(index:37), amd-a4, (prob: 0.61)
+  T(modifier),(index:38), amd-a6, (prob: 0.6)
+  T(modifier),(index:39), intel-core-m-3, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:36), integrated, (prob: 0.9)
+  T(modifier),(index:40), integrated, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:37), medium, (prob: 0.6)
-  T(modifier),(index:38), light, (prob: 0.9)
+  T(modifier),(index:41), medium, (prob: 0.6)
+  T(modifier),(index:42), light, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:39), 1366x768, (prob: 0.9)
-  T(modifier),(index:40), 1920x1080, (prob: 0.6)
+  T(modifier),(index:43), 1366x768, (prob: 0.9)
+  T(modifier),(index:44), 1920x1080, (prob: 0.6)
 Col: RAM
-  T(modifier),(index:41), 4, (prob: 0.9)
+  T(modifier),(index:45), 4, (prob: 0.9)
 Col: Length
-  T(modifier),(index:42), ultra-compact, (prob: 0.9)
-  T(modifier),(index:43), compact, (prob: 0.6)
+  T(modifier),(index:46), ultra-compact, (prob: 0.9)
+  T(modifier),(index:47), compact, (prob: 0.6)
 Col: Width
-  T(modifier),(index:44), narrow, (prob: 0.9)
+  T(modifier),(index:48), narrow, (prob: 0.9)
 Col: Height
-  T(modifier),(index:45), medium, (prob: 0.9)
+  T(modifier),(index:49), medium, (prob: 0.9)
 Col: DedicatedGPU
-  T(modifier),(index:46), false, (prob: 0.9)
-Col: ScreenSize
-  T(modifier),(index:47), 11.6, (prob: 0.9)
-  T(modifier),(index:48), 15.6, (prob: 0.67)
-  T(modifier),(index:49), 13.3, (prob: 0.6)
-Col: Touchscreen
   T(modifier),(index:50), false, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:51), 11.6, (prob: 0.9)
+  T(modifier),(index:52), 15.6, (prob: 0.67)
+  T(modifier),(index:53), 13.3, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:54), false, (prob: 0.9)
 Col: Convertable
-  T(modifier),(index:51), false, (prob: 0.9)
+  T(modifier),(index:55), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: OS
@@ -103,4 +106,4 @@ Col: OS
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Ultrabook_Chromebook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1']

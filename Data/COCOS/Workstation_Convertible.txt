@@ -102,42 +102,41 @@ Col: DiskCapacity
   T(modifier),(index:45), 2tb, (prob: 0.6)
   T(modifier),(index:46), 128gb, (prob: 0.62)
 Col: CPU
-  T(modifier),(index:47), i5, (prob: 0.88)
+  T(modifier),(index:47), i5, (prob: 0.87)
   T(modifier),(index:48), i7, (prob: 0.9)
-  T(modifier),(index:49), r7, (prob: 0.66)
-  T(modifier),(index:50), pentium, (prob: 0.6)
-  T(modifier),(index:51), r5, (prob: 0.68)
-  T(modifier),(index:52), i3, (prob: 0.63)
-  T(modifier),(index:53), celeron, (prob: 0.62)
+  T(modifier),(index:49), r7, (prob: 0.65)
+  T(modifier),(index:50), r5, (prob: 0.67)
+  T(modifier),(index:51), i3, (prob: 0.61)
+  T(modifier),(index:52), celeron, (prob: 0.6)
 Col: GPU
-  T(modifier),(index:54), integrated, (prob: 0.9)
+  T(modifier),(index:53), integrated, (prob: 0.9)
 Col: OS
-  T(modifier),(index:55), windows, (prob: 0.9)
+  T(modifier),(index:54), windows, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:56), heavy, (prob: 0.6)
-  T(modifier),(index:57), medium, (prob: 0.9)
+  T(modifier),(index:55), heavy, (prob: 0.6)
+  T(modifier),(index:56), medium, (prob: 0.9)
 Col: RAM
-  T(modifier),(index:58), 8, (prob: 0.85)
-  T(modifier),(index:59), 32, (prob: 0.61)
-  T(modifier),(index:60), 4, (prob: 0.6)
-  T(modifier),(index:61), 16, (prob: 0.9)
+  T(modifier),(index:57), 8, (prob: 0.85)
+  T(modifier),(index:58), 32, (prob: 0.61)
+  T(modifier),(index:59), 4, (prob: 0.6)
+  T(modifier),(index:60), 16, (prob: 0.9)
 Col: Length
-  T(modifier),(index:62), compact, (prob: 0.6)
-  T(modifier),(index:63), standard, (prob: 0.9)
+  T(modifier),(index:61), compact, (prob: 0.6)
+  T(modifier),(index:62), standard, (prob: 0.9)
 Col: Width
-  T(modifier),(index:64), narrow, (prob: 0.9)
+  T(modifier),(index:63), narrow, (prob: 0.9)
 Col: Height
-  T(modifier),(index:65), medium, (prob: 0.9)
+  T(modifier),(index:64), medium, (prob: 0.9)
 Col: DedicatedGPU
-  T(modifier),(index:66), false, (prob: 0.9)
+  T(modifier),(index:65), false, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:67), 15.6, (prob: 0.9)
-  T(modifier),(index:68), 11.6, (prob: 0.6)
-  T(modifier),(index:69), 13.3, (prob: 0.64)
+  T(modifier),(index:66), 15.6, (prob: 0.9)
+  T(modifier),(index:67), 11.6, (prob: 0.6)
+  T(modifier),(index:68), 13.3, (prob: 0.65)
 Col: Resolution
-  T(modifier),(index:70), 1366x768, (prob: 0.63)
-  T(modifier),(index:71), 1920x1080, (prob: 0.9)
-  T(modifier),(index:72), 3840x2160, (prob: 0.6)
+  T(modifier),(index:69), 1366x768, (prob: 0.63)
+  T(modifier),(index:70), 1920x1080, (prob: 0.9)
+  T(modifier),(index:71), 3840x2160, (prob: 0.6)
 
 #Modifier Rigid Properties
 Col: Touchscreen
@@ -148,4 +147,4 @@ Col: Convertable
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Workstation_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '0', '0', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

@@ -114,23 +114,22 @@ Col: Width
   T(modifier),(index:74), medium, (prob: 0.6)
 Col: Height
   T(modifier),(index:75), medium, (prob: 0.9)
-  T(modifier),(index:76), very-thick, (prob: 0.6)
 Col: DedicatedGPU
-  T(modifier),(index:77), false, (prob: 0.9)
+  T(modifier),(index:76), false, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:78), 15.6, (prob: 0.9)
-  T(modifier),(index:79), 12.5, (prob: 0.6)
-  T(modifier),(index:80), 11.6, (prob: 0.62)
-  T(modifier),(index:81), 17.3, (prob: 0.65)
-  T(modifier),(index:82), 13.3, (prob: 0.61)
+  T(modifier),(index:77), 15.6, (prob: 0.9)
+  T(modifier),(index:78), 12.5, (prob: 0.6)
+  T(modifier),(index:79), 11.6, (prob: 0.62)
+  T(modifier),(index:80), 17.3, (prob: 0.65)
+  T(modifier),(index:81), 13.3, (prob: 0.61)
 Col: Touchscreen
-  T(modifier),(index:83), false, (prob: 0.9)
+  T(modifier),(index:82), false, (prob: 0.9)
 Col: Convertable
-  T(modifier),(index:84), false, (prob: 0.9)
+  T(modifier),(index:83), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Education_Entrylevel consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
