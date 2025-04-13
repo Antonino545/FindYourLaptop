@@ -1,12 +1,12 @@
 #Title composizione
-Title : Chromebook#Notebook
+Title : Chromebook#Entrylevel
 
 #Concetto Principale
 Head Concept Name : Chromebook
 Head Concept Count : 1
 
 #Concetto Modificatore
-Modifier Concept Name : Notebook
+Modifier Concept Name : Entrylevel
 Modifier Concept Count : 1
 
 #Head Rigid Properties
@@ -123,13 +123,8 @@ Col: Convertable
   T(modifier),(index:77), false, (prob: 0.9)
 
 #Modifier Rigid Properties
-Col: CPU
-  modifier, -i7
-  modifier, -r7
-  modifier, -i9
-  modifier, -r9
 
 ----------------------------------------------------------------------------------------------------
-Result of COCOS Chromebook_Notebook consistency check:
+Result of COCOS Chromebook_Entrylevel consistency check:
 Consistency check result: True
 Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

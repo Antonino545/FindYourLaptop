@@ -1,8 +1,8 @@
 #Title composizione
-Title : Notebook#Convertible
+Title : Entrylevel#Convertible
 
 #Concetto Principale
-Head Concept Name : Notebook
+Head Concept Name : Entrylevel
 Head Concept Count : 1
 
 #Concetto Modificatore
@@ -10,11 +10,6 @@ Modifier Concept Name : Convertible
 Modifier Concept Count : 1
 
 #Head Rigid Properties
-Col: CPU
-  head, -i7
-  head, -r7
-  head, -i9
-  head, -r9
 
 #Head Typical Properties
 Col: DiskCapacity
@@ -133,6 +128,6 @@ Col: Convertable
   modifier, true
 
 ----------------------------------------------------------------------------------------------------
-Result of COCOS Notebook_Convertible consistency check:
+Result of COCOS Entrylevel_Convertible consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
