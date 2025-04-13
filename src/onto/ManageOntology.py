@@ -51,7 +51,8 @@ class ManageOntology:
             attr_name = attrs.lstrip('-')
 
             # Create the attribute class
-            tmp_attr = self.create_class(attr_name, parent=self.colum_class[self.columns.index(col)][1])
+            tmp_attr = self.create_class(attr_name,
+                                         parent=self.colum_class[self.columns.index(col)][1])
 
             # Handle negation
             if attrs.startswith('-'):
@@ -62,22 +63,23 @@ class ManageOntology:
             target_class.is_a.append(tmp_attr)
 
             # Check for conflicts with other rigid attributes in the same column
-            for r in self.rigid_attrs:
-                r_col, r_attrs = r[0].split(':')
-                # Check if attributes are in same column and one is head while other is modifier
-                if col == r_col and attrs != r_attrs and not r[1]:
-                    # Create the conflicting attribute
-                    tmp_not_attr = self.create_class(
-                        r_attrs.lstrip('-'),
-                        parent=self.colum_class[self.columns.index(col)][1]
-                    )
-                    # Add negation of conflicting attribute
-                    tmp_not_attr = Not(tmp_not_attr)
-                    # Add to appropriate class based on head/modifier status
-                    if r[1]:
-                        self.head.is_a.append(tmp_not_attr)
-                    else:
-                        self.modifier.is_a.append(tmp_not_attr)
+            if ishead:
+                for r in self.rigid_attrs:
+                    r_col, r_attrs = r[0].split(':')
+                    # Check if attributes are in same column and one is head while other is modifier
+                    if col == r_col and attrs != r_attrs and not r[1]:
+                        # Create the conflicting attribute
+                        tmp_not_attr = self.create_class(
+                            r_attrs.lstrip('-'),
+                            parent=self.colum_class[self.columns.index(col)][1]
+                        )
+                        # Add negation of conflicting attribute
+                        tmp_not_attr = Not(tmp_not_attr)
+                        # Add to appropriate class based on head/modifier status
+                        if r[1]:
+                            self.head.is_a.append(tmp_not_attr)
+                        else:
+                            self.modifier.is_a.append(tmp_not_attr)
 
     def add_tipical_attrs(self):
         """Add typical attributes with improved conflict handling"""
@@ -166,12 +168,24 @@ class ManageOntology:
                     colrig, attrsrig = namerig.split(':')
                     if attrsrig.startswith('-') and colrig == col:
                         attrsrig = attrsrig[1:]
-                        if attrs.startswith(attrsrig):
-                            not_tmp = Not(tmp_attr)
-                            # Set up the probabilistic reasoning structure
-                            combineds.is_a.append(not_tmp)
+                        if colrig != 'RAM':
+                            if attrs.startswith(attrsrig):
+                                print(
+                                    f"Conflict detected with rigid attribute for column:{col} from rigid atribute {namerig} and typical attribute {name}")
+                                not_tmp = Not(tmp_attr)
+                                # Set up the probabilistic reasoning structure
+                                combineds.is_a.append(not_tmp)
 
-                            break
+                                break
+                        else:
+                            if attrs == attrsrig:
+                                print(
+                                    f"Conflict detected with rigid attribute for column:{col} from rigid atribute {namerig} and typical attribute {name}")
+                                not_tmp = Not(tmp_attr)
+                                # Set up the probabilistic reasoning structure
+                                combineds.is_a.append(not_tmp)
+
+                                break
 
     def create_class(self, name, parent=Thing):
         with self.onto:
@@ -202,11 +216,10 @@ class ManageOntology:
 if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
-    typical = [('CPU:i5-8i75u', 0.6, True)]
-    rigid = [('CPU:-i7', True), ('CPU:i7', True), ('CPU:-r3', True), ('CPU:-r5', True)]
-    _scene = ['1']
+    typical = [('CPU:8', 0.6, True), ('CPU:i5-8i75u', 0.6, True)]
+    rigid = [('RAM:-8', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
+    _scene = ['1', '1']
 
     onto = ManageOntology(typical, rigid, _scene)
     consistency = onto.is_consistent()
-    onto.save("onto.owl")
     print(f"Consistency check result: {consistency}")
