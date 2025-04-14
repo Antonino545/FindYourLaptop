@@ -79,10 +79,9 @@ def process_properties(df, property_type, properties, score_value, score_type):
 
 def classify_row(row, name, config):
     if row['total_score'] > config.CLASSIFICATION_THRESHOLD:
-        if (row['head_score'] >= 0.4 * row['total_score'] and
-                row['head_score'] >= config.CLASSIFICATION_HEAD_THRESHOLD and
-                row['modifier_score'] >= 0.4 * row['total_score'] and
-                row['modifier_score'] >= config.CLASSIFICATION_MODIFIER_THRESHOLD):
+        if (row['head_score'] >= 0.4 * row['total_score'] and row['modifier_score'] >= 0.4 * row['total_score']) and \
+                row[
+                    'total_score'] >= config.CLASSIFICATION_THRESHOLD:
             return name
     return 'not classified'
 
@@ -122,6 +121,7 @@ def classify(file_path, name, config, balanced, laptoppath):
     df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
     df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 2.4 else x / 2.4)
     df['score'] = df['score'].round(2) * 100
+    df.loc[df['score'] < 0, 'score'] = 0
     if balanced:
         df['Classification'] = df.apply(
             lambda row: classify_row(row, name, config), axis=1)
@@ -244,7 +244,7 @@ def main():
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Ultrabook.txt", False,
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Ultrabook.txt", True,
                                             '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
 
     df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBasedSingleData.parquet", index=False)
