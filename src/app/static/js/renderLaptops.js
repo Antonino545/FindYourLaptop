@@ -54,7 +54,6 @@ function renderLaptops(laptops, resetData = false) {
 
     // Genera le card per ogni laptop
     laptops.forEach((laptop) => {
-        console.log(laptop);
         const card = document.createElement("div");
         card.classList.add("col", "mb-4");
         const cardHTML = `
