@@ -19,7 +19,7 @@ function renderLaptops(laptops, resetData = false) {
             ? `
         <button
             type="button"
-            class="btn btn-link p-0 text-primary"
+            class="btn btn-link p-0 m-0 text-primary"
             data-bs-toggle="tooltip"
             data-bs-placement="top"
             data-bs-html="true"
@@ -58,8 +58,8 @@ function renderLaptops(laptops, resetData = false) {
         card.classList.add("col", "mb-4");
         const cardHTML = `
         <div class="card shadow-sm h-100">
-            <div class="card-header bg-primary text-white">
-                <h5 class="card-title mb-0">${laptop.title || "N/A"}</h5>
+           <div class="card-header bg-primary text-white">
+                <h6 class="card-title mb-0 " title="${laptop.title || "N/A"}">${laptop.title || "N/A"}</h6>
             </div>
             <div class="card-body">
                 <div class="text-center mb-3 card-image">
