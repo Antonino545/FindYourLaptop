@@ -7,8 +7,7 @@ let allLaptops = [];
 let isLoading = false;
 let hasMoreItems = true;
 let budget = "";
-let classifierDropdown = "";
-let link = "/data/ClassifiedBalancedThresholdBased/";
+const link = "/ClassifiedLaptop/";
 
 function filterLaptopsByBudget(laptops, budget, rate) {
     // Convert prices to EUR
@@ -63,14 +62,10 @@ function filterLaptopsByBudget(laptops, budget, rate) {
  * @param {boolean} resetData - Indica se resettare i dati esistenti
  */
 async function fetchLaptops(category1, category2, resetData = true) {
-    if (resetData) {
-        // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
-        currentPage = 0;
-        allLaptops = [];
-        hasMoreItems = true;
-        document.getElementById("laptopContainer").innerHTML = "";
-    }
+    // Controllo validità input
+    if (!category1 || !category2) return;
 
+    // Controllo stato caricamento
     if (!hasMoreItems || isLoading) return;
 
     // Mostra il caricamento
@@ -78,22 +73,31 @@ async function fetchLaptops(category1, category2, resetData = true) {
     isLoading = true;
 
     try {
-        if (!category1 || !category2) {
-            return;
+        if (resetData) {
+            // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
+            currentPage = 0;
+            allLaptops = [];
+            hasMoreItems = true;
+            document.getElementById("laptopContainer").innerHTML = "";
         }
 
         // Concatenare i valori dei dropdown nel formato del nome del file
         const filename = `${category1}_${category2}`;
+        let response;
+        try {
+            response = await axios.post(`${link}${filename}`);
+        } catch (error) {
+            console.error("Errore durante la richiesta:", error);
+            showAlert("Errore durante il recupero dei laptop.", "danger");
+            return;
+        }
 
-        // Effettua la richiesta con il nome del file combinato
-        const response = await axios.post(`${link}${filename}`);
         let rate = await getExchangeRateUsdToEur();
         let laptops = response.data.map((laptopData) => new Laptop(laptopData));
         laptops = filterLaptopsByBudget(laptops, budget, rate);
+
         if (!laptops || laptops.length === 0) {
-            if (resetData) {
-                showNoLaptopsFound();
-            }
+            if (resetData) showNoLaptopsFound();
             hasMoreItems = false;
             return;
         }
@@ -101,9 +105,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
         // Memorizza tutti i laptop
         if (resetData) {
             laptops.sort((a, b) => {
-                if (b.Year === a.Year) {
-                    return b.score - a.score;
-                }
+                if (b.Year === a.Year) return b.score - a.score;
                 return b.Year - a.Year;
             });
             allLaptops = laptops;
@@ -157,22 +159,18 @@ function showNoLaptopsFound() {
  * Osservatore di intersezione per rilevare quando l'utente raggiunge il fondo della pagina
  */
 function createIntersectionObserver() {
-    const options = {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.1,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting && hasMoreItems && !isLoading) {
-                const selectedCategory1 = document.getElementById("headDropdown").value;
-                const selectedCategory2 =
-                    document.getElementById("modfieDropdown").value;
-                fetchLaptops(selectedCategory1, selectedCategory2, false);
-            }
-        });
-    }, options);
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && hasMoreItems && !isLoading) {
+                    const selectedCategory1 = document.getElementById("headDropdown").value;
+                    const selectedCategory2 = document.getElementById("modfieDropdown").value;
+                    fetchLaptops(selectedCategory1, selectedCategory2, false);
+                }
+            });
+        },
+        {root: null, rootMargin: "0px", threshold: 0.1}
+    );
 
     // Crea e osserva un elemento sentinella
     const sentinel = document.createElement("div");
@@ -184,35 +182,48 @@ function createIntersectionObserver() {
 
 
 /**
+ * Verifica la validità delle categorie selezionate
+ * @returns {boolean} - true se valide, false altrimenti
+ */
+function validateCategories() {
+    const selectedCategory1 = document.getElementById("headDropdown").value;
+    const selectedCategory2 = document.getElementById("modfieDropdown").value;
+
+    if (!selectedCategory1 || !selectedCategory2) {
+        showAlert("Seleziona entrambe le categorie.", "danger");
+        return false;
+    }
+
+    if (selectedCategory1 === selectedCategory2) {
+        showAlert("Seleziona due categorie diverse.", "danger");
+        return false;
+    }
+
+    return true;
+}
+
+/**
  * Listener per il pulsante di invio
  */
 document.addEventListener("DOMContentLoaded", function () {
     createIntersectionObserver();
-    document
-        .getElementById("submitBtn")
-        .addEventListener("click", async function () {
-            const selectedCategory1 = document.getElementById("headDropdown").value;
-            const selectedCategory2 = document.getElementById("modfieDropdown").value;
+    document.getElementById("submitBtn").addEventListener("click", async function () {
+        const laptopContainer = document.getElementById("laptopContainer");
+        laptopContainer.innerHTML = "";
 
-            if (!selectedCategory1 || !selectedCategory2) {
-                const container = document.getElementById("laptopContainer");
-                container.innerHTML = "";
-                showAlert("Seleziona entrambe le categorie.", "danger");
-                return;
-            }
-            if (selectedCategory1 === selectedCategory2) {
-                const container = document.getElementById("laptopContainer");
-                container.innerHTML = "";
-                showAlert("Seleziona due categorie diverse.", "danger");
-                return;
-            }
-            budget = document.getElementById("budgetDropdown").value;
-            document.getElementById("alertContainer").innerHTML = "";
-            // Recupera i laptop solo se le selezioni sono valide
-            await fetchLaptops(selectedCategory1, selectedCategory2, true);
-            const laptopContainer = document.getElementById("laptopContainer");
-            laptopContainer.scrollIntoView({behavior: "smooth"});
-        });
+        if (!validateCategories()) return;
+
+        document.getElementById("alertContainer").innerHTML = "";
+        budget = document.getElementById("budgetDropdown").value;
+
+        // Recupera i laptop
+        const selectedCategory1 = document.getElementById("headDropdown").value;
+        const selectedCategory2 = document.getElementById("modfieDropdown").value;
+        await fetchLaptops(selectedCategory1, selectedCategory2, true);
+
+        // Scroll alla sezione dei risultati
+        laptopContainer.scrollIntoView({behavior: "smooth"});
+    });
 });
 
 /**

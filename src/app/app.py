@@ -28,21 +28,8 @@ def ClassifiedHighScore(name):
         return jsonify(None)
 
 
-@app.route('/data/ClassifiedThresholdBased/<name>', methods=['POST'])
-def ClassifiedThresholdBased(name):
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    laptoppath = os.path.join(base_dir, f'../../Data/LaptopDataCleanedCategory.parquet')
-    CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
-    try:
-        df = ClassifiedThresholdBasedSingleData(CocosPath, False, laptoppath, conf)
-        return df.to_json(orient='records')
-    except Exception as e:
-        print(e)
-        return jsonify(None)
-
-
-@app.route('/data/ClassifiedBalancedThresholdBased/<name>', methods=['POST'])
-def ClassifiedBalancedThresholdBased(name):
+@app.route('/ClassifiedLaptop/<name>', methods=['POST'])
+def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../Data/LaptopDataCleanedCategory.parquet')
     CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
@@ -52,7 +39,7 @@ def ClassifiedBalancedThresholdBased(name):
         return df.to_json(orient='records')
     except Exception as e:
         print(e)
-        return jsonify(None)
+        return "Error: " + str(e), 500
 
 
 if __name__ == '__main__':
