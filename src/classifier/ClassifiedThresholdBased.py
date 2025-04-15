@@ -80,8 +80,7 @@ def process_properties(df, property_type, properties, score_value, score_type):
 def classify_row(row, name, config):
     if row['total_score'] > config.CLASSIFICATION_THRESHOLD:
         if (row['head_score'] >= 0.4 * row['total_score'] and row['modifier_score'] >= 0.4 * row['total_score']) and \
-                row[
-                    'total_score'] >= config.CLASSIFICATION_THRESHOLD:
+                row['total_score'] >= config.CLASSIFICATION_THRESHOLD:
             return name
     return 'not classified'
 
