@@ -32,7 +32,10 @@
       "-i7": 1,
       "-r7": 1,
       "-i9": 1,
-      "-r9": 1
+      "-r9": 1,
+      "-xeon": 1,
+      "-amd-epyc": 1,
+      "-amd-ryzen-threadripper": 1
     },
     "GPU": {
       "integrated": 0.9

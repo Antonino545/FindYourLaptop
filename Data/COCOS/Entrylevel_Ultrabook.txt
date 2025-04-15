@@ -15,6 +15,9 @@ Col: CPU
   head, -r7
   head, -i9
   head, -r9
+  head, -xeon
+  head, -amd-epyc
+  head, -amd-ryzen-threadripper
 
 #Head Typical Properties
 Col: DiskCapacity

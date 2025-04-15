@@ -165,6 +165,9 @@ Col: CPU
   modifier, -r7
   modifier, -i9
   modifier, -r9
+  modifier, -xeon
+  modifier, -amd-epyc
+  modifier, -amd-ryzen-threadripper
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Workstation_Entrylevel consistency check:

@@ -146,7 +146,7 @@ class LaptopCategoryAnalyzer:
             })
         if attribute == 'CPU' and category in ['entrylevel']:
             scores.update({
-                '-i7': 1, '-r7': 1, '-i9': 1, '-r9': 1,
+                '-i7': 1, '-r7': 1, '-i9': 1, '-r9': 1, '-xeon': 1, '-amd-epyc': 1, '-amd-ryzen-threadripper': 1,
             })
         if attribute == 'RAM' and category in ['gaming', 'workstation']:
             for i in range(1, 8):
