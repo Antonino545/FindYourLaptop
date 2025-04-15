@@ -6,9 +6,9 @@ const itemsPerPage = 6;
 let allLaptops = [];
 let isLoading = false;
 let hasMoreItems = true;
-let link = "";
 let budget = "";
 let classifierDropdown = "";
+let link = "/data/ClassifiedBalancedThresholdBased/";
 
 function filterLaptopsByBudget(laptops, budget, rate) {
     // Convert prices to EUR
@@ -182,52 +182,18 @@ function createIntersectionObserver() {
     observer.observe(sentinel);
 }
 
-function selectOption(option) {
-    classifierDropdown = option;
-    console.log("The type of  classificator is: " + classifierDropdown);
-    document.getElementById("option1").classList.remove("btn-primary");
-    document.getElementById("option2").classList.remove("btn-primary");
-    document.getElementById("option1").classList.add("btn-outline-primary");
-    document.getElementById("option2").classList.add("btn-outline-primary");
-    document
-        .getElementById(
-            option === "ClassifiedThresholdBased" ? "option1" : "option2",
-        )
-        .classList.remove("btn-outline-primary");
-    document.getElementById(
-        option === "ClassifiedThresholdBased" ? "option1" : "option2",
-    )
-        .classList.add("btn-primary");
-}
 
 /**
  * Listener per il pulsante di invio
  */
 document.addEventListener("DOMContentLoaded", function () {
     createIntersectionObserver();
-    selectOption('ClassifiedThresholdBased');
-    classifierDropdown = "ClassifiedThresholdBased";
     document
         .getElementById("submitBtn")
         .addEventListener("click", async function () {
             const selectedCategory1 = document.getElementById("headDropdown").value;
             const selectedCategory2 = document.getElementById("modfieDropdown").value;
 
-            if (!classifierDropdown) {
-                const container = document.getElementById("laptopContainer");
-                container.innerHTML = "";
-                showAlert("Seleziona una classificazione.", "danger");
-                return;
-            }
-            if (classifierDropdown === "ClassifiedThresholdBased") {
-                link = "/data/ClassifiedThresholdBased/";
-            } else if (classifierDropdown === "ClassifiedBalancedThresholdBased") {
-                link = "/data/ClassifiedBalancedThresholdBased/";
-            } else {
-                link = "/data/ClassifiedHighScore/";
-            }
-
-            // Assicurati che entrambe le categorie siano selezionate e siano diverse
             if (!selectedCategory1 || !selectedCategory2) {
                 const container = document.getElementById("laptopContainer");
                 container.innerHTML = "";

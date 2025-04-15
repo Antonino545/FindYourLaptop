@@ -123,6 +123,11 @@ Col: Convertable
   T(modifier),(index:77), false, (prob: 0.9)
 
 #Modifier Rigid Properties
+Col: CPU
+  modifier, -i7
+  modifier, -r7
+  modifier, -i9
+  modifier, -r9
 
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Chromebook_Entrylevel consistency check:

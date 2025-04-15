@@ -79,7 +79,7 @@ def process_properties(df, property_type, properties, score_value, score_type):
 
 def classify_row(row, name, config):
     if row['total_score'] > config.CLASSIFICATION_THRESHOLD:
-        if (row['head_score'] >= 0.4 * row['total_score'] and row['modifier_score'] >= 0.4 * row['total_score']) and \
+        if (row['head_score'] >= 0.5 * row['total_score'] and row['modifier_score'] >= 0.4 * row['total_score']) and \
                 row['total_score'] >= config.CLASSIFICATION_THRESHOLD:
             return name
     return 'not classified'
@@ -98,7 +98,13 @@ def classify(file_path, name, config, balanced, laptoppath):
     Returns:
         pd.DataFrame: The classified DataFrame.
     """
-    df = pd.read_parquet(laptoppath)
+    df = None
+    if laptoppath.endswith('.parquet'):
+        df = pd.read_parquet(laptoppath)
+    elif laptoppath.endswith('.csv'):
+        df = pd.read_csv(laptoppath)
+    else:
+        logger.warning(f"Formato file non supportato: {laptoppath}. Solo .parquet e .csv sono supportati.")
 
     df['head_score'] = 0.0
     df['modifier_score'] = 0.0
@@ -181,7 +187,7 @@ def ClassifiedThresholdBased(prototype_dir, config, balanced):
         logger.info("Unbalanced classification")
     for file in tqdm(json_files, desc="Processing files", unit="file"):
         name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleaned.csv")
+        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleanedCategory.parquet")
         df_total = pd.concat([df_total, df], ignore_index=True)
     """
         if balanced:
@@ -237,8 +243,6 @@ def main():
     """
     prototype_dir = '../../Data/COCOS'
     config = ScoreClassifier()
-    ClassifiedThresholdBased(prototype_dir, config, balanced=False)
-
     ClassifiedThresholdBased(prototype_dir, config, balanced=True)
 
 
@@ -251,4 +255,4 @@ def test():
 
 
 if __name__ == '__main__':
-    test()
+    main()

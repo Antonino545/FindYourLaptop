@@ -10,6 +10,11 @@ Modifier Concept Name : Chromebook
 Modifier Concept Count : 1
 
 #Head Rigid Properties
+Col: CPU
+  head, -i7
+  head, -r7
+  head, -i9
+  head, -r9
 
 #Head Typical Properties
 Col: DiskCapacity
