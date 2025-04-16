@@ -30,37 +30,60 @@
         </h1>
     </div>
 
-    <div class="alert alert-info shadow-sm" role="alert">
-        <div class="d-flex align-items-center">
+    <div class="alert alert-info  shadow-sm" role="alert">
+        <div class="d-flex">
             <div class="me-3">
-                <i class="bi bi-info-circle-fill fs-3"></i>
+                <i class="bi bi-lightbulb-fill fs-3 text-primary"></i>
             </div>
-            <div>
-                <h4 class="alert-heading">Come Funziona?</h4>
-                <p>Trova il laptop ideale in pochi semplici passi:</p>
-                <ol>
-                    <li>Seleziona due categorie di laptop</li>
-                    <li>Lascia che FindYourLaptop trovi il modello perfetto per te</li>
-                </ol>
-                <p>
-                    Questo è un prototipo accademico e i dati sono aggiornati al 2023.
-                </p>
+            <div class="w-100">
+                <h4 class="alert-heading fw-bold">Come Trovare il Tuo Portatili Ideale</h4>
+                <p class="mb-2">Bastano pochi semplici passi:</p>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded bg-white">
+                            <h5><i class="bi bi-1-circle me-2 text-primary"></i>Seleziona le Categorie</h5>
+                            <p class="mb-0 small">Scegli una categoria principale e una secondaria per combinare le
+                                caratteristiche</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded bg-white">
+                            <h5><i class="bi bi-2-circle me-2 text-primary"></i>Imposta il Budget</h5>
+                            <p class="mb-0 small">Indica la tua fascia di prezzo preferita</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-2 border rounded bg-white">
+                            <h5><i class="bi bi-3-circle me-2 text-primary"></i>Trova e Confronta</h5>
+                            <p class="mb-0 small">Visualizza i laptop più adatti alle tue esigenze</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-top pt-2">
+                    <p class="mb-1"><i class="bi bi-info-circle-fill me-2 text-primary"></i>I risultati sono ordinati
+                        per compatibilità con le tue preferenze e per data di rilascio, privilegiando i modelli più
+                        recenti.</p>
+                    <p class="text-muted small mb-0"><i class="bi bi-clock-history me-1"></i>Questo è un prototipo
+                        accademico con dati aggiornati al 2023.</p>
+                </div>
             </div>
         </div>
     </div>
     <div id="alertContainer"></div>
 
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-primary text-white">
-            <h5 class="card-title mb-0">
-                <i class="bi bi-1-circle-fill"></i> Categorie di Laptop
+        <div class="card-header  bg-primary text-white">
+            <h5 class="card-title mb-0 ">
+                <i class="bi bi-1-circle-fill"></i> Categorie di Portatili
             </h5>
         </div>
         <div class="card-body">
             <div class="row g-4">
                 <div class="col-12">
-                    <p class="form-label fs-5 fw-bold text-primary">
-                        Seleziona due categorie di Laptop
+                    <p class="form-label fs-5 fw-bold ">
+                        Seleziona due categorie di portatili
                     </p>
                     <div class="row">
                         <div class="col-12 col-md-6">
@@ -133,7 +156,7 @@
         <div class="card-body">
             <label
                     for="budgetDropdown"
-                    class="form-label fs-5 fw-bold text-primary"
+                    class="form-label fs-5 fw-bold"
             >Seleziona il tuo budget</label
             >
             <select id="budgetDropdown" class="form-select form-select-lg">
