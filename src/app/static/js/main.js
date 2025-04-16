@@ -71,7 +71,6 @@ async function fetchLaptops(category1, category2, resetData = true) {
     // Mostra il caricamento
     document.querySelector(".loading-spinner").style.display = "block";
     isLoading = true;
-
     try {
         if (resetData) {
             // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
@@ -92,15 +91,16 @@ async function fetchLaptops(category1, category2, resetData = true) {
             return;
         }
 
+        if (response.data === 'Nodata') {
+            console.log("No laptops found");
+            showNoLaptopsFound();
+
+            return;
+        }
         let rate = await getExchangeRateUsdToEur();
         let laptops = response.data.map((laptopData) => new Laptop(laptopData));
         laptops = filterLaptopsByBudget(laptops, budget, rate);
 
-        if (!laptops || laptops.length === 0) {
-            if (resetData) showNoLaptopsFound();
-            hasMoreItems = false;
-            return;
-        }
 
         // Memorizza tutti i laptop
         if (resetData) {
@@ -118,7 +118,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
 
         // Aggiorna il flag hasMoreItems
         hasMoreItems = endIndex < allLaptops.length;
-
+        document.getElementById("NoLaptopsFoundcontainer").innerHTML = "";
         // Renderizza i laptop
         renderLaptops(laptopsToShow, resetData);
 
@@ -135,7 +135,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
  * Funzione per mostrare il messaggio "No laptops found"
  */
 function showNoLaptopsFound() {
-    const container = document.getElementById("alertContainer");
+    const container = document.getElementById("NoLaptopsFoundcontainer");
     container.innerHTML = "";
 
     const nolaptop = document.createElement("div");

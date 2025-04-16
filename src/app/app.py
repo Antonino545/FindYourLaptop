@@ -36,6 +36,8 @@ def ClassifiedLaptop(name):
 
     try:
         df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptop_path, conf)
+        if df is None:
+            return 'Nodata'
         return df.to_json(orient='records')
     except Exception as e:
         print(e)

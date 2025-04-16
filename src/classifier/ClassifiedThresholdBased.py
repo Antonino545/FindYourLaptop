@@ -233,6 +233,8 @@ def ClassifiedThresholdBasedSingleData(cocos_path, balanced, laptop_path, config
     """
     name = os.path.basename(cocos_path).split('.')[0]
     df = classify(cocos_path, name, config, balanced, laptop_path)
+    if df is None:
+        return None
     df = df[df['Classification'] == name]
     return df
 
