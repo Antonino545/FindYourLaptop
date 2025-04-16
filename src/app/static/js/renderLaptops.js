@@ -86,10 +86,10 @@ function renderLaptops(laptops, resetData = false) {
                             </button>
                         </div>`,
         )}
-                        ${createPropertyItem("Price", laptop.price && laptop.price !== "0.00" ? `${laptop.price}€` : "N/D", "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
-                        ${createPropertyItem("CPU", laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : "N/A", getCPUInfo(laptop.CPU))}
+                        ${createPropertyItem("Prezzo", laptop.price && laptop.price !== "0.00" ? `${laptop.price}€` : "N/D", "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
+                        ${createPropertyItem("Processore", laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : "N/A", getCPUInfo(laptop.CPU))}
                         ${createPropertyItem("RAM", laptop.RAM ? `${laptop.RAM} GB` : "N/D")}
-                        ${createPropertyItem("GPU", laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace(/-/g, " ") : "N/D")}
+                        ${createPropertyItem("Scheda grafica", laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace(/-/g, " ") : "N/D")}
                         ${createPropertyItem("GPU Dedicata", laptop.DedicatedGPU ? "Sì" : "No")}
                         ${createPropertyItem("Sistema Operativo", laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Risoluzione", laptop.Resolution && laptop.Resolution !== "Unknown Resolution" ? laptop.Resolution.replace("-", " ") : "N/D", "Qualità dell immagine piu e alta piu e dettagliata")}
@@ -102,9 +102,9 @@ ${createPropertyItem(
             "Lunghezza x Larghezza x Altezza in cm"
         )}
                         ${createPropertyItem("Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Presenza di uno schermo touch")}
-                        ${createPropertyItem("Dimensione Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
-                        ${createPropertyItem("Memoria Disponibile", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
-                        ${createPropertyItem("Categoria Originale", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
+                        ${createPropertyItem("Dim. Schermo", laptop.ScreenSize ? `${laptop.ScreenSize} Pollici` : "N/D", "Dimensione dello schermo in pollici")}
+                        ${createPropertyItem("Archiviazione", laptop.DiskCapacity ? laptop.DiskCapacity.replace("-", " ") : "N/D")}
+                        ${createPropertyItem("Categoria Orig.", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
 
                     </div>
                     
