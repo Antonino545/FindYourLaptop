@@ -3,10 +3,6 @@
     --bs-bg-opacity: #9FD8CB !important;
 }
 
-body {
-    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-    font-family: 'Arial', sans-serif;
-}
 
 .card {
     border-radius: 15px;
@@ -133,4 +129,9 @@ li.list-group-item {
     font-weight: bold;
     line-height: 15px;
     transition: width 0.5s ease;
+}
+
+body, html {
+    background: #bbdefb;
+    font-family: 'Arial', sans-serif;
 }

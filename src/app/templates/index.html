@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
 </head>
-<body class="bg-light">
+<body>
 <div class="container-xl my-1">
     <div class="text-center mb-4">
         <h1 class="fs-1 fw-bold">
@@ -195,7 +195,6 @@
                 </p>
 
                 <script>
-                    // Ottieni l'anno corrente e inseriscilo nel contenitore con ID "year"
                     document.getElementById("year").textContent =
                         new Date().getFullYear().toString();
                 </script>
