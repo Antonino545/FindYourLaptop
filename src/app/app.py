@@ -1,7 +1,6 @@
 import os
 
-import pandas as pd
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template
 
 from src.classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSingleData
 from src.classifier.ScoreClassifier import ScoreClassifier
@@ -14,18 +13,6 @@ conf = ScoreClassifier()
 @app.route('/')
 def index():
     return render_template('index.html')
-
-
-# Rotta per recuperare i dati da un file CSV
-@app.route('/data/ClassifiedHighScore/<name>', methods=['POST'])
-def ClassifiedHighScore(name):
-    csv_file = f'../Data/ClassifiedHighScore/{name}.parquet'
-    try:
-        # Leggi il CSV e converti in JSON
-        df = pd.read_parquet(csv_file)
-        return df.to_json(orient='records')
-    except FileNotFoundError:
-        return jsonify(None)
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST'])

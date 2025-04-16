@@ -66,12 +66,13 @@ async function fetchLaptops(category1, category2, resetData = true) {
     if (!category1 || !category2) return;
 
     // Controllo stato caricamento
-    if (!hasMoreItems || isLoading) return;
+    if (isLoading || !hasMoreItems) console.log("Loading in progress or no more items to load.");
 
     // Mostra il caricamento
     document.querySelector(".loading-spinner").style.display = "block";
     isLoading = true;
     try {
+
         if (resetData) {
             // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
             currentPage = 0;
@@ -90,8 +91,7 @@ async function fetchLaptops(category1, category2, resetData = true) {
             showAlert("Errore durante il recupero dei laptop.", "danger");
             return;
         }
-
-        if (response.data === 'Nodata') {
+        if (response.data === 'Nodata' || response.data.length === 0) {
             console.log("No laptops found");
             showNoLaptopsFound();
 
@@ -159,9 +159,15 @@ function showNoLaptopsFound() {
  * Osservatore di intersezione per rilevare quando l'utente raggiunge il fondo della pagina
  */
 function createIntersectionObserver() {
+
+
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
+                const laptopContainer = document.getElementById("laptopContainer");
+                if (laptopContainer && laptopContainer.children.length === 0) {
+                    return;
+                }
                 if (entry.isIntersecting && hasMoreItems && !isLoading) {
                     const selectedCategory1 = document.getElementById("headDropdown").value;
                     const selectedCategory2 = document.getElementById("modfieDropdown").value;
