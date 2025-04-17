@@ -229,6 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Scroll alla sezione dei risultati
         laptopContainer.scrollIntoView({behavior: "smooth"});
+        
     });
 });
 

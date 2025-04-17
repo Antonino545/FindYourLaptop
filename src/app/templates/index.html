@@ -93,8 +93,18 @@
                     </p>
                     <div class="row">
                         <div class="col-12 col-md-6 mt-1">
-                            <label for="headDropdown" class="form-label fw-bold">
-                                <i class="bi bi-star-fill text-warning"></i> Categoria Principale
+                            <label for="headDropdown" class="form-label fw-bold d-flex align-items-center">
+                                <i class="bi bi-star-fill text-warning me-1"></i> Categoria Principale
+                                <button
+                                        type="button"
+                                        class="btn btn-link p-0 mx-1 text-primary"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        data-bs-html="true"
+                                        data-bs-custom-class="custom-tooltip"
+                                        title="La categoria principale è quella dominante, a cui il laptop somiglia di più.">
+                                    <i class="bi bi-info-circle fs-5"></i>
+                                </button>
                             </label>
                             <select id="headDropdown" class="form-select form-select-lg stylish-dropdown">
                                 <option value="" selected>
@@ -119,8 +129,19 @@
                             </select>
                         </div>
                         <div class="col-12 col-md-6 mt-1">
-                            <label for="modfieDropdown" class="form-label fw-bold">
+
+                            <label for="modfieDropdown" class="form-label fw-bold d-flex align-items-center">
                                 <i class="bi bi-star text-warning"></i> Categoria Secondaria
+                                <button
+                                        type="button"
+                                        class="btn btn-link p-0 mx-1 text-primary"
+                                        data-bs-toggle="tooltip"
+                                        data-bs-placement="top"
+                                        data-bs-html="true"
+                                        data-bs-custom-class="custom-tooltip"
+                                        title="La categoria secondaria integra la principale con caratteristiche aggiuntive.">
+                                    <i class="bi bi-info-circle fs-5"></i>
+                                </button>
                             </label>
                             <select
                                     id="modfieDropdown"
@@ -213,7 +234,13 @@
         </div>
     </div>
 </footer>
-
+<script>
+    // Inizializza tutti i tooltip
+    document.addEventListener('DOMContentLoaded', function () {
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+    });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
