@@ -88,7 +88,7 @@ function renderLaptops(laptops, resetData = false) {
         )}
                         ${createPropertyItem("Prezzo", laptop.price && laptop.price !== "0.00" ? `${laptop.price}€` : "N/D", "il prezzo e del tutto indicativo e non corrisponde al prezzo reale dell'oggetto")}
                         ${createPropertyItem("Processore", laptop.CPU ? laptop.CPU.charAt(0).toUpperCase() + laptop.CPU.slice(1) : "N/A", getCPUInfo(laptop.CPU))}
-                        ${createPropertyItem("RAM", laptop.RAM ? `${laptop.RAM} GB` : "N/D")}
+                        ${createPropertyItem("RAM", laptop.RAM ? `${laptop.RAM} GB` : "N/D", getRamInfo(laptop.RAM))}
                         ${createPropertyItem("Scheda grafica", laptop.GPU ? laptop.GPU.charAt(0).toUpperCase() + laptop.GPU.slice(1).replace(/-/g, " ") : "N/D")}
                         ${createPropertyItem("GPU Dedicata", laptop.DedicatedGPU ? "Sì" : "No")}
                         ${createPropertyItem("Sistema Operativo", laptop.OS ? laptop.OS.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}

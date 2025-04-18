@@ -36,6 +36,7 @@ const getCPUInfo = (() => {
     };
 })();
 
+
 function getWeightCategoryInItalian(value) {
     const weightCategories = {
         Light: "Leggero",
@@ -59,6 +60,29 @@ const getInfoForWeight = (weight) => {
             return "Molto Pesante: > 3.5 kg";
         case "N/D":
             return "Informazioni non disponibili per il peso";
+    }
+};
+const getRamInfo = (ram) => {
+    // Gestione dei valori non validi
+    if (!ram || isNaN(parseInt(ram))) {
+        return "Informazioni non disponibili per questa RAM";
+    }
+
+    // Converti a numero per sicurezza
+    const ramSize = parseInt(ram);
+
+    if (ramSize < 4) {
+        return "Sufficiente solo per operazioni di base e navigazione leggera";
+    } else if (ramSize >= 4 && ramSize < 8) {
+        return "Adeguato per navigazione web e applicazioni d'ufficio di base";
+    } else if (ramSize === 8) {
+        return "Ottimo per uso quotidiano e multitasking moderato";
+    } else if (ramSize > 8 && ramSize <= 16) {
+        return "Perfetto per multitasking avanzato e applicazioni più esigenti";
+    } else if (ramSize > 16 && ramSize <= 32) {
+        return "Eccellente per gaming, editing video e grafica professionale";
+    } else {
+        return "Prestazioni di alto livello per workstation professionali, rendering 3D e virtualizzazione";
     }
 };
 
