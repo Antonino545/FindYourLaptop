@@ -1,106 +1,119 @@
 /**
- * Variabili globali per gestire la paginazione
+ * Classe per gestire lo stato dell'applicazione
  */
-let currentPage = 0;
-const itemsPerPage = 6;
-let allLaptops = [];
-let isLoading = false;
-let hasMoreItems = true;
-let budget = "";
-const link = "/ClassifiedLaptop/";
-
-function filterLaptopsByBudget(laptops, budget, rate) {
-    // Convert prices to EUR
-    laptops.forEach((laptop) => {
-        laptop.price = convertPriceToEUR(laptop.price, rate);
-    });
-
-    // Filtra in base al budget selezionato
-    let filteredLaptops;
-    switch (budget) {
-        case "VeryLow":
-            filteredLaptops = laptops.filter(
-                (laptop) => laptop.price < 300 && laptop.price > 0,
-            );
-            break;
-        case "Low":
-            filteredLaptops = laptops.filter(
-                (laptop) => laptop.price >= 300 && laptop.price < 600,
-            );
-            break;
-        case "Medium":
-            filteredLaptops = laptops.filter(
-                (laptop) => laptop.price >= 600 && laptop.price <= 1000,
-            );
-            break;
-        case "High":
-            filteredLaptops = laptops.filter(
-                (laptop) => laptop.price > 1000 && laptop.price <= 1500,
-            );
-            break;
-        case "VeryHigh":
-            filteredLaptops = laptops.filter(
-                (laptop) => laptop.price > 1500 && laptop.price <= 2000,
-            );
-            break;
-        case "UltraHigh":
-            filteredLaptops = laptops.filter((laptop) => laptop.price > 2000);
-            break;
-        default:
-            // Se l'opzione è "", mostra tutti
-            filteredLaptops = laptops;
-            break;
+class AppState {
+    constructor() {
+        this.currentPage = 0;
+        this.itemsPerPage = 6;
+        this.allLaptops = [];
+        this.isLoading = false;
+        this.hasMoreItems = true;
+        this.budget = "";
     }
 
-    return filteredLaptops;
+    reset() {
+        this.currentPage = 0;
+        this.allLaptops = [];
+        this.hasMoreItems = true;
+    }
 }
+
+// Creazione dell'istanza dello stato dell'app
+const appState = new AppState();
+const API_BASE_URL = "/ClassifiedLaptop/";
 
 /**
  * Funzione per recuperare i laptop in base alle categorie selezionate
  * @param {string} category1 - La prima categoria selezionata
  * @param {string} category2 - La seconda categoria selezionata
  * @param {boolean} resetData - Indica se resettare i dati esistenti
+ * @returns {Promise<void>}
  */
 async function fetchLaptops(category1, category2, resetData = true) {
     // Controllo validità input
-    if (!category1 || !category2) return;
+    if (!category1 || !category2 || category1 === category2) {
+        showAlert("Seleziona due categorie diverse e valide.", "danger");
+        return;
+    }
 
     // Controllo stato caricamento
-    if (isLoading || !hasMoreItems) console.log("Loading in progress or no more items to load.");
+    if (appState.isLoading) {
+        console.log("Caricamento già in corso. Richiesta ignorata.");
+        return;
+    }
+
+    if (!appState.hasMoreItems && !resetData) {
+        console.log("Non ci sono altri elementi da caricare.");
+        return;
+    }
+
+    // Riferimento all'elemento di caricamento
+    const loadingSpinner = document.querySelector(".loading-spinner");
+    if (!loadingSpinner) {
+        console.error("Elemento loading-spinner non trovato nel DOM");
+        return;
+    }
+
+    // Riferimento al container dei laptop
+    const laptopContainer = document.getElementById("laptopContainer");
+    if (!laptopContainer) {
+        console.error("Elemento laptopContainer non trovato nel DOM");
+        return;
+    }
 
     // Mostra il caricamento
-    document.querySelector(".loading-spinner").style.display = "block";
-    isLoading = true;
-    try {
+    loadingSpinner.style.display = "block";
+    appState.isLoading = true;
 
+    try {
         if (resetData) {
             // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
-            currentPage = 0;
-            allLaptops = [];
-            hasMoreItems = true;
-            document.getElementById("laptopContainer").innerHTML = "";
+            appState.reset();
+            laptopContainer.innerHTML = "";
         }
+
 
         // Concatenare i valori dei dropdown nel formato del nome del file
-        const filename = `${category1}_${category2}`;
+        const filename = `${String(category1).trim()}_${String(category2).trim()}`;
+
         let response;
         try {
-            response = await axios.post(`${link}${filename}`);
+            response = await axios.post(`${API_BASE_URL}${filename}`, {}, {
+                timeout: 10000 // timeout di 10 secondi
+            });
         } catch (error) {
             console.error("Errore durante la richiesta:", error);
-            showAlert("Errore durante il recupero dei laptop.", "danger");
+            const errorMessage = error.response ?
+                `Errore ${error.response.status}: ${error.response.statusText}` :
+                "Errore di connessione al server.";
+            showAlert(errorMessage, "danger");
             return;
         }
-        if (response.data === 'Nodata' || response.data.length === 0) {
-            console.log("No laptops found");
+
+        // Gestione risposta vuota
+        if (!response || !response.data || response.data === 'Nodata' ||
+            (Array.isArray(response.data) && response.data.length === 0)) {
+            console.log("Nessun laptop trovato");
             showNoLaptopsFound();
-
             return;
         }
-        let rate = await getExchangeRateUsdToEur();
-        let laptops = response.data.map((laptopData) => new Laptop(laptopData));
-        laptops = filterLaptopsByBudget(laptops, budget, rate);
 
+        // Ottieni il tasso di cambio
+        let rate = await getExchangeRateUsdToEur();
+        if (!rate) {
+            rate = 0.85; // Tasso di cambio predefinito se l'API non risponde
+            console.warn("Impossibile ottenere il tasso di cambio attuale. Utilizzo valore predefinito.");
+        }
+
+        // Converti i dati in oggetti Laptop e filtra per budget
+        let laptops = Array.isArray(response.data) ?
+            response.data.map(laptopData => new Laptop(laptopData)) : [];
+        laptops = filterLaptopsByBudget(laptops, appState.budget, rate);
+
+        if (laptops.length === 0) {
+            showNoLaptopsFound();
+            return;
+        }
 
         // Memorizza tutti i laptop
         if (resetData) {
@@ -108,26 +121,37 @@ async function fetchLaptops(category1, category2, resetData = true) {
                 if (b.Year === a.Year) return b.score - a.score;
                 return b.Year - a.Year;
             });
-            allLaptops = laptops;
+            appState.allLaptops = laptops;
         }
 
         // Calcola la fetta di laptop da mostrare
-        const startIndex = currentPage * itemsPerPage;
-        const endIndex = startIndex + itemsPerPage;
-        const laptopsToShow = allLaptops.slice(startIndex, endIndex);
+        const startIndex = appState.currentPage * appState.itemsPerPage;
+        const endIndex = startIndex + appState.itemsPerPage;
+        const laptopsToShow = appState.allLaptops.slice(startIndex, endIndex);
 
         // Aggiorna il flag hasMoreItems
-        hasMoreItems = endIndex < allLaptops.length;
-        document.getElementById("NoLaptopsFoundcontainer").innerHTML = "";
+        appState.hasMoreItems = endIndex < appState.allLaptops.length;
+
+        // Pulisci il contenitore "nessun risultato"
+        const noLaptopsContainer = document.getElementById("NoLaptopsFoundcontainer");
+        if (noLaptopsContainer) {
+            noLaptopsContainer.innerHTML = "";
+        }
+
         // Renderizza i laptop
         renderLaptops(laptopsToShow, resetData);
 
         // Incrementa il contatore delle pagine
-        currentPage++;
+        appState.currentPage++;
+    } catch (error) {
+        console.error("Errore imprevisto durante il recupero dei laptop:", error);
+        showAlert("Si è verificato un errore imprevisto. Riprova più tardi.", "danger");
     } finally {
         // Nascondi il caricamento dopo aver recuperato i dati
-        document.querySelector(".loading-spinner").style.display = "none";
-        isLoading = false;
+        if (loadingSpinner) {
+            loadingSpinner.style.display = "none";
+        }
+        appState.isLoading = false;
     }
 }
 
@@ -136,10 +160,12 @@ async function fetchLaptops(category1, category2, resetData = true) {
  */
 function showNoLaptopsFound() {
     const container = document.getElementById("NoLaptopsFoundcontainer");
-    container.innerHTML = "";
+    if (!container) {
+        console.error("Elemento NoLaptopsFoundcontainer non trovato nel DOM");
+        return;
+    }
 
-    const nolaptop = document.createElement("div");
-    nolaptop.innerHTML = `
+    container.innerHTML = `
         <div class="container mt-5">
             <div class="row justify-content-center">
                 <div class="col-md-6 text-center">
@@ -152,48 +178,82 @@ function showNoLaptopsFound() {
             </div>
         </div>
     `;
-    container.appendChild(nolaptop);
 }
 
 /**
  * Osservatore di intersezione per rilevare quando l'utente raggiunge il fondo della pagina
  */
 function createIntersectionObserver() {
-
+    const laptopContainer = document.getElementById("laptopContainer");
+    if (!laptopContainer) {
+        console.error("Elemento laptopContainer non trovato nel DOM");
+        return;
+    }
 
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                const laptopContainer = document.getElementById("laptopContainer");
+                // Verifica che ci siano laptop visualizzati
                 if (laptopContainer && laptopContainer.children.length === 0) {
                     return;
                 }
-                if (entry.isIntersecting && hasMoreItems && !isLoading) {
-                    const selectedCategory1 = document.getElementById("headDropdown").value;
-                    const selectedCategory2 = document.getElementById("modfieDropdown").value;
-                    fetchLaptops(selectedCategory1, selectedCategory2, false);
+
+                if (entry.isIntersecting && appState.hasMoreItems && !appState.isLoading) {
+                    const headDropdown = document.getElementById("headDropdown");
+                    const modfieDropdown = document.getElementById("modfieDropdown");
+
+                    if (!headDropdown || !modfieDropdown) {
+                        console.error("Elementi dropdown non trovati nel DOM");
+                        return;
+                    }
+
+                    const selectedCategory1 = headDropdown.value;
+                    const selectedCategory2 = modfieDropdown.value;
+
+                    if (selectedCategory1 && selectedCategory2 && selectedCategory1 !== selectedCategory2) {
+                        fetchLaptops(selectedCategory1, selectedCategory2, false);
+                    }
                 }
             });
         },
-        {root: null, rootMargin: "0px", threshold: 0.1}
+        {root: null, rootMargin: "100px", threshold: 0.1}
     );
 
     // Crea e osserva un elemento sentinella
+    const parent = laptopContainer.parentNode;
+    if (!parent) {
+        console.error("Impossibile trovare il parent di laptopContainer");
+        return;
+    }
+
+    // Rimuovi eventuali sentinel esistenti
+    const existingSentinel = document.getElementById("sentinel");
+    if (existingSentinel) {
+        existingSentinel.remove();
+    }
+
     const sentinel = document.createElement("div");
     sentinel.id = "sentinel";
     sentinel.style.height = "20px";
-    document.getElementById("laptopContainer").parentNode.appendChild(sentinel);
+    parent.appendChild(sentinel);
     observer.observe(sentinel);
 }
-
 
 /**
  * Verifica la validità delle categorie selezionate
  * @returns {boolean} - true se valide, false altrimenti
  */
 function validateCategories() {
-    const selectedCategory1 = document.getElementById("headDropdown").value;
-    const selectedCategory2 = document.getElementById("modfieDropdown").value;
+    const headDropdown = document.getElementById("headDropdown");
+    const modfieDropdown = document.getElementById("modfieDropdown");
+
+    if (!headDropdown || !modfieDropdown) {
+        showAlert("Errore: elementi dropdown non trovati.", "danger");
+        return false;
+    }
+
+    const selectedCategory1 = headDropdown.value;
+    const selectedCategory2 = modfieDropdown.value;
 
     if (!selectedCategory1 || !selectedCategory2) {
         showAlert("Seleziona entrambe le categorie.", "danger");
@@ -209,37 +269,16 @@ function validateCategories() {
 }
 
 /**
- * Listener per il pulsante di invio
- */
-document.addEventListener("DOMContentLoaded", function () {
-    createIntersectionObserver();
-    document.getElementById("submitBtn").addEventListener("click", async function () {
-        const laptopContainer = document.getElementById("laptopContainer");
-        laptopContainer.innerHTML = "";
-
-        if (!validateCategories()) return;
-
-        document.getElementById("alertContainer").innerHTML = "";
-        budget = document.getElementById("budgetDropdown").value;
-
-        // Recupera i laptop
-        const selectedCategory1 = document.getElementById("headDropdown").value;
-        const selectedCategory2 = document.getElementById("modfieDropdown").value;
-        await fetchLaptops(selectedCategory1, selectedCategory2, true);
-
-        // Scroll alla sezione dei risultati
-        laptopContainer.scrollIntoView({behavior: "smooth"});
-        
-    });
-});
-
-/**
  * Funzione per mostrare un messaggio di avviso
  * @param {string} message - Il messaggio da mostrare
  * @param {string} type - Il tipo di avviso (es. 'danger', 'success')
  */
 function showAlert(message, type) {
     const alertContainer = document.getElementById("alertContainer");
+    if (!alertContainer) {
+        console.error("Elemento alertContainer non trovato nel DOM");
+        return;
+    }
     alertContainer.innerHTML = `
         <div class="alert alert-${type} alert-dismissible fade show mt-2" role="alert">
             ${message}
@@ -247,3 +286,59 @@ function showAlert(message, type) {
         </div>
     `;
 }
+
+/**
+ * Inizializzazione dell'applicazione quando il DOM è completamente caricato
+ */
+document.addEventListener("DOMContentLoaded", function () {
+    try {
+        createIntersectionObserver();
+
+        const submitBtn = document.getElementById("submitBtn");
+        if (!submitBtn) {
+            console.error("Elemento submitBtn non trovato nel DOM");
+            return;
+        }
+
+        submitBtn.addEventListener("click", async function () {
+            const laptopContainer = document.getElementById("laptopContainer");
+            if (!laptopContainer) {
+                console.error("Elemento laptopContainer non trovato nel DOM");
+                return;
+            }
+
+            laptopContainer.innerHTML = "";
+
+            if (!validateCategories()) return;
+
+            const alertContainer = document.getElementById("alertContainer");
+            if (alertContainer) {
+                alertContainer.innerHTML = "";
+            }
+
+            const budgetDropdown = document.getElementById("budgetDropdown");
+            if (budgetDropdown) {
+                appState.budget = budgetDropdown.value;
+            }
+
+            // Recupera i laptop
+            const headDropdown = document.getElementById("headDropdown");
+            const modfieDropdown = document.getElementById("modfieDropdown");
+
+            if (!headDropdown || !modfieDropdown) {
+                console.error("Elementi dropdown non trovati nel DOM");
+                return;
+            }
+
+            const selectedCategory1 = headDropdown.value;
+            const selectedCategory2 = modfieDropdown.value;
+
+            await fetchLaptops(selectedCategory1, selectedCategory2, true);
+
+            // Scroll alla sezione dei risultati
+            laptopContainer.scrollIntoView({behavior: "smooth"});
+        });
+    } catch (error) {
+        console.error("Errore durante l'inizializzazione dell'applicazione:", error);
+    }
+});

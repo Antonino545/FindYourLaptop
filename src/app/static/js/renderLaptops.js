@@ -68,7 +68,7 @@ function renderLaptops(laptops, resetData = false) {
                     </a>
                 </div>
                 <ul class="list-group list-group-flush mt-3">
-                    <div class="row row-cols-2">
+                    <div class="row  row-cols-2">
                         ${createPropertyItem(
             "Affinity Score",
             `
