@@ -113,7 +113,7 @@ li.list-group-item {
 
 
 .affinity-score-container {
-    margin-top: 10px;
+
     background-color: var(--bs-primary);
     border-radius: 10px;
     overflow: hidden;
