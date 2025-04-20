@@ -101,12 +101,12 @@ def check_conflicts(typical_attributes, rigid_attributes):
             for name2, is_head2, sign2 in rigid_list[i + 1:]:
                 # Exclude negative-negative combination
                 if not (sign1 == '-' and sign2 == '-'):
-                    conflict = ('R', name2, sign2, name1)
+                    conflict = ('R', name1, name2)
                     conflicts.setdefault(col, set()).add(conflict)
 
                 # Opposite sign conflict
                 if sign1 == '+' and sign2 == '-':
-                    conflict = ('R', name1, sign1, name2)
+                    conflict = ('R', name1, name2)
                     conflicts.setdefault(col, set()).add(conflict)
 
     # Check rigid-typical conflicts
@@ -119,18 +119,18 @@ def check_conflicts(typical_attributes, rigid_attributes):
             # Negative rigid attribute conflicts with typical attribute
             if r[2] == '-' and col_ryg == col_typ and col_typ == 'RAM':
                 if name_ryg == name_typ:
-                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], "-" + name_ryg)
+                    typical_conflict = ('T', t[0], name_typ, name_ryg)
                     conflicts.setdefault(col_typ, set()).add(typical_conflict)
             else:
                 if r[2] == '-' and col_ryg == col_typ and name_ryg in name_typ:
-                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], "-" + name_ryg)
+                    typical_conflict = ('T', t[0], name_typ, name_ryg)
                     conflicts.setdefault(col_typ, set()).add(typical_conflict)
                 # Positive rigid attribute with different typical attribute
                 elif (r[2] == '+' and
                       col_typ == col_ryg and
                       name_typ != name_ryg and
                       t[3] != r[1]):
-                    typical_conflict = ('T', t[0], name_typ, t[2], t[3], r[2], name_ryg)
+                    typical_conflict = ('T', t[0], name_typ, name_ryg)
                     conflicts.setdefault(col_typ, set()).add(typical_conflict)
 
     # Convert sets to lists for final output
@@ -186,15 +186,16 @@ def laptop_check_consistency(cocs: Dict[str, Any], name: str) -> Tuple[bool, Lis
 
     typical_attributes, rigid_attributes = extract_attributes(cocs)
     conflicts = check_conflicts(typical_attributes, rigid_attributes)
+    print(conflicts)
     zero_attributes = []
 
     for col in conflicts:
         print(f"Checking conflicts for column: {col}")
         for conflict in conflicts[col]:
             if conflict[0] == 'R':
-                print(f"    Rigid conflict {col}:{conflict[1]} in conflict with {col}:{conflict[3]} ")
+                print(f"    Rigid conflict {col}:{conflict[1]} in conflict with {col}:{conflict[2]} ")
             else:
-                print(f"    Typical property {col}:{conflict[2]} in conflict with rigid property {col}:{conflict[6]}")
+                print(f"    Typical property {col}:{conflict[2]} in conflict with rigid property {col}:{conflict[3]}")
                 zero_attributes.append(conflict[1])
     typical_ontology, rigid_ontology = convert_to_ontology(typical_attributes, rigid_attributes)
     scene = ['0' if t1[0] in zero_attributes else '1' for t1 in typical_attributes]
@@ -279,9 +280,9 @@ async def LaptopCheckConsistency():
 
 
 def test():
-    file_path = "../../Data/COCOS/Workstation_Gaming.txt"
+    file_path = "../../Data/COCOS/Apple_Chromebook.txt"
     data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-    laptop_check_consistency(data, "Workstation_Gaming.txt")
+    laptop_check_consistency(data, "Apple_Chromebook.txt")
 
 
 if __name__ == '__main__':
