@@ -52,6 +52,7 @@ def update_score(df, prop_type, prop, score, is_rigid, score_type):
 
     if is_rigid:
         df.loc[(~mask) & (df[prop_type] != 'Unknown'), ['head_score', 'modifier_score']] = -1000
+    # if the prop is negative we do not add a score
     if not prop.startswith('-'):
         mask &= df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN
         df.loc[mask, [score_type, f'column_score_{prop_type}']] += score
@@ -249,11 +250,13 @@ def main():
 
 
 def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Ultrabook.txt", True,
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Convertible.txt", True,
                                             '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
 
-    df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBasedSingleData.parquet", index=False)
-    print(df)
+    df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedBalanced.parquet", index=False)
+    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Convertible.txt", False,
+                                            '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
+    df.to_parquet("../../Data/ClassificationAnalysis/Classified.parquet", index=False)
 
 
 if __name__ == '__main__':
