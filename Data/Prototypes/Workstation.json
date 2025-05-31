@@ -29,9 +29,8 @@
       "nvidia-quadro-m1000": 0.61,
       "nvidia-quadro-m1200": 0.6,
       "nvidia-quadro-t1000": 0.6,
-      "nvidia-quadro-p520": 0.6,
       "nvidia-gtx-1650-ti": 0.6,
-      "nvidia-quadro-p620": 0.6,
+      "nvidia-quadro-p520": 0.6,
       "nvidia-quadro-t500": 0.6,
       "nvidia-quadro-m2000": 0.6,
       "i7": 0.6
