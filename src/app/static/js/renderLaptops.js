@@ -96,7 +96,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Marca", laptop.Brand ? laptop.Brand.replace("-", " ").replace(/\b\w/g, (char) => char.toUpperCase()) : "N/D")}
                         ${createPropertyItem("Anno di uscita", laptop.Year)}
                         ${createPropertyItem("Peso", getWeightCategoryInItalian(laptop.ItemWeight), getInfoForWeight(laptop.ItemWeight))}
-${createPropertyItem(
+                        ${createPropertyItem(
             "Dimensioni",
             laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? "N/D" : laptop.LaptopMeasurements,
             "Lunghezza x Larghezza x Altezza in cm"
@@ -108,7 +108,7 @@ ${createPropertyItem(
 
                     </div>
                     
-<a href="https://www.google.it/search?q=${laptop.title.length > 50 ? laptop.title.substring(0, 50) + '...' : laptop.title}" class="btn btn-primary mt-3">Cerca su Google</a>
+                    <a href="https://www.google.it/search?q=${laptop.title}" class="btn btn-primary mt-3">Cerca su Google</a>
                 </ul>
             </div>
         </div>
