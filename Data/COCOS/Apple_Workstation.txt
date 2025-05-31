@@ -71,50 +71,49 @@ Col: GPU
   T(modifier),(index:35), nvidia-quadro-m1000, (prob: 0.61)
   T(modifier),(index:36), nvidia-quadro-m1200, (prob: 0.6)
   T(modifier),(index:37), nvidia-quadro-t1000, (prob: 0.6)
-  T(modifier),(index:38), nvidia-quadro-p520, (prob: 0.6)
-  T(modifier),(index:39), nvidia-gtx-1650-ti, (prob: 0.6)
-  T(modifier),(index:40), nvidia-quadro-p620, (prob: 0.6)
-  T(modifier),(index:41), nvidia-quadro-t500, (prob: 0.6)
-  T(modifier),(index:42), nvidia-quadro-m2000, (prob: 0.6)
-  T(modifier),(index:43), i7, (prob: 0.6)
+  T(modifier),(index:38), nvidia-gtx-1650-ti, (prob: 0.6)
+  T(modifier),(index:39), nvidia-quadro-p520, (prob: 0.6)
+  T(modifier),(index:40), nvidia-quadro-t500, (prob: 0.6)
+  T(modifier),(index:41), nvidia-quadro-m2000, (prob: 0.6)
+  T(modifier),(index:42), i7, (prob: 0.6)
 Col: OS
-  T(modifier),(index:44), windows, (prob: 0.9)
+  T(modifier),(index:43), windows, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:45), very-heavy, (prob: 0.6)
-  T(modifier),(index:46), medium, (prob: 0.9)
+  T(modifier),(index:44), very-heavy, (prob: 0.6)
+  T(modifier),(index:45), medium, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:47), 1920x1080, (prob: 0.9)
-  T(modifier),(index:48), 3840x2160, (prob: 0.6)
-  T(modifier),(index:49), 1366x768, (prob: 0.63)
+  T(modifier),(index:46), 1920x1080, (prob: 0.9)
+  T(modifier),(index:47), 3840x2160, (prob: 0.6)
+  T(modifier),(index:48), 1366x768, (prob: 0.63)
 Col: RAM
-  T(modifier),(index:50), 32, (prob: 0.6)
-  T(modifier),(index:51), 16, (prob: 0.9)
-  T(modifier),(index:52), 8, (prob: 0.67)
+  T(modifier),(index:49), 32, (prob: 0.6)
+  T(modifier),(index:50), 16, (prob: 0.9)
+  T(modifier),(index:51), 8, (prob: 0.67)
 Col: Height
-  T(modifier),(index:53), medium, (prob: 0.9)
-  T(modifier),(index:54), very-thick, (prob: 0.6)
+  T(modifier),(index:52), medium, (prob: 0.9)
+  T(modifier),(index:53), very-thick, (prob: 0.6)
 Col: DedicatedGPU
-  T(modifier),(index:55), false, (prob: 0.9)
+  T(modifier),(index:54), false, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:56), 15.6, (prob: 0.9)
-  T(modifier),(index:57), 17.3, (prob: 0.6)
+  T(modifier),(index:55), 15.6, (prob: 0.9)
+  T(modifier),(index:56), 17.3, (prob: 0.6)
 Col: Touchscreen
-  T(modifier),(index:58), false, (prob: 0.9)
+  T(modifier),(index:57), false, (prob: 0.9)
 Col: Convertable
-  T(modifier),(index:59), false, (prob: 0.9)
+  T(modifier),(index:58), false, (prob: 0.9)
 Col: DiskCapacity
-  T(modifier),(index:60), 1tb, (prob: 0.78)
-  T(modifier),(index:61), 512gb, (prob: 0.9)
-  T(modifier),(index:62), 256gb, (prob: 0.75)
-  T(modifier),(index:63), 2tb, (prob: 0.6)
-  T(modifier),(index:64), 500gb, (prob: 0.61)
+  T(modifier),(index:59), 1tb, (prob: 0.78)
+  T(modifier),(index:60), 512gb, (prob: 0.9)
+  T(modifier),(index:61), 256gb, (prob: 0.75)
+  T(modifier),(index:62), 2tb, (prob: 0.6)
+  T(modifier),(index:63), 500gb, (prob: 0.61)
 Col: Length
-  T(modifier),(index:65), standard, (prob: 0.9)
-  T(modifier),(index:66), ultra-compact, (prob: 0.89)
-  T(modifier),(index:67), compact, (prob: 0.6)
+  T(modifier),(index:64), standard, (prob: 0.9)
+  T(modifier),(index:65), ultra-compact, (prob: 0.89)
+  T(modifier),(index:66), compact, (prob: 0.6)
 Col: Width
-  T(modifier),(index:68), medium, (prob: 0.6)
-  T(modifier),(index:69), narrow, (prob: 0.9)
+  T(modifier),(index:67), medium, (prob: 0.6)
+  T(modifier),(index:68), narrow, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: CPU
@@ -146,4 +145,4 @@ Col: RAM
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Apple_Workstation consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
