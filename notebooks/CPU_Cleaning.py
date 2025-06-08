@@ -1,12 +1,9 @@
-def pulisci_modelli_cpu(df, CPU_COLUM):
+import re
+
+
+def clean_cpu(df, CPU_COLUM):
     """
-    Pulisce e standardizza i nomi dei modelli CPU in un DataFrame.
-
-    Args:
-        df (pd.DataFrame): DataFrame con colonna CPU_COLUM
-
-    Returns:
-        pd.DataFrame: DataFrame con modelli CPU normalizzati
+    Cleans the CPU column in a DataFrame by normalizing CPU names and removing invalid entries.
     """
     df = df.copy()
     # Gestisci i valori nulli: oppure rimuovili o sostituiscili con una stringa vuota
@@ -53,11 +50,6 @@ def pulisci_modelli_cpu(df, CPU_COLUM):
     return df[~df[CPU_COLUM].isin(valori_non_validi)]
 
 
-############################################################################################################
-import re
-
-import pandas as pd
-
 # Precompilazione dei pattern regex
 APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
 
@@ -100,39 +92,29 @@ def score_cpu_candidate(candidate):
 
 def extract_cpu_from_title(title, current_cpu_model, brand, year):
     """
-    Estrae il modello di CPU dal titolo seguendo questo iter:
-
-    1. Se il brand è "Apple" e l'anno è >= 2020, controlla prioritariamente per un processore
-       Apple silicon (es. M1, M1 Pro, M1 Max, M2, ecc.). Se trovato, lo restituisce.
-
-    2. Altrimenti, cerca in modo generico altri modelli di CPU (Intel, AMD, ecc.) utilizzando PRIMARY_PATTERN.
-       Se vengono trovati più match, ne viene scelto quello "più dettagliato" tramite la funzione di scoring.
-
-    3. Se non viene trovato alcun match, cerca il FALLBACK_PATTERN ("Intel Core i5").
-
-    4. In mancanza di qualsiasi match, restituisce il current_cpu_model.
-
-    Questa funzione è robusta anche se utilizzata all'interno di un DataFrame con .apply,
-    in quanto converte il titolo in stringa se necessario.
+     Exstracts the CPU model from a product title based on the brand and year of manufacture.
+    Args:
+        title (str): The product title from which to extract the CPU model.
+        current_cpu_model (str): The current CPU model to return if no match is found.
+        brand (str): The brand of the product (e.g., 'Apple', 'Dell').
+        year (int): The year of manufacture of the product.
+    Returns:
+        str: The extracted CPU model in uppercase and without spaces, or the current CPU model if no match is found.
     """
-    # Se il titolo non è una stringa (ad esempio NaN o altro), lo convertiamo
     if not isinstance(title, str):
         title = str(title)
 
-    # Passo 1: Controllo prioritario per Apple silicon (per dispositivi Apple recenti)
     if brand.lower() == "apple" and year >= 2020:
         match_apple = APPLE_PATTERN.search(title)
         if match_apple:
             return match_apple.group(0).strip().upper().replace(" ", "")
 
-    # Passo 2: Estrazione generica con PRIMARY_PATTERN
     matches = list(PRIMARY_PATTERN.finditer(title))
     if matches:
         candidates = [m.group(0).strip() for m in matches]
         best_candidate = max(candidates, key=score_cpu_candidate)
         return best_candidate.upper().replace(" ", "")
 
-    # Passo 3: Se non ci sono match, usa il FALLBACK ("Intel Core i5")
     match_fallback = FALLBACK_PATTERN.search(title)
     if match_fallback:
         return match_fallback.group(0).strip().upper().replace(" ", "")
