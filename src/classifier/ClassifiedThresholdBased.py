@@ -95,7 +95,7 @@ def classify(file_path, name, config, balanced, laptoppath):
         name (str): The name for classification.
         balanced (bool): Whether to use balanced classification.
         config (ScoreClassifier): The configuration for scoring.
-
+        laptoppath (str): The path to the laptop data.
     Returns:
         pd.DataFrame: The classified DataFrame.
     """
