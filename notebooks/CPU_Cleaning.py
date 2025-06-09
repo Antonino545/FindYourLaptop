@@ -2,128 +2,98 @@ import re
 
 
 def clean_cpu(df, CPU_COLUM):
-    """
-    Cleans the CPU column in a DataFrame by normalizing CPU names and removing invalid entries.
-    """
-    df = df.copy()
-    # Gestisci i valori nulli: oppure rimuovili o sostituiscili con una stringa vuota
-    df = df.dropna(subset=[CPU_COLUM])
+    """Cleans CPU column by normalizing names and removing invalid entries."""
+    df = df.copy().dropna(subset=[CPU_COLUM])
     df[CPU_COLUM] = df[CPU_COLUM].astype(str).str.lower()
 
-    sostituzioni = {
-        r'\bi([3579])(\d{4}[A-Za-z]?)\b': r'i\1-\2',
-        r'core-?i([3579])': r'i\1',
-        r'inteli': 'i',
-        r'intel-xeon': 'Intel-Xeon',
-        r'_m': 'intel-core-m',
-        r'intelatom': 'intel-atom',
-        r'amdryzen|ryzen': 'r',
-        r'r-?(\d)(\d{4})(u?)': r'r\1-\2\3', r'amda(\d)': r'amd-a\1',
-        r'celeronn(\d{4})': r'celeron-n\1',
-        r'celeron(\d{4})u': r'celeron-\1u',
-        r' |-family': '-',
-        r'pentiumother': 'pentium',
-        r'core-i([3579])': r'i\1',
-        r'i5-family': 'i5',
-        r'i3-family': 'i3',
-        r'i7-family': 'i7',
-        r'i9-family': 'i9',
-        r'intel-i5': 'i5',
-        r'intel-i3': 'i3',
-        r'intel-i7': 'i7',
-        r'intel-i9': 'i9',
-        r'amdathlonsilver(\d{4})u': r'amd-athlon-silver-\1u',
-        r'amdathlongold(\d{4})u': r'amd-athlon-gold-\1u',
-        r'intelpentiumsilvern(\d{4})': r'intel-pentium-silver-n\1',
-        r'intelpentiumgold(\d{4})': r'intel-pentium-gold-\1',
-        r'intel\s*core\s*m([3579])': r'intel-core-m-\1',
-        r'\b(?:APPLE\s*)?M(\d+)\s*(MAX|PRO|ULTRA)?': r'Apple-M\1-\2'
+    # Combined substitution patterns
+    patterns = [
+        (r'\bi([3579])(\d{4}[A-Za-z]?)\b', r'i\1-\2'),
+        (r'core-?i([3579])', r'i\1'),
+        (r'inteli', 'i'),
+        (r'intel-xeon', 'Intel-Xeon'),
+        (r'_m', 'intel-core-m'),
+        (r'intelatom', 'intel-atom'),
+        (r'amdryzen|ryzen', 'r'),
+        (r'r-?(\d)(\d{4})(u?)', r'r\1-\2\3'),
+        (r'amda(\d)', r'amd-a\1'),
+        (r'celeronn(\d{4})', r'celeron-n\1'),
+        (r'celeron(\d{4})u', r'celeron-\1u'),
+        (r' |-family', '-'),
+        (r'pentiumother', 'pentium'),
+        (r'core-i([3579])', r'i\1'),
+        (r'i[3579]-family', lambda m: m.group(0).split('-')[0]),
+        (r'intel-i([3579])', r'i\1'),
+        (r'(?:amd)athlon(silver|gold)(\d{4})u', r'amd-athlon-\1-\2u'),
+        (r'(?:intel)?pentium(silver|gold)n?(\d{4})', r'intel-pentium-\1-n\2'),
+        (r'intel\s*core\s*m([3579])', r'intel-core-m-\1'),
+        (r'\b(?:APPLE\s*)?M(\d+)\s*(MAX|PRO|ULTRA)?', r'Apple-M\1-\2')
+    ]
 
-    }
-
-    for pattern, replacement in sostituzioni.items():
+    for pattern, replacement in patterns:
         df[CPU_COLUM] = df[CPU_COLUM].str.replace(pattern, replacement, regex=True, case=False)
 
+    # Clean up multiple dashes and strip
     df[CPU_COLUM] = df[CPU_COLUM].str.replace(r'-+', '-', regex=True).str.strip('-')
 
-    valori_non_validi = {'8032', 'intel-mobile-cpu', 'unknown'}
-    return df[~df[CPU_COLUM].isin(valori_non_validi)]
-
-
-# Precompilazione dei pattern regex
-APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
-
-PRIMARY_PATTERN = re.compile(
-    r"(Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-    r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
-    r"i[3579][- ]?\d{4}[A-Z]?|"
-    r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
-    r"Celeron\s*\d{4}[A-Z]?|"
-    r"Celeron\s*N\d{4}|"
-    r"Intel\s*Core\s*m\d|"
-    r"PowerPC\s*G\d|"
-    r"Snapdragon\s*\d+(?:cx|Gen)?\s*\d?|"
-    r"Exynos\s*\d+|"
-    r"PowerPC\s*G4|"
-    r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?|"
-    r"AMD\s*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U|"
-    r"Intel\s*Core\s*H\s*Series|"
-    r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
-    r"AMD\s*A[4-9]-Series|"
-    r"AMD\s*A(?:10|12|13|14|8|9|6|4|2|1))",
-    re.IGNORECASE
-)
-
-FALLBACK_PATTERN = re.compile(r"Intel\s*Core\s*i[579]\b", re.IGNORECASE)
-
-
-def score_cpu_candidate(candidate):
-    """
-    Funzione di scoring per valutare il dettaglio del match:
-      - Conta il numero di cifre (più cifre indicano solitamente una specifica più dettagliata).
-      - Aggiunge un bonus se è presente un trattino o uno spazio.
-      - Aggiunge un bonus proporzionale alla lunghezza del match.
-    """
-    digit_count = sum(1 for c in candidate if c.isdigit())
-    bonus = 1 if ('-' in candidate or ' ' in candidate) else 0
-    length_bonus = len(candidate) / 10  # bonus basato sulla lunghezza
-    return digit_count + bonus + length_bonus
+    # Remove invalid values
+    invalid_values = {'8032', 'intel-mobile-cpu', 'unknown'}
+    return df[~df[CPU_COLUM].isin(invalid_values)]
 
 
 def extract_cpu_from_title(title, current_cpu_model, brand, year):
-    """
-     Exstracts the CPU model from a product title based on the brand and year of manufacture.
-    Args:
-        title (str): The product title from which to extract the CPU model.
-        current_cpu_model (str): The current CPU model to return if no match is found.
-        brand (str): The brand of the product (e.g., 'Apple', 'Dell').
-        year (int): The year of manufacture of the product.
-    Returns:
-        str: The extracted CPU model in uppercase and without spaces, or the current CPU model if no match is found.
-    """
+    """Extract CPU model from product title."""
     if not isinstance(title, str):
         title = str(title)
 
+    # Apple M-series chips (2020+)
     if brand.lower() == "apple" and year >= 2020:
-        match_apple = APPLE_PATTERN.search(title)
-        if match_apple:
-            return match_apple.group(0).strip().upper().replace(" ", "")
+        apple_match = re.search(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", title, re.IGNORECASE)
+        if apple_match:
+            return apple_match.group(0).strip().upper().replace(" ", "")
 
-    matches = list(PRIMARY_PATTERN.finditer(title))
+    # Primary CPU patterns
+    cpu_patterns = [
+        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?",
+        r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?",
+        r"i[3579][- ]?\d{4}[A-Z]?",
+        r"r[3579][- ]?\d{4}[A-Z]?",  # Per catturare r5, r7, ecc.
+        r"Ryzen\s*\d+[- ]?\d{4}[UHX]?",
+        r"Celeron\s*(?:N)?\d{4}[A-Z]?",
+        r"Intel\s*Core\s*m\d",
+        r"PowerPC\s*G\d",
+        r"Snapdragon\s*\d+(?:cx|Gen)?\s*\d?",
+        r"Exynos\s*\d+",
+        r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?",
+        r"AMD\s*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U",
+        r"Intel\s*(?:Core\s*H\s*Series|Pentium\s*Silver\s*N\d{4})",
+        r"AMD\s*A[4-9]-Series"
+    ]
+
+    matches = []
+    for pattern in cpu_patterns:
+        matches.extend(re.finditer(pattern, title, re.IGNORECASE))
+
     if matches:
-        candidates = [m.group(0).strip() for m in matches]
-        best_candidate = max(candidates, key=score_cpu_candidate)
-        return best_candidate.upper().replace(" ", "")
+        # Score matches by detail level (digits + length + separators)
+        candidates = [(m.group(0).strip(),
+                       sum(c.isdigit() for c in m.group(0)) +
+                       (1 if any(sep in m.group(0) for sep in ['-', ' ']) else 0) +
+                       len(m.group(0)) / 10)
+                      for m in matches]
+        best_match = max(candidates, key=lambda x: x[1])[0]
+        return best_match.upper().replace(" ", "")
 
-    match_fallback = FALLBACK_PATTERN.search(title)
-    if match_fallback:
-        return match_fallback.group(0).strip().upper().replace(" ", "")
+    # Fallback: generic Intel Core patterns
+    fallback = re.search(r"Intel\s*Core\s*i[579]\b", title, re.IGNORECASE)
+    if fallback:
+        return fallback.group(0).strip().upper().replace(" ", "")
 
-    # Passo 4: Nessun match trovato: restituisce il modello attuale
     return current_cpu_model
 
 
 if __name__ == '__main__':
-    print(extract_cpu_from_title(
-        '2021 Apple MacBook Pro with Apple M1 Max Chip (16-inch, 32GB RAM, 1TB SSD Storage) (QWERTY English) Silver (Renewed)',
-        'i7', 'Apple', 2024))
+    # Test the function
+    test_title = '2021 Apple MacBook Pro with Apple M1 Max Chip (16-inch, 32GB RAM, 1TB SSD Storage) (QWERTY English) Silver (Renewed)'
+    result = extract_cpu_from_title(test_title, 'i7', 'Apple', 2024)
+    print(result)  # Should output: M1MAX

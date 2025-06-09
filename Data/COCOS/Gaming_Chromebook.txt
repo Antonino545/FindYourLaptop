@@ -122,8 +122,8 @@ Col: CPU
   T(modifier),(index:63), i3, (prob: 0.62)
   T(modifier),(index:64), i5, (prob: 0.6)
   T(modifier),(index:65), intel-atom, (prob: 0.6)
-  T(modifier),(index:66), amd-a4, (prob: 0.61)
-  T(modifier),(index:67), amd-a6, (prob: 0.6)
+  T(modifier),(index:66), a6-9220c, (prob: 0.6)
+  T(modifier),(index:67), a4-9120c, (prob: 0.61)
   T(modifier),(index:68), intel-core-m-3, (prob: 0.6)
 Col: GPU
   T(modifier),(index:69), integrated, (prob: 0.9)

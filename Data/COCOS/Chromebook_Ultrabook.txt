@@ -26,8 +26,8 @@ Col: CPU
   T(head),(index:7), i3, (prob: 0.62)
   T(head),(index:8), i5, (prob: 0.6)
   T(head),(index:9), intel-atom, (prob: 0.6)
-  T(head),(index:10), amd-a4, (prob: 0.61)
-  T(head),(index:11), amd-a6, (prob: 0.6)
+  T(head),(index:10), a6-9220c, (prob: 0.6)
+  T(head),(index:11), a4-9120c, (prob: 0.61)
   T(head),(index:12), intel-core-m-3, (prob: 0.6)
 Col: GPU
   T(head),(index:13), integrated, (prob: 0.9)
