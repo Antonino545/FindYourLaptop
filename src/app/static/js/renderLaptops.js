@@ -107,9 +107,7 @@ function renderLaptops(laptops, resetData = false) {
                         ${createPropertyItem("Categoria Orig.", laptop.Category ? laptop.Category.replace("-", " ") : "N/D")}
 
                     </div>
-                    
-                    <a href="https://www.google.it/search?q=${laptop.title}" class="btn btn-primary mt-3">Cerca su Google</a>
-                </ul>
+                <a href="https://www.google.it/search?q=${laptop.title.length > 50 ? laptop.title.substring(0, 50) + '...' : laptop.title}" class="btn btn-primary mt-3">Cerca su Google</a>                </ul>
             </div>
         </div>
     `;
