@@ -18,3 +18,7 @@ Data/ClassifiedThresholdBased
 Data/ClassifiedBalancedThresholdBased
 EntryLevels/__pycache__/
 /Data/ClassifiedHighScore/
+
+notebooks/__pycache__/
+
+src/prototype/__pycache__/
