@@ -51,7 +51,7 @@ class ManageOntology:
             attr_name = attrs.lstrip('-')
 
             # Create the attribute class
-            tmp_attr = self.create_class(attr_name,
+            tmp_attr = self.create_class(f'{col}:{attr_name}',
                                          parent=self.colum_class[self.columns.index(col)][1])
 
             # Handle negation
@@ -70,7 +70,7 @@ class ManageOntology:
                     if col == r_col and attrs != r_attrs and not r[1]:
                         # Create the conflicting attribute
                         tmp_not_attr = self.create_class(
-                            r_attrs.lstrip('-'),
+                            f'{col}:{r_attrs.lstrip('-')}',
                             parent=self.colum_class[self.columns.index(col)][1]
                         )
                         # Add negation of conflicting attribute
@@ -91,7 +91,7 @@ class ManageOntology:
             attr_name = attrs.lstrip('-')
 
             # Create attribute class
-            tmp_attr = self.create_class(attr_name.replace(' ', '_'),
+            tmp_attr = self.create_class(f'{col}:{attr_name.replace(' ', '_')}',
                                          parent=self.colum_class[self.columns.index(col)][1])
 
             if attrs.startswith('-'):
@@ -140,7 +140,7 @@ class ManageOntology:
 
             # Create the combined attribute
             tmp_attr = self.create_class(
-                f"{attr_name.replace(' ', '_')}_{i}",
+                f"{col}{attr_name.replace(' ', '_')}_{i}",
                 parent=self.colum_class[self.columns.index(col)][1]
             )
 
@@ -216,10 +216,12 @@ class ManageOntology:
 if __name__ == '__main__':
     # Example usage
     print("First example with consistent data")
-    typical = [('CPU:8', 0.6, True), ('CPU:i5-8i75u', 0.6, True)]
+    typical = [('RAM:8', 0.6, True), ('CPU:i5-8i75u', 0.6, True)]
     rigid = [('RAM:-8', True), ('CPU:-i3', True), ('CPU:-r3', True), ('CPU:-r5', True)]
-    _scene = ['1', '1']
+    _scene = ['0', '0']
 
     onto = ManageOntology(typical, rigid, _scene)
+    onto.save("consistent_ontology.owl")
     consistency = onto.is_consistent()
+
     print(f"Consistency check result: {consistency}")
