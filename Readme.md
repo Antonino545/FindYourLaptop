@@ -1,63 +1,78 @@
-# Amazon Laptop Product Catalog Analysis
+# FindYourLaptop
 
-This project is based on the Amazon Laptop Product Catalog dataset, originally available
-at [Amazon Laptop Product Catalog on Hugging Face](https://huggingface.co/datasets/naga-jay/amazon-laptop-product-catalog/blob/main/README.md).
-To get started with **LaptopGeneratePrototype**, follow these instructions.
+**FindYourLaptop** is a thesis project based on the **Amazon Laptop Product Catalog** dataset, originally available at [Amazon Laptop Product Catalog on Hugging Face](https://huggingface.co/datasets/naga-jay/amazon-laptop-product-catalog/blob/main/README.md).
 
-## Setup Instructions
+The project leverages **TCL logic (Typified Conceptual Logic)** to structure and classify laptop data effectively.
+To get started with **LaptopGeneratePrototype**, follow the instructions below.
 
-### Step 1: Download the Dataset
+---
 
-Download the Amazon Laptop Product Catalog dataset, place it in the `data` folder, and rename it as
-`AmazonLaptopData.parquet`.
+## 🛠️ Setup Instructions
+
+### Step 1: Clone the Repository
+
+Clone the repository to your local machine:
+
+```bash
+git clone https://github.com/Antonino545/FindYourLaptop.git
+```
+
+---
 
 ### Step 2: Install Required Packages
 
-To ensure the environment has all the necessary dependencies, install the required packages as follows:
-
-Using `pip`:
+Install all the required Python packages using:
 
 ```bash
 pip install -r requirements.txt
 ```
 
+---
+
 ### Step 3: Run the Data Processing Scripts
 
-Run the initial data cleaning and analysis scripts in the specified order:
+Execute the following scripts in order to prepare the dataset:
 
-1. **Extractdetails.py**: This script extracts the details of the laptops from the raw data.
-2. **Laptop_Data_Cleaning.py**: This script cleans the extracted laptop details.
-3. **Laptop_Data_category.py**: This script analyzes and categorizes the cleaned laptop data.
+1. **Laptop\_Data\_Cleaning.py** – Downloads and cleans the laptop data from the Hugging Face dataset.
+2. **Laptop\_Data\_category.py** – Analyzes and categorizes the cleaned data based on defined laptop features.
+
+---
 
 ### Step 4: Create the Laptop Catalog Prototype
 
-Run the following script to create the Laptop Catalog Prototype:
+Generate the laptop catalog prototype using:
 
 ```bash
 python LaptopClassifier/src/prototype/LaptopCatalogPrototype.py
 ```
 
-### Step 5 for create Cocos and Check consistency .
+---
 
-Run the following script to create the Cocos and Check consistency :
+### Step 5: Create Cocos and Check Consistency
+
+This script generates **COCOS** (Conceptual Components) and verifies their logical consistency using TCL principles:
 
 ```bash
 python LaptopClassifier/src/cocos/LaptopCheckConsistency.py
 ```
 
-### STEP 6: Run the 2 Classification Models
+---
 
-Run the following script to create the Classification Models:
+### Step 6: Run the Flask Application
 
-```bash
-python LaptopClassifier/src/classifier/ClassifiedThresholdBased.py
-```
-
-### STEP 7: For the visualization of the data use the Flask API
-
-Go on the link https://antonino545.eu.pythonanywhere.com/ to see the visualization of the data.
-or use the following command to run the Flask API:
+To visualize the structured data and classification results:
 
 ```bash
-python FlaskClassifierApp/app.py
+cd LaptopClassifier/src/app
+python app.py
 ```
+
+Then open your browser and go to:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+Feel free to ask if you'd like to include a brief explanation of what **TCL logic** is or how it’s applied in the project.
