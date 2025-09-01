@@ -23,13 +23,17 @@
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
 </head>
 <body>
-<div class="container-xl my-1">
-    <div class="text-center text-white mb-4">
-        <h1 class="fs-1 fw-bold">
-            FindYourLaptop <i class="bi bi-laptop"></i>
-        </h1>
+<!-- Navbar centrale con logo e titolo -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+    <div class="container justify-content-center">
+        <a class="navbar-brand mx-auto d-flex align-items-center gap-2" href="#" style="font-size:2rem;font-weight:bold;">
+            <i class="bi bi-laptop" style="font-size:2.2rem;color:#0d6efd;"></i>
+            FindYourLaptop
+        </a>
     </div>
+</nav>
 
+<div class="container-xl my-1">
     <div class="alert alert-info shadow-sm" role="alert">
         <div class="d-flex flex-column flex-md-row">
             <div class="text-center text-md-start mb-2 mb-md-0 me-md-3">
@@ -69,7 +73,7 @@
                 </div>
                 <div class="border-top pt-2">
                     <p class="mb-1 small"><i class="bi bi-info-circle-fill me-2 text-primary"></i>I risultati sono ordinati per compatibilità con le tue preferenze e per data di rilascio, privilegiando i modelli più recenti.</p>
-                    <p class="text-muted small mb-0"><i class="bi bi-clock-history me-1"></i>Questo è un prototipo accademico con dati aggiornati al 2023.</p>
+                    <p class="text-muted small mb-0"><i class="bi bi-clock-history me-1"></i>Questo è un prototipo con dati aggiornati al 2023.</p>
                 </div>
             </div>
         </div>
@@ -268,7 +272,7 @@
             </div>
             <div class="col-md-6 text-md-end">
                 <small class="text-white-50"
-                >Prototipo accademico - Dati aggiornati al 2023</small
+                >Prototipo  - Dati aggiornati al 2023</small
                 >
             </div>
         </div>
