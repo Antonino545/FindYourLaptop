@@ -5,7 +5,7 @@
  */
 function renderLaptops(laptops, resetData = false) {
     const container = document.getElementById("laptopContainer");
-
+    console.log(laptops)
     // Icona dinamica per la marca (usa logo Clearbit se possibile, GRANDE)
     function getBrandIconHTML(brand) {
         if (!brand || brand === "N/D") {
@@ -119,11 +119,23 @@ function renderLaptops(laptops, resetData = false) {
     }
 
     // Badge per le specifiche con label e valore separati
-    // Usa una griglia per allineare label e valore a sinistra
+    // La "i" appare solo se c'è un tooltip, ma lo spazio resta sempre per l'allineamento
     const specRow = (iconHTML, label, value, tooltip = "") => `
         <div class="row align-items-center mb-1 gx-1">
-            <div class="col-auto d-flex align-items-center" ${tooltip ? `data-bs-toggle="tooltip" title="${tooltip}"` : ""}>
-                <span class="text-primary">${iconHTML}</span>
+            <div class="col-auto d-flex align-items-center">
+                ${iconHTML}
+                ${
+                    tooltip && tooltip.trim() !== ""
+                        ? `<span class="ms-1 text-info info-icon"
+                              tabindex="0"
+                              role="button"
+                              data-bs-toggle="tooltip"
+                              data-bs-html="true"
+                              title="${tooltip}">
+                            <i class="bi bi-info-circle"></i>
+                        </span>`
+                        : `<span class="ms-1 info-placeholder" style="display:inline-block;width:1.25em;"></span>`
+                }
             </div>
             <div class="col-5 col-sm-6 col-md-6 col-lg-6 fw-semibold small text-start" style="min-width:90px;">
                 ${label}:
@@ -181,17 +193,17 @@ function renderLaptops(laptops, resetData = false) {
 
         const specsList = `
             <div class="mt-2 mb-2">
-                ${specRow('<i class="bi bi-cpu" style="font-size:24px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}
-                ${specRow('<i class="bi bi-memory" style="font-size:24px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}
-                ${specRow('<i class="bi bi-gpu-card" style="font-size:24px;"></i>', "Scheda Grafica", formatGPUName(laptop.GPU))}
-                ${specRow('<i class="bi bi-hdd" style="font-size:24px;"></i>', "Archiviazione",formatStorageName(laptop.DiskCapacity))}
-                ${specRow('<i class="bi bi-laptop" style="font-size:24px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D")}
-                ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", formatOSName(laptop.OS))}
-                ${specRow('<i class="bi bi-award" style="font-size:24px;"></i>', "Anno", laptop.Year || "N/D")}
-                ${specRow(getBrandIconHTML(laptop.Brand), "Marca", laptop.Brand)}
-                ${specRow(getWeightIcon(laptop.ItemWeight), "Peso", window.getWeightCategoryInItalian ? getWeightCategoryInItalian(laptop.ItemWeight) : laptop.ItemWeight)}
-                ${specRow('<i class="bi bi-rulers" style="font-size:24px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
-                ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No")}
+                ${specRow('<i class="bi bi-cpu" style="font-size:24px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : getCPUInfo(laptop.CPU))}
+                ${specRow('<i class="bi bi-memory" style="font-size:24px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : getRamInfo(laptop.RAM))}
+                ${specRow('<i class="bi bi-gpu-card" style="font-size:24px;"></i>', "Scheda Grafica", formatGPUName(laptop.GPU), "Scheda grafica: integrata o dedicata, utile per gaming e grafica.")}
+                ${specRow('<i class="bi bi-hdd" style="font-size:24px;"></i>', "Archiviazione", formatStorageName(laptop.DiskCapacity), "Capacità e tipo di disco (SSD/HDD)")}
+                ${specRow('<i class="bi bi-laptop" style="font-size:24px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D", "Dimensione diagonale dello schermo in pollici")}
+                ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", formatOSName(laptop.OS), "Sistema operativo preinstallato")}
+                ${specRow('<i class="bi bi-award" style="font-size:24px;"></i>', "Anno", laptop.Year || "N/D", "Anno di rilascio del modello")}
+                ${specRow(getBrandIconHTML(laptop.Brand), "Marca", laptop.Brand, "Produttore del laptop")}
+                ${specRow(getWeightIcon(laptop.ItemWeightKg), "Peso", laptop.ItemWeightKg && laptop.ItemWeightKg !== "0" ? laptop.ItemWeightKg + " kg" : "N/D", window.getInfoForWeight ? getInfoForWeight(laptop.ItemWeight) : "Peso del laptop in chilogrammi")}
+                ${specRow('<i class="bi bi-rulers" style="font-size:24px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D", "Dimensioni fisiche del laptop (L x W x H in cm)")}
+                ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Supporto al touchscreen")}
             </div>
         `;
 

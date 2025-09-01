@@ -37,31 +37,7 @@ const getCPUInfo = (() => {
 })();
 
 
-function getWeightCategoryInItalian(value) {
-    const weightCategories = {
-        Light: "Leggero",
-        Medium: "Medio",
-        Heavy: "Pesante",
-        "Very Heavy": "Molto Pesante",
-    };
 
-    return weightCategories[value] || "N/D";
-}
-
-const getInfoForWeight = (weight) => {
-    switch (weight) {
-        case "Light":
-            return "Leggero: < 1.5 kg";
-        case "Medium":
-            return "Medio: 1.5 - 2.5 kg";
-        case "Heavy":
-            return "Pesante: 2.5 - 3.5 kg";
-        case "Very Heavy":
-            return "Molto Pesante: > 3.5 kg";
-        case "N/D":
-            return "Informazioni non disponibili per il peso";
-    }
-};
 const getRamInfo = (ram) => {
     // Gestione dei valori non validi
     if (!ram || isNaN(parseInt(ram))) {

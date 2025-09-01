@@ -14,6 +14,7 @@ class Laptop {
     Brand = "N/D",
     Year = 0,
     ItemWeight = "N/D",
+    ItemWeightKg = "N/D",
     LaptopMeasurements = "N/D",
     Touchscreen = false,
     Category = "N/D",
@@ -34,6 +35,7 @@ class Laptop {
     this.Brand = Brand;
     this.Year = Year;
     this.ItemWeight = ItemWeight;
+    this.ItemWeightKg = ItemWeightKg;
     this.LaptopMeasurements = LaptopMeasurements;
     this.Touchscreen = Touchscreen;
     this.Category = Category;
