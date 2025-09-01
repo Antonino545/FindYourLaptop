@@ -48,14 +48,14 @@ function renderLaptops(laptops, resetData = false) {
             if (domain ==="msi.com"){
                 return `
                 <span style="display:inline-block;vertical-align:middle;">
-                    <img src="https://storage-asset.msi.com/frontend/imgs/logo.png" alt="${brand}" style="height:32px;width:32px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                    <img src="https://storage-asset.msi.com/frontend/imgs/logo.png" alt="${brand}" style="height:24px;width:24px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
                     <i class="bi bi-building" style="display:none;font-size:28px;vertical-align:middle;"></i>
                 </span>
             `;
             }else {
             return `
                 <span style="display:inline-block;vertical-align:middle;">
-                    <img src="https://logo.clearbit.com/${domain}" alt="${brand}" style="height:32px;width:32px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                    <img src="https://logo.clearbit.com/${domain}" alt="${brand}" style="height:24px;width:24px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
                     <i class="bi bi-building" style="display:none;font-size:28px;vertical-align:middle;"></i>
                 </span>
             `;}
@@ -106,15 +106,31 @@ function renderLaptops(laptops, resetData = false) {
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
     }
+    function formatStorageName(storage) {
+        if (!storage || storage === "N/D") return "N/D";
+        return storage
+            .replace('tb', ' TB')
+            .replace('ssd', 'SSD')
+            .replace('hdd', 'HDD')
+            .replace(/-/g, ' ')
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
 
     // Badge per le specifiche con label e valore separati
+    // Usa una griglia per allineare label e valore a sinistra
     const specRow = (iconHTML, label, value, tooltip = "") => `
-        <div class="d-flex align-items-center mb-1">
-            <span class="me-2 text-primary" ${tooltip ? `data-bs-toggle="tooltip" title="${tooltip}"` : ""}>
-                ${iconHTML}
-            </span>
-            <span class="fw-semibold small" style="min-width:110px;">${label}:</span>
-            <span class="ms-1 text-dark small text-break">${value}</span>
+        <div class="row align-items-center mb-1 gx-1">
+            <div class="col-auto d-flex align-items-center" ${tooltip ? `data-bs-toggle="tooltip" title="${tooltip}"` : ""}>
+                <span class="text-primary">${iconHTML}</span>
+            </div>
+            <div class="col-5 col-sm-6 col-md-6 col-lg-6 fw-semibold small text-start" style="min-width:90px;">
+                ${label}:
+            </div>
+            <div class="col text-dark small text-break ps-1 text-start">
+                ${value}
+            </div>
         </div>
     `;
 
@@ -142,7 +158,7 @@ function renderLaptops(laptops, resetData = false) {
         if (laptop.asin && laptop.asin.length > 0) {
             acquistaHTML = `
                 <div class="dropdown">
-                    <button class="btn btn-success btn-sm dropdown-toggle w-100" type="button" id="acquistaDropdown${idx}" data-bs-toggle="dropdown" aria-expanded="false">
+                    <button class="btn btn-primary btn-sm dropdown-toggle w-100" type="button" id="acquistaDropdown${idx}" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-cart"></i> Acquista
                     </button>
                     <ul class="dropdown-menu w-100" aria-labelledby="acquistaDropdown${idx}">
@@ -168,7 +184,7 @@ function renderLaptops(laptops, resetData = false) {
                 ${specRow('<i class="bi bi-cpu" style="font-size:24px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}
                 ${specRow('<i class="bi bi-memory" style="font-size:24px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}
                 ${specRow('<i class="bi bi-gpu-card" style="font-size:24px;"></i>', "Scheda Grafica", formatGPUName(laptop.GPU))}
-                ${specRow('<i class="bi bi-hdd" style="font-size:24px;"></i>', "Archiviazione", laptop.DiskCapacity ? laptop.DiskCapacity : "N/D")}
+                ${specRow('<i class="bi bi-hdd" style="font-size:24px;"></i>', "Archiviazione",formatStorageName(laptop.DiskCapacity))}
                 ${specRow('<i class="bi bi-laptop" style="font-size:24px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D")}
                 ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", formatOSName(laptop.OS))}
                 ${specRow('<i class="bi bi-award" style="font-size:24px;"></i>', "Anno", laptop.Year || "N/D")}
@@ -176,7 +192,6 @@ function renderLaptops(laptops, resetData = false) {
                 ${specRow(getWeightIcon(laptop.ItemWeight), "Peso", window.getWeightCategoryInItalian ? getWeightCategoryInItalian(laptop.ItemWeight) : laptop.ItemWeight)}
                 ${specRow('<i class="bi bi-rulers" style="font-size:24px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
                 ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No")}
-                ${specRow('<i class="bi bi-list-stars" style="font-size:24px;"></i>', "Categoria", laptop.Category)}
             </div>
         `;
 
