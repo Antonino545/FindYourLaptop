@@ -27,9 +27,10 @@ const API_BASE_URL = "/ClassifiedLaptop/";
  * @param {string} category1 - La prima categoria selezionata
  * @param {string} category2 - La seconda categoria selezionata
  * @param {boolean} resetData - Indica se resettare i dati esistenti
+ * @param {object} Filters - Filtri aggiuntivi (os, screenSize, ram, gpuType)
  * @returns {Promise<void>}
  */
-async function fetchLaptops(category1, category2, resetData = true) {
+async function fetchLaptops(category1, category2, resetData = true, Filters = {}) {
     // Controllo validità input
     if (!category1 || !category2 || category1 === category2) {
         showAlert("Seleziona due categorie diverse e valide.", "danger");
@@ -109,6 +110,53 @@ async function fetchLaptops(category1, category2, resetData = true) {
         let laptops = Array.isArray(response.data) ?
             response.data.map(laptopData => new Laptop(laptopData)) : [];
         laptops = filterLaptopsByBudget(laptops, appState.budget, rate);
+
+        // Filtri aggiuntivi (incluso OS)
+        if (Filters) {
+            // Sistema Operativo
+            if (Filters.os) {
+                laptops = laptops.filter(laptop => {
+                    if (!laptop.OS) return false;
+                    const os = laptop.OS.toLowerCase();
+                    if (Filters.os === "windows") return os.includes("windows");
+                    if (Filters.os === "macos") return os.includes("mac-os");
+                    if (Filters.os === "chromeos") return os.includes("chrome-os");
+                    return false;
+                });
+            }
+            // Screen Size
+            if (Filters.screenSize) {
+                laptops = laptops.filter(laptop => {
+                    const size = parseFloat(laptop.ScreenSize);
+                    if (!size) return false;
+                    if (Filters.screenSize === "13") return size <= 13;
+                    if (Filters.screenSize === "14") return size >= 13.1 && size <= 14.4;
+                    if (Filters.screenSize === "15") return size >= 14.5 && size <= 15.6;
+                    if (Filters.screenSize === "16") return size > 15.6;
+                    return true;
+                });
+            }
+            // RAM
+            if (Filters.ram) {
+                laptops = laptops.filter(laptop => {
+                    const ram = parseInt(laptop.RAM);
+                    if (!ram) return false;
+                    if (Filters.ram === "4") return ram === 4;
+                    if (Filters.ram === "8") return ram === 8;
+                    if (Filters.ram === "16") return ram === 16;
+                    if (Filters.ram === "32") return ram >= 32;
+                    return true;
+                });
+            }
+            // GPU Type
+            if (Filters.gpuType) {
+                laptops = laptops.filter(laptop => {
+                    if (Filters.gpuType === "integrated") return !laptop.DedicatedGPU;
+                    if (Filters.gpuType === "dedicated") return !!laptop.DedicatedGPU;
+                    return true;
+                });
+            }
+        }
 
         if (laptops.length === 0) {
             showNoLaptopsFound();
@@ -321,6 +369,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 appState.budget = budgetDropdown.value;
             }
 
+            // Recupera tutti i filtri avanzati in extraFilters
+            const osDropdown = document.getElementById("osDropdown");
+            const screenSizeDropdown = document.getElementById("screenSizeDropdown");
+            const ramDropdown = document.getElementById("ramDropdown");
+            const gpuDropdown = document.getElementById("gpuDropdown");
+            const extraFilters = {
+                os: osDropdown ? osDropdown.value.toLowerCase() : "",
+                screenSize: screenSizeDropdown ? screenSizeDropdown.value : "",
+                ram: ramDropdown ? ramDropdown.value : "",
+                gpuType: gpuDropdown ? gpuDropdown.value : ""
+            };
+
             // Recupera i laptop
             const headDropdown = document.getElementById("headDropdown");
             const modfieDropdown = document.getElementById("modfieDropdown");
@@ -333,7 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const selectedCategory1 = headDropdown.value;
             const selectedCategory2 = modfieDropdown.value;
 
-            await fetchLaptops(selectedCategory1, selectedCategory2, true);
+            await fetchLaptops(selectedCategory1, selectedCategory2, true, extraFilters);
 
             // Scroll alla sezione dei risultati
             laptopContainer.scrollIntoView({behavior: "smooth"});

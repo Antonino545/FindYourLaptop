@@ -121,10 +121,6 @@
                                 </option>
                                 <option value="Education">📚 Studio - Per studenti</option>
                                 <option value="Gaming">🎮 Gaming - Per videogiochi</option>
-                                <option value="Chromebook">
-                                    ☁️ Chromebook - Per Navigare Web
-                                </option>
-                                <option value="Apple">🍎 Macbook - Potente e leggero</option>
                                 <option value="Entrylevel">💻 EntryLevel - Uso quotidiano</option>
                             </select>
                         </div>
@@ -151,10 +147,6 @@
                                     Seleziona categoria secondaria
                                 </option>
                                 <option value="Gaming">🎮 Gaming - Per videogiochi</option>
-                                <option value="Chromebook">
-                                    ☁️ Chromebook - Per Navigare Web
-                                </option>
-                                <option value="Apple">🍎 Macbook - Potente e leggero</option>
                                 <option value="Entrylevel">💻 EntryLevel - Uso quotidiano</option>
                                 <option value="Workstation">
                                     💼 Professional - Per professionisti
@@ -172,6 +164,63 @@
                 </div>
             </div>
         </div>
+        <!-- Filtro avanzato a scomparsa -->
+    <div class="m-3">
+        <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters" aria-expanded="false" aria-controls="advancedFilters">
+            <i class="bi bi-sliders"></i> Filtra il tuo laptop (Opzionale)
+        </button>
+        <div class="collapse mt-3" id="advancedFilters">
+            <div class="card card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="osDropdown" class="form-label fs-6 fw-bold">
+                            Sistema Operativo
+                        </label>
+                        <select id="osDropdown" class="form-select">
+                            <option value="" selected>Tutti i sistemi operativi</option>
+                            <option value="Windows">Windows</option>
+                            <option value="macOS">macOS</option>
+                            <option value="ChromeOS">ChromeOS</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="screenSizeDropdown" class="form-label fs-6 fw-bold">
+                            Dimensione Schermo
+                        </label>
+                        <select id="screenSizeDropdown" class="form-select">
+                            <option value="" selected>Tutte le dimensioni</option>
+                            <option value="13">Fino a 13"</option>
+                            <option value="14">14"</option>
+                            <option value="15">15"</option>
+                            <option value="16">16" o più</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="ramDropdown" class="form-label fs-6 fw-bold">
+                            RAM
+                        </label>
+                        <select id="ramDropdown" class="form-select">
+                            <option value="" selected>Tutta la RAM</option>
+                            <option value="4">4 GB</option>
+                            <option value="8">8 GB</option>
+                            <option value="16">16 GB</option>
+                            <option value="32">32 GB o più</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="gpuDropdown" class="form-label fs-6 fw-bold">
+                            Tipo GPU
+                        </label>
+                        <select id="gpuDropdown" class="form-select">
+                            <option value="" selected>Tutte</option>
+                            <option value="integrated">Integrata</option>
+                            <option value="dedicated">Dedicata</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     </div>
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
@@ -201,13 +250,14 @@
     <button id="submitBtn" class="btn btn-primary btn-lg w-100 shadow-sm mb-4">
         <i class="bi bi-search"></i> Trova il Mio Computer Ideale
     </button>
+
+
     <div class="loading-spinner text-center">
         <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">Ricerca in corso...</span>
         </div>
     </div>
     <div id="NoLaptopsFoundcontainer"></div>
-
     <div
             id="laptopContainer"
             class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4"

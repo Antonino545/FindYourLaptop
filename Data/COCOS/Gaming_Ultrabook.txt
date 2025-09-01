@@ -111,14 +111,14 @@ Col: Convertable
 
 #Modifier Typical Properties
 Col: DiskCapacity
-  T(modifier),(index:56), 512gb, (prob: 0.78)
+  T(modifier),(index:56), 512gb, (prob: 0.77)
   T(modifier),(index:57), 256gb, (prob: 0.9)
   T(modifier),(index:58), 1tb, (prob: 0.6)
   T(modifier),(index:59), 128gb, (prob: 0.6)
 Col: CPU
   T(modifier),(index:60), celeron, (prob: 0.6)
   T(modifier),(index:61), i7, (prob: 0.9)
-  T(modifier),(index:62), i5, (prob: 0.77)
+  T(modifier),(index:62), i5, (prob: 0.79)
 Col: GPU
   T(modifier),(index:63), integrated, (prob: 0.9)
 Col: OS
@@ -128,12 +128,12 @@ Col: ItemWeight
 Col: Resolution
   T(modifier),(index:66), 1366x768, (prob: 0.6)
   T(modifier),(index:67), 1920x1080, (prob: 0.9)
-  T(modifier),(index:68), 1920x1200, (prob: 0.6)
+  T(modifier),(index:68), 1920x1200, (prob: 0.61)
   T(modifier),(index:69), 3840x2160, (prob: 0.61)
 Col: RAM
   T(modifier),(index:70), 4, (prob: 0.6)
   T(modifier),(index:71), 8, (prob: 0.9)
-  T(modifier),(index:72), 16, (prob: 0.74)
+  T(modifier),(index:72), 16, (prob: 0.73)
 Col: DedicatedGPU
   T(modifier),(index:73), false, (prob: 0.9)
 Col: Touchscreen
@@ -146,9 +146,8 @@ Col: Length
 Col: Width
   T(modifier),(index:78), narrow, (prob: 0.9)
 Col: ScreenSize
-  T(modifier),(index:79), 15.6, (prob: 0.62)
-  T(modifier),(index:80), 13.5, (prob: 0.6)
-  T(modifier),(index:81), 13.3, (prob: 0.9)
+  T(modifier),(index:79), 15.6, (prob: 0.6)
+  T(modifier),(index:80), 13.3, (prob: 0.9)
 
 #Modifier Rigid Properties
 Col: ItemWeight
@@ -160,4 +159,4 @@ Col: Height
 ----------------------------------------------------------------------------------------------------
 Result of COCOS Gaming_Ultrabook consistency check:
 Consistency check result: True
-Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1']
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '0', '1', '1', '0', '1', '1', '1', '1', '1', '1', '1']
