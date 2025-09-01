@@ -176,7 +176,10 @@ function renderLaptops(laptops, resetData = false) {
                     <ul class="dropdown-menu w-100" aria-labelledby="acquistaDropdown${idx}">
                         <li>
                             <a class="dropdown-item d-flex justify-content-between align-items-center" href="https://www.amazon.com/dp/${laptop.asin}" target="_blank" rel="noopener">
-                                <span>Amazon</span>
+                                <span>
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:18px;width:auto;vertical-align:middle;margin-right:4px;">
+                                    
+                                </span>
                                 <span class="badge bg-primary ms-2">${laptop.price && laptop.price !== "0.00" ? laptop.price + "€" : "N/D"}</span>
                             </a>
                         </li>
