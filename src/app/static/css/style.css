@@ -130,6 +130,27 @@ img {
     margin-bottom: 0.35rem !important;
 }
 
+/* Allineamento specifiche nelle card */
+.card-body .row.align-items-center.mb-1 {
+    margin-bottom: 0.25rem !important;
+    --bs-gutter-x: 0.5rem;
+}
+.card-body .fw-semibold {
+    color: #333;
+    white-space: nowrap;
+    text-align: left !important;
+}
+.card-body .text-break {
+    word-break: break-word;
+    text-align: left !important;
+}
+.card-body .col-auto {
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
 .card-body .small {
     font-size: 0.97rem;
 }
