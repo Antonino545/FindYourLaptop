@@ -167,3 +167,17 @@ body, html {
     background: #bbdefb;
     font-family: 'Arial', sans-serif;
 }
+
+/* Spazio riservato per la i-info per mantenere l'allineamento */
+.info-placeholder {
+    width: 1.25em;
+    min-width: 1.25em;
+    display: inline-block;
+    vertical-align: middle;
+    opacity: 0;
+}
+
+.info-icon {
+    cursor: pointer;
+    vertical-align: middle;
+}
