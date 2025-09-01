@@ -2,20 +2,20 @@ const getCPUInfo = (() => {
     const cpuCategories = {
         highPerformance: {
             cpus: ["i7", "i9", "r7", "r9", "xeon"],
-            description: "⭐ Prestazioni Elevate: Ideali per gaming e multitasking",
+            description: "Prestazioni Elevate: Ideali per gaming e multitasking",
         },
         everydayUse: {
             cpus: ["i3", "i5", "r3", "r5"],
-            description: "✓ Uso Quotidiano: Perfette per lavoro e studio",
+            description: "Uso Quotidiano: Perfette per lavoro e studio",
         },
         budget: {
             cpus: ["Celeron", "Pentium", "Athlon"],
-            description: "💰 Budget: Soluzioni economiche per uso web e multimediale",
+            description: "Budget: Soluzioni economiche per uso web e multimediale",
         },
         AppleCPU: {
             cpus: ["M1", "M2", "M3", "M4", "M5"],
             description:
-                "🍏 CPU Apple: Prestazioni elevate e ottimizzazione software",
+                "CPU Apple: Prestazioni elevate e ottimizzazione software",
         },
     };
 
