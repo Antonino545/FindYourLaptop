@@ -88,6 +88,25 @@ function renderLaptops(laptops, resetData = false) {
 
     }
 
+    // Utility per formattare la stringa della scheda grafica
+    function formatGPUName(gpu) {
+        if (!gpu || gpu === "N/D") return "N/D";
+        return gpu
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
+    // Utility per formattare la stringa del sistema operativo
+    function formatOSName(os) {
+        if (!os || os === "N/D") return "N/D";
+        return os
+            .replace(/-/g, ' ')
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     // Badge per le specifiche con label e valore separati
     const specRow = (iconHTML, label, value, tooltip = "") => `
         <div class="d-flex align-items-center mb-1">
@@ -146,18 +165,18 @@ function renderLaptops(laptops, resetData = false) {
 
         const specsList = `
             <div class="mt-2 mb-2">
-                ${specRow('<i class="bi bi-cpu" style="font-size:22px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}
-                ${specRow('<i class="bi bi-memory" style="font-size:22px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}
-                ${specRow('<i class="bi bi-gpu-card" style="font-size:22px;"></i>', "Scheda Grafica", laptop.GPU ? laptop.GPU : "N/D")}
-                ${specRow('<i class="bi bi-hdd" style="font-size:22px;"></i>', "Archiviazione", laptop.DiskCapacity ? laptop.DiskCapacity : "N/D")}
-                ${specRow('<i class="bi bi-laptop" style="font-size:22px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D")}
-                ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", laptop.OS ? laptop.OS : "N/D")}
-                ${specRow('<i class="bi bi-award" style="font-size:22px;"></i>', "Anno", laptop.Year || "N/D")}
+                ${specRow('<i class="bi bi-cpu" style="font-size:24px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}
+                ${specRow('<i class="bi bi-memory" style="font-size:24px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}
+                ${specRow('<i class="bi bi-gpu-card" style="font-size:24px;"></i>', "Scheda Grafica", formatGPUName(laptop.GPU))}
+                ${specRow('<i class="bi bi-hdd" style="font-size:24px;"></i>', "Archiviazione", laptop.DiskCapacity ? laptop.DiskCapacity : "N/D")}
+                ${specRow('<i class="bi bi-laptop" style="font-size:24px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D")}
+                ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", formatOSName(laptop.OS))}
+                ${specRow('<i class="bi bi-award" style="font-size:24px;"></i>', "Anno", laptop.Year || "N/D")}
                 ${specRow(getBrandIconHTML(laptop.Brand), "Marca", laptop.Brand)}
                 ${specRow(getWeightIcon(laptop.ItemWeight), "Peso", window.getWeightCategoryInItalian ? getWeightCategoryInItalian(laptop.ItemWeight) : laptop.ItemWeight)}
-                ${specRow('<i class="bi bi-rulers" style="font-size:22px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
+                ${specRow('<i class="bi bi-rulers" style="font-size:24px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
                 ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No")}
-                ${specRow('<i class="bi bi-list-stars" style="font-size:22px;"></i>', "Categoria", laptop.Category)}
+                ${specRow('<i class="bi bi-list-stars" style="font-size:24px;"></i>', "Categoria", laptop.Category)}
             </div>
         `;
 
