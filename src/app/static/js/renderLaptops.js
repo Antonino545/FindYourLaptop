@@ -70,8 +70,8 @@ function renderLaptops(laptops, resetData = false) {
         const o = os.trim().toLowerCase();
         if (o.includes("windows")) return `<i class="bi bi-windows" style="font-size:24px;"></i>`;
         if (o.includes("mac") || o.includes("mac os") || o.includes("apple")) return `<i class="bi bi-apple" style="font-size:24px;"></i>`;
-        if (o.includes("chromeos") || o.includes("chrome os")) {
-            return `<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="ChromeOS" style="height:28px;width:28px;object-fit:contain;margin-right:4px;vertical-align:middle;">`;
+        if (o.includes("chrome") || o.includes("chrome os")) {
+            return `<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="ChromeOS" style="height:24px;width:24px;object-fit:contain;margin-right:4px;vertical-align:middle;">`;
         }
         if (o.includes("linux")) return `<i class="bi bi-terminal" style="font-size:24px;"></i>`;
         return `<i class="bi bi-laptop" style="font-size:24px;"></i>`;
@@ -215,7 +215,7 @@ function renderLaptops(laptops, resetData = false) {
             <div class="card-body p-3 d-flex flex-column">
                 <div class="text-center mb-2">
                     <a href="${laptop.images}" target="_blank" style="display:inline-block;">
-                        <img src="${laptop.images}" alt="Laptop Image" class="img-fluid rounded shadow-sm" style="max-height:180px;max-width:95%;object-fit:contain;">
+                        <img src="${laptop.images}" alt="Laptop Image" class="img-fluid" style="max-height:180px;max-width:95%;object-fit:contain;">
                     </a>
                 </div>
                 <h6 class="card-title mb-1 text-truncate" style="max-width: 100%;font-size:1.1rem;" title="${laptop.title || "N/A"}">${laptop.title || "N/A"}</h6>
