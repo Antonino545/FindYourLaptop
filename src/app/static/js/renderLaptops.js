@@ -6,43 +6,114 @@
 function renderLaptops(laptops, resetData = false) {
     const container = document.getElementById("laptopContainer");
 
-    // Funzione compatta per badge specifiche
-    const specBadge = (icon, label, value, tooltip = "") => `
-        <span class="badge rounded-pill bg-light text-dark border me-1 mb-1 text-truncate" style="max-width:140px;overflow:hidden;" ${tooltip ? `data-bs-toggle="tooltip" title="${tooltip}"` : ""}>
-            <i class="bi ${icon} me-1"></i>${label ? `<span class="fw-semibold">${label}:</span>` : ""} <span class="text-truncate">${value}</span>
-        </span>
+    // Icona dinamica per la marca (usa logo Clearbit se possibile, GRANDE)
+    function getBrandIconHTML(brand) {
+        if (!brand || brand === "N/D") {
+        }
+        const b = brand.trim().toLowerCase();
+        // Mappa brand noti a dominio
+        const brandDomains = {
+            asus: "asus.com",
+            acer: "acer.com",
+            hp: "hp.com",
+            hewlett: "hp.com",
+            dell: "dell.com",
+            lenovo: "lenovo.com",
+            apple: "apple.com",
+            macbook: "apple.com",
+            msi: "msi.com",
+            huawei: "huawei.com",
+            samsung: "samsung.com",
+            lg: "lg.com",
+            toshiba: "toshiba.com",
+            sony: "sony.com",
+            vaio: "sony.com",
+            razer: "razer.com",
+            gigabyte: "gigabyte.com",
+            clevo: "clevo.com",
+            chuwi: "chuwi.com",
+            dynabook: "dynabook.com",
+            surface: "microsoft.com",
+            microsoft: "microsoft.com"
+        };
+        let domain = null;
+        for (const key in brandDomains) {
+            if (b.includes(key)) {
+                domain = brandDomains[key];
+                break;
+            }
+        }
+        // Mostra sempre l'icona generica se il logo non si carica (onerror fallback)
+        if (domain) {
+            if (domain ==="msi.com"){
+                return `
+                <span style="display:inline-block;vertical-align:middle;">
+                    <img src="https://storage-asset.msi.com/frontend/imgs/logo.png" alt="${brand}" style="height:32px;width:32px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                    <i class="bi bi-building" style="display:none;font-size:28px;vertical-align:middle;"></i>
+                </span>
+            `;
+            }else {
+            return `
+                <span style="display:inline-block;vertical-align:middle;">
+                    <img src="https://logo.clearbit.com/${domain}" alt="${brand}" style="height:32px;width:32px;object-fit:contain;border-radius:5px;background:#fff;margin-right:4px;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                    <i class="bi bi-building" style="display:none;font-size:28px;vertical-align:middle;"></i>
+                </span>
+            `;}
+        }
+        // fallback generica
+        return `<i class="bi bi-building" style="font-size:28px;"></i>`;
+    }
+
+    // Icona dinamica per OS (ChromeOS usa logo SVG Google)
+    function getOSIconHTML(os) {
+        if (!os || os === "N/D") return `<i class="bi bi-laptop" style="font-size:24px;"></i>`;
+        const o = os.trim().toLowerCase();
+        if (o.includes("windows")) return `<i class="bi bi-windows" style="font-size:24px;"></i>`;
+        if (o.includes("mac") || o.includes("mac os") || o.includes("apple")) return `<i class="bi bi-apple" style="font-size:24px;"></i>`;
+        if (o.includes("chromeos") || o.includes("chrome os")) {
+            return `<img src="https://www.google.com/chrome/static/images/chrome-logo-m100.svg" alt="ChromeOS" style="height:28px;width:28px;object-fit:contain;margin-right:4px;vertical-align:middle;">`;
+        }
+        if (o.includes("linux")) return `<i class="bi bi-terminal" style="font-size:24px;"></i>`;
+        return `<i class="bi bi-laptop" style="font-size:24px;"></i>`;
+    }
+
+    // Icona per peso (usa icona esterna fornita)
+    function getWeightIcon(weight) {
+        return `<img src="https://cdn-icons-png.flaticon.com/512/1008/1008002.png" alt="Peso" style="height:24px;width:24px;object-fit:contain;margin-right:2px;vertical-align:middle;">`;
+    }
+
+    // Icona per touchscreen (usa icona esterna fornita)
+    function getTouchIcon(isTouch) {
+           return `<img src="https://cdn-icons-png.flaticon.com/512/3162/3162532.png" alt="Touchscreen" style="height:24px;width:24px;object-fit:contain;margin-right:2px;vertical-align:middle;">`;
+
+    }
+
+    // Badge per le specifiche con label e valore separati
+    const specRow = (iconHTML, label, value, tooltip = "") => `
+        <div class="d-flex align-items-center mb-1">
+            <span class="me-2 text-primary" ${tooltip ? `data-bs-toggle="tooltip" title="${tooltip}"` : ""}>
+                ${iconHTML}
+            </span>
+            <span class="fw-semibold small" style="min-width:110px;">${label}:</span>
+            <span class="ms-1 text-dark small text-break">${value}</span>
+        </div>
     `;
 
-    // Barra affinity migliorata
+    // Affinity bar compatta e moderna, senza testo numerico separato
     const renderAffinityScore = (score) => {
-        const color = score >= 75 ? "#00b894" : score >= 50 ? "#f39c12" : "#d63031";
+        const color = score >= 75 ? "bg-success" : score >= 50 ? "bg-warning" : "bg-danger";
         return `
-                <div class="affinity-score-bar" style="
-                    width:${score ? score + "%" : "0%"};
-                    background: linear-gradient(90deg, ${color} 70%, #fff 100%);
             <div class="mb-2" style="width: 80%;">
-                    display:flex;
+                <span class="small text-secondary">Affinità</span>
                 <div class="progress" style="height: 12px;">
                     <div class="progress-bar ${color}" role="progressbar" style="width: ${score ? score + "%" : "0%"};" aria-valuenow="${score}" aria-valuemin="0" aria-valuemax="100"></div>
-                    color:#fff;
-                    padding-right:18px;
-                    transition:width 0.5s;
-                    border-radius:12px;
-                    box-shadow:0 2px 8px rgba(0,0,0,0.07);
-                ">
-                    <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#222;font-size:1rem;font-weight:600;">
-                        Affinity
-                    </span>
-                    <span>${score ? score + "%" : "N/A"}</span>
                 </div>
             </div>
         `;
     };
 
-    // Azzera i dati se necessario
     if (resetData) container.innerHTML = "";
 
-    // Genera le card per ogni laptop
     laptops.forEach((laptop, idx) => {
         const card = document.createElement("div");
         card.classList.add("col", "mb-4");
@@ -61,7 +132,7 @@ function renderLaptops(laptops, resetData = false) {
                                 <span>Amazon</span>
                                 <span class="badge bg-primary ms-2">${laptop.price && laptop.price !== "0.00" ? laptop.price + "€" : "N/D"}</span>
                             </a>
-        // Lista specifiche leggibile, senza la riga Score
+                        </li>
                     </ul>
                 </div>
             `;
@@ -73,30 +144,23 @@ function renderLaptops(laptops, resetData = false) {
             `;
         }
 
-        // Specifiche principali in tabella compatta
-        const specsTable = `
-            <table class="table table-sm mb-2" style="table-layout:fixed;">
-                <tbody>
-                    <tr>
-                        <td class="p-1 align-middle" style="width:50%;">${specBadge("bi-cpu", "", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}</td>
-                        <td class="p-1 align-middle" style="width:50%;">${specBadge("bi-memory", "", laptop.RAM ? laptop.RAM + "GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}</td>
-                    </tr>
-                    <tr>
-                        <td class="p-1 align-middle">${specBadge("bi-gpu-card", "", laptop.GPU ? laptop.GPU : "N/D")}</td>
-                        <td class="p-1 align-middle">${specBadge("bi-hdd", "", laptop.DiskCapacity ? laptop.DiskCapacity : "N/D")}</td>
-                    </tr>
-                    <tr>
-                        <td class="p-1 align-middle">${specBadge("bi-laptop", "", laptop.ScreenSize ? laptop.ScreenSize + '"': "N/D")}</td>
-                        <td class="p-1 align-middle">${specBadge("bi-windows", "", laptop.OS ? laptop.OS : "N/D")}</td>
-                    </tr>
-                    <tr>
-                        <td class="p-1 align-middle">${specBadge("bi-calendar", "", laptop.Year || "N/D")}</td>
-                    </tr>
-                </tbody>
-            </table>
+        const specsList = `
+            <div class="mt-2 mb-2">
+                ${specRow('<i class="bi bi-cpu" style="font-size:22px;"></i>', "Processore", laptop.CPU, window.getCPUInfo ? getCPUInfo(laptop.CPU) : "")}
+                ${specRow('<i class="bi bi-memory" style="font-size:22px;"></i>', "RAM", laptop.RAM ? laptop.RAM + " GB" : "N/D", window.getRamInfo ? getRamInfo(laptop.RAM) : "")}
+                ${specRow('<i class="bi bi-gpu-card" style="font-size:22px;"></i>', "Scheda Grafica", laptop.GPU ? laptop.GPU : "N/D")}
+                ${specRow('<i class="bi bi-hdd" style="font-size:22px;"></i>', "Archiviazione", laptop.DiskCapacity ? laptop.DiskCapacity : "N/D")}
+                ${specRow('<i class="bi bi-laptop" style="font-size:22px;"></i>', "Schermo", laptop.ScreenSize ? laptop.ScreenSize + '"' : "N/D")}
+                ${specRow(getOSIconHTML(laptop.OS), "Sistema Operativo", laptop.OS ? laptop.OS : "N/D")}
+                ${specRow('<i class="bi bi-award" style="font-size:22px;"></i>', "Anno", laptop.Year || "N/D")}
+                ${specRow(getBrandIconHTML(laptop.Brand), "Marca", laptop.Brand)}
+                ${specRow(getWeightIcon(laptop.ItemWeight), "Peso", window.getWeightCategoryInItalian ? getWeightCategoryInItalian(laptop.ItemWeight) : laptop.ItemWeight)}
+                ${specRow('<i class="bi bi-rulers" style="font-size:22px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
+                ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No")}
+                ${specRow('<i class="bi bi-list-stars" style="font-size:22px;"></i>', "Categoria", laptop.Category)}
+            </div>
         `;
 
-        // Card con immagine grande e affinity bar migliorata
         const cardHTML = `
         <div class="card h-100 shadow-sm border-0">
             <div class="card-body p-3 d-flex flex-column">
@@ -111,16 +175,7 @@ function renderLaptops(laptops, resetData = false) {
                     <span class="ms-2">${acquistaHTML}</span>
                 </div>
                 ${renderAffinityScore(laptop.score)}
-                <div class="mt-2">
-                    ${specsTable}
-                </div>
-                <div class="d-flex flex-wrap mt-auto small" style="overflow:hidden;">
-                    ${specBadge("bi-person-badge", "", laptop.Brand)}
-                    ${specBadge("bi-weight", "", window.getWeightCategoryInItalian ? getWeightCategoryInItalian(laptop.ItemWeight) : laptop.ItemWeight)}
-                    ${specBadge("bi-rulers", "", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D")}
-                    ${specBadge("bi-touch", "Touch", laptop.Touchscreen ? "Sì" : "No")}
-                    ${specBadge("bi-list-stars", "Cat.", laptop.Category)}
-                </div>
+                ${specsList}
             </div>
         </div>
     `;
