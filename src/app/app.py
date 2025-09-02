@@ -2,11 +2,12 @@ import os
 
 from flask import Flask, render_template
 
-from src.classifier.ClassifiedThresholdBased import ClassifiedThresholdBasedSingleData
+from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
 conf = ScoreClassifier()
+classifier = LaptopClassifier(conf)
 
 
 # Rotta per la pagina principale
@@ -22,11 +23,10 @@ def ClassifiedLaptop(name):
     CocosPath = os.path.join(base_dir, f'../../Data/COCOS/{name}.txt')
 
     try:
-        df = ClassifiedThresholdBasedSingleData(CocosPath, True, laptop_path, conf)
-
-        if df is None:
+        result = classifier.classify_single(CocosPath, name, laptop_path, balanced=True)
+        if result.df is None:
             return 'Nodata'
-        return df.to_json(orient='records')
+        return result.df.to_json(orient='records')
     except Exception as e:
         print(e)
         return "Error: " + str(e), 500

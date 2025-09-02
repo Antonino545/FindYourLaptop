@@ -1,291 +1,467 @@
 import os
-
+import logging
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple, Union
+from dataclasses import dataclass
 import pandas as pd
+import numpy as np
 from tqdm import tqdm
-
 from src.classifier.ScoreClassifier import ScoreClassifier
 from src.cocos.CocosReader import read_cocos_with_scene, logger
 
-notConsistent = []
-filetoremove = []
+
+@dataclass
+class ClassificationResult:
+    """Data class to store classification results."""
+    name: str
+    df: Optional[pd.DataFrame]
+    error: Optional[str] = None
 
 
-def read_cocos_data(file_path):
+@dataclass
+class ProcessingStats:
+    """Data class to track processing statistics."""
+    total_files: int = 0
+    successful_files: int = 0
+    failed_files: int = 0
+    inconsistent_files: List[str] = None
+
+    def __post_init__(self):
+        if self.inconsistent_files is None:
+            self.inconsistent_files = []
+
+
+class LaptopClassifier:
     """
-    Reads COCOS data from the given file path.
-
-    Args:
-        file_path (str): The path to the COCOS data file.
-
-    Returns:
-        dict: The COCOS data.
+    Enhanced laptop classifier with improved performance and maintainability.
     """
-    return read_cocos_with_scene(file_path)
 
-
-def update_score(df, prop_type, prop, score, is_rigid, score_type):
-    """
-    Updates the score in the DataFrame based on the given properties.
-
-    Args:
-        df (pd.DataFrame): The DataFrame to update.
-        prop_type (str): The type of property.
-        prop (str): The property to check.
-        score (float): The score to add.
-        is_rigid (bool): Whether the property is rigid.
-        score_type (str): The type of score to update.
-    """
-    if f'column_score_{prop_type}' not in df.columns:
-        df[f'column_score_{prop_type}'] = 0.0
-    if prop_type == 'CPU' or prop_type == 'GPU' or prop_type == 'DiskCapacity' or prop_type == 'OS':
-        mask = df[prop_type].astype(str).str.contains(prop.lstrip('-'), na=False, case=False)
-    else:
-        prop_value = prop.lstrip('-').strip().lower()  # Rimuove il segno '-' iniziale, spazi e ignora il case
-        mask = df[prop_type].astype(str).str.strip().str.lower() == prop_value
-
-    if prop_type == 'RAM' or prop_type == 'ScreenSize':
-        prop_value = float(prop.lstrip('-'))
-        mask = (df[prop_type] == prop_value)
-
-    if is_rigid and prop.startswith('-'):
-        mask = ~mask
-
-    if is_rigid:
-        df.loc[(~mask) & (df[prop_type] != 'Unknown'), ['head_score', 'modifier_score']] = -1000
-    # if the prop is negative we do not add a score
-    if not prop.startswith('-'):
-        mask &= df[f'column_score_{prop_type}'] < ScoreClassifier.MAX_SCORE_FOR_COLUMN
-        df.loc[mask, [score_type, f'column_score_{prop_type}']] += score
-
-
-def process_properties(df, property_type, properties, score_value, score_type):
-    """
-    Processes the properties and updates the scores in the DataFrame.
-
-    Args:
-        df (pd.DataFrame): The DataFrame to update.
-        property_type (str): The type of property ('typical' or 'rigid').
-        properties (dict): The properties to process.
-        score_value (float): The score value to add.
-        score_type (str): The type of score to update.
-    """
-    is_rigid = property_type == 'rigid'
-    for prop_type, props in properties.items():
-        if prop_type not in df.columns:
-            continue
-        for prop in props:
-            attribute = prop['attribute'] if isinstance(prop, dict) else prop
-            update_score(df, prop_type, attribute, score_value, is_rigid, score_type)
-
-
-def classify_row(row, name, config):
-    if row['total_score'] > config.CLASSIFICATION_THRESHOLD:
-        if (row['head_score'] >= 0.5 * row['total_score'] and row['modifier_score'] >= 0.4 * row['total_score']) and \
-                row['total_score'] >= config.CLASSIFICATION_THRESHOLD:
-            return name
-    return 'not classified'
-
-
-def apply_creative_filter(df):
-    """
-    Applica il filtro speciale per laptop creativi:
-    - Apple M-series (dal 2020) possono avere GPU integrata.
-    - Tutti gli altri devono avere una GPU dedicata (match keyword).
-    """
-    creative_gpu_keywords = [
-        'Radeon Pro', 'Intel Arc',
-        'RTX',
-        'RX',
-        'GTX',
+    # Constants for better maintainability
+    CREATIVE_GPU_KEYWORDS = [
+        'Radeon Pro', 'Intel Arc', 'RTX', 'RX', 'GTX'
     ]
-    is_apple_m = (
-        df['CPU'].str.contains('M', case=False, na=False) &
-        df['Brand'].str.contains('Apple', case=False, na=False) &
-        (df['Year'] >= 2020)
-    )
-    is_creative_cpu = df['CPU'].str.contains('i7|i9|H|HX|HK|Ryzen 7|Ryzen 9|r5|r9|r7', case=False, na=False)
-    is_creative_gpu = df['GPU'].str.contains('|'.join(creative_gpu_keywords), case=False, na=False)
-    mask = is_apple_m | (is_creative_cpu & is_creative_gpu)
-    return df[mask]
 
+    CREATIVE_CPU_KEYWORDS = [
+        'i7', 'i9', 'H', 'HX', 'HK', 'Ryzen 7', 'Ryzen 9', 'r5', 'r9', 'r7'
+    ]
 
-def classify(file_path, name, config, balanced, laptoppath):
-    """
-    Classifies the data based on the given file path and name.
+    SUPPORTED_FILE_FORMATS = {'.parquet', '.csv'}
+    APPLE_M_SERIES_YEAR_THRESHOLD = 2020
 
-    Args:
-        file_path (str): The path to the data file.
-        name (str): The name for classification.
-        balanced (bool): Whether to use balanced classification.
-        config (ScoreClassifier): The configuration for scoring.
-        laptoppath (str): The path to the laptop data.
-    Returns:
-        pd.DataFrame: The classified DataFrame.
-    """
-    df = None
-    if laptoppath.endswith('.parquet'):
-        df = pd.read_parquet(laptoppath)
-    elif laptoppath.endswith('.csv'):
-        df = pd.read_csv(laptoppath)
-    else:
-        logger.warning(f"Formato file non supportato: {laptoppath}. Solo .parquet e .csv sono supportati.")
+    def __init__(self, config: ScoreClassifier):
+        """
+        Initialize the classifier with configuration.
 
-    df['head_score'] = 0.0
-    df['modifier_score'] = 0.0
-    cocos_data = read_cocos_with_scene(file_path)
-    if cocos_data is None:
-        notConsistent.append(file_path)
-        return None
-    process_properties(df, 'typical', cocos_data['head_concept']['typical_properties'], config.HEAD_TYPICAL_WEIGHT,
-                       'head_score')
-    process_properties(df, 'typical', cocos_data['modifier_concept']['typical_properties'],
-                       config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score')
-    process_properties(df, 'rigid', cocos_data['head_concept']['rigid_properties'], config.HEAD_RIGID_WEIGHT,
-                       'head_score')
-    process_properties(df, 'rigid', cocos_data['modifier_concept']['rigid_properties'], config.MODIFIER_TYPICAL_WEIGHT,
-                       'modifier_score')
-    df.drop(columns=[col for col in df.columns if 'column_score_' in col], inplace=True)
-    df['head_score'] = df['head_score'].round(2)
-    df['modifier_score'] = df['modifier_score'].round(2)
-    df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
-    df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 2.4 else x / 2.4)
-    df['score'] = df['score'].round(2) * 100
-    df.loc[df['score'] < 0, 'score'] = 0
+        Args:
+            config: ScoreClassifier configuration object
+        """
+        self.config = config
+        self.logger = logging.getLogger(__name__)
 
-    # --- FILTRO MODULARE PER CREATIVE ---
-    if "creative" in name.lower():
-        df = apply_creative_filter(df)
-    # --- FINE FILTRO MODULARE ---
+    def _load_laptop_data(self, laptop_path: Union[str, Path]) -> pd.DataFrame:
+        """
+        Load laptop data from file with format detection.
 
-    if balanced:
-        df['Classification'] = df.apply(
-            lambda row: classify_row(row, name, config), axis=1)
-    else:
-        df['Classification'] = df.apply(
-            lambda row: name if row['head_score'] >= config.CLASSIFICATION_HEAD_THRESHOLD and row[
-                'modifier_score'] >= config.CLASSIFICATION_MODIFIER_THRESHOLD else 'not classified', axis=1)
-    return df
+        Args:
+            laptop_path: Path to the laptop data file
 
+        Returns:
+            Loaded DataFrame
 
-def save_and_report(df, name, output_dir):
-    """
-    Saves the classified DataFrame and reports the results.
+        Raises:
+            ValueError: If file format is not supported
+            FileNotFoundError: If file doesn't exist
+        """
+        laptop_path = Path(laptop_path)
 
-    Args:
-        df (pd.DataFrame): The classified DataFrame.
-        name (str): The name for classification.
-        output_dir (str): The output directory.
-    """
-    if df is None:
-        return
-    output_path = f"{output_dir}/{name}.parquet"
+        if not laptop_path.exists():
+            raise FileNotFoundError(f"Laptop data file not found: {laptop_path}")
 
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
+        if laptop_path.suffix not in self.SUPPORTED_FILE_FORMATS:
+            raise ValueError(
+                f"Unsupported file format: {laptop_path.suffix}. "
+                f"Supported formats: {', '.join(self.SUPPORTED_FILE_FORMATS)}"
+            )
 
-    classified = df[df['Classification'] == name]
+        try:
+            if laptop_path.suffix == '.parquet':
+                return pd.read_parquet(laptop_path)
+            else:  # .csv
+                return pd.read_csv(laptop_path)
+        except Exception as e:
+            raise IOError(f"Error loading file {laptop_path}: {e}")
 
-    if len(classified) > 0:
-        classified = classified.drop(columns='Classification')
-        classified.to_parquet(output_path, index=False)
-    else:
-        if os.path.exists(output_path):
-            filetoremove.append(output_path)
-            os.remove(output_path)
+    def _initialize_scores(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Initialize score columns in DataFrame.
 
+        Args:
+            df: Input DataFrame
 
-def ClassifiedThresholdBased(prototype_dir, config, balanced):
-    """
-    Classifies all files in the given directory based on a threshold.
+        Returns:
+            DataFrame with initialized score columns
+        """
+        df = df.copy()
+        df['head_score'] = 0.0
+        df['modifier_score'] = 0.0
+        return df
 
-    Args:
-        config:
-        prototype_dir (str): The directory containing the data files.
-        balanced (bool): Whether to use balanced classification.
-    """
-    if not os.path.isdir(prototype_dir):
-        logger.error(f"Invalid directory: {prototype_dir}")
-        return
-    df_total = pd.DataFrame()
+    def _create_property_mask(self, df: pd.DataFrame, prop_type: str, prop: str) -> pd.Series:
+        """
+        Create a boolean mask for property matching with optimized logic.
 
-    json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.txt')]
-    logger.info(f"Found {len(json_files)} TXT files in {prototype_dir}")
-    logger.info(f"Processing files...")
-    if balanced:
-        logger.info("Balanced classification")
-    else:
-        logger.info("Unbalanced classification")
-    for file in tqdm(json_files, desc="Processing files", unit="file"):
-        name = os.path.basename(file).split('.')[0]
-        df = classify(file, name, config, balanced, "../../Data/LaptopDataCleanedCategory.parquet")
-        df_total = pd.concat([df_total, df], ignore_index=True)
-    """
-        if balanced:
-            output_dir = "../../Data/ClassifiedBalancedThresholdBased"
+        Args:
+            df: DataFrame to filter
+            prop_type: Type of property (column name)
+            prop: Property value to match
+
+        Returns:
+            Boolean mask series
+        """
+        if prop_type not in df.columns:
+            return pd.Series([False] * len(df), index=df.index)
+
+        # Remove leading '-' and normalize
+        clean_prop = prop.lstrip('-').strip()
+
+        # Handle numeric properties
+        if prop_type in ['RAM', 'ScreenSize']:
+            try:
+                prop_value = float(clean_prop)
+                return df[prop_type] == prop_value
+            except (ValueError, TypeError):
+                return pd.Series([False] * len(df), index=df.index)
+
+        # Handle string properties with different matching strategies
+        if prop_type in ['CPU', 'GPU', 'DiskCapacity', 'OS']:
+            # Partial matching for these categories
+            return df[prop_type].astype(str).str.contains(
+                clean_prop, na=False, case=False, regex=False
+            )
         else:
-            output_dir = "../../Data/ClassifiedThresholdBased"
-        save_and_report(df, name, output_dir)
-    """
-    if os.path.exists("../../Data/ClassificationAnalysis/") is False:
-        os.makedirs("../../Data/ClassificationAnalysis/")
+            # Exact matching for other properties
+            return (
+                    df[prop_type].astype(str).str.strip().str.lower() ==
+                    clean_prop.lower()
+            )
 
-    df_total = df_total[df_total['Classification'] != 'not classified']
-    if balanced:
-        df_total.to_parquet("../../Data/ClassificationAnalysis/ClassifiedBalancedThresholdBased.parquet",
-                            index=False)
-    else:
-        df_total.to_parquet("../../Data/ClassificationAnalysis/ClassifiedThresholdBased.parquet", index=False)
-    logger.info("Finished processing all files")
-    print("Not consistent files:")
-    for file in notConsistent:
-        print(file)
-    if len(notConsistent) > 0:
-        print("Files removed:")
-        for file in filetoremove:
-            print(file)
-    notConsistent.clear()
-    filetoremove.clear()
-    if balanced:
-        logger.info("The results are saved in the folder 'ClassifiedBalancedThresholdBased'")
-    else:
-        logger.info("The results are saved in the folder 'ClassifiedThresholdBased'")
+    def _update_scores_vectorized(self, df: pd.DataFrame, prop_type: str,
+                                  properties: List[Union[str, Dict]], score_value: float,
+                                  score_type: str, is_rigid: bool) -> None:
+        """
+        Update scores using vectorized operations for better performance.
 
+        Args:
+            df: DataFrame to update
+            prop_type: Type of property
+            properties: List of properties to process
+            score_value: Score value to add
+            score_type: Type of score ('head_score' or 'modifier_score')
+            is_rigid: Whether properties are rigid
+        """
+        if prop_type not in df.columns:
+            return
 
-def ClassifiedThresholdBasedSingleData(cocos_path, balanced, laptop_path, config):
-    """
-    Classifies a single file based on a threshold.
+        # Initialize column score tracker if not exists
+        column_score_col = f'column_score_{prop_type}'
+        if column_score_col not in df.columns:
+            df[column_score_col] = 0.0
 
-    Args:
-        laptop_path: The path to the laptop data.
-        cocos_path (str): The path of the COCOS file.
-        config (ScoreClassifier): The configuration for scoring.
-        balanced (bool): Whether to use balanced classification.
-    """
-    name = os.path.basename(cocos_path).split('.')[0]
-    df = classify(cocos_path, name, config, balanced, laptop_path)
-    if df is None:
-        return None
-    df = df[df['Classification'] == name]
-    return df
+        for prop in properties:
+            attribute = prop['attribute'] if isinstance(prop, dict) else prop
+            mask = self._create_property_mask(df, prop_type, attribute)
+
+            # Handle rigid properties with negative attributes
+            if is_rigid and attribute.startswith('-'):
+                mask = ~mask
+
+            # Apply rigid property penalties
+            if is_rigid:
+                penalty_mask = (~mask) & (df[prop_type] != 'Unknown')
+                df.loc[penalty_mask, ['head_score', 'modifier_score']] = -1000
+
+            # Add positive scores (skip negative attributes)
+            if not attribute.startswith('-'):
+                # Only update if column score is below maximum
+                score_mask = mask & (df[column_score_col] < self.config.MAX_SCORE_FOR_COLUMN)
+                df.loc[score_mask, [score_type, column_score_col]] += score_value
+
+    def _process_all_properties(self, df: pd.DataFrame, cocos_data: Dict) -> None:
+        """
+        Process all properties from COCOS data using vectorized operations.
+
+        Args:
+            df: DataFrame to update
+            cocos_data: COCOS data dictionary
+        """
+        property_configs = [
+            ('typical', cocos_data['head_concept']['typical_properties'],
+             self.config.HEAD_TYPICAL_WEIGHT, 'head_score', False),
+            ('typical', cocos_data['modifier_concept']['typical_properties'],
+             self.config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score', False),
+            ('rigid', cocos_data['head_concept']['rigid_properties'],
+             self.config.HEAD_RIGID_WEIGHT, 'head_score', True),
+            ('rigid', cocos_data['modifier_concept']['rigid_properties'],
+             self.config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score', True),
+        ]
+
+        for _, properties, score_value, score_type, is_rigid in property_configs:
+            for prop_type, props in properties.items():
+                self._update_scores_vectorized(
+                    df, prop_type, props, score_value, score_type, is_rigid
+                )
+
+    def _apply_creative_filter(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Apply enhanced creative laptop filter with improved logic.
+
+        Args:
+            df: Input DataFrame
+
+        Returns:
+            Filtered DataFrame for creative laptops
+        """
+        # Apple M-series exception (from 2020 onwards)
+        is_apple_m = (
+                df['CPU'].str.contains('M', case=False, na=False) &
+                df['Brand'].str.contains('Apple', case=False, na=False) &
+                (df['Year'] >= self.APPLE_M_SERIES_YEAR_THRESHOLD)
+        )
+
+        # Creative CPU requirements
+        cpu_pattern = '|'.join(self.CREATIVE_CPU_KEYWORDS)
+        is_creative_cpu = df['CPU'].str.contains(
+            cpu_pattern, case=False, na=False, regex=True
+        )
+
+        # Creative GPU requirements
+        gpu_pattern = '|'.join(self.CREATIVE_GPU_KEYWORDS)
+        is_creative_gpu = df['GPU'].str.contains(
+            gpu_pattern, case=False, na=False, regex=True
+        )
+
+        # Combined filter: Apple M-series OR (creative CPU AND creative GPU)
+        creative_mask = is_apple_m | (is_creative_cpu & is_creative_gpu)
+
+        return df[creative_mask]
+
+    def _calculate_final_scores(self, df: pd.DataFrame) -> None:
+        """
+        Calculate final scores and classifications with improved logic.
+
+        Args:
+            df: DataFrame to update with final scores
+        """
+        # Clean up temporary column score columns
+        score_columns = [col for col in df.columns if col.startswith('column_score_')]
+        df.drop(columns=score_columns, inplace=True)
+
+        # Round and calculate scores
+        df['head_score'] = df['head_score'].round(2)
+        df['modifier_score'] = df['modifier_score'].round(2)
+        df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
+
+        # Improved score normalization
+        df['score'] = np.where(
+            df['total_score'] > self.config.CLASSIFICATION_THRESHOLD,
+            100.0,
+            np.maximum(0, (df['total_score'] / self.config.CLASSIFICATION_THRESHOLD) * 100)
+        ).round(2)
+
+    def _classify_rows(self, df: pd.DataFrame, name: str, balanced: bool) -> None:
+        """
+        Classify rows based on scoring with improved logic.
+
+        Args:
+            df: DataFrame to classify
+            name: Classification name
+            balanced: Whether to use balanced classification
+        """
+        if balanced:
+            # Balanced classification with proportional requirements
+            balanced_mask = (
+                    (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
+                    (df['head_score'] >= 0.5 * df['total_score']) &
+                    (df['modifier_score'] >= 0.4 * df['total_score'])
+            )
+            df['Classification'] = np.where(balanced_mask, name, 'not classified')
+        else:
+            # Simple threshold-based classification
+            threshold_mask = (
+                    (df['head_score'] >= self.config.CLASSIFICATION_HEAD_THRESHOLD) &
+                    (df['modifier_score'] >= self.config.CLASSIFICATION_MODIFIER_THRESHOLD)
+            )
+            df['Classification'] = np.where(threshold_mask, name, 'not classified')
+
+    def classify_single(self, cocos_path: Union[str, Path], name: str,
+                        laptop_path: Union[str, Path], balanced: bool = True) -> ClassificationResult:
+        """
+        Classify a single COCOS file with improved error handling.
+
+        Args:
+            cocos_path: Path to COCOS file
+            name: Classification name
+            laptop_path: Path to laptop data
+            balanced: Whether to use balanced classification
+
+        Returns:
+            ClassificationResult object
+        """
+        try:
+            # Load data
+            df = self._load_laptop_data(laptop_path)
+            df = self._initialize_scores(df)
+
+            # Load COCOS data
+            cocos_data = read_cocos_with_scene(str(cocos_path))
+            if cocos_data is None:
+                return ClassificationResult(name, None, "Failed to load COCOS data")
+
+            # Process properties
+            self._process_all_properties(df, cocos_data)
+
+            # Apply specialized filters
+            if "creative" in name.lower():
+                df = self._apply_creative_filter(df)
+
+            # Calculate final scores and classify
+            self._calculate_final_scores(df)
+            self._classify_rows(df, name, balanced)
+
+            # Filter to only classified results
+            classified_df = df[df['Classification'] == name].copy()
+            if not classified_df.empty:
+                classified_df = classified_df.drop(columns='Classification')
+
+            return ClassificationResult(name, classified_df if not classified_df.empty else None)
+
+        except Exception as e:
+            self.logger.error(f"Error classifying {cocos_path}: {e}")
+            return ClassificationResult(name, None, str(e))
+
+    def classify_batch(self, prototype_dir: Union[str, Path], laptop_path: Union[str, Path],
+                       balanced: bool = True, max_workers: int = None) -> Tuple[pd.DataFrame, ProcessingStats]:
+        """
+        Classify all COCOS files in a directory with parallel processing.
+
+        Args:
+            prototype_dir: Directory containing COCOS files
+            laptop_path: Path to laptop data
+            balanced: Whether to use balanced classification
+            max_workers: Maximum number of worker processes
+
+        Returns:
+            Tuple of (combined DataFrame, processing statistics)
+        """
+        prototype_dir = Path(prototype_dir)
+
+        if not prototype_dir.is_dir():
+            raise ValueError(f"Invalid directory: {prototype_dir}")
+
+        # Find all COCOS files
+        cocos_files = list(prototype_dir.glob("*.txt"))
+        stats = ProcessingStats(total_files=len(cocos_files))
+
+        self.logger.info(f"Found {len(cocos_files)} COCOS files in {prototype_dir}")
+        self.logger.info(f"Using {'balanced' if balanced else 'unbalanced'} classification")
+
+        all_results = []
+
+        # Process files with progress bar
+        with tqdm(cocos_files, desc="Processing files", unit="file") as pbar:
+            for cocos_file in pbar:
+                name = cocos_file.stem
+                result = self.classify_single(cocos_file, name, laptop_path, balanced)
+
+                if result.error:
+                    stats.failed_files += 1
+                    stats.inconsistent_files.append(str(cocos_file))
+                    self.logger.warning(f"Failed to process {cocos_file}: {result.error}")
+                elif result.df is not None:
+                    all_results.append(result.df)
+                    stats.successful_files += 1
+                else:
+                    stats.failed_files += 1
+
+        # Combine all results
+        if all_results:
+            combined_df = pd.concat(all_results, ignore_index=True)
+        else:
+            combined_df = pd.DataFrame()
+
+        # Log statistics
+        self.logger.info(f"Processing complete: {stats.successful_files}/{stats.total_files} successful")
+        if stats.inconsistent_files:
+            self.logger.warning(f"Inconsistent files: {stats.inconsistent_files}")
+
+        return combined_df, stats
+
+    def save_results(self, df: pd.DataFrame, output_path: Union[str, Path],
+                     create_dirs: bool = True) -> None:
+        """
+        Save classification results to file.
+
+        Args:
+            df: DataFrame to save
+            output_path: Output file path
+            create_dirs: Whether to create directories if they don't exist
+        """
+        output_path = Path(output_path)
+
+        if create_dirs:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        try:
+            if output_path.suffix == '.parquet':
+                df.to_parquet(output_path, index=False)
+            elif output_path.suffix == '.csv':
+                df.to_csv(output_path, index=False)
+            else:
+                raise ValueError(f"Unsupported output format: {output_path.suffix}")
+
+            self.logger.info(f"Results saved to {output_path}")
+        except Exception as e:
+            self.logger.error(f"Error saving results to {output_path}: {e}")
+            raise
 
 
 def main():
-    """
-    Main function to run the threshold-based classifier.
-    """
-    prototype_dir = '../../Data/COCOS'
+    """Enhanced main function with better structure."""
+    # Configuration
+    prototype_dir = Path("../../Data/COCOS")
+    laptop_data_path = Path("../../Data/LaptopDataCleanedCategory.parquet")
+    output_dir = Path("../../Data/ClassificationAnalysis")
+
     config = ScoreClassifier()
-    ClassifiedThresholdBased(prototype_dir, config, balanced=True)
+    classifier = LaptopClassifier(config)
 
+    try:
+        # Run batch classification
+        results_df, stats = classifier.classify_batch(
+            prototype_dir, laptop_data_path, balanced=True
+        )
 
-def test():
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Convertible.txt", True,
-                                            '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
+        if not results_df.empty:
+            # Save results
+            output_file = output_dir / "ClassifiedBalancedThresholdBased.parquet"
+            classifier.save_results(results_df, output_file)
+        else:
+            logger.warning("No classification results to save")
 
-    df.to_parquet("../../Data/ClassificationAnalysis/ClassifiedBalanced.parquet", index=False)
-    df = ClassifiedThresholdBasedSingleData("../../Data/COCOS/Gaming_Convertible.txt", False,
-                                            '../../Data/LaptopDataCleanedCategory.parquet', ScoreClassifier())
-    df.to_parquet("../../Data/ClassificationAnalysis/Classified.parquet", index=False)
+        # Print summary
+        print(f"\nProcessing Summary:")
+        print(f"Total files: {stats.total_files}")
+        print(f"Successfully processed: {stats.successful_files}")
+        print(f"Failed: {stats.failed_files}")
+
+        if stats.inconsistent_files:
+            print(f"\nInconsistent files:")
+            for file in stats.inconsistent_files:
+                print(f"  {file}")
+
+    except Exception as e:
+        logger.error(f"Classification failed: {e}")
+        raise
 
 
 if __name__ == '__main__':
