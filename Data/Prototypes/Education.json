@@ -1,20 +1,12 @@
 {
   "Education": {
-    "DiskCapacity": {
-      "64gb": 0.6,
-      "512gb": 0.64,
-      "128gb": 0.88,
-      "1tb": 0.63,
-      "256gb": 0.9,
-      "32gb": 0.61
-    },
     "CPU": {
-      "i5": 0.71,
+      "i5": 0.86,
       "celeron": 0.9,
-      "pentium": 0.63,
-      "r3": 0.64,
-      "i3": 0.78,
-      "r5": 0.62,
+      "r5": 0.65,
+      "i3": 0.77,
+      "pentium": 0.64,
+      "r3": 0.63,
       "a6-9220e": 0.6
     },
     "GPU": {
@@ -24,40 +16,38 @@
       "windows": 0.9
     },
     "ItemWeight": {
-      "light": 0.6,
-      "medium": 0.9
-    },
-    "Resolution": {
-      "1920x1080": 0.6,
-      "1366x768": 0.9
+      "medium": 0.9,
+      "light": 0.68,
+      "heavy": 0.6
     },
     "RAM": {
-      "4": 0.9,
-      "8": 0.6
+      "8": 0.6,
+      "4": 0.9
+    },
+    "Length": {
+      "standard": 0.9,
+      "compact": 0.6
+    },
+    "Width": {
+      "narrow": 0.9,
+      "medium": 0.6
+    },
+    "Height": {
+      "medium": 0.9
     },
     "DedicatedGPU": {
       "false": 0.9
     },
     "ScreenSize": {
-      "11.6": 0.6,
-      "15.6": 0.9
+      "15.6": 0.9,
+      "11.6": 0.6
     },
     "Touchscreen": {
       "false": 0.9
     },
-    "Convertable": {
-      "false": 0.9
-    },
-    "Height": {
-      "medium": 0.9
-    },
-    "Length": {
-      "compact": 0.6,
-      "standard": 0.9
-    },
-    "Width": {
-      "narrow": 0.9,
-      "medium": 0.6
+    "Resolution": {
+      "1920x1080": 0.6,
+      "1366x768": 0.9
     }
   }
 }

@@ -86,6 +86,29 @@ def classify_row(row, name, config):
     return 'not classified'
 
 
+def apply_creative_filter(df):
+    """
+    Applica il filtro speciale per laptop creativi:
+    - Apple M-series (dal 2020) possono avere GPU integrata.
+    - Tutti gli altri devono avere una GPU dedicata (match keyword).
+    """
+    creative_gpu_keywords = [
+        'Radeon Pro', 'Intel Arc',
+        'RTX',
+        'RX',
+        'GTX',
+    ]
+    is_apple_m = (
+        df['CPU'].str.contains('M', case=False, na=False) &
+        df['Brand'].str.contains('Apple', case=False, na=False) &
+        (df['Year'] >= 2020)
+    )
+    is_creative_cpu = df['CPU'].str.contains('i7|i9|H|HX|HK|Ryzen 7|Ryzen 9|r5|r9|r7', case=False, na=False)
+    is_creative_gpu = df['GPU'].str.contains('|'.join(creative_gpu_keywords), case=False, na=False)
+    mask = is_apple_m | (is_creative_cpu & is_creative_gpu)
+    return df[mask]
+
+
 def classify(file_path, name, config, balanced, laptoppath):
     """
     Classifies the data based on the given file path and name.
@@ -128,6 +151,12 @@ def classify(file_path, name, config, balanced, laptoppath):
     df['score'] = df['total_score'].apply(lambda x: 1.0 if x > 2.4 else x / 2.4)
     df['score'] = df['score'].round(2) * 100
     df.loc[df['score'] < 0, 'score'] = 0
+
+    # --- FILTRO MODULARE PER CREATIVE ---
+    if "creative" in name.lower():
+        df = apply_creative_filter(df)
+    # --- FINE FILTRO MODULARE ---
+
     if balanced:
         df['Classification'] = df.apply(
             lambda row: classify_row(row, name, config), axis=1)
