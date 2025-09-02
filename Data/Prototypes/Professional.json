@@ -1,0 +1,61 @@
+{
+  "Professional": {
+    "CPU": {
+      "i7": 0.9
+    },
+    "GPU": {
+      "integrated": 0.9,
+      "nvidia-quadro-m2200": 0.63,
+      "nvidia-quadro-p520": 0.63,
+      "nvidia-quadro-p1000": 0.62,
+      "nvidia-quadro-t2000": 0.67,
+      "nvidia-quadro-m1200": 0.65,
+      "nvidia-quadro-m1000": 0.67,
+      "nvidia-quadro-m2000": 0.62,
+      "nvidia-quadro-k2100": 0.6,
+      "nvidia-quadro-m3000": 0.6,
+      "nvidia-quadro-t1000": 0.64,
+      "nvidia-quadro-p3200": 0.6,
+      "nvidia-quadro-p620": 0.61,
+      "nvidia-rtx-3000": 0.62,
+      "nvidia-quadro-t500": 0.62,
+      "nvidia-quadro-p2000": 0.6
+    },
+    "OS": {
+      "windows": 0.9
+    },
+    "ItemWeight": {
+      "very-heavy": 0.9,
+      "medium": 0.6
+    },
+    "Resolution": {
+      "1920x1080": 0.9,
+      "3840x2160": 0.6
+    },
+    "RAM": {
+      "32": 0.6,
+      "16": 0.9
+    },
+    "Length": {
+      "standard": 0.9,
+      "ultra-compact": 0.6
+    },
+    "Width": {
+      "medium": 0.9
+    },
+    "Height": {
+      "medium": 0.6,
+      "very-thick": 0.9
+    },
+    "DedicatedGPU": {
+      "true": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.9,
+      "17.3": 0.6
+    },
+    "Touchscreen": {
+      "false": 0.9
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Travel": {
+    "CPU": {
+      "i7": 0.83,
+      "i5": 0.9,
+      "celeron": 0.6
+    },
+    "GPU": {
+      "integrated": 0.9
+    },
+    "OS": {
+      "windows": 0.9
+    },
+    "ItemWeight": {
+      "light": 0.9,
+      "-Heavy": 1,
+      "-Very-Heavy": 1
+    },
+    "Resolution": {
+      "1920x1080": 0.9,
+      "2560x1600": 0.61,
+      "1366x768": 0.6,
+      "1920x1200": 0.62
+    },
+    "RAM": {
+      "16": 0.7,
+      "8": 0.9,
+      "4": 0.6
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.65,
+      "13.3": 0.9,
+      "13.5": 0.62,
+      "11.6": 0.6
+    },
+    "Touchscreen": {
+      "false": 0.9
+    },
+    "Length": {
+      "compact": 0.9
+    },
+    "Height": {
+      "medium": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
+    }
+  }
+}

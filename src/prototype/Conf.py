@@ -3,7 +3,7 @@ MAX_SCORE = 0.9
 OUTPUT_PATH = "../../Data/Prototypes/"
 INPUT_PATH = "../../Data/LaptopDataCleanedCategory.parquet"
 LAPTOP_COLUMNS = [
-    'DiskCapacity', 'CPU', 'GPU', 'OS', 'ItemWeight', 'Resolution',
+    'Storage', 'CPU', 'GPU', 'OS', 'ItemWeight', 'Resolution',
     'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize',
     'Touchscreen', 'Convertable'
 ]

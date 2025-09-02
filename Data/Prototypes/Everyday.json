@@ -1,0 +1,67 @@
+{
+  "Everyday": {
+    "CPU": {
+      "i5": 0.9,
+      "i3": 0.68,
+      "pentium": 0.63,
+      "celeron": 0.75,
+      "r5": 0.63,
+      "intel-pentium-silver": 0.6,
+      "amd-a-series": 0.6,
+      "r3": 0.61,
+      "amd-athlon-silver": 0.6,
+      "a6-9220e": 0.6,
+      "a6-9225": 0.6,
+      "a9-9420": 0.6,
+      "amd-athlon-gold": 0.6
+    },
+    "GPU": {
+      "nvidia-gtx-1050": 0.6,
+      "integrated": 0.9,
+      "nvidia-gtx-1650": 0.6
+    },
+    "OS": {
+      "windows": 0.9,
+      "chrome-os": 0.6
+    },
+    "ItemWeight": {
+      "medium": 0.6,
+      "heavy": 0.6,
+      "light": 0.9
+    },
+    "Resolution": {
+      "1920x1080": 0.8,
+      "1366x768": 0.9,
+      "1600x900": 0.6
+    },
+    "RAM": {
+      "8": 0.9,
+      "4": 0.6
+    },
+    "Length": {
+      "standard": 0.9,
+      "ultra-compact": 0.6,
+      "compact": 0.77
+    },
+    "Height": {
+      "medium": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.9,
+      "11.6": 0.66,
+      "13.3": 0.64,
+      "12.5": 0.6,
+      "17.3": 0.63
+    },
+    "Touchscreen": {
+      "false": 0.9
+    },
+    "Width": {
+      "narrow": 0.9,
+      "medium": 0.6
+    }
+  }
+}

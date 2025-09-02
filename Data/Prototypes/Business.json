@@ -1,0 +1,54 @@
+{
+  "Business": {
+    "CPU": {
+      "i7": 0.9,
+      "i5": 0.6
+    },
+    "GPU": {
+      "nvidia-gtx-1650-ti": 0.6,
+      "integrated": 0.9,
+      "nvidia-gtx-1050": 0.6,
+      "nvidia-gtx-960m": 0.6,
+      "nvidia-mx250": 0.6
+    },
+    "OS": {
+      "windows": 0.9
+    },
+    "ItemWeight": {
+      "light": 0.9,
+      "medium": 0.6
+    },
+    "Resolution": {
+      "1920x1080": 0.9,
+      "1366x768": 0.72,
+      "3840x2160": 0.62,
+      "1920x1200": 0.6
+    },
+    "RAM": {
+      "8": 0.9,
+      "16": 0.6
+    },
+    "Length": {
+      "compact": 0.9,
+      "ultra-compact": 0.6
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "medium": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.9,
+      "13.3": 0.78,
+      "12.5": 0.62,
+      "17.3": 0.6
+    },
+    "Touchscreen": {
+      "false": 0.9
+    }
+  }
+}

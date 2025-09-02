@@ -1,0 +1,98 @@
+#Title composizione
+Title : Business#Education
+
+#Concetto Principale
+Head Concept Name : Business
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Education
+Modifier Concept Count : 1
+
+#Head Rigid Properties
+
+#Head Typical Properties
+Col: CPU
+  T(head),(index:0), i7, (prob: 0.9)
+  T(head),(index:1), i5, (prob: 0.6)
+Col: GPU
+  T(head),(index:2), nvidia-gtx-1650-ti, (prob: 0.6)
+  T(head),(index:3), integrated, (prob: 0.9)
+  T(head),(index:4), nvidia-gtx-1050, (prob: 0.6)
+  T(head),(index:5), nvidia-gtx-960m, (prob: 0.6)
+  T(head),(index:6), nvidia-mx250, (prob: 0.6)
+Col: OS
+  T(head),(index:7), windows, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:8), light, (prob: 0.9)
+  T(head),(index:9), medium, (prob: 0.6)
+Col: Resolution
+  T(head),(index:10), 1920x1080, (prob: 0.9)
+  T(head),(index:11), 1366x768, (prob: 0.72)
+  T(head),(index:12), 3840x2160, (prob: 0.62)
+  T(head),(index:13), 1920x1200, (prob: 0.6)
+Col: RAM
+  T(head),(index:14), 8, (prob: 0.9)
+  T(head),(index:15), 16, (prob: 0.6)
+Col: Length
+  T(head),(index:16), compact, (prob: 0.9)
+  T(head),(index:17), ultra-compact, (prob: 0.6)
+Col: Width
+  T(head),(index:18), narrow, (prob: 0.9)
+Col: Height
+  T(head),(index:19), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(head),(index:20), false, (prob: 0.9)
+Col: ScreenSize
+  T(head),(index:21), 15.6, (prob: 0.9)
+  T(head),(index:22), 13.3, (prob: 0.78)
+  T(head),(index:23), 12.5, (prob: 0.62)
+  T(head),(index:24), 17.3, (prob: 0.6)
+Col: Touchscreen
+  T(head),(index:25), false, (prob: 0.9)
+
+#Modifier Typical Properties
+Col: CPU
+  T(modifier),(index:26), i5, (prob: 0.86)
+  T(modifier),(index:27), celeron, (prob: 0.9)
+  T(modifier),(index:28), r5, (prob: 0.65)
+  T(modifier),(index:29), i3, (prob: 0.77)
+  T(modifier),(index:30), pentium, (prob: 0.64)
+  T(modifier),(index:31), r3, (prob: 0.63)
+  T(modifier),(index:32), a6-9220e, (prob: 0.6)
+Col: GPU
+  T(modifier),(index:33), integrated, (prob: 0.9)
+Col: OS
+  T(modifier),(index:34), windows, (prob: 0.9)
+Col: ItemWeight
+  T(modifier),(index:35), medium, (prob: 0.9)
+  T(modifier),(index:36), light, (prob: 0.68)
+  T(modifier),(index:37), heavy, (prob: 0.6)
+Col: RAM
+  T(modifier),(index:38), 8, (prob: 0.6)
+  T(modifier),(index:39), 4, (prob: 0.9)
+Col: Length
+  T(modifier),(index:40), standard, (prob: 0.9)
+  T(modifier),(index:41), compact, (prob: 0.6)
+Col: Width
+  T(modifier),(index:42), narrow, (prob: 0.9)
+  T(modifier),(index:43), medium, (prob: 0.6)
+Col: Height
+  T(modifier),(index:44), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(modifier),(index:45), false, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:46), 15.6, (prob: 0.9)
+  T(modifier),(index:47), 11.6, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:48), false, (prob: 0.9)
+Col: Resolution
+  T(modifier),(index:49), 1920x1080, (prob: 0.6)
+  T(modifier),(index:50), 1366x768, (prob: 0.9)
+
+#Modifier Rigid Properties
+
+----------------------------------------------------------------------------------------------------
+Result of COCOS Business_Education consistency check:
+Consistency check result: True
+Scene: ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']

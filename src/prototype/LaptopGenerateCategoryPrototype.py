@@ -102,24 +102,29 @@ def add_negative_scores(category: str, attribute: str, scores: dict) -> None:
     if attribute == 'RAM' and category in ['gaming', 'workstation']:
         for i in range(1, 8):
             scores[f'-{i}'] = 1
-    if attribute == 'ItemWeight' and category in ['ultrabook']:
+    if attribute == 'ItemWeight' and category in ['travel']:
         scores.update({
             '-Heavy': 1, '-Very-Heavy': 1,
         })
 
 
+
 laptop_dict = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
 
 
-def process_laptop(row: pd.Series) -> None:
+def process_laptop(row: pd.Series, category: str) -> None:
     """
     Processes a single row of the DataFrame and updates word frequencies
     in the laptop_dict structure.
     Args:
         row (pd.Series): A row from the DataFrame containing laptop data.
+        category (str): The category being processed.
     """
-    category = row['Category'].lower()
     for column in Conf.LAPTOP_COLUMNS:
+        if column not in row:
+            # Optionally print a warning for missing columns
+            # print(f"Warning: Column '{column}' not found in DataFrame. Skipping.")
+            continue
         col_value = str(row[column]) if not pd.isnull(row[column]) else ""
         for word in col_value.split():
             word = clean_word(word)
@@ -134,47 +139,71 @@ def process_laptop(row: pd.Series) -> None:
                     laptop_dict[category][column][word] += 1
 
 
-def save_results() -> None:
+def save_results(category: str) -> None:
     """
-    Calculates the scores for each attribute of each category and saves the results
-    to JSON files in the output folder.
+    Calculates the scores for each attribute of the given category and saves the results
+    to a JSON file in the output folder.
     """
     os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
-    for category, attributes in laptop_dict.items():
-        data_to_write = {}
-        for attribute, word_freq in attributes.items():
-            total_words = sum(word_freq.values())
-            if total_words > 0:
-                scores = calculate_scores(word_freq, total_words)
-                if scores:
-                    add_negative_scores(category, attribute, scores)
-                    data_to_write[attribute] = scores
-        file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
-        with open(file_path, "w", encoding="utf-8") as file:
-            json.dump({category.capitalize(): data_to_write}, file, indent=2)
+    attributes = laptop_dict[category]
+    data_to_write = {}
+    for attribute, word_freq in attributes.items():
+        total_words = sum(word_freq.values())
+        if total_words > 0:
+            scores = calculate_scores(word_freq, total_words)
+            if scores:
+                add_negative_scores(category, attribute, scores)
+                data_to_write[attribute] = scores
+    file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump({category.capitalize(): data_to_write}, file, indent=2)
 
 
-def create_prototype():
+def create_prototype(category: str, df: pd.DataFrame):
     """
-    Creates the prototype for laptop categories by processing the dataset and generating
+    Creates the prototype for a single laptop category by processing the dataset and generating
     scores for each attribute.
-    Loads the data, processes each row, calculates and saves the results.
+    Args:
+        category (str): The category to process.
+        df (pd.DataFrame): The DataFrame containing the laptops for this category.
     """
+    try:
+        print(f"Processing {len(df)} laptop entries in category '{category}'...")
+        count = 0
+        for _id, row in df.iterrows():
+            # Check if the laptop belongs to the current category
+            # Adjust 'categories' to the actual column name if different
+            categories = row.get('MultiCategories', None)
+            if categories is None:
+                continue
+            # If categories is a string, split by comma or semicolon
+            if isinstance(categories, str):
+                categories_list = [c.strip().lower() for c in re.split(r'[;,]', categories)]
+            elif isinstance(categories, list):
+                categories_list = [c.strip().lower() for c in categories]
+            else:
+                continue
+            if category.lower() in categories_list:
+                process_laptop(row, category.lower())
+                count += 1
+        print(f"Processing complete. {count} laptops matched category '{category}'.")
+        save_results(category.lower())
+        print(f"Results saved to {Conf.OUTPUT_PATH}.")
+    except Exception as e:
+        print(f"An error occurred while processing the data for {category}: {e}")
+
+
+
+
+if __name__ == "__main__":
+    categoryes=['workstation','creative','travel','education','gaming','everyday','professional','business']
     try:
         print("Loading data from Parquet file...")
         df = pd.read_parquet(Conf.INPUT_PATH)
         print("Data loaded successfully.")
         print(f"Processing {len(df)} laptop entries...")
-
-        for _id, row in df.iterrows():
-            process_laptop(row)
-
-        print("Processing complete.")
-        save_results()
-        print(f"Results saved to {Conf.OUTPUT_PATH}.")
+        for category in categoryes:
+            create_prototype(category, df)
+        print("All categories processed successfully.")
     except Exception as e:
-        print(f"An error occurred while processing the data: {e}")
-
-
-if __name__ == "__main__":
-    create_prototype()
+        print(f"An error occurred while loading or processing the data: {e}")

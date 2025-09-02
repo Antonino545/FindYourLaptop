@@ -1,0 +1,60 @@
+{
+  "Creative": {
+    "CPU": {
+      "i7": 0.9,
+      "i9": 0.6
+    },
+    "GPU": {
+      "nvidia-gtx-1650-ti": 0.84,
+      "nvidia-rtx-3050-ti": 0.62,
+      "nvidia-rtx-3080": 0.6,
+      "nvidia-rtx-3050": 0.66,
+      "nvidia-rtx-3070": 0.61,
+      "nvidia-gtx-1050": 0.85,
+      "nvidia-rtx-3060": 0.81,
+      "nvidia-rtx-3070-ti": 0.61,
+      "nvidia-gtx-960m": 0.9,
+      "nvidia-rtx-2060": 0.79,
+      "nvidia-rtx-2070": 0.6,
+      "nvidia-gtx-1650": 0.75,
+      "nvidia-gtx-1050-ti": 0.69,
+      "integrated": 0.64
+    },
+    "OS": {
+      "windows": 0.9
+    },
+    "ItemWeight": {
+      "heavy": 0.9,
+      "very-heavy": 0.6
+    },
+    "Resolution": {
+      "3840x2160": 0.9,
+      "1920x1080": 0.71,
+      "1920x1200": 0.6
+    },
+    "RAM": {
+      "32": 0.6,
+      "16": 0.9
+    },
+    "Length": {
+      "standard": 0.9,
+      "ultra-compact": 0.6
+    },
+    "Width": {
+      "narrow": 0.6,
+      "medium": 0.9
+    },
+    "Height": {
+      "medium": 0.9
+    },
+    "DedicatedGPU": {
+      "true": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.9
+    },
+    "Touchscreen": {
+      "false": 0.9
+    }
+  }
+}
