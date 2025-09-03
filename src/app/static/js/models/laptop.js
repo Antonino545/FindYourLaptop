@@ -1,11 +1,11 @@
 class Laptop {
   constructor({
-    title = "N/A",
-    images = "",
-    score = 0,
+    Title = "N/A",
+    Images = "",
+    Score = 0,
     CPU = "N/A",
     RAM = "N/D",
-    DiskCapacity = "N/D",
+    Storage = "N/D",
     GPU = "N/D",
     DedicatedGPU = false,
     ScreenSize = "N/D",
@@ -18,15 +18,18 @@ class Laptop {
     LaptopMeasurements = "N/D",
     Touchscreen = false,
     Category = "N/D",
-    asin = "",
-    price = 0,
+    Price = 0, 
+    Store = "N/A",
+    Product_code = "N/A",
+      Affiliate_link = "N/A",
+      
   } = {}) {
-    this.title = title;
-    this.images = images;
-    this.score = score;
+    this.Title = Title;
+    this.Images = Images;
+    this.Score = Score;
     this.CPU = CPU;
     this.RAM = RAM;
-    this.DiskCapacity = DiskCapacity;
+    this.Storage = Storage;
     this.GPU = GPU;
     this.DedicatedGPU = DedicatedGPU;
     this.ScreenSize = ScreenSize;
@@ -39,7 +42,9 @@ class Laptop {
     this.LaptopMeasurements = LaptopMeasurements;
     this.Touchscreen = Touchscreen;
     this.Category = Category;
-    this.asin = asin;
-    this.price = price;
+    this.Price= Price;
+    this.Store = Store;
+    this.Product_code = Product_code;
+    this.Affiliate_link = Affiliate_link;
   }
 }

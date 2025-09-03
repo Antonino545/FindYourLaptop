@@ -27,7 +27,7 @@ const API_BASE_URL = "/ClassifiedLaptop/";
  * @param {string} category1 - La prima categoria selezionata
  * @param {string} category2 - La seconda categoria selezionata
  * @param {boolean} resetData - Indica se resettare i dati esistenti
- * @param {object} Filters - Filtri aggiuntivi (os, screenSize, ram, gpuType)
+ * @param {object} Filters - Filtri aggiuntivi (os, ScreenSize, ram, gpuType)
  * @returns {Promise<void>}
  */
 async function fetchLaptops(category1, category2, resetData = true, Filters = {}) {
@@ -68,7 +68,7 @@ async function fetchLaptops(category1, category2, resetData = true, Filters = {}
 
     try {
         if (resetData) {
-            // Resetta gli stati di paginazione quando vengono selezionate nuove categorie
+            // Resetta gli stati di paginazione quando vxfengono selezionate nuove categorie
             appState.reset();
             laptopContainer.innerHTML = "";
         }
@@ -105,7 +105,6 @@ async function fetchLaptops(category1, category2, resetData = true, Filters = {}
             rate = 0.85; // Tasso di cambio predefinito se l'API non risponde
             console.warn("Impossibile ottenere il tasso di cambio attuale. Utilizzo valore predefinito.");
         }
-
         // Converti i dati in oggetti Laptop e filtra per budget
         let laptops = Array.isArray(response.data) ?
             response.data.map(laptopData => new Laptop(laptopData)) : [];
@@ -125,14 +124,14 @@ async function fetchLaptops(category1, category2, resetData = true, Filters = {}
                 });
             }
             // Screen Size
-            if (Filters.screenSize) {
+            if (Filters.ScreenSize) {
                 laptops = laptops.filter(laptop => {
                     const size = parseFloat(laptop.ScreenSize);
                     if (!size) return false;
-                    if (Filters.screenSize === "13") return size <= 13;
-                    if (Filters.screenSize === "14") return size >= 13.1 && size <= 14.4;
-                    if (Filters.screenSize === "15") return size >= 14.5 && size <= 15.6;
-                    if (Filters.screenSize === "16") return size > 15.6;
+                    if (Filters.ScreenSize === "13") return size <= 13;
+                    if (Filters.ScreenSize === "14") return size >= 13.1 && size <= 14.4;
+                    if (Filters.ScreenSize === "15") return size >= 14.5 && size <= 15.6;
+                    if (Filters.ScreenSize === "16") return size > 15.6;
                     return true;
                 });
             }
@@ -166,7 +165,7 @@ async function fetchLaptops(category1, category2, resetData = true, Filters = {}
         // Memorizza tutti i laptop
         if (resetData) {
             laptops.sort((a, b) => {
-                if (b.Year === a.Year) return b.score - a.score;
+                if (b.Year === a.Year) return b.Score - a.Score;
                 return b.Year - a.Year;
             });
             appState.allLaptops = laptops;
@@ -371,12 +370,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Recupera tutti i filtri avanzati in extraFilters
             const osDropdown = document.getElementById("osDropdown");
-            const screenSizeDropdown = document.getElementById("screenSizeDropdown");
+            const ScreenSizeDropdown = document.getElementById("ScreenSizeDropdown");
             const ramDropdown = document.getElementById("ramDropdown");
             const gpuDropdown = document.getElementById("gpuDropdown");
             const extraFilters = {
                 os: osDropdown ? osDropdown.value.toLowerCase() : "",
-                screenSize: screenSizeDropdown ? screenSizeDropdown.value : "",
+                ScreenSize: ScreenSizeDropdown ? ScreenSizeDropdown.value : "",
                 ram: ramDropdown ? ramDropdown.value : "",
                 gpuType: gpuDropdown ? gpuDropdown.value : ""
             };
