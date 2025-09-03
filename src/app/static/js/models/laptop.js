@@ -21,7 +21,8 @@ class Laptop {
     Price = 0, 
     Store = "N/A",
     Product_code = "N/A",
-      Affiliate_link = "N/A",
+    Affiliate_link = "N/A",
+    Convertible= false,
       
   } = {}) {
     this.Title = Title;
@@ -46,5 +47,6 @@ class Laptop {
     this.Store = Store;
     this.Product_code = Product_code;
     this.Affiliate_link = Affiliate_link;
+    this.Convertible = Convertible;
   }
 }

@@ -3,52 +3,56 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>FindYourLaptop</title>
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-    />
-    <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-    />
+    <title data-i18n="title">FindYourLaptop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="{{ url_for('static', filename='js/models/laptop.js') }}"></script>
     <script src="{{ url_for('static', filename='js/renderLaptops.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
-
-
+    <script src="{{ url_for('static', filename='js/multilanguage.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
 </head>
 <body>
-<!-- Navbar centrale con logo e titolo -->
+
+<!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
-    <div class="container justify-content-center">
-        <a class="navbar-brand mx-auto d-flex align-items-center gap-2" href="#" style="font-size:2rem;font-weight:bold;">
+    <div class="container justify-content-between">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#" style="font-size:2rem;font-weight:bold;">
             <i class="bi bi-laptop" style="font-size:2.2rem;color:#0d6efd;"></i>
-            FindYourLaptop
+            <span data-i18n="title">FindYourLaptop</span>
         </a>
+        <div class="d-flex align-items-center gap-2">
+   <select id="languageDropdown" class="form-select" style="width:auto;min-width:120px;">
+    <option value="it" data-i18n="langItalian">🇮🇹 Italiano</option>
+    <option value="en" data-i18n="langEnglish">🇬🇧 English</option>
+</select>
+
+</div>
+
     </div>
 </nav>
 
 <div class="container-xl my-1">
+
+    <!-- Info alert -->
     <div class="alert alert-info shadow-sm" role="alert">
         <div class="d-flex flex-column flex-md-row">
             <div class="text-center text-md-start mb-2 mb-md-0 me-md-3">
                 <i class="bi bi-lightbulb-fill fs-3 text-primary"></i>
             </div>
             <div class="w-100">
-                <h4 class="alert-heading fw-bold">Come Trovare il Tuo Portatile Ideale</h4>
-                <p class="mb-2">Bastano pochi semplici passi:</p>
+                <h4 class="alert-heading fw-bold" data-i18n="howToFind">Come Trovare il Tuo Portatile Ideale</h4>
+                <p class="mb-2" data-i18n="stepsIntro">Bastano pochi semplici passi:</p>
                 <div class="row g-2 mb-3">
                     <div class="col-12 col-md-4 mb-2 mb-md-0">
                         <div class="p-2 border rounded bg-white h-100 d-flex align-items-center">
                             <i class="bi bi-star-fill text-warning fs-3 me-2"></i>
                             <div>
-                                <h5 class="fs-6 fs-md-5 mb-1">Categorie</h5>
-                                <p class="mb-0 small">Scegli una categoria principale e una secondaria per combinare le caratteristiche</p>
+                                <h5 class="fs-6 fs-md-5 mb-1" data-i18n="categories">Categorie</h5>
+                                <p class="mb-0 small" data-i18n="categoriesDesc">Scegli una categoria principale e una secondaria per combinare le caratteristiche</p>
                             </div>
                         </div>
                     </div>
@@ -56,8 +60,8 @@
                         <div class="p-2 border rounded bg-white h-100 d-flex align-items-center">
                             <i class="bi bi-cash-coin text-success fs-3 me-2"></i>
                             <div>
-                                <h5 class="fs-6 fs-md-5 mb-1">Budget</h5>
-                                <p class="mb-0 small">Indica la tua fascia di prezzo preferita</p>
+                                <h5 class="fs-6 fs-md-5 mb-1" data-i18n="budget">Budget</h5>
+                                <p class="mb-0 small" data-i18n="budgetDesc">Indica la tua fascia di prezzo preferita</p>
                             </div>
                         </div>
                     </div>
@@ -65,148 +69,120 @@
                         <div class="p-2 border rounded bg-white h-100 d-flex align-items-center">
                             <i class="bi bi-sliders text-primary fs-3 me-2"></i>
                             <div>
-                                <h5 class="fs-6 fs-md-5 mb-1">Filtri Avanzati</h5>
-                                <p class="mb-0 small">Personalizza la ricerca con filtri aggiuntivi</p>
+                                <h5 class="fs-6 fs-md-5 mb-1" data-i18n="advancedFilters">Filtri Avanzati</h5>
+                                <p class="mb-0 small" data-i18n="advancedFiltersDesc">Personalizza la ricerca con filtri aggiuntivi</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="border-top pt-2">
-                    <p class="mb-1 small"><i class="bi bi-info-circle-fill me-2 text-primary"></i>I risultati sono ordinati per compatibilità con le tue preferenze e per data di rilascio, privilegiando i modelli più recenti.</p>
-                    <p class="text-muted small mb-0"><i class="bi bi-clock-history me-1"></i>Questo è un prototipo con dati aggiornati al 2023.</p>
+                    <p class="mb-1 small"><i class="bi bi-info-circle-fill me-2 text-primary"></i><span data-i18n="resultsInfo">I risultati sono ordinati per compatibilità con le tue preferenze e per data di rilascio, privilegiando i modelli più recenti.</span></p>
+                    <p class="text-muted small mb-0"><i class="bi bi-clock-history me-1"></i><span data-i18n="prototypeNote">Questo è un prototipo con dati aggiornati al 2023.</span></p>
                 </div>
             </div>
         </div>
     </div>
+
     <div id="alertContainer"></div>
 
+    <!-- Step 1: Laptop Usage -->
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
             <h5 class="card-title mb-0 ">
-                <i class="bi bi-1-circle-fill"></i> Utilizzi dei Portatili
+                <i class="bi bi-1-circle-fill"></i> <span data-i18n="usageStep">Utilizzi dei Portatili</span>
             </h5>
         </div>
         <div class="card-body">
             <div class="row g-4">
                 <div class="col-12">
-                    <p class="form-label fs-5 fw-bold ">
-                        Seleziona due utilizzi del portatile
-                    </p>
+                    <p class="form-label fs-5 fw-bold " data-i18n="selectUsageStep">Seleziona due utilizzi del portatile</p>
                     <div class="row">
                         <div class="col-12 col-md-6 mt-1">
                             <label for="headDropdown" class="form-label fw-bold d-flex align-items-center">
-                                <i class="bi bi-star-fill text-warning me-1"></i> Utilizzo Principale
-                                <button
-                                        type="button"
-                                        class="btn btn-link p-0 mx-1 text-primary"
-                                        data-bs-toggle="tooltip"
-                                        data-bs-placement="top"
-                                        data-bs-html="true"
-                                        data-bs-custom-class="custom-tooltip"
-                                        title="L'utilizzo principale è quello dominante, a cui il laptop somiglia di più.">
+                                <i class="bi bi-star-fill text-warning me-1"></i> <span data-i18n="primaryUsage">Utilizzo Principale</span>
+                                <button type="button" class="btn btn-link p-0 mx-1 text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-custom-class="custom-tooltip" title="" data-i18n-title="primaryUsageTooltip">
                                     <i class="bi bi-info-circle fs-5"></i>
                                 </button>
                             </label>
                             <select id="headDropdown" class="form-select form-select-lg stylish-dropdown">
-                                <option value="" selected>
-                                    Seleziona utilizzo principale
-                                </option>
-                                <option value="Workstation">💼 Workstation - Alte prestazioni</option>
-                                <option value="Creative">🎨 Creativo - Grafica, video, design</option>
-                                <option value="Travel">✈️ Viaggio - Portabilità e autonomia</option>
-                                <option value="Education">📚 Studio - Per studenti</option>
-                                <option value="Gaming">🎮 Gaming - Videogiochi</option>
-                                <option value="Everyday">💻 Quotidiano - Uso di tutti i giorni</option>
-                                <option value="Professional">🧑‍💼 Professionale - Lavoro d'ufficio</option>
-                                <option value="Business">🏢 Business - Produttività aziendale</option>
+                                <option value="" selected data-i18n="selectPrimaryUse">Seleziona utilizzo principale</option>
+                                <option value="Workstation" data-i18n="useWorkstation">💼 Workstation - Alte prestazioni</option>
+                                <option value="Creative" data-i18n="useCreative">🎨 Creativo - Grafica, video, design</option>
+                                <option value="Travel" data-i18n="useTravel">✈️ Viaggio - Portabilità e autonomia</option>
+                                <option value="Education" data-i18n="useEducation">📚 Studio - Per studenti</option>
+                                <option value="Gaming" data-i18n="useGaming">🎮 Gaming - Videogiochi</option>
+                                <option value="Everyday" data-i18n="useEveryday">💻 Quotidiano - Uso di tutti i giorni</option>
+                                <option value="Professional" data-i18n="useProfessional">🧑‍💼 Professionale - Lavoro d'ufficio</option>
+                                <option value="Business" data-i18n="useBusiness">🏢 Business - Produttività aziendale</option>
                             </select>
                         </div>
                         <div class="col-12 col-md-6 mt-1">
                             <label for="modfieDropdown" class="form-label fw-bold d-flex align-items-center">
-                                <i class="bi bi-star text-warning me-1 "></i> Utilizzo Secondario
-                                <button
-                                        type="button"
-                                        class="btn btn-link p-0 mx-1 text-primary"
-                                        data-bs-toggle="tooltip"
-                                        data-bs-placement="top"
-                                        data-bs-html="true"
-                                        data-bs-custom-class="custom-tooltip"
-                                        title="L'utilizzo secondario integra il principale con caratteristiche aggiuntive.">
+                                <i class="bi bi-star text-warning me-1 "></i> <span data-i18n="secondaryUsage">Utilizzo Secondario</span>
+                                <button type="button" class="btn btn-link p-0 mx-1 text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-custom-class="custom-tooltip" title="" data-i18n-title="secondaryUsageTooltip">
                                     <i class="bi bi-info-circle fs-5"></i>
                                 </button>
                             </label>
-                            <select
-                                    id="modfieDropdown"
-                                    class="form-select form-select-lg stylish-dropdown"
-                            >
-                                <option value="" selected>
-                                    Seleziona utilizzo secondario
-                                </option>
-                                <option value="Workstation">💼 Workstation - Alte prestazioni</option>
-                                <option value="Creative">🎨 Creativo - Grafica, video, design</option>
-                                <option value="Travel">✈️ Viaggio - Portabilità e autonomia</option>
-                                <option value="Education">📚 Studio - Per studenti</option>
-                                <option value="Gaming">🎮 Gaming - Videogiochi</option>
-                                <option value="Everyday">💻 Quotidiano - Uso di tutti i giorni</option>
-                                <option value="Professional">🧑‍💼 Professionale - Lavoro d'ufficio</option>
-                                <option value="Business">🏢 Business - Produttività aziendale</option>
+                            <select id="modfieDropdown" class="form-select form-select-lg stylish-dropdown">
+                                <option value="" selected data-i18n="selectSecondaryUse">Seleziona utilizzo secondario</option>
+                                <option value="Workstation" data-i18n="useWorkstation">💼 Workstation - Alte prestazioni</option>
+                                <option value="Creative" data-i18n="useCreative">🎨 Creativo - Grafica, video, design</option>
+                                <option value="Travel" data-i18n="useTravel">✈️ Viaggio - Portabilità e autonomia</option>
+                                <option value="Education" data-i18n="useEducation">📚 Studio - Per studenti</option>
+                                <option value="Gaming" data-i18n="useGaming">🎮 Gaming - Videogiochi</option>
+                                <option value="Everyday" data-i18n="useEveryday">💻 Quotidiano - Uso di tutti i giorni</option>
+                                <option value="Professional" data-i18n="useProfessional">🧑‍💼 Professionale - Lavoro d'ufficio</option>
+                                <option value="Business" data-i18n="useBusiness">🏢 Business - Produttività aziendale</option>
                             </select>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Filtro avanzato a scomparsa -->
+
+        <!-- Advanced Filters Collapse -->
         <div class="m-3 text-center">
             <button class="btn btn-outline-secondary w-50" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters" aria-expanded="false" aria-controls="advancedFilters">
-                <i class="bi bi-sliders"></i> Filtra il tuo laptop (Opzionale)
+                <i class="bi bi-sliders"></i> <span data-i18n="filterLaptop">Filtra il tuo laptop (Opzionale)</span>
             </button>
             <div class="collapse mt-3" id="advancedFilters">
                 <div class="card card-body">
                     <div class="row g-3">
                         <div class="col-12 col-md-6">
-                            <label for="osDropdown" class="form-label fs-6 fw-bold">
-                                Sistema Operativo
-                            </label>
+                            <label for="osDropdown" class="form-label fs-6 fw-bold" data-i18n="osLabel">Sistema Operativo</label>
                             <select id="osDropdown" class="form-select">
-                                <option value="" selected>Tutti i sistemi operativi</option>
+                                <option value="" selected data-i18n="osAll">Tutti i sistemi operativi</option>
                                 <option value="Windows">Windows</option>
                                 <option value="macOS">macOS</option>
                                 <option value="ChromeOS">ChromeOS</option>
                             </select>
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="screenSizeDropdown" class="form-label fs-6 fw-bold">
-                                Dimensione Schermo
-                            </label>
+                            <label for="screenSizeDropdown" class="form-label fs-6 fw-bold" data-i18n="screenLabel">Dimensione Schermo</label>
                             <select id="screenSizeDropdown" class="form-select">
-                                <option value="" selected>Tutte le dimensioni</option>
-                                <option value="13">Fino a 13"</option>
+                                <option value="" selected data-i18n="screenAll">Tutte le dimensioni</option>
+                                <option value="13" data-i18n="screenUpTo13">Fino a 13"</option>
                                 <option value="14">14"</option>
                                 <option value="15">15"</option>
-                                <option value="16">16" o più</option>
+                                <option value="16" data-i18n="screen16Plus">16" o più</option>
                             </select>
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="ramDropdown" class="form-label fs-6 fw-bold">
-                                RAM
-                            </label>
+                            <label for="ramDropdown" class="form-label fs-6 fw-bold" data-i18n="ramLabel">RAM</label>
                             <select id="ramDropdown" class="form-select">
-                                <option value="" selected>Tutta la RAM</option>
+                                <option value="" selected data-i18n="ramAll">Tutta la RAM</option>
                                 <option value="4">4 GB</option>
                                 <option value="8">8 GB</option>
                                 <option value="16">16 GB</option>
-                                <option value="32">32 GB o più</option>
+                                <option value="32" data-i18n="ram32plus">32 GB o più</option>
                             </select>
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="gpuDropdown" class="form-label fs-6 fw-bold">
-                                Tipo GPU
-                            </label>
+                            <label for="gpuDropdown" class="form-label fs-6 fw-bold" data-i18n="gpuLabel">Tipo GPU</label>
                             <select id="gpuDropdown" class="form-select">
-                                <option value="" selected>Tutte</option>
-                                <option value="integrated">Integrata</option>
-                                <option value="dedicated">Dedicata</option>
+                                <option value="" selected data-i18n="gpuAll">Tutte</option>
+                                <option value="integrated" data-i18n="gpuIntegrated">Integrata</option>
+                                <option value="dedicated" data-i18n="gpuDedicated">Dedicata</option>
                             </select>
                         </div>
                     </div>
@@ -215,67 +191,61 @@
         </div>
     </div>
 
+    <!-- Step 2: Budget -->
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
             <h5 class="card-title mb-0">
-                <i class="bi bi-2-circle-fill"></i> Quale é il tuo budget?
+                <i class="bi bi-2-circle-fill"></i> <span data-i18n="budgetQuestion">Quale é il tuo budget?</span>
             </h5>
         </div>
         <div class="card-body">
-            <label for="budgetDropdown" class="form-label fs-5 fw-bold">Seleziona il tuo budget</label>
+            <label for="budgetDropdown" class="form-label fs-5 fw-bold" data-i18n="selectBudget">Seleziona il tuo budget</label>
             <select id="budgetDropdown" class="form-select form-select-lg">
-                <option value="" selected>Seleziona la fascia di prezzo</option>
-                <option value="">Nessun budget</option>
-                <option value="VeryLow">💸 Entry Level - Fino a 300€</option>
-                <option value="Low">💰 Base - 300€ - 600€</option>
-                <option value="Medium">💸 Medio - 600€ - 1000€</option>
-                <option value="High">💵 Premium - 1000€ - 1500€</option>
-                <option value="VeryHigh">💳 Pro - 1500€ - 2000€</option>
-                <option value="UltraHigh">💎 Ultra - Oltre 2000€</option>
+                <option value="" selected data-i18n="selectBudget">Seleziona la fascia di prezzo</option>
+                <option value="" data-i18n="noBudget">Nessun budget</option>
+                <option value="VeryLow" data-i18n="budgetVeryLow">💸 Entry Level - Fino a 300€</option>
+                <option value="Low" data-i18n="budgetLow">💰 Base - 300€ - 600€</option>
+                <option value="Medium" data-i18n="budgetMedium">💸 Medio - 600€ - 1000€</option>
+                <option value="High" data-i18n="budgetHigh">💵 Premium - 1000€ - 1500€</option>
+                <option value="VeryHigh" data-i18n="budgetVeryHigh">💳 Pro - 1500€ - 2000€</option>
+                <option value="UltraHigh" data-i18n="budgetUltraHigh">💎 Ultra - Oltre 2000€</option>
             </select>
         </div>
     </div>
+
     <button id="submitBtn" class="btn btn-primary btn-lg w-100 shadow-sm mb-4">
-        <i class="bi bi-search"></i> Trova il Mio Computer Ideale
+        <i class="bi bi-search"></i> <span data-i18n="findLaptop">Trova il Mio Computer Ideale</span>
     </button>
 
     <div class="loading-spinner text-center">
         <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Ricerca in corso...</span>
+            <span class="visually-hidden" data-i18n="loading">Ricerca in corso...</span>
         </div>
     </div>
+
     <div id="NoLaptopsFoundcontainer"></div>
-    <div
-            id="laptopContainer"
-            class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4"
-    ></div>
+    <div id="laptopContainer" class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
 </div>
+
 <footer class="bg-dark text-white py-3">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <p class="mb-md-0">
-                    &copy; <span id="year"></span> Antonino Incorvaia
-                </p>
-                <script>
-                    document.getElementById("year").textContent =
-                        new Date().getFullYear().toString();
-                </script>
+                <p class="mb-md-0">&copy; <span id="year"></span> Antonino Incorvaia</p>
+                <script>document.getElementById("year").textContent = new Date().getFullYear().toString();</script>
             </div>
             <div class="col-md-6 text-md-end">
-                <small class="text-white-50"
-                >Prototipo  - Dati aggiornati al 2023</small
-                >
+                <small class="text-white-50" data-i18n="footerNote">Prototipo  - Dati aggiornati al 2023</small>
             </div>
         </div>
     </div>
 </footer>
+
 <script>
-    // Inizializza tutti i tooltip
-    document.addEventListener('DOMContentLoaded', function () {
-        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
-    });
+document.addEventListener('DOMContentLoaded', function () {
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

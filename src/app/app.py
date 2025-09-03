@@ -16,6 +16,7 @@ def index():
     return render_template('index.html')
 
 
+
 @app.route('/ClassifiedLaptop/<name>', methods=['POST'])
 def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
