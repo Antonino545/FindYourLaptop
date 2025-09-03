@@ -200,7 +200,7 @@ if __name__ == "__main__":
     try:
         print("Loading data from Parquet file...")
         df = pd.read_parquet(Conf.INPUT_PATH)
-        print("Data loaded successfully.")
+        print("data loaded successfully.")
         print(f"Processing {len(df)} laptop entries...")
         for category in categoryes:
             create_prototype(category, df)

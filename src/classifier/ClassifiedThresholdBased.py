@@ -12,7 +12,7 @@ from src.cocos.CocosReader import read_cocos_with_scene, logger
 
 @dataclass
 class ClassificationResult:
-    """Data class to store classification results."""
+    """data class to store classification results."""
     name: str
     df: Optional[pd.DataFrame]
     error: Optional[str] = None
@@ -20,7 +20,7 @@ class ClassificationResult:
 
 @dataclass
 class ProcessingStats:
-    """Data class to track processing statistics."""
+    """data class to track processing statistics."""
     total_files: int = 0
     successful_files: int = 0
     failed_files: int = 0
@@ -188,11 +188,11 @@ class LaptopClassifier:
 
     def _process_all_properties(self, df: pd.DataFrame, cocos_data: Dict) -> None:
         """
-        Process all properties from COCOS data using vectorized operations.
+        Process all properties from cocos data using vectorized operations.
 
         Args:
             df: DataFrame to update
-            cocos_data: COCOS data dictionary
+            cocos_data: cocos data dictionary
         """
         property_configs = [
             ('typical', cocos_data['head_concept']['typical_properties'],
@@ -296,10 +296,10 @@ class LaptopClassifier:
     def classify_single(self, cocos_path: Union[str, Path], name: str,
                         laptop_path: Union[str, Path], balanced: bool = True) -> ClassificationResult:
         """
-        Classify a single COCOS file with improved error handling.
+        Classify a single cocos file with improved error handling.
 
         Args:
-            cocos_path: Path to COCOS file
+            cocos_path: Path to cocos file
             name: Classification name
             laptop_path: Path to laptop data
             balanced: Whether to use balanced classification
@@ -312,10 +312,10 @@ class LaptopClassifier:
             df = self._load_laptop_data(laptop_path)
             df = self._initialize_scores(df)
 
-            # Load COCOS data
+            # Load cocos data
             cocos_data = read_cocos_with_scene(str(cocos_path))
             if cocos_data is None:
-                return ClassificationResult(name, None, "Failed to load COCOS data")
+                return ClassificationResult(name, None, "Failed to load cocos data")
 
             # Process properties
             self._process_all_properties(df, cocos_data)
@@ -342,10 +342,10 @@ class LaptopClassifier:
     def classify_batch(self, prototype_dir: Union[str, Path], laptop_path: Union[str, Path],
                        balanced: bool = True, max_workers: int = None) -> Tuple[pd.DataFrame, ProcessingStats]:
         """
-        Classify all COCOS files in a directory with parallel processing.
+        Classify all cocos files in a directory with parallel processing.
 
         Args:
-            prototype_dir: Directory containing COCOS files
+            prototype_dir: Directory containing cocos files
             laptop_path: Path to laptop data
             balanced: Whether to use balanced classification
             max_workers: Maximum number of worker processes
@@ -358,11 +358,11 @@ class LaptopClassifier:
         if not prototype_dir.is_dir():
             raise ValueError(f"Invalid directory: {prototype_dir}")
 
-        # Find all COCOS files
+        # Find all cocos files
         cocos_files = list(prototype_dir.glob("*.txt"))
         stats = ProcessingStats(total_files=len(cocos_files))
 
-        self.logger.info(f"Found {len(cocos_files)} COCOS files in {prototype_dir}")
+        self.logger.info(f"Found {len(cocos_files)} cocos files in {prototype_dir}")
         self.logger.info(f"Using {'balanced' if balanced else 'unbalanced'} classification")
 
         all_results = []
@@ -428,9 +428,9 @@ class LaptopClassifier:
 def main():
     """Enhanced main function with better structure."""
     # Configuration
-    prototype_dir = Path("../../Data/COCOS")
-    laptop_data_path = Path("../../Data/LaptopDataCleanedCategory.parquet")
-    output_dir = Path("../../Data/ClassificationAnalysis")
+    prototype_dir = Path("../../data/cocos")
+    laptop_data_path = Path("../../data/LaptopDataCleanedCategory.parquet")
+    output_dir = Path("../../data/ClassificationAnalysis")
 
     config = ScoreClassifier()
     classifier = LaptopClassifier(config)

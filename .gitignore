@@ -1,23 +1,23 @@
 .DS_Store
-Data/Cleaning
-Data/Laptops.csv
-Data/LaptopsForClassification.csv
+data/raw
+data/Laptops.csv
+data/LaptopsForClassification.csv
 LaptopClassifier/docs/build/
 src/cocos/Cocos_prototype/
 src/cocos/__pycache__/
-Data/.idea/
+data/.idea/
 LaptopClassifier/.ipynb_checkpoints/
 src/__pycache__/
 src/classifier/__pycache__/
 src/onto/__pycache__/
 FlaskClassifierApp/__pycache__/
 .idea/
-Data/ClassificationAnalysis/
-Data/Cleaning/
-Data/ClassifiedThresholdBased
-Data/ClassifiedBalancedThresholdBased
+data/ClassificationAnalysis/
+data/raw/
+data/ClassifiedThresholdBased
+data/ClassifiedBalancedThresholdBased
 EntryLevels/__pycache__/
-/Data/ClassifiedHighScore/
+/data/ClassifiedHighScore/
 
 notebooks/__pycache__/
 

@@ -48,12 +48,12 @@ def parse_property_line(line: str, current_column=None):
 
 def read_cocos_file(file_path: str):
     """
-    Read and parse a COCOS file.
+    Read and parse a cocos file.
     Args:
-        file_path: The path to the COCOS file.
+        file_path: The path to the cocos file.
 
     Returns:
-        data: The parsed COCOS data.
+        data: The parsed cocos data.
     """
     # Initialize data structure with clear default values
     data = {
@@ -165,19 +165,19 @@ def read_cocos_file(file_path: str):
     return data
 
 
-# The following code is used to read a COCOS and read the scene information from it and filter out zero-valued properties.
+# The following code is used to read a cocos and read the scene information from it and filter out zero-valued properties.
 def read_cocos_with_scene(file_path: str) -> dict | None:
     """
-    Read and parse a COCOS file with scene information, filtering out zero-valued properties.
+    Read and parse a cocos file with scene information, filtering out zero-valued properties.
 
     Args:
-        file_path (str): Path to the COCOS file.
+        file_path (str): Path to the cocos file.
 
     Returns:
-        dict | None: Parsed COCOS data with filtered properties, or None if consistency check fails.
+        dict | None: Parsed cocos data with filtered properties, or None if consistency check fails.
     """
     try:
-        # Read base COCOS data
+        # Read base cocos data
         data = read_cocos_file(file_path)
 
         # Parse scene information
@@ -193,14 +193,14 @@ def read_cocos_with_scene(file_path: str) -> dict | None:
     except FileNotFoundError:
         raise FileNotFoundError(f"File not found: {file_path}")
     except Exception as e:
-        raise RuntimeError(f"Error processing COCOS file: {e}")
+        raise RuntimeError(f"Error processing cocos file: {e}")
 
 
 def parse_scene_from_file(file_path: str) -> list[str] | None:
     """
-    Parse the scene information from a COCOS file.
+    Parse the scene information from a cocos file.
     Args:
-        file_path: The path to the COCOS file.
+        file_path: The path to the cocos file.
 
     Returns:
         data: The parsed scene information.
@@ -223,9 +223,9 @@ def parse_scene_from_file(file_path: str) -> list[str] | None:
 
 def filter_zero_value_properties(data: dict, scene: list[str]) -> None:
     """
-    Filter out zero-valued properties from the COCOS data based on the scene information.
+    Filter out zero-valued properties from the cocos data based on the scene information.
     Args:
-        data: The COCOS data to filter.
+        data: The cocos data to filter.
         scene: The scene information to use for filtering.
 
     Returns:
@@ -249,6 +249,6 @@ def filter_zero_value_properties(data: dict, scene: list[str]) -> None:
 
 if __name__ == '__main__':
     # Example Usage
-    file_path = "../../Data/COCOS/Apple_Gaming.txt"
+    file_path = "../../data/cocos/Apple_Gaming.txt"
     cocos_data = read_cocos_with_scene(file_path)
     print(cocos_data)
