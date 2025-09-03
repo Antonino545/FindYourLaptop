@@ -1,101 +1,152 @@
 import re
 
+def _clean_model_token(tok: str) -> str:
+    tok = (tok or "").strip()
+    tok = re.sub(r'^["\']|["\']$', '', tok).strip()
+    tok = re.sub(r'\s+', ' ', tok).upper()
+    return tok
 
-def clean_cpu(df, CPU_COLUM):
-    """Cleans CPU column by normalizing names and removing invalid entries."""
-    df = df.copy().dropna(subset=[CPU_COLUM])
-    df[CPU_COLUM] = df[CPU_COLUM].astype(str).str.lower()
+def _strip_specs(s: str) -> str:
+    """Remove parenthetical specs and long 'processor'/'up to' descriptions and GHZ/cache/cores/threads."""
+    if not s:
+        return s
+    s = str(s)
 
-    # Combined substitution patterns
-    patterns = [
-        (r'AMD Ryzen (\d)\s*-\s*(\d{4}[UHX]?)', r'r\1-\2'),
-        (r'\b(?:intel\s*core\s*)?i([3579])[-\s–_]*([1-9]\d{3})[a-zA-Z]*\b', r'i\1-\2'),
-        (r'\bi([3579])(\d{4}[A-Za-z]?)\b', r'i\1-\2'),
-        (r'core-?i([3579])', r'i\1'),
-        (r'inteli', 'i'),
-        (r'intel-xeon', 'Intel-Xeon'),
-        (r'_m', 'intel-core-m'),
-        (r'intelatom', 'intel-atom'),
-        (r'amdryzen|ryzen', 'r'),
-        (r'r-?(\d)(\d{4})(u?)', r'r\1-\2\3'),
-        (r'amda(\d)', r'amd-a\1'),
-        (r'celeronn(\d{4})', r'celeron-n\1'),
-        (r'celeron(\d{4})u', r'celeron-\1u'),
-        (r' |-family', '-'),
-        (r'pentiumother', 'pentium'),
-        (r'core-i([3579])', r'i\1'),
-        (r'i[3579]-family', lambda m: m.group(0).split('-')[0]),
-        (r'intel-i([3579])', r'i\1'),
-        (r'(?:amd)athlon(silver|gold)(\d{4})u', r'amd-athlon-\1-\2u'),
-        (r'(?:intel)?pentium(silver|gold)n?(\d{4})', r'intel-pentium-\1-n\2'),
-        (r'intel\s*core\s*m([3579])', r'intel-core-m-\1'),
-        (r'\b(?:APPLE\s*)?M(\d+)\s*(MAX|PRO|ULTRA)?', r'Apple-M\1-\2')
-    ]
+    # remove parentheses and their content
+    s = re.sub(r'\(.*?\)', '', s)
 
-    for pattern, replacement in patterns:
-        df[CPU_COLUM] = df[CPU_COLUM].str.replace(pattern, replacement, regex=True, case=False)
+    # remove 'processor' or 'processore' and everything after it
+    s = re.sub(r'(?i)\b(processor|processore)\b.*$', '', s)
 
-    # Clean up multiple dashes and strip
-    df[CPU_COLUM] = df[CPU_COLUM].str.replace(r'-+', '-', regex=True).str.strip('-')
+    # remove 'up to ...' trailing fragments
+    s = re.sub(r'(?i)\bup to\b.*$', '', s)
 
-    # Remove invalid values
-    invalid_values = {'8032', 'intel-mobile-cpu', 'unknown'}
-    return df[~df[CPU_COLUM].isin(invalid_values)]
+    # remove explicit GHZ / cache / cores / threads fragments that might remain
+    s = re.sub(r'(?i)\b\d+(\.\d+)?\s*ghz\b', '', s)
+    s = re.sub(r'(?i)\b\d+\s*mb(?:\s*cache)?\b', '', s)
+    s = re.sub(r'(?i)\b\d+\s*core[s]?\b', '', s)
+    s = re.sub(r'(?i)\b\d+\s*thread[s]?\b', '', s)
 
+    # remove lingering punctuation and extra spaces
+    s = re.sub(r'[,;:\s]+$', '', s).strip()
+    s = re.sub(r'\s{2,}', ' ', s).strip()
+    return s
 
-def extract_cpu_from_title(title, current_cpu_model, brand, year):
-    """Extract CPU model from product title."""
-    if not isinstance(title, str):
-        title = str(title)
+def clean_cpu(raw) -> str:
+    """Normalized CPU token after stripping specs. Robust for empty inputs."""
+    if raw is None:
+        return raw
+    s = str(raw).strip()
+    if not s:
+        return ""   # guard: empty input -> empty result
 
-    # Apple M-series chips (2020+)
-    if brand.lower() == "apple" and year >= 2020:
-        apple_match = re.search(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", title, re.IGNORECASE)
-        if apple_match:
-            return apple_match.group(0).strip().upper().replace(" ", "")
+    # Pre-clean long specs
+    s = _strip_specs(s)
 
-    # Primary CPU patterns
-    cpu_patterns = [
-        r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?",
-        r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?",
-        r"i[3579][- ]?\d{4}[A-Z]?",
-        r"r[3579][- ]?\d{4}[A-Z]?",  # Per catturare r5, r7, ecc.
-        r"Ryzen\s*\d+[- ]?\d{4}[UHX]?",
-        r"Celeron\s*(?:N)?\d{4}[A-Z]?",
-        r"Intel\s*Core\s*m\d",
-        r"PowerPC\s*G\d",
-        r"Snapdragon\s*\d+(?:cx|Gen)?\s*\d?",
-        r"Exynos\s*\d+",
-        r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?",
-        r"AMD\s*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U",
-        r"Intel\s*(?:Core\s*H\s*Series|Pentium\s*Silver\s*N\d{4})",
-        r"AMD\s*A[4-9]-Series"
-    ]
+    # After stripping specs, guard again (could be empty)
+    if not s or s.strip() == "":
+        return ""
 
-    matches = []
-    for pattern in cpu_patterns:
-        matches.extend(re.finditer(pattern, title, re.IGNORECASE))
+    # Basic cleanup: remove stray parentheses left, collapse spaces
+    s = re.sub(r'[\(\)]', '', s).strip()
+    s = re.sub(r'\s+', ' ', s).strip()
 
-    if matches:
-        # Score matches by detail level (digits + length + separators)
-        candidates = [(m.group(0).strip(),
-                       sum(c.isdigit() for c in m.group(0)) +
-                       (1 if any(sep in m.group(0) for sep in ['-', ' ']) else 0) +
-                       len(m.group(0)) / 10)
-                      for m in matches]
-        best_match = max(candidates, key=lambda x: x[1])[0]
-        return best_match.upper().replace(" ", "")
+    # If already in canonical-ish form like "I7-1260P" or "R7-5700U" or "APPLE-M2", normalize and return
+    if re.match(r'^(I(U|P)?\d?-).+', s, re.I) or re.match(r'^(R\d?-).+', s, re.I) or re.match(r'^APPLE-', s, re.I):
+        parts = s.split('-', 1)
+        if len(parts) == 2:
+            prefix = parts[0].upper()
+            model = _clean_model_token(parts[1])
+            return f"{prefix}-{model}"
+        return s.upper()
 
-    # Fallback: generic Intel Core patterns
-    fallback = re.search(r"Intel\s*Core\s*i[579]\b", title, re.IGNORECASE)
-    if fallback:
-        return fallback.group(0).strip().upper().replace(" ", "")
+    # split into prefix area and model area (prefer last dash)
+    parts = s.rsplit('-', 1)
+    if len(parts) == 2:
+        prefix_area, model_area = parts[0].strip(), parts[1].strip()
+    else:
+        tokens = s.split()
+        if len(tokens) == 0:
+            return ""
+        if len(tokens) == 1:
+            prefix_area, model_area = tokens[0], ""
+        else:
+            prefix_area = ' '.join(tokens[:-1])
+            model_area = tokens[-1]
 
-    return current_cpu_model
+    prefix = prefix_area.strip()
+    model = model_area.strip()
 
+    # APPLE M-series
+    m = re.search(r'apple\s*(m\d+)(?:\s*(pro|max|ultra))?', prefix, re.I)
+    if m:
+        mnum = m.group(1).upper()
+        suffix = m.group(2).title() if m.group(2) else ''
+        return f"APPLE-{mnum}" + (f" {suffix}" if suffix else "")
+    if re.search(r'\bapple\b', s, re.I):
+        mm = re.search(r'(M\d+)', s, re.I)
+        suf = re.search(r'\b(pro|max|ultra)\b', s, re.I)
+        if mm:
+            return f"APPLE-{mm.group(1).upper()}" + (f" {suf.group(1).title()}" if suf else "")
 
-if __name__ == '__main__':
-    # Test the function
-    test_title = '2021 Apple MacBook Pro with Apple M1 Max Chip (16-inch, 32GB RAM, 1TB SSD Storage) (QWERTY English) Silver (Renewed)'
-    result = extract_cpu_from_title(test_title, 'i7', 'Apple', 2024)
-    print(result)  # Should output: M1MAX
+    # INTEL family
+    if re.search(r'\bintel\b', s, re.I) or re.search(r'\bi[3579]\b', s, re.I) or re.search(r'\bcore\b', s, re.I):
+        mod = ''
+        if re.search(r'\bultra\b', s, re.I) or re.search(r'\bcore ultra\b', s, re.I):
+            mod = 'U'
+        elif re.search(r'\bpro\b', s, re.I) or re.search(r'\bcore pro\b', s, re.I):
+            mod = 'P'
+        m_i = re.search(r'\bi\s*([3579])\b', s, re.I) or re.search(r'\b([3579])\b', prefix, re.I)
+        digit = m_i.group(1) if m_i else ''
+        if not digit:
+            m_core = re.search(r'core\s*([3579])', s, re.I)
+            if m_core:
+                digit = m_core.group(1)
+        model_tok = _clean_model_token(model)
+        model_tok = re.sub(r'^(I[3579]-)+', '', model_tok, flags=re.I)
+        prefix_out = 'I' + (mod if mod else '') + (digit if digit else '')
+        if model_tok:
+            return f"{prefix_out}-{model_tok}"
+        else:
+            return prefix_out
+
+    # AMD Ryzen / Ryzen AI
+    if re.search(r'\bamd\b', s, re.I) or re.search(r'\bryzen\b', s, re.I):
+        m_ry = re.search(r'ryzen(?:\s*ai)?\s*([3579])', s, re.I)
+        digit = m_ry.group(1) if m_ry else ''
+        model_tok = _clean_model_token(model)
+        if digit:
+            return f"R{digit}-{model_tok}"
+        return f"R-{model_tok}"
+
+    # Intel Celeron / Pentium
+    if re.search(r'celeron', s, re.I):
+        model_tok = _clean_model_token(model or prefix.split()[-1])
+        return f"CELERON-{model_tok}"
+    if re.search(r'pentium', s, re.I):
+        model_tok = _clean_model_token(model or prefix.split()[-1])
+        return f"PENTIUM-{model_tok}"
+
+    # Snapdragon / Qualcomm
+    if re.search(r'snapdragon|qualcomm', s, re.I):
+        brand = 'SNAPDRAGON'
+        mvar = re.search(r'(x\s*plus|x\s*elite|plus|elite)', s, re.I)
+        var = (' ' + mvar.group(1).upper().replace('  ', ' ')) if mvar else ''
+        model_tok = _clean_model_token(model) if model else ''
+        if model_tok:
+            return f"{brand}{var} - {model_tok}"
+        return f"{brand}{var}".strip()
+
+    # Mediatek / MT
+    if re.search(r'mediatek|mt', s, re.I):
+        model_tok = _clean_model_token(model or prefix.split()[-1])
+        return f"MEDIATEK-{model_tok}"
+
+    # small codes like N100, N4500
+    m_small = re.search(r'\b(N\d{2,4})\b', s, re.I)
+    if m_small:
+        return m_small.group(1).upper()
+
+    # fallback
+    s_clean = re.sub(r'\s+', ' ', s).strip()
+    return _clean_model_token(s_clean)

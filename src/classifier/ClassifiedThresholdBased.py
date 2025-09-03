@@ -262,7 +262,7 @@ class LaptopClassifier:
         df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
 
         # Improved score normalization
-        df['score'] = np.where(
+        df['Score'] = np.where(
             df['total_score'] > self.config.CLASSIFICATION_THRESHOLD,
             100.0,
             np.maximum(0, (df['total_score'] / self.config.CLASSIFICATION_THRESHOLD) * 100)
@@ -462,6 +462,7 @@ def main():
     except Exception as e:
         logger.error(f"Classification failed: {e}")
         raise
+
 
 
 if __name__ == '__main__':

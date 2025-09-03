@@ -22,3 +22,9 @@ EntryLevels/__pycache__/
 notebooks/__pycache__/
 
 src/prototype/__pycache__/
+
+notebooks/Euronics/euronics_laptops_merged.csv
+
+notebooks/Euronics/euronics_cache.sqlite
+
+notebooks/Euronics/__pycache__/
