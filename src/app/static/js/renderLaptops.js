@@ -83,7 +83,7 @@ function renderLaptops(laptops, resetData = false) {
     }
 
     // Icona per touchscreen (usa icona esterna fornita)
-    function getTouchIcon(isTouch) {
+    function getTouchIcon() {
            return `<img src="https://cdn-icons-png.flaticon.com/512/3162/3162532.png" alt="Touchscreen" style="height:24px;width:24px;object-fit:contain;margin-right:2px;vertical-align:middle;">`;
 
     }
@@ -233,7 +233,9 @@ ${specRow(
                 ${specRow(getBrandIconHTML(laptop.Brand), "Marca", laptop.Brand, "Produttore del laptop")}
                 ${specRow(getWeightIcon(laptop.ItemWeightKg), "Peso", laptop.ItemWeightKg && laptop.ItemWeightKg !== "0" ? laptop.ItemWeightKg + " kg" : "N/D", window.getInfoForWeight ? getInfoForWeight(laptop.ItemWeight) : "Peso del laptop in chilogrammi")}
                 ${specRow('<i class="bi bi-rulers" style="font-size:24px;"></i>', "Dimensioni", laptop.LaptopMeasurements && !laptop.LaptopMeasurements.split("x").some(dim => dim === "0") ? laptop.LaptopMeasurements : "N/D", "Dimensioni fisiche del laptop (L x W x H in cm)")}
-                ${specRow(getTouchIcon(laptop.Touchscreen), "Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Supporto al touchscreen")}
+                ${specRow(getTouchIcon(), "Touchscreen", laptop.Touchscreen ? "Sì" : "No", "Supporto al touchscreen")}
+                ${specRow('<i class="bi bi-laptop" style="font-size:24px;"></i>',"Convertibile", laptop.Convertible ? "Sì" : "No", "Design convertibile 2-in-1")}
+
             </div>
         `;
 
