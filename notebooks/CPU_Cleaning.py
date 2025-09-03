@@ -8,6 +8,8 @@ def clean_cpu(df, CPU_COLUM):
 
     # Combined substitution patterns
     patterns = [
+        (r'AMD Ryzen (\d)\s*-\s*(\d{4}[UHX]?)', r'r\1-\2'),
+        (r'\b(?:intel\s*core\s*)?i([3579])[-\s–_]*([1-9]\d{3})[a-zA-Z]*\b', r'i\1-\2'),
         (r'\bi([3579])(\d{4}[A-Za-z]?)\b', r'i\1-\2'),
         (r'core-?i([3579])', r'i\1'),
         (r'inteli', 'i'),
