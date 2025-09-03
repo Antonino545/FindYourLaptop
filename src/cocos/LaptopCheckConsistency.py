@@ -1,5 +1,5 @@
 """
-Analyzes and verifies consistency of ontological attributes in COCOS files.
+Analyzes and verifies consistency of ontological attributes in cocos files.
 Handles typical (probabilistic) and rigid (definite) properties.
 """
 import asyncio
@@ -178,7 +178,7 @@ def laptop_check_consistency(cocs: Dict[str, Any], name: str) -> Tuple[bool, Lis
     cocs : dict
         Dictionary containing laptop concept data.
     name : str
-        Name of the COCOS file.
+        Name of the cocos file.
 
     Returns
     -------
@@ -206,26 +206,26 @@ def laptop_check_consistency(cocs: Dict[str, Any], name: str) -> Tuple[bool, Lis
 
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
-    print("The COCOS file is consistent" if consistenza else "The COCOS file is not consistent")
+    print("The cocos file is consistent" if consistenza else "The cocos file is not consistent")
     if consistenza:
         print("Scene:")
         print(f"    {scene}")
     else:
         scene = []
 
-    print(f"The result will be saved in the bottom ../../Data/COCOS/{name}")
+    print(f"The result will be saved in the bottom ../../data/cocos/{name}")
 
     return consistenza, scene
 
 
 def process_all_cocos_files(cocos_path: str) -> None:
     """
-    Processes all COCOS files in the specified directory to check consistency and create a scene for each file.
+    Processes all cocos files in the specified directory to check consistency and create a scene for each file.
 
     Parameters
     ----------
     cocos_path : str
-        Path to the directory containing COCOS files.
+        Path to the directory containing cocos files.
 
     Returns
     -------
@@ -240,12 +240,12 @@ def process_all_cocos_files(cocos_path: str) -> None:
         return
 
     cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.txt')]
-    logger.info(f"Found {len(cocos_files)} COCOS files in {cocos_path}")
+    logger.info(f"Found {len(cocos_files)} cocos files in {cocos_path}")
 
     # Iterate through JSON files with a progress bar
     for cocos in cocos_files:
         print("-" * 100)
-        print(f"Processing COCOS file: {cocos} ({cocos_files.index(cocos) + 1}/{len(cocos_files)})")
+        print(f"Processing cocos file: {cocos} ({cocos_files.index(cocos) + 1}/{len(cocos_files)})")
 
         file_path = os.path.join(cocos_path, cocos)
         coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
@@ -254,13 +254,13 @@ def process_all_cocos_files(cocos_path: str) -> None:
         # Write results to the corresponding file
         with open(f"{cocos_path}/{cocos}", "a") as f:
             f.write("-" * 100 + "\n")
-            f.write(f"Result of COCOS {cocos.replace('.txt', '')} consistency check:\n")
+            f.write(f"Result of cocos {cocos.replace('.txt', '')} consistency check:\n")
             f.write("Consistency check result: " + str(consistency) + "\n")
             f.write("Scene: " + str(scene) + "\n")
 
     print("-" * 100)
-    print("All COCOS files processed")
-    print("Results saved in the bottom of each file COCOS in ../../Data/COCOS")
+    print("All cocos files processed")
+    print("Results saved in the bottom of each file cocos in ../../data/cocos")
 
 
 def checkJava():
@@ -272,19 +272,19 @@ def checkJava():
 
 async def LaptopCheckConsistency():
     """
-    Main function to check the consistency of the COCOS files and create the scene
+    Main function to check the consistency of the cocos files and create the scene
     """
-    prototype_dir = '../../Data/Prototypes/'
+    prototype_dir = '../../data/Prototypes/'
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")
         return
 
-    process_all_cocos_files('../../Data/COCOS')
+    process_all_cocos_files('../../data/cocos')
 
 
 def test():
-    file_path = "../../Data/COCOS/Apple_Chromebook.txt"
+    file_path = "../../data/cocos/Apple_Chromebook.txt"
     data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
     laptop_check_consistency(data, "Apple_Chromebook.txt")
 

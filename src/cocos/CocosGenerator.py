@@ -31,7 +31,7 @@ def get_properties(file_path):
 
     return list_rigid, list_typical, len(data)
 
-def create_cocos(head_file, modifier_file, output_dir='../../Data/COCOS'):
+def create_cocos(head_file, modifier_file, output_dir='../../data/cocos'):
     head_name = os.path.splitext(os.path.basename(head_file))[0]
     modifier_name = os.path.splitext(os.path.basename(modifier_file))[0]
 
@@ -73,7 +73,7 @@ def create_cocos(head_file, modifier_file, output_dir='../../Data/COCOS'):
                     f.write(f"  {prop_type}, {prop['attribute']}\n")
             f.write("\n")
 
-    logger.info(f"Created COCOS prototype: {output_file}")
+    logger.info(f"Created cocos prototype: {output_file}")
 
 async def process_prototypes(prototype_dir: str) -> None:
     logger.info(f"Processing prototypes in {prototype_dir}")
@@ -90,11 +90,11 @@ async def process_prototypes(prototype_dir: str) -> None:
                 create_cocos(file1, file2)
 
 def main():
-    prototype_dir = '../../Data/Prototypes'
+    prototype_dir = '../../data/Prototypes'
     asyncio.run(process_prototypes(prototype_dir))
 
 def test():
-    create_cocos('../../Data/Prototypes/Workstation.json', '../../../Data/Prototypes/Chromebook.json')
+    create_cocos('../../data/Prototypes/Workstation.json', '../../../data/Prototypes/Chromebook.json')
 
 if __name__ == '__main__':
     main()

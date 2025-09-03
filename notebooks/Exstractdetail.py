@@ -17,7 +17,7 @@ def main():
 
     try:
         df = pd.read_parquet(file_input)
-        print("Data loaded successfully.")
+        print("data loaded successfully.")
     except ValueError as e:
         print(f"An error occurred while loading the data: {e}")
         return
@@ -43,7 +43,7 @@ def main():
             laptop = laptop.applymap(clean_string)
 
             # Crea la cartella se non esiste
-            output_dir = "../Data/Cleaning"
+            output_dir = "../data/raw"
             if not os.path.exists(output_dir):
                 os.makedirs(output_dir)
 
@@ -52,7 +52,7 @@ def main():
         except Exception as e:
             print(f"An error occurred during data processing: {e}")
         finally:
-            print("Data processing completed.")
+            print("data processing completed.")
     else:
         print("The DataFrame is empty or not loaded correctly.")
 
