@@ -206,7 +206,28 @@ if (laptop.Store && laptop.Store.toLowerCase() === "amazon" && laptop.Affiliate_
             </ul>
         </div>
     `;
-} else {
+}
+else if (laptop.Store && laptop.Store.toLowerCase() === "acer it" && laptop.Affiliate_link) {
+    // Euronics with affiliate link
+    acquistaHTML = `
+        <div class="dropdown">
+            <button class="btn btn-primary btn-sm dropdown-toggle w-100" type="button" id="acquistaDropdown${idx}" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-cart"></i> Acquista
+            </button>
+            <ul class="dropdown-menu w-100" aria-labelledby="acquistaDropdown${idx}">
+                <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center" href="${laptop.Affiliate_link}" target="_blank" rel="noopener">
+                        <span>
+                            <img src="https://static2-ecemea.acer.com/media/logo/default/acer_logo.png" alt="Acer IT" style="height:18px;width:auto;vertical-align:middle;margin-right:4px;">
+                        </span>
+                        <span class="badge bg-primary ms-2">${laptop.Price && laptop.Price !== "0.00" ? laptop.Price + "€" : "N/D"}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    `;
+}
+else {
     // Not available
     acquistaHTML = `
         <button class="btn btn-secondary btn-sm w-100" type="button" disabled>
