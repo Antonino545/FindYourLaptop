@@ -2,8 +2,8 @@ import os
 
 from flask import Flask, render_template
 
-from src.classifier.ClassifiedThresholdBased import LaptopClassifier
-from src.classifier.ScoreClassifier import ScoreClassifier
+from Python.src.classifier.ClassifiedThresholdBased import LaptopClassifier
+from Python.src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
 conf = ScoreClassifier()
@@ -13,7 +13,10 @@ classifier = LaptopClassifier(conf)
 # Rotta per la pagina principale
 @app.route('/')
 def index():
-    return render_template('index.html')
+    # ottieni full path della cartella templates
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    templates_path = os.path.join(base_dir, 'templates')
+    return render_template('index.html', templates_path=templates_path)
 
 
 

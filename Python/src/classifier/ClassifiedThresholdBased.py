@@ -1,4 +1,3 @@
-import os
 import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
@@ -6,8 +5,8 @@ from dataclasses import dataclass
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
-from src.classifier.ScoreClassifier import ScoreClassifier
-from src.cocos.CocosReader import read_cocos_with_scene, logger
+from Python.src.classifier.ScoreClassifier import ScoreClassifier
+from Python.src.cocos.CocosReader import read_cocos_with_scene, logger
 
 
 @dataclass
@@ -428,8 +427,8 @@ class LaptopClassifier:
 def main():
     """Enhanced main function with better structure."""
     # Configuration
-    prototype_dir = Path("../../data/cocos")
-    laptop_data_path = Path("../../data/LaptopDataCleanedCategory.parquet")
+    prototype_dir = Path("../../../data/cocos")
+    laptop_data_path = Path("../../../data/LaptopDataCleanedCategory.parquet")
     output_dir = Path("../../data/ClassificationAnalysis")
 
     config = ScoreClassifier()

@@ -3,13 +3,13 @@ data/raw
 data/Laptops.csv
 data/LaptopsForClassification.csv
 LaptopClassifier/docs/build/
-src/cocos/Cocos_prototype/
-src/cocos/__pycache__/
+Python/src/cocos/Cocos_prototype/
+Python/src/cocos/__pycache__/
 data/.idea/
 LaptopClassifier/.ipynb_checkpoints/
-src/__pycache__/
-src/classifier/__pycache__/
-src/onto/__pycache__/
+Python/src/__pycache__/
+Python/src/classifier/__pycache__/
+Python/src/onto/__pycache__/
 FlaskClassifierApp/__pycache__/
 .idea/
 data/ClassificationAnalysis/
@@ -19,12 +19,12 @@ data/ClassifiedBalancedThresholdBased
 EntryLevels/__pycache__/
 /data/ClassifiedHighScore/
 
-notebooks/__pycache__/
+Python/notebooks/__pycache__/
 
-src/prototype/__pycache__/
+Python/src/prototype/__pycache__/
 
-notebooks/Euronics/euronics_laptops_merged.csv
+Python/notebooks/Euronics/euronics_laptops_merged.csv
 
-notebooks/Euronics/euronics_cache.sqlite
+Python/notebooks/Euronics/euronics_cache.sqlite
 
-notebooks/Euronics/__pycache__/
+Python/notebooks/Euronics/__pycache__/

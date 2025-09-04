@@ -7,10 +7,10 @@ import os
 import shutil
 from typing import List, Dict, Tuple, Any
 
-from src.cocos.CocosGenerator import process_prototypes
-from src.cocos.CocosReader import read_cocos_file
-from src.common import logger
-from src.onto.ManageOntology import ManageOntology
+from Python.src.cocos.CocosGenerator import process_prototypes
+from Python.src.cocos.CocosReader import read_cocos_file
+from Python.src.common import logger
+from Python.src.onto.ManageOntology import ManageOntology
 
 
 def extract_attributes(cocos):
@@ -274,13 +274,13 @@ async def LaptopCheckConsistency():
     """
     Main function to check the consistency of the cocos files and create the scene
     """
-    prototype_dir = '../../data/prototypes/'
+    prototype_dir = '../../../data/prototypes/'
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")
         return
 
-    process_all_cocos_files('../../data/cocos')
+    process_all_cocos_files('../../../data/cocos')
 
 
 def test():

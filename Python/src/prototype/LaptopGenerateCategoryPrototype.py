@@ -6,7 +6,7 @@ from typing import Dict
 
 import pandas as pd
 
-from src.prototype import Conf
+from Python.src.prototype import Conf
 
 
 def clean_word(word: str) -> str:

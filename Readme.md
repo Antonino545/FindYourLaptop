@@ -63,8 +63,8 @@ python LaptopClassifier/src/cocos/LaptopCheckConsistency.py
 To visualize the structured data and classification results:
 
 ```bash
-cd LaptopClassifier/src/app
-python app.py
+cd LaptopClassifier/src/flask
+python flask.py
 ```
 
 Then open your browser and go to:
