@@ -1,7 +1,7 @@
 import asyncio
 import json
 import os
-from src.common import logger
+from Python.src.common import logger
 
 def read_json(file_path):
     try:
@@ -90,11 +90,11 @@ async def process_prototypes(prototype_dir: str) -> None:
                 create_cocos(file1, file2)
 
 def main():
-    prototype_dir = '../../data/prototypes'
+    prototype_dir = '../../../data/prototypes'
     asyncio.run(process_prototypes(prototype_dir))
 
 def test():
-    create_cocos('../../data/prototypes/Workstation.json', '../../../data/prototypes/Chromebook.json')
+    create_cocos('../../../data/prototypes/Workstation.json', '../../../data/prototypes/Chromebook.json')
 
 if __name__ == '__main__':
     main()

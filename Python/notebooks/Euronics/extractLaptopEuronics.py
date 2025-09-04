@@ -1,4 +1,4 @@
-from notebooks.PoliteFetcher import PoliteFetcher
+from Python.notebooks.PoliteFetcher import PoliteFetcher
 
 try:
     import requests_cache

@@ -18,7 +18,7 @@ class AppState {
     }
 }
 
-// Creazione dell'istanza dello stato dell'app
+// Creazione dell'istanza dello stato dell'flask
 const appState = new AppState();
 const API_BASE_URL = "/ClassifiedLaptop/";
 

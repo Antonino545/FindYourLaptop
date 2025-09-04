@@ -1,7 +1,7 @@
 import os
 import re
 
-from src.common import logger
+from Python.src.common import logger
 
 
 def parse_property_line(line: str, current_column=None):

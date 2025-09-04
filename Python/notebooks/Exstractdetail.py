@@ -43,7 +43,7 @@ def main():
             laptop = laptop.applymap(clean_string)
 
             # Crea la cartella se non esiste
-            output_dir = "../data/raw"
+            output_dir = "../../data/raw"
             if not os.path.exists(output_dir):
                 os.makedirs(output_dir)
 
