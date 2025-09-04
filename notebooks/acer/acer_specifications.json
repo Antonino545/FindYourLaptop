@@ -1,0 +1,109 @@
+{
+  "url": "https://store.acer.com/it-it/acer-nitro-v-15-notebook-gaming-anv15-51-nero-nx-qqeet-00v",
+  "basic_info": {
+    "Product Name": "Acer Nitro V 15 Notebook gaming | ANV15-51 | Nero",
+    "Product Code": "NH.QQEET.00V"
+  },
+  "specifications": {
+    "Dettagli del prodotto": {
+      "Codice produttore": "NH.QQEET.00V",
+      "EAN": "4711474290588"
+    },
+    "Sistema operativo": {
+      "Sistema operativo": "Windows 11 Home"
+    },
+    "Processore e chipset": {
+      "Core processore": "Deca core (10 Core™)",
+      "Tipo processore": "Core™ i7",
+      "Produttore processore": "Intel®",
+      "Modello processore": "i7-13620H",
+      "Velocità processore": "2,40 GHz",
+      "Velocità del processore (turbo)": "4,90 GHz",
+      "Cache": "24 MB",
+      "Processore": "Intel®"
+    },
+    "Memoria": {
+      "Memoria standard": "16 GB",
+      "Memoria massima": "32 GB",
+      "Configurazione della memoria": "1 x 16GB",
+      "Numero totale di slot di memoria": "1",
+      "Tecnologia di memoria": "DDR5 SDRAM"
+    },
+    "Archiviazione": {
+      "Capacità totale unità SSD": "1 TB",
+      "Interfaccia unità SSD": "PCIe NVMe"
+    },
+    "Display e grafica": {
+      "Dimensione dello schermo": "39,6 cm (15,6\")",
+      "Schermo multi-touch": "No",
+      "Tecnologia visualizzazione a schermo": "ComfyView (opaco) Tecnologia In-plane Switching (IPS)",
+      "Tipo di schermo del display": "LCD",
+      "Risoluzione dello schermo": "Full HD",
+      "Risoluzione massima": "1920 x 1080",
+      "Frequenza di aggiornamento": "165 Hz",
+      "Touchscreen": "No",
+      "Modello del controller grafico": "GeForce RTX™ 4060",
+      "Produttore del controller grafico": "NVIDIA®",
+      "Capacità memoria grafica": "8 GB",
+      "Accessibilità memoria grafica": "Dedicata",
+      "Tecnologia della memoria grafica": "GDDR6",
+      "Clock GPU Boost": "Fino a 1695 MHz",
+      "Potenza grafica massima": "Fino a 60 W"
+    },
+    "Audio": {
+      "Altoparlanti": "Sì",
+      "Numero di altoparlanti": "2"
+    },
+    "Rete e comunicazione": {
+      "LAN wireless": "Sì",
+      "Wireless LAN standard": "IEEE 802.11ax",
+      "Bluetooth": "Sì",
+      "Standard Bluetooth": "Bluetooth 5.1 o superiore",
+      "Tecnologia Ethernet": "Gigabit Ethernet"
+    },
+    "Dispositivi incorporati": {
+      "Webcam": "Sì",
+      "Lettore di impronte digitali": "Sì",
+      "Microfono": "Sì"
+    },
+    "Interfacce/porte": {
+      "HDMI": "Sì",
+      "Numero totale di porte HDMI": "1",
+      "Numero di porte USB 3.2 Gen 1 di tipo A": "3",
+      "Numero di porte USB 3.2 Gen 2 di tipo C": "1",
+      "Numero totale di porte USB": "4",
+      "DisplayPort": "No",
+      "Ingresso audio": "No",
+      "Uscita audio": "Sì",
+      "Rete (RJ-45)": "Sì"
+    },
+    "Dispositivi input": {
+      "Tipo di dispositivo di puntamento": "TouchPad",
+      "Tastiera inclusa": "Sì",
+      "Tastiera retroilluminata": "Sì",
+      "Localizzazione tastiera": "Italiano"
+    },
+    "Informazioni sulla batteria": {
+      "Chimica della batteria": "Polimero di litio (Li-Po)"
+    },
+    "Descrizione alimentazione": {
+      "Potenza massima": "135 W"
+    },
+    "Caratteristiche fisiche": {
+      "Colore": "Nero",
+      "Altezza": "26,90 mm",
+      "Larghezza": "362,3 mm",
+      "Profondità": "239,9 mm",
+      "Peso (approssimativo)": "2,11 kg"
+    },
+    "Sicurezza generale del prodotto": {
+      "Informazioni del produttore": "Acer Inc. 8F, No. 88, Section 1, Xin Tai 5th Road, Xizhi New Taipei City 221",
+      "Responsabile UE/importatore UE": "Acer Italy S.r.l. Viale delle Industrie 1/A, 20044 Arese (MI), Italy https://www.acer.com/it-it E-mail: acer-italy-srl@legalmail.it",
+      "Immagini/documenti sulla sicurezza": "Disponibile QUI"
+    },
+    "Garanzia": {
+      "Garanzia": "1 Anno Garanzia standard"
+    }
+  },
+  "extraction_timestamp": "2025-09-04 10:08:04"
+}

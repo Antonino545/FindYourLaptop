@@ -1,6 +1,6 @@
 MIN_SCORE = 0.6
 MAX_SCORE = 0.9
-OUTPUT_PATH = "../../data/Prototypes/"
+OUTPUT_PATH = "../../data/prototypes/"
 INPUT_PATH = "../../data/LaptopDataCleanedCategory.parquet"
 LAPTOP_COLUMNS = [
     'Storage', 'CPU', 'GPU', 'OS', 'ItemWeight', 'Resolution',

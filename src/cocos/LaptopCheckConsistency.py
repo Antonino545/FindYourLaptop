@@ -274,7 +274,7 @@ async def LaptopCheckConsistency():
     """
     Main function to check the consistency of the cocos files and create the scene
     """
-    prototype_dir = '../../data/Prototypes/'
+    prototype_dir = '../../data/prototypes/'
     await process_prototypes(prototype_dir)
     if not checkJava():
         print("Java is not installed, please install it to run the consistency check")

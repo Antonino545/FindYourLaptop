@@ -90,11 +90,11 @@ async def process_prototypes(prototype_dir: str) -> None:
                 create_cocos(file1, file2)
 
 def main():
-    prototype_dir = '../../data/Prototypes'
+    prototype_dir = '../../data/prototypes'
     asyncio.run(process_prototypes(prototype_dir))
 
 def test():
-    create_cocos('../../data/Prototypes/Workstation.json', '../../../data/Prototypes/Chromebook.json')
+    create_cocos('../../data/prototypes/Workstation.json', '../../../data/prototypes/Chromebook.json')
 
 if __name__ == '__main__':
     main()

@@ -64,13 +64,13 @@ def process_laptop_dimensions(df, dimension_column='Product Dimensions'):
 
 
 def convert_to_gb(value):
-    """Converte le dimensioni della memoria in GB"""
+    """Convert memory size to GB as integer"""
     if pd.isnull(value):
         return None
 
     match = re.search(r'(\d+(?:\.\d+)?)\s*(GB|MB|KB)?', str(value), re.IGNORECASE)
     if not match:
-        return value
+        return None  # <-- always return None instead of the raw string
 
     size, unit = match.groups()
     size = float(size)
@@ -82,10 +82,9 @@ def convert_to_gb(value):
     elif unit.upper() == 'KB':
         gb_size = size / (1024 * 1024)
     else:
-        return size
+        gb_size = size
 
     return int(round(gb_size))
-
 
 def extract_ram_from_title(title, old_ram):
     pattern = r'(?i)(?:^|\b)(4|8|6|12|16|24|32|64|96|128)\s*(?:GB|G)\s+(DDR[1-5]|RAM|LPDDR[1-5])(?:\b|$)'
