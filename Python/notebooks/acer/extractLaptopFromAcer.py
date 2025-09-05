@@ -139,6 +139,7 @@ def simplify_specs(specs):
 
     simplified = {}
     simplified["CPU"] = specs.get("Modello processore", "")
+    simplified['CPU_tipo'] = specs.get("Tipo processore", "")
     simplified["product_GTIN"] = specs.get("EAN")
     simplified["RAM"] = f"{specs.get('Memoria standard', '')} {specs.get('Tecnologia di memoria', '')}".strip()
     storage_size = specs.get("Capacità totale unità SSD", "")
