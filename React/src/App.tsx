@@ -9,6 +9,7 @@ import SearchButton from './components/SearchButton';
 import SelectedFiltersSummary from './components/SelectedFiltersSummary';
 import { useState } from 'react';
 import { CategoryData } from './lib/CategoryData';
+import AlertContainer from './components/AlertContainer';
 
 const osOptions = ['Windows 11', 'macOS', 'Linux', 'Chrome OS'];
 const ramOptions = ['8GB', '16GB', '32GB', '64GB+'];
@@ -62,63 +63,66 @@ function MainApp() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-            <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-full sm:max-w-7xl">
-                {/* Header */}
-                <div className="text-center mb-6 sm:mb-12 px-2">
-                    <h1 className="text-2xl sm:text-5xl font-bold text-white mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                        FindYourLaptop
-                    </h1>
-                    <p className="text-sm sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">
-                        Trova il laptop perfetto per le tue esigenze con il nostro sistema di raccomandazione intelligente
-                    </p>
-                </div>
-                {/* Categories Section */}
-                <CategorySelector
-                    selectedCategories={selectedCategories}
-                    handleCategorySelect={handleCategorySelect}
-                    categories={CategoryData.categories}
-                />
-                {/* Filters Section */}
-                <AdvancedFilters
-                    showFilters={showFilters}
-                    setShowFilters={setShowFilters}
-                    filters={filters}
-                    handleFilterChange={handleFilterChange}
-                    osOptions={osOptions}
-                    ramOptions={ramOptions}
-                    storageOptions={storageOptions}
-                    processorOptions={processorOptions}
-                    graphicsOptions={graphicsOptions}
-                />
-                {/* Budget Section */}
-                <BudgetSelector
-                    filters={filters}
-                    handleBudgetChange={handleBudgetChange}
-                />
-                {/* Search Button */}
-                <div className="w-full flex justify-center mb-4">
-                    <SearchButton
+        <>
+            <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+                <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-full sm:max-w-7xl">
+                    {/* Header */}
+                    <div className="text-center mb-6 sm:mb-12 px-2">
+                        <h1 className="text-2xl sm:text-5xl font-bold text-white mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            FindYourLaptop
+                        </h1>
+                        <p className="text-sm sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">
+                            Trova il laptop perfetto per le tue esigenze con il nostro sistema di raccomandazione intelligente
+                        </p>
+                    </div>
+                    {/* Categories Section */}
+                    <CategorySelector
                         selectedCategories={selectedCategories}
-                        filters={filters}
-                        setAlert={setAlert}
-                        setLoading={setLoading}
-                        setLaptops={setLaptops}
-                        loading={loading}
+                        handleCategorySelect={handleCategorySelect}
+                        categories={CategoryData.categories}
                     />
-                </div>
-                {/* Selected filters summary */}
-                <SelectedFiltersSummary
-                    selectedCategories={selectedCategories}
-                    categories={CategoryData.categories}
-                    filters={filters}
-                />
-                {/* Results Section */}
-                    <LaptopResults />
+                    {/* Filters Section */}
+                    <AdvancedFilters
+                        showFilters={showFilters}
+                        setShowFilters={setShowFilters}
+                        filters={filters}
+                        handleFilterChange={handleFilterChange}
+                        osOptions={osOptions}
+                        ramOptions={ramOptions}
+                        storageOptions={storageOptions}
+                        processorOptions={processorOptions}
+                        graphicsOptions={graphicsOptions}
+                    />
+                    {/* Budget Section */}
+                    <BudgetSelector
+                        filters={filters}
+                        handleBudgetChange={handleBudgetChange}
+                    />
+                    {/* Search Button */}
+                    <div className="w-full flex justify-center mb-4">
+                        <SearchButton
+                            selectedCategories={selectedCategories}
+                            filters={filters}
+                            setAlert={setAlert}
+                            setLoading={setLoading}
+                            setLaptops={setLaptops}
+                            loading={loading}
+                        />
+                    </div>
+                    {/* Selected filters summary */}
+                    <SelectedFiltersSummary
+                        selectedCategories={selectedCategories}
+                        categories={CategoryData.categories}
+                        filters={filters}
+                    />
+                    {/* Results Section */}
+                        <LaptopResults />
+                    <AlertContainer />
 
-                <Footer />
+                    <Footer />
+                </div>
             </div>
-        </div>
+        </>
     );
 }
 
