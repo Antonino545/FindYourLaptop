@@ -133,11 +133,11 @@ function MainApp() {
         <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
             <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-full sm:max-w-7xl">
                 {/* Header */}
-                <div className="text-center mb-8 sm:mb-12 px-2">
-                    <h1 className="text-3xl sm:text-5xl font-bold text-white mb-2 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                <div className="text-center mb-6 sm:mb-12 px-2">
+                    <h1 className="text-2xl sm:text-5xl font-bold text-white mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                         FindYourLaptop
                     </h1>
-                    <p className="text-base sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">
+                    <p className="text-sm sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">
                         Trova il laptop perfetto per le tue esigenze con il nostro sistema di raccomandazione intelligente
                     </p>
                 </div>
