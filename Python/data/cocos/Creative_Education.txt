@@ -1,0 +1,125 @@
+#Title composizione
+Title : Creative#Education
+
+#Concetto Principale
+Head Concept Name : Creative
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Education
+Modifier Concept Count : 1
+
+#Head Rigid Properties
+
+#Head Typical Properties
+Col: Storage
+  T(head),(index:0), 1tb, (prob: 0.9)
+  T(head),(index:1), 2tb, (prob: 0.6)
+  T(head),(index:2), 512gb, (prob: 0.67)
+  T(head),(index:3), 512, (prob: 0.63)
+Col: CPU
+  T(head),(index:4), i9, (prob: 0.73)
+  T(head),(index:5), r7, (prob: 0.6)
+  T(head),(index:6), i7, (prob: 0.9)
+  T(head),(index:7), apple-m4, (prob: 0.65)
+Col: GPU
+  T(head),(index:8), nvidia-rtx-3050-ti, (prob: 0.66)
+  T(head),(index:9), nvidia-rtx-3070, (prob: 0.61)
+  T(head),(index:10), nvidia-rtx-3060, (prob: 0.75)
+  T(head),(index:11), nvidia-rtx-3080, (prob: 0.61)
+  T(head),(index:12), nvidia-rtx-2060, (prob: 0.73)
+  T(head),(index:13), nvidia-rtx-3050, (prob: 0.66)
+  T(head),(index:14), apple, (prob: 0.9)
+  T(head),(index:15), gpu, (prob: 0.9)
+  T(head),(index:16), nvidia-gtx-1650-ti, (prob: 0.75)
+  T(head),(index:17), integrated, (prob: 0.68)
+  T(head),(index:18), nvidia-gtx-1650, (prob: 0.69)
+  T(head),(index:19), graphics, (prob: 0.6)
+Col: OS
+  T(head),(index:20), windows, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:21), heavy, (prob: 0.9)
+  T(head),(index:22), very-heavy, (prob: 0.6)
+Col: RAM
+  T(head),(index:23), 32, (prob: 0.6)
+  T(head),(index:24), 16, (prob: 0.9)
+Col: Length
+  T(head),(index:25), standard, (prob: 0.6)
+  T(head),(index:26), ultra-compact, (prob: 0.9)
+Col: Height
+  T(head),(index:27), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(head),(index:28), true, (prob: 0.9)
+Col: ScreenSize
+  T(head),(index:29), 15.6, (prob: 0.9)
+Col: Touchscreen
+  T(head),(index:30), false, (prob: 0.9)
+Col: Resolution
+  T(head),(index:31), 3840x2160, (prob: 0.9)
+  T(head),(index:32), 1920x1080, (prob: 0.73)
+  T(head),(index:33), 1920x1200, (prob: 0.61)
+  T(head),(index:34), 3024x1964, (prob: 0.61)
+  T(head),(index:35), 2560x1664, (prob: 0.61)
+  T(head),(index:36), 2880x1864, (prob: 0.6)
+Col: Width
+  T(head),(index:37), medium, (prob: 0.9)
+
+#Modifier Typical Properties
+Col: Storage
+  T(modifier),(index:38), 32gb, (prob: 0.66)
+  T(modifier),(index:39), 256gb, (prob: 0.9)
+  T(modifier),(index:40), 512gb, (prob: 0.8)
+  T(modifier),(index:41), 128gb, (prob: 0.77)
+  T(modifier),(index:42), 64gb, (prob: 0.69)
+  T(modifier),(index:43), 500gb, (prob: 0.6)
+  T(modifier),(index:44), 1tb, (prob: 0.72)
+Col: CPU
+  T(modifier),(index:45), r5, (prob: 0.66)
+  T(modifier),(index:46), r3, (prob: 0.64)
+  T(modifier),(index:47), mediatek-mt8183, (prob: 0.6)
+  T(modifier),(index:48), i5, (prob: 0.9)
+  T(modifier),(index:49), pentium, (prob: 0.65)
+  T(modifier),(index:50), celeron, (prob: 0.81)
+  T(modifier),(index:51), a6, (prob: 0.6)
+  T(modifier),(index:52), i3, (prob: 0.75)
+  T(modifier),(index:53), ryzen, (prob: 0.6)
+  T(modifier),(index:54), athlon-silver-3050u, (prob: 0.6)
+Col: GPU
+  T(modifier),(index:55), intel, (prob: 0.6)
+  T(modifier),(index:56), graphics, (prob: 0.6)
+  T(modifier),(index:57), integrated, (prob: 0.9)
+Col: OS
+  T(modifier),(index:58), windows, (prob: 0.9)
+  T(modifier),(index:59), chrome-os, (prob: 0.6)
+Col: ItemWeight
+  T(modifier),(index:60), medium, (prob: 0.9)
+  T(modifier),(index:61), light, (prob: 0.6)
+Col: Resolution
+  T(modifier),(index:62), 1920x1080, (prob: 0.9)
+  T(modifier),(index:63), 1366x768, (prob: 0.9)
+  T(modifier),(index:64), 1600x900, (prob: 0.6)
+Col: RAM
+  T(modifier),(index:65), 16, (prob: 0.71)
+  T(modifier),(index:66), 8, (prob: 0.9)
+  T(modifier),(index:67), 4, (prob: 0.85)
+  T(modifier),(index:68), 12, (prob: 0.6)
+Col: Length
+  T(modifier),(index:69), compact, (prob: 0.6)
+  T(modifier),(index:70), standard, (prob: 0.9)
+Col: Width
+  T(modifier),(index:71), narrow, (prob: 0.9)
+  T(modifier),(index:72), medium, (prob: 0.6)
+Col: Height
+  T(modifier),(index:73), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(modifier),(index:74), false, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:75), 15.6, (prob: 0.9)
+  T(modifier),(index:76), 11.6, (prob: 0.64)
+  T(modifier),(index:77), 13.3, (prob: 0.6)
+  T(modifier),(index:78), 17.3, (prob: 0.62)
+Col: Touchscreen
+  T(modifier),(index:79), false, (prob: 0.9)
+
+#Modifier Rigid Properties
+
