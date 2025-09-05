@@ -1,23 +1,33 @@
 {
   "Everyday": {
+    "Storage": {
+      "256gb": 0.9,
+      "128gb": 0.81,
+      "64gb": 0.7,
+      "16gb": 0.6,
+      "32gb": 0.66,
+      "512gb": 0.73,
+      "1tb": 0.67,
+      "500gb": 0.61
+    },
     "CPU": {
       "i5": 0.9,
-      "i3": 0.68,
-      "pentium": 0.63,
-      "celeron": 0.75,
-      "r5": 0.63,
-      "intel-pentium-silver": 0.6,
-      "amd-a-series": 0.6,
-      "r3": 0.61,
-      "amd-athlon-silver": 0.6,
-      "a6-9220e": 0.6,
-      "a6-9225": 0.6,
-      "a9-9420": 0.6,
-      "amd-athlon-gold": 0.6
+      "r3": 0.64,
+      "celeron": 0.87,
+      "a4": 0.6,
+      "pentium": 0.65,
+      "a9": 0.6,
+      "i3": 0.74,
+      "a6": 0.61,
+      "r5": 0.66,
+      "athlon-silver-3050u": 0.6,
+      "athlon-gold-3150u": 0.6
     },
     "GPU": {
-      "nvidia-gtx-1050": 0.6,
       "integrated": 0.9,
+      "iris": 0.6,
+      "intel": 0.6,
+      "graphics": 0.6,
       "nvidia-gtx-1650": 0.6
     },
     "OS": {
@@ -25,12 +35,11 @@
       "chrome-os": 0.6
     },
     "ItemWeight": {
-      "medium": 0.6,
-      "heavy": 0.6,
-      "light": 0.9
+      "medium": 0.9,
+      "light": 0.6
     },
     "Resolution": {
-      "1920x1080": 0.8,
+      "1920x1080": 0.87,
       "1366x768": 0.9,
       "1600x900": 0.6
     },
@@ -38,30 +47,28 @@
       "8": 0.9,
       "4": 0.6
     },
-    "Length": {
-      "standard": 0.9,
-      "ultra-compact": 0.6,
-      "compact": 0.77
-    },
-    "Height": {
-      "medium": 0.9
-    },
     "DedicatedGPU": {
       "false": 0.9
     },
     "ScreenSize": {
       "15.6": 0.9,
-      "11.6": 0.66,
-      "13.3": 0.64,
-      "12.5": 0.6,
-      "17.3": 0.63
+      "13.3": 0.6,
+      "11.6": 0.65,
+      "17.3": 0.62
     },
     "Touchscreen": {
       "false": 0.9
     },
+    "Length": {
+      "compact": 0.9,
+      "standard": 0.6
+    },
     "Width": {
       "narrow": 0.9,
       "medium": 0.6
+    },
+    "Height": {
+      "medium": 0.9
     }
   }
 }

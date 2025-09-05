@@ -144,3 +144,7 @@ Col: RAM
 Result of COCOS Everyday_Workstation consistency check:
 Consistency check result: False
 Scene: []
+----------------------------------------------------------------------------------------------------
+Result of cocos Everyday_Workstation consistency check:
+Consistency check result: False
+Scene: []
