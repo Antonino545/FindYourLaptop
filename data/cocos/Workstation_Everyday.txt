@@ -144,3 +144,7 @@ Col: Width
 Result of COCOS Workstation_Everyday consistency check:
 Consistency check result: False
 Scene: []
+----------------------------------------------------------------------------------------------------
+Result of cocos Workstation_Everyday consistency check:
+Consistency check result: False
+Scene: []

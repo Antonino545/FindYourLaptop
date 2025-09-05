@@ -155,3 +155,7 @@ Col: Width
 Result of COCOS Gaming_Everyday consistency check:
 Consistency check result: False
 Scene: []
+----------------------------------------------------------------------------------------------------
+Result of cocos Gaming_Everyday consistency check:
+Consistency check result: False
+Scene: []

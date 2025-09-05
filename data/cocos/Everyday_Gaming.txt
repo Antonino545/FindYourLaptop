@@ -155,3 +155,7 @@ Col: DedicatedGPU
 Result of COCOS Everyday_Gaming consistency check:
 Consistency check result: False
 Scene: []
+----------------------------------------------------------------------------------------------------
+Result of cocos Everyday_Gaming consistency check:
+Consistency check result: False
+Scene: []

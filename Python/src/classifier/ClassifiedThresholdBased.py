@@ -331,7 +331,7 @@ class LaptopClassifier:
             classified_df = df[df['Classification'] == name].copy()
             if not classified_df.empty:
                 classified_df = classified_df.drop(columns='Classification')
-
+                classified_df = classified_df[classified_df['Store'] !='Amazon']
             return ClassificationResult(name, classified_df if not classified_df.empty else None)
 
         except Exception as e:
