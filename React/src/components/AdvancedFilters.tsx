@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import type {FC} from 'react';
 import { Filter, ChevronDown, Smartphone, Cpu, HardDrive } from 'lucide-react';
 
 export interface AdvancedFiltersProps {
@@ -37,7 +37,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     {/* Sistema Operativo */}
                     <div>
-                        <label className="block text-white font-medium mb-2 sm:mb-3 flex items-center">
+                        <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
                             <Smartphone className="w-4 h-4 mr-2" />
                             Sistema Operativo
                         </label>
@@ -54,7 +54,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                     </div>
                     {/* RAM */}
                     <div>
-                        <label className="block text-white font-medium mb-2 sm:mb-3 flex items-center">
+                        <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
                             <Cpu className="w-4 h-4 mr-2" />
                             Memoria RAM
                         </label>
@@ -71,7 +71,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                     </div>
                     {/* Storage */}
                     <div>
-                        <label className="block text-white font-medium mb-2 sm:mb-3 flex items-center">
+                        <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
                             <HardDrive className="w-4 h-4 mr-2" />
                             Spazio di Archiviazione
                         </label>
@@ -88,7 +88,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                     </div>
                     {/* Processore */}
                     <div>
-                        <label className="block text-white font-medium mb-2 sm:mb-3">Processore</label>
+                        <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">Processore</label>
                         <select
                             className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
                             value={filters.processor}
@@ -102,7 +102,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                     </div>
                     {/* Scheda Grafica */}
                     <div>
-                        <label className="block text-white font-medium mb-2 sm:mb-3">Scheda Grafica</label>
+                        <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">Scheda Grafica</label>
                         <select
                             className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
                             value={filters.graphics}

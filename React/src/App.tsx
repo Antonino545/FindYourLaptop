@@ -68,7 +68,7 @@ function MainApp() {
                 <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-full sm:max-w-7xl">
                     {/* Header */}
                     <div className="text-center mb-6 sm:mb-12 px-2">
-                        <h1 className="text-2xl sm:text-5xl font-bold text-white mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                        <h1 className="text-2xl sm:text-5xl font-bold mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                             FindYourLaptop
                         </h1>
                         <p className="text-sm sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">

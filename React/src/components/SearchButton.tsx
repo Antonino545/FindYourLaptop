@@ -1,6 +1,5 @@
 import React from 'react';
 import { fetchLaptops, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
-import LoadingSpinner from './LoadingSpinner';
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 
@@ -40,16 +39,16 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             return;
         }
         setAlert('');
-        setLoading && setLoading(true);
-        setLaptops && setLaptops([]);
+        if (setLoading) setLoading(true);
+        if (setLaptops) setLaptops([]);
         try {
             let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
             laptops = filterLaptopsByBudget(laptops, filters.budget);
             laptops = filterLaptopsByAdvanced(laptops, filters);
-            setLaptops && setLaptops(laptops);
+            if (setLaptops) setLaptops(laptops);
             if (laptops.length === 0) setAlert('Nessun laptop trovato');
         } finally {
-            setLoading && setLoading(false);
+            if (setLoading) setLoading(false);
         }
     };
 
