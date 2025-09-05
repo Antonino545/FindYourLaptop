@@ -44,14 +44,6 @@ const categories = [
         emoji: '📚'
     },
     {
-        id: 'Gaming',
-        title: 'Gaming',
-        description: 'Videogiochi',
-        icon: Gamepad2,
-        color: 'from-purple-500 to-pink-500',
-        emoji: '🎮'
-    },
-    {
         id: 'Everyday',
         title: 'Quotidiano',
         description: 'Uso di tutti i giorni',
@@ -59,6 +51,15 @@ const categories = [
         color: 'from-gray-400 to-blue-400',
         emoji: '💻'
     },
+    {
+        id: 'Gaming',
+        title: 'Gaming',
+        description: 'Videogiochi',
+        icon: Gamepad2,
+        color: 'from-purple-500 to-pink-500',
+        emoji: '🎮'
+    },
+
     {
         id: 'Professional',
         title: 'Professionale',

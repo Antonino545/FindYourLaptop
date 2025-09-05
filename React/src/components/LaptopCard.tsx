@@ -46,10 +46,9 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     const [showStores, setShowStores] = useState(false);
     const score = laptop.Score || 0;
 
-    // === UTILITY FUNCTIONS ===
+    // === FORMATTERS ===
     const formatGPUName = (gpu: string): string => {
         if (!gpu || gpu === "N/D") return "N/D";
-
         return gpu
             .split('-')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -58,7 +57,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const formatOSName = (os: string): string => {
         if (!os || os === "N/D") return "N/D";
-
         return os
             .replace(/-/g, ' ')
             .split(' ')
@@ -68,7 +66,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const formatStorageName = (storage: string): string => {
         if (!storage || storage === "N/D") return "N/D";
-
         return storage
             .replace('tb', ' TB')
             .replace('ssd', 'SSD')
@@ -81,7 +78,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const getStoreLogo = (storeName: string) => {
         const name = storeName?.toLowerCase() || "";
-
         const logoMap: Record<string, { url: string; alt: string }> = {
             amazon: {
                 url: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
@@ -100,102 +96,29 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                 alt: "Acer IT"
             }
         };
-
         return logoMap[name] || { url: "", alt: storeName || "Store" };
     };
 
     const getScoreColorClasses = (score: number): string => {
-        if (score >= 75) return "bg-gradient-to-r from-green-400 to-green-500";
-        if (score >= 50) return "bg-gradient-to-r from-yellow-400 to-yellow-500";
-        return "bg-gradient-to-r from-red-400 to-red-500";
+        if (score >= 75) return "bg-gradient-to-r from-cyan-400 to-lime-400";
+        if (score >= 50) return "bg-gradient-to-r from-yellow-400 to-orange-400";
+        return "bg-gradient-to-r from-red-400 to-pink-500";
     };
 
-    // === DATA PREPARATION ===
+    // === SPECS ===
     const specs: SpecItem[] = [
-        {
-            icon: Cpu,
-            label: "CPU",
-            value: laptop.CPU,
-            bgColor: "bg-blue-500/20",
-            iconColor: "text-blue-400"
-        },
-        {
-            icon: Zap,
-            label: "RAM",
-            value: laptop.RAM ? `${laptop.RAM} GB` : "N/D",
-            bgColor: "bg-purple-500/20",
-            iconColor: "text-purple-400"
-        },
-        {
-            icon: Monitor,
-            label: "GPU",
-            value: formatGPUName(laptop.GPU),
-            bgColor: "bg-green-500/20",
-            iconColor: "text-green-400"
-        },
-        {
-            icon: HardDrive,
-            label: "Storage",
-            value: formatStorageName(laptop.Storage),
-            bgColor: "bg-orange-500/20",
-            iconColor: "text-orange-400"
-        },
-        {
-            icon: Monitor,
-            label: "Screen",
-            value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : "N/D",
-            bgColor: "bg-cyan-500/20",
-            iconColor: "text-cyan-400"
-        },
-        {
-            icon: Smartphone,
-            label: "OS",
-            value: formatOSName(laptop.OS),
-            bgColor: "bg-indigo-500/20",
-            iconColor: "text-indigo-400"
-        },
-        {
-            icon: Calendar,
-            label: "Year",
-            value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : "N/D",
-            bgColor: "bg-yellow-500/20",
-            iconColor: "text-yellow-400"
-        },
-        {
-            icon: Building,
-            label: "Brand",
-            value: laptop.Brand,
-            bgColor: "bg-red-500/20",
-            iconColor: "text-red-400"
-        },
-        {
-            icon: Weight,
-            label: "Weight",
-            value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : "N/D",
-            bgColor: "bg-gray-500/20",
-            iconColor: "text-gray-400"
-        },
-        {
-            icon: Maximize,
-            label: "Resolution",
-            value: laptop.Resolution || "N/D",
-            bgColor: "bg-pink-500/20",
-            iconColor: "text-pink-400"
-        },
-        {
-            icon: Hand,
-            label: "Touchscreen",
-            value: laptop.Touchscreen ? "Yes" : "No",
-            bgColor: "bg-teal-500/20",
-            iconColor: "text-teal-400"
-        },
-        {
-            icon: RotateCcw,
-            label: "Convertible",
-            value: laptop.Convertible ? "Yes" : "No",
-            bgColor: "bg-violet-500/20",
-            iconColor: "text-violet-400"
-        },
+        { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
+        { icon: Zap, label: "RAM", value: laptop.RAM ? `${laptop.RAM} GB` : "N/D", bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
+        { icon: Monitor, label: "GPU", value: formatGPUName(laptop.GPU), bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
+        { icon: HardDrive, label: "Storage", value: formatStorageName(laptop.Storage), bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
+        { icon: Monitor, label: "Screen", value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : "N/D", bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
+        { icon: Smartphone, label: "OS", value: formatOSName(laptop.OS), bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
+        { icon: Calendar, label: "Year", value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : "N/D", bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
+        { icon: Building, label: "Brand", value: laptop.Brand, bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
+        { icon: Weight, label: "Weight", value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : "N/D", bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
+        { icon: Maximize, label: "Resolution", value: laptop.Resolution || "N/D", bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
+        { icon: Hand, label: "Touchscreen", value: laptop.Touchscreen ? "Yes" : "No", bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
+        { icon: RotateCcw, label: "Convertible", value: laptop.Convertible ? "Yes" : "No", bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
     ];
 
     const stores: StoreInfo[] = [
@@ -211,18 +134,18 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         },
     ].filter(store => store.price > 0);
 
-    // === STYLE CONSTANTS ===
+    // === STYLE ===
     const cardStyle = {
-        background: "rgba(120, 140, 255, 0.35)",
+        background: "rgba(50, 20, 80, 0.6)",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         minHeight: "420px",
         minWidth: "340px",
         maxWidth: "420px",
-        borderColor: "rgba(120, 140, 255, 0.35)"
+        borderColor: "rgba(255,255,255,0.15)"
     };
 
-    // === RENDER COMPONENTS ===
+    // === RENDERS ===
     const renderLaptopImage = () => (
         <div className="flex justify-center items-center bg-white rounded-xl p-4 shadow-sm">
             <a href={laptop.Images} target="_blank" rel="noopener noreferrer">
@@ -238,18 +161,18 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const renderTitleAndPrice = () => (
         <div className="flex flex-col gap-3">
-            <h3 className="text-lg font-bold text-slate-800 line-clamp-2 leading-tight">
+            <h3 className="text-lg font-bold text-white truncate leading-tight">
                 {laptop.Title}
             </h3>
             <div className="flex gap-2 items-center">
-                <span className="text-green-600 font-bold text-xl">
-                    {laptop.Price ? `€${laptop.Price.toLocaleString()}` : "N/D"}
-                </span>
+        <span className="text-lime-400 font-bold text-xl">
+          {laptop.Price ? `€${laptop.Price.toLocaleString()}` : "N/D"}
+        </span>
                 {laptop.Affiliate_link ? (
                     <Button
                         onClick={() => setShowStores(true)}
                         size="sm"
-                        className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white transition-all duration-200"
+                        className="flex-1 flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white transition-all duration-200"
                     >
                         <ShoppingCart className="w-4 h-4" />
                         Acquista
@@ -266,10 +189,10 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     const renderScoreBar = () => (
         <div className="w-full">
             <div className="flex justify-between items-center mb-1">
-                <span className="text-xs font-semibold text-slate-600">Affinity Score</span>
-                <span className="text-xs font-bold text-slate-700">{score}%</span>
+                <span className="text-xs font-semibold text-white">Affinity Score</span>
+                <span className="text-xs font-bold text-white">{score}%</span>
             </div>
-            <div className="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+            <div className="w-full h-3 rounded-full bg-slate-700 overflow-hidden">
                 <div
                     className={`h-full transition-all duration-500 rounded-full ${getScoreColorClasses(score)}`}
                     style={{ width: `${score}%` }}
@@ -288,11 +211,11 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                             <div className="p-1">
                                 <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
                             </div>
-                            <span className="font-semibold text-xs text-gray-700">
-                                {spec.label}
-                            </span>
+                            <span className="font-semibold text-xs text-white">
+                {spec.label}
+              </span>
                         </div>
-                        <div className="text-sm text-gray-800 font-medium truncate ml-6">
+                        <div className="text-sm text-white font-medium truncate ml-6">
                             {spec.value || "N/D"}
                         </div>
                     </div>
@@ -303,75 +226,64 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const renderStoreModal = () => {
         if (!showStores) return null;
-
         return (
-            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl">
-                    {/* Modal Header */}
-                    <div className="sticky top-0 bg-white p-4 border-b border-gray-200 flex justify-between items-center rounded-t-2xl">
-                        <h3 className="text-xl font-bold text-gray-800">Dove acquistare</h3>
+            <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-slate-900 rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-slate-700">
+                    {/* Header */}
+                    <div className="sticky top-0 bg-slate-900 p-4 border-b border-slate-700 flex justify-between items-center rounded-t-2xl">
+                        <h3 className="text-xl font-bold text-white">Dove acquistare</h3>
                         <button
                             onClick={() => setShowStores(false)}
-                            className="text-gray-400 hover:text-gray-600 transition-colors p-1"
+                            className="text-gray-400 hover:text-gray-200 transition-colors p-1"
                         >
                             <X className="w-5 h-5" />
                         </button>
                     </div>
 
-                    {/* Modal Content */}
+                    {/* Content */}
                     <div className="p-4">
-                        <p className="text-gray-600 mb-4 text-sm">
-                            Confronta prezzi per <strong className="text-gray-800">{laptop.Title}</strong>
+                        <p className="text-gray-300 mb-4 text-sm">
+                            Confronta prezzi per <strong className="text-white">{laptop.Title}</strong>
                         </p>
-
                         <div className="space-y-3">
                             {stores.map((store, index) => (
-                                <div key={index} className="bg-gray-50 rounded-xl p-4 border border-gray-200 hover:bg-gray-100 transition-colors">
+                                <div key={index} className="bg-slate-800 rounded-xl p-4 border border-slate-700 hover:bg-slate-700 transition-colors">
                                     <div className="flex items-center justify-between mb-3">
-                                        {/* Store Info */}
                                         <div className="flex items-center space-x-3">
-                                            <span>
-                                                {store.url ? (
-                                                    <img
-                                                        src={store.url}
-                                                        alt={store.alt}
-                                                        style={{
-                                                            height: 18,
-                                                            width: "auto",
-                                                            verticalAlign: "middle",
-                                                            marginRight: 4
-                                                        }}
-                                                    />
-                                                ) : (
-                                                    <span className="text-2xl">🛍️</span>
-                                                )}
-                                            </span>
+                      <span>
+                        {store.url ? (
+                            <img
+                                src={store.url}
+                                alt={store.alt}
+                                style={{ height: 18, width: "auto", verticalAlign: "middle", marginRight: 4 }}
+                            />
+                        ) : (
+                            <span className="text-2xl">🛍️</span>
+                        )}
+                      </span>
                                             <div>
                                                 <div className="flex items-center space-x-2">
-                                                    <h4 className="font-bold text-gray-800">{store.name}</h4>
+                                                    <h4 className="font-bold text-white">{store.name}</h4>
                                                     {store.trusted && (
-                                                        <div className="bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-xs font-semibold">
+                                                        <div className="bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full text-xs font-semibold">
                                                             Verificato
                                                         </div>
                                                     )}
                                                 </div>
                                             </div>
                                         </div>
-                                        {/* Price */}
                                         <div className="text-right">
-                                            <div className="text-xl font-bold text-gray-800">
+                                            <div className="text-xl font-bold text-lime-400">
                                                 €{store.price.toLocaleString()}
                                             </div>
                                         </div>
                                     </div>
-
-                                    {/* Action Button */}
                                     <div className="flex justify-end">
                                         <a
                                             href={laptop.Affiliate_link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center transition-colors text-sm"
+                                            className="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center transition-colors text-sm"
                                         >
                                             Vai al negozio
                                             <ExternalLink className="w-4 h-4 ml-2" />
@@ -386,13 +298,10 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         );
     };
 
-    // === MAIN RENDER ===
+    // === MAIN ===
     return (
         <>
-            <Card
-                className="h-full shadow-lg rounded-2xl overflow-hidden border"
-                style={cardStyle}
-            >
+            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border" style={cardStyle}>
                 <CardContent className="flex flex-col p-6 gap-6">
                     {renderLaptopImage()}
                     {renderTitleAndPrice()}
@@ -400,7 +309,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                     {renderSpecsGrid()}
                 </CardContent>
             </Card>
-
             {renderStoreModal()}
         </>
     );
