@@ -26,8 +26,8 @@ interface Props {
 interface StoreInfo {
     name: string;
     price: number;
-    url: string;
-    alt: string;
+    url: string; // affiliate link
+    logoUrl: string;
     shipping: string;
     availability: string;
     deliveryTime: string;
@@ -125,11 +125,10 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         {
             name: laptop.Store || "Store principale",
             price: laptop.Price || 0,
-            url: laptop.Affiliate_link || "#",
             ...getStoreLogo(laptop.Store || ""),
             shipping: "Gratuita",
             availability: "Disponibile",
-            deliveryTime: "2-3 giorni",
+            deliveryTime: "1-3 giorni", // Added deliveryTime
             trusted: true
         },
     ].filter(store => store.price > 0);
@@ -240,9 +239,9 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center space-x-3">
                       <span>
-                        {store.url ? (
+                        {store.logoUrl ? (
                             <img
-                                src={store.url}
+                                src={store.logoUrl}
                                 alt={store.alt}
                                 style={{ height: 18, width: "auto", verticalAlign: "middle", marginRight: 4 }}
                             />
@@ -269,7 +268,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                     </div>
                                     <div className="flex justify-end">
                                         <a
-                                            href={laptop.Affiliate_link}
+                                            href={store.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center transition-colors text-sm"

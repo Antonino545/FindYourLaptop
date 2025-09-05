@@ -1,4 +1,4 @@
-const translations = {
+const translations: Record<string, Record<string, string>> = {
   it: {
     title: "FindYourLaptop",
     langItalian: "🇮🇹",
@@ -19,7 +19,7 @@ const translations = {
     secondaryUsage: "Utilizzo Secondario",
     selectPrimaryUse: "Seleziona utilizzo principale",
     selectSecondaryUse: "Seleziona utilizzo secondario",
-    useWorkstation: "💼 Workstation - Alte prestazioni",
+    useWorkstation: "�� Workstation - Alte prestazioni",
     useCreative: "🎨 Creativo - Grafica, video, design",
     useTravel: "✈️ Viaggio - Portabilità e autonomia",
     useEducation: "📚 Studio - Per studenti",
@@ -154,4 +154,3 @@ const translations = {
 };
 
 export default translations;
-

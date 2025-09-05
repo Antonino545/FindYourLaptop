@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import  { createContext, useContext, useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import translations from '../translations';
 
 export type Language = 'it' | 'en';
@@ -79,4 +80,3 @@ export const useLanguage = () => {
   if (!ctx) throw new Error('useLanguage must be used within LanguageProvider');
   return ctx;
 };
-

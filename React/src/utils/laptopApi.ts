@@ -13,20 +13,17 @@ export async function fetchLaptops(
       return [];
     }
     console.log(response.data);
-    return Array.isArray(response.data) ? response.data.map((l: any) => ({ ...l })) : [];
-  } catch (error) {
+    return Array.isArray(response.data) ? response.data.map((l: Laptop) => ({ ...l })) : [];
+  } catch {
     return [];
   }
 }
 
 export function filterLaptopsByBudget(laptops: Laptop[], budget: { min: number; max: number }): Laptop[] {
-  return laptops.filter(laptop => {
-    if (typeof laptop.Price !== 'number') return false;
-    return laptop.Price >= budget.min && laptop.Price <= budget.max;
-  });
+  return laptops.filter(laptop => laptop.Price >= budget.min && laptop.Price <= budget.max);
 }
 
-export function filterLaptopsByAdvanced(laptops: Laptop[], filters: any): Laptop[] {
+export function filterLaptopsByAdvanced(laptops: Laptop[], filters: Partial<Laptop>): Laptop[] {
   // TODO: Implement advanced filters (os, screenSize, ram, gpuType)
   return laptops;
 }

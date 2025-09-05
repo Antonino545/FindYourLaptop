@@ -1,7 +1,6 @@
 import React from 'react';
 import { useAppState } from '../context/AppStateContext';
 import LaptopCard from './LaptopCard';
-import Alert from "./ui/Alert";
 
 const LaptopResults: React.FC = () => {
   const { laptops, loading } = useAppState();
