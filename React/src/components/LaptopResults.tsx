@@ -9,7 +9,7 @@ const LaptopResults: React.FC = () => {
   if (!laptops.length) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
       {laptops.map((laptop, idx) => (
         <LaptopCard laptop={laptop} key={laptop.Product_code || idx} />
       ))}

@@ -19,9 +19,11 @@ export async function fetchLaptops(
   }
 }
 
-export function filterLaptopsByBudget(laptops: Laptop[], budget: string): Laptop[] {
-  // TODO: Implement price conversion and filtering as in original utils.js
-  return laptops;
+export function filterLaptopsByBudget(laptops: Laptop[], budget: { min: number; max: number }): Laptop[] {
+  return laptops.filter(laptop => {
+    if (typeof laptop.Price !== 'number') return false;
+    return laptop.Price >= budget.min && laptop.Price <= budget.max;
+  });
 }
 
 export function filterLaptopsByAdvanced(laptops: Laptop[], filters: any): Laptop[] {
