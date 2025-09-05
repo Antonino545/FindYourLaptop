@@ -1,0 +1,176 @@
+#Title composizione
+Title : Gaming#Business
+
+#Concetto Principale
+Head Concept Name : Gaming
+Head Concept Count : 1
+
+#Concetto Modificatore
+Modifier Concept Name : Business
+Modifier Concept Count : 1
+
+#Head Rigid Properties
+Col: CPU
+  head, -i3
+  head, -r3
+  head, -pentium
+  head, -celeron
+  head, -amd-a
+  head, -athlon
+  head, -intel-core-m
+  head, -atom
+  head, -mediatek
+  head, -a4
+  head, -a6
+  head, -a8
+  head, -a9
+  head, -a10
+  head, -a12
+  head, -intel-core-2-duo
+Col: RAM
+  head, -1
+  head, -2
+  head, -3
+  head, -4
+  head, -5
+  head, -6
+  head, -7
+Col: DedicatedGPU
+  head, true
+
+#Head Typical Properties
+Col: Storage
+  T(head),(index:0), 2tb, (prob: 0.68)
+  T(head),(index:1), 1tb, (prob: 0.9)
+  T(head),(index:2), 512gb, (prob: 0.79)
+  T(head),(index:3), 512gb+1tb, (prob: 0.61)
+  T(head),(index:4), 1tb+1tb, (prob: 0.6)
+  T(head),(index:5), 256gb, (prob: 0.63)
+  T(head),(index:6), 256gb+1tb, (prob: 0.6)
+Col: CPU
+  T(head),(index:7), r7, (prob: 0.66)
+  T(head),(index:8), r9, (prob: 0.6)
+  T(head),(index:9), i9, (prob: 0.6)
+  T(head),(index:10), i7, (prob: 0.9)
+  T(head),(index:11), i5, (prob: 0.64)
+  T(head),(index:12), r5, (prob: 0.6)
+Col: GPU
+  T(head),(index:13), nvidia-rtx-3050-ti, (prob: 0.75)
+  T(head),(index:14), nvidia-rtx-3080, (prob: 0.65)
+  T(head),(index:15), nvidia-rtx-2060, (prob: 0.79)
+  T(head),(index:16), nvidia-rtx-2070-super, (prob: 0.62)
+  T(head),(index:17), nvidia-rtx-3080-ti, (prob: 0.61)
+  T(head),(index:18), nvidia-rtx-3060, (prob: 0.89)
+  T(head),(index:19), nvidia-rtx-3070-ti, (prob: 0.63)
+  T(head),(index:20), nvidia-rtx-3070, (prob: 0.75)
+  T(head),(index:21), nvidia-rtx-2080, (prob: 0.61)
+  T(head),(index:22), nvidia-rtx-2070, (prob: 0.7)
+  T(head),(index:23), nvidia-rtx-3050, (prob: 0.69)
+  T(head),(index:24), geforce, (prob: 0.61)
+  T(head),(index:25), rtx, (prob: 0.62)
+  T(head),(index:26), nvidia-gtx-1650, (prob: 0.9)
+  T(head),(index:27), nvidia-gtx-1050-ti, (prob: 0.6)
+  T(head),(index:28), nvidia-gtx-1650-ti, (prob: 0.65)
+  T(head),(index:29), nvidia-gtx-1660-ti, (prob: 0.74)
+  T(head),(index:30), nvidia-gtx-1050, (prob: 0.61)
+  T(head),(index:31), nvidia-gtx-1060, (prob: 0.6)
+Col: OS
+  T(head),(index:32), windows, (prob: 0.9)
+Col: ItemWeight
+  T(head),(index:33), heavy, (prob: 0.9)
+  T(head),(index:34), very-heavy, (prob: 0.6)
+Col: Resolution
+  T(head),(index:35), 1920x1080, (prob: 0.9)
+  T(head),(index:36), 2560x1440, (prob: 0.6)
+Col: RAM
+  T(head),(index:37), 64, (prob: 0.6)
+  T(head),(index:38), 32, (prob: 0.8)
+  T(head),(index:39), 16, (prob: 0.9)
+  T(head),(index:40), 8, (prob: 0.62)
+Col: Length
+  T(head),(index:41), standard, (prob: 0.9)
+  T(head),(index:42), ultra-compact, (prob: 0.6)
+Col: Width
+  T(head),(index:43), medium, (prob: 0.9)
+Col: Height
+  T(head),(index:44), medium, (prob: 0.9)
+  T(head),(index:45), very-thick, (prob: 0.6)
+Col: ScreenSize
+  T(head),(index:46), 15.6, (prob: 0.9)
+  T(head),(index:47), 17.3, (prob: 0.6)
+Col: Touchscreen
+  T(head),(index:48), false, (prob: 0.9)
+
+#Modifier Typical Properties
+Col: Storage
+  T(modifier),(index:49), 1tb, (prob: 0.87)
+  T(modifier),(index:50), 2tb, (prob: 0.63)
+  T(modifier),(index:51), 512gb, (prob: 0.9)
+  T(modifier),(index:52), 512gb+1tb, (prob: 0.6)
+  T(modifier),(index:53), 256gb, (prob: 0.76)
+  T(modifier),(index:54), 128gb, (prob: 0.6)
+  T(modifier),(index:55), 256gb+1tb, (prob: 0.6)
+Col: CPU
+  T(modifier),(index:56), r7, (prob: 0.6)
+  T(modifier),(index:57), i7, (prob: 0.9)
+  T(modifier),(index:58), i5, (prob: 0.84)
+  T(modifier),(index:59), r5, (prob: 0.62)
+Col: GPU
+  T(modifier),(index:60), nvidia-rtx-3050-ti, (prob: 0.61)
+  T(modifier),(index:61), nvidia-rtx-3080, (prob: 0.6)
+  T(modifier),(index:62), nvidia-rtx-3060, (prob: 0.61)
+  T(modifier),(index:63), nvidia-rtx-3070, (prob: 0.6)
+  T(modifier),(index:64), nvidia-rtx-2060, (prob: 0.61)
+  T(modifier),(index:65), nvidia-rtx-3050, (prob: 0.61)
+  T(modifier),(index:66), nvidia-rtx-3070-ti, (prob: 0.6)
+  T(modifier),(index:67), nvidia-rtx-2070, (prob: 0.6)
+  T(modifier),(index:68), apple, (prob: 0.6)
+  T(modifier),(index:69), gpu, (prob: 0.6)
+  T(modifier),(index:70), nvidia-gtx-1650-ti, (prob: 0.6)
+  T(modifier),(index:71), integrated, (prob: 0.9)
+  T(modifier),(index:72), nvidia-gtx-1650, (prob: 0.62)
+  T(modifier),(index:73), nvidia-gtx-1050-ti, (prob: 0.6)
+  T(modifier),(index:74), nvidia-gtx-1050, (prob: 0.6)
+  T(modifier),(index:75), nvidia-gtx-1660-ti, (prob: 0.61)
+  T(modifier),(index:76), nvidia-rtx-2070-super, (prob: 0.6)
+  T(modifier),(index:77), intel, (prob: 0.6)
+  T(modifier),(index:78), graphics, (prob: 0.6)
+  T(modifier),(index:79), iris, (prob: 0.6)
+  T(modifier),(index:80), nvidia-mx250, (prob: 0.6)
+  T(modifier),(index:81), nvidia-mx450, (prob: 0.6)
+  T(modifier),(index:82), xe, (prob: 0.6)
+  T(modifier),(index:83), nvidia-mx330, (prob: 0.6)
+Col: OS
+  T(modifier),(index:84), windows, (prob: 0.9)
+Col: ItemWeight
+  T(modifier),(index:85), heavy, (prob: 0.6)
+  T(modifier),(index:86), medium, (prob: 0.9)
+Col: Resolution
+  T(modifier),(index:87), 1920x1080, (prob: 0.9)
+  T(modifier),(index:88), 2560x1600, (prob: 0.6)
+  T(modifier),(index:89), 1920x1200, (prob: 0.6)
+  T(modifier),(index:90), 3840x2160, (prob: 0.61)
+  T(modifier),(index:91), 1366x768, (prob: 0.63)
+  T(modifier),(index:92), 1600x900, (prob: 0.62)
+Col: RAM
+  T(modifier),(index:93), 32, (prob: 0.6)
+  T(modifier),(index:94), 16, (prob: 0.9)
+  T(modifier),(index:95), 8, (prob: 0.7)
+Col: Length
+  T(modifier),(index:96), standard, (prob: 0.9)
+Col: Width
+  T(modifier),(index:97), medium, (prob: 0.9)
+  T(modifier),(index:98), narrow, (prob: 0.6)
+Col: Height
+  T(modifier),(index:99), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(modifier),(index:100), false, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:101), 15.6, (prob: 0.9)
+  T(modifier),(index:102), 17.3, (prob: 0.69)
+  T(modifier),(index:103), 13.3, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:104), false, (prob: 0.9)
+
+#Modifier Rigid Properties
+
