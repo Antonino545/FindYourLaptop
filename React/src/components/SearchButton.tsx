@@ -2,6 +2,7 @@ import React from 'react';
 import { fetchLaptops, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import LoadingSpinner from './LoadingSpinner';
 import type { Laptop } from '../types/Laptop';
+import { useAppState } from '../context/AppStateContext';
 
 interface SearchButtonProps {
     selectedCategories: {
@@ -16,7 +17,6 @@ interface SearchButtonProps {
         graphics: string;
         budget: { min: number; max: number };
     };
-    setAlert?: (msg: string) => void;
     setLoading?: (loading: boolean) => void;
     setLaptops?: (laptops: Laptop[]) => void;
     loading?: boolean;
@@ -25,21 +25,21 @@ interface SearchButtonProps {
 const SearchButton: React.FC<SearchButtonProps> = ({
     selectedCategories,
     filters,
-    setAlert,
     setLoading,
     setLaptops,
     loading
 }) => {
+    const { setAlert } = useAppState();
     const handleClick = async () => {
         if (!selectedCategories.primary || !selectedCategories.secondary) {
-            setAlert && setAlert('Seleziona utilizzo principale e secondario');
+            setAlert('Seleziona utilizzo principale e secondario');
             return;
         }
         if (selectedCategories.primary === selectedCategories.secondary) {
-            setAlert && setAlert('Seleziona due categorie diverse');
+            setAlert('Seleziona due categorie diverse');
             return;
         }
-        setAlert && setAlert('');
+        setAlert('');
         setLoading && setLoading(true);
         setLaptops && setLaptops([]);
         try {
@@ -47,7 +47,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             laptops = filterLaptopsByBudget(laptops, filters.budget);
             laptops = filterLaptopsByAdvanced(laptops, filters);
             setLaptops && setLaptops(laptops);
-            if (laptops.length === 0) setAlert && setAlert('Nessun laptop trovato');
+            if (laptops.length === 0) setAlert('Nessun laptop trovato');
         } finally {
             setLoading && setLoading(false);
         }

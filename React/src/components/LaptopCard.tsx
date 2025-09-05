@@ -134,17 +134,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         },
     ].filter(store => store.price > 0);
 
-    // === STYLE ===
-    const cardStyle = {
-        background: "rgba(50, 20, 80, 0.6)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        minHeight: "420px",
-        minWidth: "340px",
-        maxWidth: "420px",
-        borderColor: "rgba(255,255,255,0.15)"
-    };
-
     // === RENDERS ===
     const renderLaptopImage = () => (
         <div className="flex justify-center items-center bg-white rounded-xl p-4 shadow-sm">
@@ -301,7 +290,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     // === MAIN ===
     return (
         <>
-            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border" style={cardStyle}>
+            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-white/10 backdrop-blur-md border-white/20">
                 <CardContent className="flex flex-col p-6 gap-6">
                     {renderLaptopImage()}
                     {renderTitleAndPrice()}
