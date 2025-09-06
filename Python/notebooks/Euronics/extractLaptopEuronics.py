@@ -50,14 +50,8 @@ def simplify_specs(specs):
 
     simplified = {}
     # CPU
-    cpu_parts = []
-    if specs.get("Tipo di processore"):
-        cpu_parts.append(specs["Tipo di processore"])
-    if specs.get("Nome Processore"):
-        cpu_parts.append(specs["Nome Processore"])
-
-    simplified["CPU"] = " - ".join(cpu_parts)
-
+    simplified["CPU"] = specs.get("Nome Processore")
+    simplified['CPU_tipo'] = specs.get("Tipo di processore", "")
     # RAM
     ram_gb = specs.get("Capacità RAM in GB", "").strip()
     ram_type = specs.get("Tipo di RAM", "").strip()

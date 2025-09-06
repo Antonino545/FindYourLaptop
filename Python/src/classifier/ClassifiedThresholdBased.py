@@ -267,33 +267,32 @@ class LaptopClassifier:
             np.maximum(0, (df['total_score'] / self.config.CLASSIFICATION_THRESHOLD) * 100)
         ).round(2)
 
-    def _classify_rows(self, df: pd.DataFrame, name: str, balanced: bool) -> None:
+    def _classify_rows(self, df: pd.DataFrame, name: str) -> None:
         """
         Classify rows based on scoring with improved logic.
 
         Args:
             df: DataFrame to classify
             name: Classification name
-            balanced: Whether to use balanced classification
         """
-        if balanced:
-            # Balanced classification with proportional requirements
-            balanced_mask = (
-                    (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
-                    (df['head_score'] >= 0.5 * df['total_score']) &
-                    (df['modifier_score'] >= 0.4 * df['total_score'])
-            )
-            df['Classification'] = np.where(balanced_mask, name, 'not classified')
-        else:
-            # Simple threshold-based classification
-            threshold_mask = (
-                    (df['head_score'] >= self.config.CLASSIFICATION_HEAD_THRESHOLD) &
-                    (df['modifier_score'] >= self.config.CLASSIFICATION_MODIFIER_THRESHOLD)
-            )
-            df['Classification'] = np.where(threshold_mask, name, 'not classified')
+        # Balanced classification with proportional requirements
+        scorePercentageHead= 0.5
+        scorePercentageModifier= 0.4
+
+        if name== "Gaming_Everyday" or name== "Gaming_Education":
+            scorePercentageHead= 0.8
+            scorePercentageModifier= 0.2
+
+        balanced_mask = (
+                (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
+                (df['head_score'] >= scorePercentageHead * df['total_score']) &
+                (df['modifier_score'] >= scorePercentageModifier * df['total_score'])
+        )
+
+        df['Classification'] = np.where(balanced_mask, name, 'not classified')
 
     def classify_single(self, cocos_path: Union[str, Path], name: str,
-                        laptop_path: Union[str, Path], balanced: bool = True) -> ClassificationResult:
+                        laptop_path: Union[str, Path]) -> ClassificationResult:
         """
         Classify a single cocos file with improved error handling.
 
@@ -301,7 +300,6 @@ class LaptopClassifier:
             cocos_path: Path to cocos file
             name: Classification name
             laptop_path: Path to laptop data
-            balanced: Whether to use balanced classification
 
         Returns:
             ClassificationResult object
@@ -325,7 +323,7 @@ class LaptopClassifier:
 
             # Calculate final scores and classify
             self._calculate_final_scores(df)
-            self._classify_rows(df, name, balanced)
+            self._classify_rows(df, name)
 
             # Filter to only classified results
             classified_df = df[df['Classification'] == name].copy()
