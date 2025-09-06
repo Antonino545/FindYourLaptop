@@ -1,7 +1,7 @@
 import asyncio
 import json
 import os
-from Python.src.common import logger
+from src.common import logger
 
 def read_json(file_path):
     try:

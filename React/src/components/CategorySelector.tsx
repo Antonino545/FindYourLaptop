@@ -3,10 +3,11 @@ import { useLanguage } from '../context/LanguageContext';
 
 export interface Category {
     id: string;
-    title: string;
-    description: string;
+    titleKey: string;
+    descriptionKey: string;
     icon: any;
     color: string;
+    emoji: string;
 }
 
 export interface CategorySelectorProps {
@@ -60,10 +61,6 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                             <span className="text-4xl mb-2">{category.emoji}</span>
                             <span className="text-xl font-bold text-white mb-1">{t(category.titleKey)}</span>
                             <span className="text-sm text-gray-200">{t(category.descriptionKey)}</span>
-                            {(isPrimary || isSecondary) && (
-                                <span className={`absolute top-2 right-2 px-3 py-1 rounded-full text-xs font-bold text-white ${isPrimary ? 'bg-yellow-500' : 'bg-blue-500'}`}
-                                >{isPrimary ? t('primaryUsage') : t('secondaryUsage')}</span>
-                            )}
                         </button>
                     );
                 })}

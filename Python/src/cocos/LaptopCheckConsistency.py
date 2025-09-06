@@ -7,10 +7,10 @@ import os
 import shutil
 from typing import List, Dict, Tuple, Any
 
-from Python.src.cocos.CocosGenerator import process_prototypes
-from Python.src.cocos.CocosReader import read_cocos_file
-from Python.src.common import logger
-from Python.src.onto.ManageOntology import ManageOntology
+from src.cocos.CocosGenerator import process_prototypes
+from src.cocos.CocosReader import read_cocos_file
+from src.common import logger
+from src.onto.ManageOntology import ManageOntology
 
 
 def extract_attributes(cocos):
