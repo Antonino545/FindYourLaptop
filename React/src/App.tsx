@@ -1,4 +1,4 @@
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AppStateProvider, useAppState } from './context/AppStateContext';
 import LaptopResults from './components/LaptopResults';
 import Footer from './components/Footer';
@@ -10,14 +10,10 @@ import SelectedFiltersSummary from './components/SelectedFiltersSummary';
 import { useState } from 'react';
 import { CategoryData } from './lib/CategoryData';
 import AlertContainer from './components/AlertContainer';
-
-const osOptions = ['Windows 11', 'macOS', 'Linux', 'Chrome OS'];
-const ramOptions = ['8GB', '16GB', '32GB', '64GB+'];
-const storageOptions = ['256GB SSD', '512GB SSD', '1TB SSD', '2TB+ SSD', 'HDD + SSD'];
-const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
-const graphicsOptions = ['Integrata', 'NVIDIA GTX', 'NVIDIA RTX', 'AMD Radeon', 'Apple GPU'];
+import Navbar from './components/Navbar';
 
 function MainApp() {
+    const { t } = useLanguage();
     const [selectedCategories, setSelectedCategories] = useState({
         primary: null as string | null,
         secondary: null as string | null
@@ -62,20 +58,32 @@ function MainApp() {
         }));
     };
 
+    const osOptions = [
+        { value: 'Windows', label: 'osWindows' },
+        { value: 'Macos', label: 'osMacos' },
+        { value: 'chromeos', label: 'osLinux' } // Add translation key for ChromeOS if needed
+    ];
+    const ramOptions = [
+        { value: 8, label: t('ram8') },
+        { value: 16, label: t('ram16') },
+        { value: 32, label: t('ram32') },
+        { value: 64, label: '64 GB+' } // Add translation key if needed
+    ];
+    const storageOptions = [
+        { value: 256, label: t('storage256') },
+        { value: 512, label: t('storage512') },
+        { value: 1024, label: t('storage1tb') },
+        { value: 2048, label: '2 TB+' } // Add translation key if needed
+    ];
+    const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
+    const graphicsOptions = ['Integrata', 'NVIDIA GTX', 'NVIDIA RTX', 'AMD Radeon', 'Apple GPU'];
+
     return (
-        <>
-            <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-                <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-full sm:max-w-7xl">
+        <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+            <Navbar />
+            <div className="min-h-screen  ">
+                <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
                     {/* Header */}
-                    <div className="text-center mb-6 sm:mb-12 px-2">
-                        <h1 className="text-2xl sm:text-5xl font-bold mb-1 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                            FindYourLaptop
-                        </h1>
-                        <p className="text-sm sm:text-xl text-gray-300 max-w-full sm:max-w-2xl mx-auto">
-                            Trova il laptop perfetto per le tue esigenze con il nostro sistema di raccomandazione intelligente
-                        </p>
-                    </div>
-                    {/* Categories Section */}
                     <CategorySelector
                         selectedCategories={selectedCategories}
                         handleCategorySelect={handleCategorySelect}
@@ -122,7 +130,7 @@ function MainApp() {
                     <Footer />
                 </div>
             </div>
-        </>
+        </div>
     );
 }
 

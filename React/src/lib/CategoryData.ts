@@ -2,8 +2,8 @@ import { Briefcase, PenTool, Gamepad2, Monitor, Book, Plane, UserSquare, Buildin
 
 export interface Category {
     id: string;
-    title: string;
-    description: string;
+    titleKey: string;
+    descriptionKey: string;
     icon: any;
     color: string;
     emoji: string;
@@ -13,68 +13,67 @@ export class CategoryData {
     static categories: Category[] = [
         {
             id: 'Workstation',
-            title: 'Workstation',
-            description: 'Alte prestazioni',
+            titleKey: 'category_workstation_title',
+            descriptionKey: 'category_workstation_desc',
             icon: Briefcase,
             color: 'from-blue-800 to-gray-600',
             emoji: '💼'
         },
         {
             id: 'Creative',
-            title: 'Creativo',
-            description: 'Grafica, video, design',
+            titleKey: 'category_creative_title',
+            descriptionKey: 'category_creative_desc',
             icon: PenTool,
             color: 'from-orange-500 to-pink-500',
             emoji: '🎨'
         },
         {
             id: 'Travel',
-            title: 'Viaggio',
-            description: 'Portabilità e autonomia',
+            titleKey: 'category_travel_title',
+            descriptionKey: 'category_travel_desc',
             icon: Plane,
             color: 'from-teal-400 to-blue-400',
             emoji: '✈️'
         },
         {
             id: 'Education',
-            title: 'Studio',
-            description: 'Per studenti',
+            titleKey: 'category_education_title',
+            descriptionKey: 'category_education_desc',
             icon: Book,
-            color: 'from-green-500 to-teal-500',
+            color: 'from-green-400 to-blue-400',
             emoji: '📚'
         },
         {
-            id: 'Everyday',
-            title: 'Quotidiano',
-            description: 'Uso di tutti i giorni',
-            icon: Monitor,
-            color: 'from-gray-400 to-blue-400',
-            emoji: '💻'
-        },
-        {
             id: 'Gaming',
-            title: 'Gaming',
-            description: 'Videogiochi',
+            titleKey: 'category_gaming_title',
+            descriptionKey: 'category_gaming_desc',
             icon: Gamepad2,
             color: 'from-purple-500 to-pink-500',
             emoji: '🎮'
         },
         {
+            id: 'Everyday',
+            titleKey: 'category_everyday_title',
+            descriptionKey: 'category_everyday_desc',
+            icon: Monitor,
+            color: 'from-gray-400 to-blue-400',
+            emoji: '💻'
+        },
+        {
             id: 'Professional',
-            title: 'Professionale',
-            description: "Lavoro d'ufficio",
+            titleKey: 'category_professional_title',
+            descriptionKey: 'category_professional_desc',
             icon: UserSquare,
-            color: 'from-cyan-500 to-blue-500',
+            color: 'from-blue-400 to-gray-400',
             emoji: '🧑‍💼'
         },
         {
-            id: 'Business',
-            title: 'Business',
-            description: 'Produttività aziendale',
+            id: 'Office',
+            titleKey: 'category_business_title',
+            descriptionKey: 'category_business_desc',
             icon: Building2,
-            color: 'from-indigo-500 to-blue-700',
+            color: 'from-gray-800 to-blue-800',
             emoji: '🏢'
         }
     ];
 }
-

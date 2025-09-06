@@ -128,3 +128,23 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Ensure the background gradient covers the whole viewport and removes any white border */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #0f172a, #6d28d9, #0f172a);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Remove scroll bounce white border on macOS */
+body {
+  overscroll-behavior: none;
+}
+
+/* Ensure root div stretches fully */
+#root {
+  min-height: 100vh;
+}
