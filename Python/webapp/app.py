@@ -7,7 +7,7 @@ from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173", "https://findyourlaptop-1.onrender.com/","http://localhost:4173/"])
+CORS(app, origins=["https://findyourlaptop.onrender.com/"])
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
