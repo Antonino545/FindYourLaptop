@@ -1,13 +1,13 @@
 import os
 
 from flask import Flask, render_template
-from flask_cors import CORS
+from flask_cors import CORS, cross_origin
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
-CORS(app, origins=["https://findyourlaptop.onrender.com/"])
+CORS(app, resources={r"/ClassifiedLaptop/*": {"origins": "https://findyourlaptop.onrender.com"}})
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
@@ -22,6 +22,7 @@ def index():
     return render_template('index.html', templates_path=templates_path)
 
 
+@cross_origin(origins="https://findyourlaptop.onrender.com")
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST'])
 def ClassifiedLaptop(name):
