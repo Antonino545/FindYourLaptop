@@ -19,6 +19,7 @@ interface SearchButtonProps {
     setLoading?: (loading: boolean) => void;
     setLaptops?: (laptops: Laptop[]) => void;
     loading?: boolean;
+    setAlert?: (msg: string) => void;
 }
 
 const SearchButton: React.FC<SearchButtonProps> = ({

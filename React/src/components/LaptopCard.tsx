@@ -18,24 +18,16 @@ import {
     ExternalLink,
     X
 } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 
 interface Props {
     laptop: Laptop;
 }
 
-interface StoreInfo {
-    name: string;
-    price: number;
-    url: string; // affiliate link
-    logoUrl: string;
-    shipping: string;
-    availability: string;
-    deliveryTime: string;
-    trusted: boolean;
-}
+
 
 interface SpecItem {
-    icon: React.ComponentType<any>;
+    icon: React.ComponentType<LucideProps>;
     label: string;
     value: string;
     bgColor: string;
@@ -121,14 +113,16 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         { icon: RotateCcw, label: "Convertible", value: laptop.Convertible ? "Yes" : "No", bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
     ];
 
-    const stores: StoreInfo[] = [
+    const stores: { name: string; price: number; url: string; logoUrl: string; trusted: boolean; shipping?: string; availability?: string; deliveryTime?: string; alt?: string }[] = [
         {
-            name: laptop.Store || "Store principale",
+            name: laptop.Store || "Unknown",
             price: laptop.Price || 0,
-            ...getStoreLogo(laptop.Store || ""),
+            url: laptop.Affiliate_link || "#",
+            logoUrl: getStoreLogo(laptop.Store || "").url,
+            alt: getStoreLogo(laptop.Store || "").alt,
             shipping: "Gratuita",
             availability: "Disponibile",
-            deliveryTime: "1-3 giorni", // Added deliveryTime
+            deliveryTime: "1-3 giorni",
             trusted: true
         },
     ].filter(store => store.price > 0);
@@ -242,7 +236,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                         {store.logoUrl ? (
                             <img
                                 src={store.logoUrl}
-                                alt={store.alt}
+                                alt={store.name}
                                 style={{ height: 18, width: "auto", verticalAlign: "middle", marginRight: 4 }}
                             />
                         ) : (
