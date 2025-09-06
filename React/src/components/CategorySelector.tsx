@@ -51,6 +51,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                     let ringClass = '';
                     if (isPrimary) ringClass = 'ring-4 ring-yellow-400';
                     else if (isSecondary) ringClass = 'ring-4 ring-blue-400';
+
                     return (
                         <button
                             key={category.id}
@@ -58,6 +59,13 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                             className={`relative flex flex-col items-center justify-center p-6 rounded-2xl shadow-lg bg-gradient-to-br ${category.color} transition-transform duration-150 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 ${ringClass}`}
                             onClick={() => handleCategorySelect(category.id)}
                         >
+                            {/* Label for primary/secondary */}
+                            {(isPrimary || isSecondary) && (
+                                <span className={`absolute top-2 right-2 px-2 py-1 text-xs font-bold rounded-full text-white ${isPrimary ? 'bg-yellow-500' : 'bg-blue-500'}`}>
+                    {isPrimary ? 'Primary' : 'Secondary'}
+                </span>
+                            )}
+
                             <span className="text-4xl mb-2">{category.emoji}</span>
                             <span className="text-xl font-bold text-white mb-1">{t(category.titleKey)}</span>
                             <span className="text-sm text-gray-200">{t(category.descriptionKey)}</span>
@@ -70,3 +78,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
 };
 
 export default CategorySelector;
+
+
+
+
