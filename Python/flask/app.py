@@ -1,11 +1,14 @@
 import os
 
 from flask import Flask, render_template
+from flask_cors import CORS
 
 from Python.src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from Python.src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
+CORS(app, origins=["http://localhost:5173", "https://findyourlaptop-1.onrender.com/"])
+
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
 
@@ -34,6 +37,7 @@ def ClassifiedLaptop(name):
     except Exception as e:
         print(e)
         return "Error: " + str(e), 500
+
 
 
 if __name__ == '__main__':

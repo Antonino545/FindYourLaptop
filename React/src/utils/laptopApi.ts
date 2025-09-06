@@ -5,7 +5,7 @@ export async function fetchLaptops(
   category1: string,
   category2: string
 ): Promise<Laptop[]> {
-  const API_BASE_URL = '/ClassifiedLaptop/'; // Use relative path for Vite proxy
+  const API_BASE_URL = 'ClassifiedLaptop/'; // Use relative path for Vite proxy
   const filename = `${category1.trim()}_${category2.trim()}`;
   try {
     const response = await axios.post(`https://antonino545.eu.pythonanywhere.com/${API_BASE_URL}${filename}`, {}, { timeout: 10000 });
