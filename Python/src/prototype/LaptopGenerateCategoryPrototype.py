@@ -196,7 +196,7 @@ def create_prototype(category: str, df: pd.DataFrame):
 
 
 if __name__ == "__main__":
-    categoryes=['workstation','creative','travel','education','gaming','everyday','professional','business']
+    categoryes=['workstation','creative','travel','education','gaming','everyday','professional','office']
     try:
         print("Loading data from Parquet file...")
         df = pd.read_parquet(Conf.INPUT_PATH)

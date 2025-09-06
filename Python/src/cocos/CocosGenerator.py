@@ -31,7 +31,7 @@ def get_properties(file_path):
 
     return list_rigid, list_typical, len(data)
 
-def create_cocos(head_file, modifier_file, output_dir='../../data/cocos'):
+def create_cocos(head_file, modifier_file, output_dir='../../../data/cocos'):
     head_name = os.path.splitext(os.path.basename(head_file))[0]
     modifier_name = os.path.splitext(os.path.basename(modifier_file))[0]
 
