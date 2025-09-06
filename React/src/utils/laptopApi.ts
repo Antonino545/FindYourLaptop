@@ -23,7 +23,20 @@ export function filterLaptopsByBudget(laptops: Laptop[], budget: { min: number; 
   return laptops.filter(laptop => laptop.Price >= budget.min && laptop.Price <= budget.max);
 }
 
-export function filterLaptopsByAdvanced(laptops: Laptop[], filters: Partial<Laptop>): Laptop[] {
-  // TODO: Implement advanced filters (os, screenSize, ram, gpuType)
-  return laptops;
+export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
+    os: string;
+    ram: string;
+    storage: string;
+    processor: string;
+    graphics: string;
+    budget: { min: number; max: number };
+}): Laptop[] {
+  return laptops.filter(laptop => {
+    if (filters.os && laptop.OS !== filters.os) return false;
+    if (filters.ram && laptop.RAM !== filters.ram) return false;
+    if (filters.storage && laptop.Storage !== filters.storage) return false;
+    if (filters.processor && laptop.CPU !== filters.processor) return false;
+    return !(filters.graphics && laptop.GPU !== filters.graphics);
+
+  });
 }
