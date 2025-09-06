@@ -2,6 +2,7 @@ import React from 'react';
 import { fetchLaptops, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SearchButtonProps {
     selectedCategories: {
@@ -30,13 +31,14 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     loading
 }) => {
     const { setAlert } = useAppState();
+    const { t } = useLanguage();
     const handleClick = async () => {
         if (!selectedCategories.primary || !selectedCategories.secondary) {
-            setAlert('Seleziona utilizzo principale e secondario');
+            setAlert(t('selectPrimaryUse'));
             return;
         }
         if (selectedCategories.primary === selectedCategories.secondary) {
-            setAlert('Seleziona due categorie diverse');
+            setAlert(t('selectSecondaryUse'));
             return;
         }
         setAlert('');
@@ -60,7 +62,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
                 onClick={handleClick}
                 disabled={loading}
             >
-                {loading ? "Cercando..." : "Cerca il laptop perfetto"}
+                {loading ? "Cercando..." : t('findLaptop')}
             </button>
         </div>
     );
