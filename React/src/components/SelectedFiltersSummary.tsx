@@ -1,13 +1,14 @@
 import type { FC } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { getDisplayValue } from '../lib/displayMaps';
+import type { Category } from '../lib/CategoryData';
 
 export interface SelectedFiltersSummaryProps {
     selectedCategories: {
         primary: string | null;
         secondary: string | null;
     };
-    categories: Array<{ id: string; title: string }>;
+    categories: Category[];
     filters: {
         os: string;
         ram: string;
@@ -27,12 +28,12 @@ const SelectedFiltersSummary: FC<SelectedFiltersSummaryProps> = ({ selectedCateg
                 <div className="flex flex-wrap gap-2">
                     {selectedCategories.primary && (
                         <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium">
-                            {t('primaryUsage')}: {categories.find((c) => c.id === selectedCategories.primary)?.title}
+                            {t('primaryUsage')}: {t(categories.find((c) => c.id === selectedCategories.primary)?.titleKey || '')}
                         </span>
                     )}
                     {selectedCategories.secondary && (
                         <span className="bg-gradient-to-r from-blue-400 to-cyan-500 text-white px-4 py-2 rounded-full text-sm font-medium">
-                            {t('secondaryUsage')}: {categories.find((c) => c.id === selectedCategories.secondary)?.title}
+                            {t('secondaryUsage')}: {t(categories.find((c) => c.id === selectedCategories.secondary)?.titleKey || '')}
                         </span>
                     )}
                     {Object.entries(filters).map(([key, value]) => {

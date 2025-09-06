@@ -5,8 +5,8 @@ from dataclasses import dataclass
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
-from Python.src.classifier.ScoreClassifier import ScoreClassifier
-from Python.src.cocos.CocosReader import read_cocos_with_scene, logger
+from src.classifier.ScoreClassifier import ScoreClassifier
+from src.cocos.CocosReader import read_cocos_with_scene, logger
 
 
 @dataclass

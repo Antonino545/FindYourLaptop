@@ -3,11 +3,11 @@ import os
 from flask import Flask, render_template
 from flask_cors import CORS
 
-from Python.src.classifier.ClassifiedThresholdBased import LaptopClassifier
-from Python.src.classifier.ScoreClassifier import ScoreClassifier
+from src.classifier.ClassifiedThresholdBased import LaptopClassifier
+from src.classifier.ScoreClassifier import ScoreClassifier
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173", "https://findyourlaptop-1.onrender.com/"])
+CORS(app, origins=["http://localhost:5173", "https://findyourlaptop-1.onrender.com/","http://localhost:4173/"])
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)

@@ -14,7 +14,7 @@ export interface AdvancedFiltersProps {
         budget: { min: number; max: number };
     };
     handleFilterChange: (filterType: string, value: string) => void;
-    osOptions: string[];
+    osOptions: { value: string; label: string }[];
     ramOptions: { value: number; label: string }[];
     storageOptions: { value: number; label: string }[];
     processorOptions: string[];
