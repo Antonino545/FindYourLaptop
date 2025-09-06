@@ -8,7 +8,7 @@ export async function fetchLaptops(
   const API_BASE_URL = '/ClassifiedLaptop/'; // Use relative path for Vite proxy
   const filename = `${category1.trim()}_${category2.trim()}`;
   try {
-    const response = await axios.post(`${API_BASE_URL}${filename}`, {}, { timeout: 10000 });
+    const response = await axios.post(`https://antonino545.eu.pythonanywhere.com/${API_BASE_URL}${filename}`, {}, { timeout: 10000 });
     if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
       return [];
     }
