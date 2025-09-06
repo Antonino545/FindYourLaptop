@@ -30,7 +30,7 @@ def ClassifiedLaptop(name):
     CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.txt')
 
     try:
-        result = classifier.classify_single(CocosPath, name, laptop_path, balanced=True)
+        result = classifier.classify_single(CocosPath, name, laptop_path)
         if result.df is None:
             return 'Nodata'
         return result.df.to_json(orient='records')
