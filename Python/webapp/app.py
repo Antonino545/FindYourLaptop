@@ -22,9 +22,8 @@ def index():
     return render_template('index.html', templates_path=templates_path)
 
 
-@cross_origin(origins="https://findyourlaptop.onrender.com")
-
 @app.route('/ClassifiedLaptop/<name>', methods=['POST'])
+@cross_origin(origins="https://findyourlaptop.onrender.com")
 def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')
