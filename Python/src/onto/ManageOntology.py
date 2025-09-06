@@ -18,7 +18,7 @@ class ManageOntology:
         self.modifier = self.create_class('modifier')
 
         self.columns = [
-            'DiskCapacity', 'CPU', 'GPU', 'OS',
+            'Storage', 'CPU', 'GPU', 'OS',
             'ItemWeight', 'Resolution', 'RAM',
             'Length', 'Width', 'Height',
             'DedicatedGPU', 'ScreenSize', 'Touchscreen', 'Convertable'

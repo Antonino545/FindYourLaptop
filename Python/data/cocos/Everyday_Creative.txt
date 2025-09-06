@@ -14,114 +14,122 @@ Modifier Concept Count : 1
 #Head Typical Properties
 Col: Storage
   T(head),(index:0), 256gb, (prob: 0.9)
-  T(head),(index:1), 128gb, (prob: 0.81)
-  T(head),(index:2), 64gb, (prob: 0.7)
-  T(head),(index:3), 16gb, (prob: 0.6)
-  T(head),(index:4), 32gb, (prob: 0.66)
-  T(head),(index:5), 512gb, (prob: 0.73)
-  T(head),(index:6), 1tb, (prob: 0.67)
-  T(head),(index:7), 500gb, (prob: 0.61)
+  T(head),(index:1), 512, (prob: 0.6)
+  T(head),(index:2), 128gb, (prob: 0.81)
+  T(head),(index:3), 64gb, (prob: 0.7)
+  T(head),(index:4), 16gb, (prob: 0.61)
+  T(head),(index:5), 32gb, (prob: 0.67)
+  T(head),(index:6), 512gb, (prob: 0.74)
+  T(head),(index:7), 1tb, (prob: 0.67)
+  T(head),(index:8), 500gb, (prob: 0.61)
 Col: CPU
-  T(head),(index:8), i5, (prob: 0.9)
-  T(head),(index:9), r3, (prob: 0.64)
-  T(head),(index:10), celeron, (prob: 0.87)
-  T(head),(index:11), a4, (prob: 0.6)
-  T(head),(index:12), pentium, (prob: 0.65)
-  T(head),(index:13), a9, (prob: 0.6)
-  T(head),(index:14), i3, (prob: 0.74)
+  T(head),(index:9), i5, (prob: 0.9)
+  T(head),(index:10), i3, (prob: 0.74)
+  T(head),(index:11), celeron, (prob: 0.87)
+  T(head),(index:12), a4, (prob: 0.6)
+  T(head),(index:13), pentium, (prob: 0.65)
+  T(head),(index:14), a9, (prob: 0.6)
   T(head),(index:15), a6, (prob: 0.61)
   T(head),(index:16), r5, (prob: 0.66)
   T(head),(index:17), athlon-silver-3050u, (prob: 0.6)
-  T(head),(index:18), athlon-gold-3150u, (prob: 0.6)
+  T(head),(index:18), r3, (prob: 0.64)
+  T(head),(index:19), athlon-gold-3150u, (prob: 0.6)
 Col: GPU
-  T(head),(index:19), integrated, (prob: 0.9)
-  T(head),(index:20), iris, (prob: 0.6)
-  T(head),(index:21), intel, (prob: 0.6)
-  T(head),(index:22), graphics, (prob: 0.6)
-  T(head),(index:23), nvidia-gtx-1650, (prob: 0.6)
+  T(head),(index:20), integrated, (prob: 0.9)
+  T(head),(index:21), iris, (prob: 0.6)
+  T(head),(index:22), xe, (prob: 0.6)
+  T(head),(index:23), graphics, (prob: 0.6)
+  T(head),(index:24), intel, (prob: 0.6)
+  T(head),(index:25), nvidia-gtx-1650, (prob: 0.6)
 Col: OS
-  T(head),(index:24), windows, (prob: 0.9)
-  T(head),(index:25), chrome-os, (prob: 0.6)
+  T(head),(index:26), windows, (prob: 0.9)
+  T(head),(index:27), chrome-os, (prob: 0.6)
 Col: ItemWeight
-  T(head),(index:26), medium, (prob: 0.9)
-  T(head),(index:27), light, (prob: 0.6)
+  T(head),(index:28), medium, (prob: 0.9)
+  T(head),(index:29), light, (prob: 0.6)
 Col: Resolution
-  T(head),(index:28), 1920x1080, (prob: 0.87)
-  T(head),(index:29), 1366x768, (prob: 0.9)
-  T(head),(index:30), 1600x900, (prob: 0.6)
+  T(head),(index:30), 1920x1080, (prob: 0.87)
+  T(head),(index:31), 1366x768, (prob: 0.9)
+  T(head),(index:32), 1600x900, (prob: 0.6)
 Col: RAM
-  T(head),(index:31), 8, (prob: 0.9)
-  T(head),(index:32), 4, (prob: 0.6)
-Col: DedicatedGPU
-  T(head),(index:33), false, (prob: 0.9)
-Col: ScreenSize
-  T(head),(index:34), 15.6, (prob: 0.9)
-  T(head),(index:35), 13.3, (prob: 0.6)
-  T(head),(index:36), 11.6, (prob: 0.65)
-  T(head),(index:37), 17.3, (prob: 0.62)
-Col: Touchscreen
-  T(head),(index:38), false, (prob: 0.9)
+  T(head),(index:33), 8, (prob: 0.9)
+  T(head),(index:34), 4, (prob: 0.6)
 Col: Length
-  T(head),(index:39), compact, (prob: 0.9)
-  T(head),(index:40), standard, (prob: 0.6)
+  T(head),(index:35), compact, (prob: 0.9)
+  T(head),(index:36), standard, (prob: 0.6)
 Col: Width
-  T(head),(index:41), narrow, (prob: 0.9)
-  T(head),(index:42), medium, (prob: 0.6)
+  T(head),(index:37), narrow, (prob: 0.9)
+  T(head),(index:38), medium, (prob: 0.6)
 Col: Height
-  T(head),(index:43), medium, (prob: 0.9)
+  T(head),(index:39), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(head),(index:40), false, (prob: 0.9)
+Col: ScreenSize
+  T(head),(index:41), 15.6, (prob: 0.9)
+  T(head),(index:42), 13.3, (prob: 0.6)
+  T(head),(index:43), 11.6, (prob: 0.65)
+  T(head),(index:44), 17.3, (prob: 0.62)
+Col: Touchscreen
+  T(head),(index:45), false, (prob: 0.9)
 
 #Modifier Typical Properties
 Col: Storage
-  T(modifier),(index:44), 1tb, (prob: 0.9)
-  T(modifier),(index:45), 2tb, (prob: 0.6)
-  T(modifier),(index:46), 512gb, (prob: 0.67)
-  T(modifier),(index:47), 512, (prob: 0.63)
+  T(modifier),(index:46), 1tb, (prob: 0.9)
+  T(modifier),(index:47), 2tb, (prob: 0.6)
+  T(modifier),(index:48), 512gb, (prob: 0.67)
+  T(modifier),(index:49), 1000, (prob: 0.6)
+  T(modifier),(index:50), 512, (prob: 0.64)
 Col: CPU
-  T(modifier),(index:48), i9, (prob: 0.73)
-  T(modifier),(index:49), r7, (prob: 0.6)
-  T(modifier),(index:50), i7, (prob: 0.9)
-  T(modifier),(index:51), apple-m4, (prob: 0.65)
+  T(modifier),(index:51), i9, (prob: 0.73)
+  T(modifier),(index:52), r7, (prob: 0.6)
+  T(modifier),(index:53), i7, (prob: 0.9)
+  T(modifier),(index:54), m4, (prob: 0.65)
 Col: GPU
-  T(modifier),(index:52), nvidia-rtx-3050-ti, (prob: 0.66)
-  T(modifier),(index:53), nvidia-rtx-3070, (prob: 0.61)
-  T(modifier),(index:54), nvidia-rtx-3060, (prob: 0.75)
-  T(modifier),(index:55), nvidia-rtx-3080, (prob: 0.61)
-  T(modifier),(index:56), nvidia-rtx-2060, (prob: 0.73)
-  T(modifier),(index:57), nvidia-rtx-3050, (prob: 0.66)
-  T(modifier),(index:58), apple, (prob: 0.9)
-  T(modifier),(index:59), gpu, (prob: 0.9)
-  T(modifier),(index:60), nvidia-gtx-1650-ti, (prob: 0.75)
-  T(modifier),(index:61), integrated, (prob: 0.68)
-  T(modifier),(index:62), nvidia-gtx-1650, (prob: 0.69)
-  T(modifier),(index:63), graphics, (prob: 0.6)
+  T(modifier),(index:55), rtx, (prob: 0.6)
+  T(modifier),(index:56), nvidia-rtx-3050-ti, (prob: 0.66)
+  T(modifier),(index:57), nvidia-rtx-3070, (prob: 0.61)
+  T(modifier),(index:58), nvidia-rtx-3060, (prob: 0.73)
+  T(modifier),(index:59), nvidia-rtx-3080, (prob: 0.61)
+  T(modifier),(index:60), nvidia-rtx-2060, (prob: 0.72)
+  T(modifier),(index:61), nvidia-rtx-3050, (prob: 0.66)
+  T(modifier),(index:62), nvidia-rtx-2070, (prob: 0.6)
+  T(modifier),(index:63), apple, (prob: 0.87)
+  T(modifier),(index:64), gpu, (prob: 0.9)
+  T(modifier),(index:65), graphics, (prob: 0.6)
+  T(modifier),(index:66), nvidia-gtx-1650-ti, (prob: 0.74)
+  T(modifier),(index:67), integrated, (prob: 0.68)
+  T(modifier),(index:68), nvidia-gtx-1650, (prob: 0.68)
 Col: OS
-  T(modifier),(index:64), windows, (prob: 0.9)
+  T(modifier),(index:69), windows, (prob: 0.9)
 Col: ItemWeight
-  T(modifier),(index:65), heavy, (prob: 0.9)
-  T(modifier),(index:66), very-heavy, (prob: 0.6)
-Col: RAM
-  T(modifier),(index:67), 32, (prob: 0.6)
-  T(modifier),(index:68), 16, (prob: 0.9)
-Col: Length
-  T(modifier),(index:69), standard, (prob: 0.6)
-  T(modifier),(index:70), ultra-compact, (prob: 0.9)
-Col: Height
-  T(modifier),(index:71), medium, (prob: 0.9)
-Col: DedicatedGPU
-  T(modifier),(index:72), true, (prob: 0.9)
-Col: ScreenSize
-  T(modifier),(index:73), 15.6, (prob: 0.9)
-Col: Touchscreen
-  T(modifier),(index:74), false, (prob: 0.9)
+  T(modifier),(index:70), very-heavy, (prob: 0.6)
+  T(modifier),(index:71), heavy, (prob: 0.9)
 Col: Resolution
-  T(modifier),(index:75), 3840x2160, (prob: 0.9)
-  T(modifier),(index:76), 1920x1080, (prob: 0.73)
-  T(modifier),(index:77), 1920x1200, (prob: 0.61)
-  T(modifier),(index:78), 3024x1964, (prob: 0.61)
-  T(modifier),(index:79), 2560x1664, (prob: 0.61)
-  T(modifier),(index:80), 2880x1864, (prob: 0.6)
+  T(modifier),(index:72), 2560x1600, (prob: 0.6)
+  T(modifier),(index:73), 3840x2160, (prob: 0.9)
+  T(modifier),(index:74), 1920x1080, (prob: 0.74)
+  T(modifier),(index:75), 1920x1200, (prob: 0.61)
+  T(modifier),(index:76), 2560x1664, (prob: 0.61)
+  T(modifier),(index:77), 3024x1964, (prob: 0.61)
+  T(modifier),(index:78), 2880x1864, (prob: 0.61)
+Col: RAM
+  T(modifier),(index:79), 32, (prob: 0.6)
+  T(modifier),(index:80), 16, (prob: 0.9)
+Col: Length
+  T(modifier),(index:81), ultra-compact, (prob: 0.9)
+  T(modifier),(index:82), standard, (prob: 0.6)
 Col: Width
-  T(modifier),(index:81), medium, (prob: 0.9)
+  T(modifier),(index:83), medium, (prob: 0.9)
+Col: Height
+  T(modifier),(index:84), thin, (prob: 0.6)
+  T(modifier),(index:85), medium, (prob: 0.9)
+Col: DedicatedGPU
+  T(modifier),(index:86), true, (prob: 0.9)
+Col: ScreenSize
+  T(modifier),(index:87), 15.6, (prob: 0.9)
+  T(modifier),(index:88), 14.2, (prob: 0.6)
+Col: Touchscreen
+  T(modifier),(index:89), false, (prob: 0.9)
 
 #Modifier Rigid Properties
 
