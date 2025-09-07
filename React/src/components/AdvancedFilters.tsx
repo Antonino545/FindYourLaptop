@@ -1,6 +1,7 @@
 import type {FC} from 'react';
 import { Filter, ChevronDown, Smartphone, Cpu, HardDrive } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getDisplayValue } from '../lib/displayMaps';
 
 export interface AdvancedFiltersProps {
     showFilters: boolean;
@@ -10,18 +11,16 @@ export interface AdvancedFiltersProps {
         ram: string;
         storage: string;
         processor: string;
-        graphics: string;
         budget: { min: number; max: number };
     };
     handleFilterChange: (filterType: string, value: string) => void;
     osOptions: { value: string; label: string }[];
     ramOptions: { value: number; label: string }[];
-    storageOptions: { value: number; label: string }[];
+    storageOptions: { value: string; label: string }[];
     processorOptions: string[];
-    graphicsOptions: string[];
 }
 
-const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters, filters, handleFilterChange, osOptions, ramOptions, storageOptions, processorOptions, graphicsOptions }) => {
+const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters, filters, handleFilterChange, osOptions, ramOptions, storageOptions, processorOptions }) => {
     const { t } = useLanguage();
     return (
         <div className="mb-8 sm:mb-12">
@@ -51,7 +50,10 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                             >
                                 <option value="">{t('osAll')}</option>
                                 {osOptions.map(os => (
-                                    <option key={os.value} value={os.value} className="bg-gray-800">{t(os.label)}</option>
+                                    <option key={os.value} value={os.value} className="bg-gray-800">
+                                        {/* Use display mapping for label */}
+                                        {getDisplayValue('os', os.value, t)}
+                                    </option>
                                 ))}
                             </select>
                         </div>
@@ -59,7 +61,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                         <div>
                             <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
                                 <Cpu className="w-4 h-4 mr-2" />
-                                {t('ramLabel')}
+                                RAM
                             </label>
                             <select
                                 className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
@@ -100,20 +102,6 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                                 <option value="">{t('processor')}</option>
                                 {processorOptions.map(processor => (
                                     <option key={processor} value={processor} className="bg-gray-800">{processor}</option>
-                                ))}
-                            </select>
-                        </div>
-                        {/* Scheda Grafica */}
-                        <div>
-                            <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">{t('gpuLabel')}</label>
-                            <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
-                                value={filters.graphics}
-                                onChange={(e) => handleFilterChange('graphics', e.target.value)}
-                            >
-                                <option value="">{t('gpuAll')}</option>
-                                {graphicsOptions.map(graphics => (
-                                    <option key={graphics} value={graphics} className="bg-gray-800">{graphics}</option>
                                 ))}
                             </select>
                         </div>

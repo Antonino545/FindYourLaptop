@@ -59,24 +59,25 @@ function MainApp() {
     };
 
     const osOptions = [
-        { value: 'Windows', label: 'osWindows' },
-        { value: 'Macos', label: 'osMacos' },
-        { value: 'chromeos', label: 'osLinux' } // Add translation key for ChromeOS if needed
+        { value: 'windows', label: 'osWindows' },
+        { value: 'Mac-os', label: 'osMacos' },
+        { value: 'Chrome-os', label: 'ChomeOs' } // Add translation key for ChromeOS if needed
     ];
     const ramOptions = [
-        { value: 8, label: t('ram8') },
-        { value: 16, label: t('ram16') },
-        { value: 32, label: t('ram32') },
-        { value: 64, label: '64 GB+' } // Add translation key if needed
+
+        { value: 4, label: t('4 GB') },
+        { value: 8, label: t('8 GB') },
+        { value: 16, label: t('16 GB') },
+        { value: 32, label: t('32 GB') },
+        { value: 64, label: '64 GB' }
     ];
     const storageOptions = [
-        { value: 256, label: t('storage256') },
-        { value: 512, label: t('storage512') },
-        { value: 1024, label: t('storage1tb') },
-        { value: 2048, label: '2 TB+' } // Add translation key if needed
+        { value: "256gb", label: t('256 GB') },
+        { value: "512gb", label: t('512 GB') },
+        { value: "1tb", label: t('1 TB') },
+        { value: "2tb", label: '2 TB' } // Add translation key if needed
     ];
     const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
-    const graphicsOptions = ['Integrata', 'NVIDIA GTX', 'NVIDIA RTX', 'AMD Radeon', 'Apple GPU'];
 
     return (
         <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
@@ -99,7 +100,6 @@ function MainApp() {
                         ramOptions={ramOptions}
                         storageOptions={storageOptions}
                         processorOptions={processorOptions}
-                        graphicsOptions={graphicsOptions}
                     />
                     {/* Budget Section */}
                     <BudgetSelector

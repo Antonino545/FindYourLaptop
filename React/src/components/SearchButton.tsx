@@ -48,6 +48,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
             laptops = filterLaptopsByBudget(laptops, filters.budget);
             laptops = filterLaptopsByAdvanced(laptops, filters);
+            laptops.sort((a, b) =>  b.Score-a.Score );
             if (setLaptops) setLaptops(laptops);
             if (laptops.length === 0) setAlert('Nessun laptop trovato');
         } finally {

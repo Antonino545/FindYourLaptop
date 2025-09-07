@@ -40,7 +40,7 @@ const SelectedFiltersSummary: FC<SelectedFiltersSummaryProps> = ({ selectedCateg
                         if (key === 'budget') return null;
                         if (value && value !== '') {
                             const label = t(key + 'Label') || t(key);
-                            const displayValue = getDisplayValue(key, String(value), t);
+                            const displayValue = getDisplayValue(key, String(value).replace("-",""), t);
                             return (
                                 <span key={key} className="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium">
                                     {label}: {displayValue}
