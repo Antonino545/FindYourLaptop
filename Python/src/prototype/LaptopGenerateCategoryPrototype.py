@@ -26,7 +26,7 @@ def clean_word(word: str) -> str:
     word = word.lower()
 
     # Pattern to identify specific CPU terms
-    match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
+    match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen|iu\d|ra\d)\b', word)
     if match:
         return match.group(0)
     match = re.match(r'\b(athlon)\b', word)
