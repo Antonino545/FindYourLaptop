@@ -278,6 +278,9 @@ class LaptopClassifier:
         # Balanced classification with proportional requirements
         scorePercentageHead= 0.5
         scorePercentageModifier= 0.4
+        if name == "Creative_Gaming" or name== "Gaming_Creative":
+            scorePercentageHead= 0.6
+            scorePercentageModifier= 0.3
 
         balanced_mask = (
                 (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
@@ -330,9 +333,9 @@ class LaptopClassifier:
             self._classify_rows(df, name)
 
             # Filter to only classified results
-            classified_df = df[df['Classification'] == name].copy()
+            classified_df = df.copy()
             if not classified_df.empty:
-                classified_df = classified_df.drop(columns='Classification')
+                classified_df = classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'])
                 classified_df = classified_df[classified_df['Store'] !='Amazon']
             return ClassificationResult(name, classified_df if not classified_df.empty else None)
 
