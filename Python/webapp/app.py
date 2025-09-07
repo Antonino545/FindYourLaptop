@@ -26,7 +26,7 @@ def index():
 def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')
-    CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.txt')
+    CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.json')
 
     try:
         result = classifier.classify_single(CocosPath, name, laptop_path)

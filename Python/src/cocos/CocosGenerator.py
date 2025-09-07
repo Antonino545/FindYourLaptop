@@ -14,66 +14,63 @@ def read_json(file_path):
 def get_properties(file_path):
     data = read_json(file_path)
     if not data:
-        return [], [], 0
+        return {}, {}, 0
 
-    list_rigid, list_typical = [], []
-    column_counts = {}
-
+    rigid_props = {}
+    typical_props = {}
     for category_data in data.values():
         for column, column_properties in category_data.items():
-            column_str = str(column)
-            column_counts.setdefault(column_str, 0)
-
             for attribute, score in column_properties.items():
-                property_obj = {"attribute": attribute, "prob": score, "column": column_str, "index": 0}
-                (list_rigid if score == 1 else list_typical).append(property_obj)
-                column_counts[column_str] += 1
+                if score == 1:
+                    rigid_props.setdefault(column, []).append(attribute)
+                else:
+                    typical_props.setdefault(column, []).append({
+                        "attribute": attribute,
+                        "prob": score,
+                        "column": column
+                    })
 
-    return list_rigid, list_typical, len(data)
+    total_count = len(data)
+    return rigid_props, typical_props, total_count
 
-def create_cocos(head_file, modifier_file, output_dir='../../../data/cocos'):
+def create_cocos_json(head_file, modifier_file, output_dir='../../../data/cocos'):
     head_name = os.path.splitext(os.path.basename(head_file))[0]
     modifier_name = os.path.splitext(os.path.basename(modifier_file))[0]
 
     head_rigid, head_typical, n_head = get_properties(head_file)
     modifier_rigid, modifier_typical, n_modifier = get_properties(modifier_file)
+
+    # Add an index to typical properties
+    index_counter = 0
+    for props in [head_typical, modifier_typical]:
+        for column, items in props.items():
+            for item in items:
+                item["index"] = index_counter
+                index_counter += 1
+
+    cocos_json = {
+        "title": f"{head_name}#{modifier_name}",
+        "head_concept": {
+            "name": head_name,
+            "count": n_head,
+            "rigid_properties": head_rigid,
+            "typical_properties": head_typical
+        },
+        "modifier_concept": {
+            "name": modifier_name,
+            "count": n_modifier,
+            "rigid_properties": modifier_rigid,
+            "typical_properties": modifier_typical
+        }
+    }
+
     os.makedirs(output_dir, exist_ok=True)
-    output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.txt")
+    output_file = os.path.join(output_dir, f"{head_name}_{modifier_name}.json")
+    with open(output_file, 'w', encoding='utf-8') as f:
+        json.dump(cocos_json, f, indent=4)
 
-    with open(output_file, "w", encoding='utf-8') as f:
-        def write_section(title, content):
-            f.write(f"#{title}\n")
-            for key, value in content.items():
-                f.write(f"{key} : {value}\n")
-            f.write("\n")
-
-        write_section("Title composizione", {"Title": f"{head_name}#{modifier_name}"})
-        write_section("Concetto Principale", {"Head Concept Name": head_name, "Head Concept Count": n_head})
-        write_section("Concetto Modificatore", {"Modifier Concept Name": modifier_name, "Modifier Concept Count": n_modifier})
-
-        property_sections = [
-            ("Head Rigid Properties", head_rigid, "head"),
-            ("Head Typical Properties", head_typical, "T(head)"),
-            ("Modifier Typical Properties", modifier_typical, "T(modifier)"),
-            ("Modifier Rigid Properties", modifier_rigid, "modifier"),
-        ]
-
-        typical_index = 0
-        for section_name, properties, prop_type in property_sections:
-            f.write(f"#{section_name}\n")
-            current_col = None
-            for prop in properties:
-                if prop["column"] != current_col:
-                    f.write(f"Col: {prop['column']}\n")
-                    current_col = prop["column"]
-                if "Typical" in section_name:
-                    f.write(f"  {prop_type},(index:{typical_index}), {prop['attribute']}, (prob: {prop['prob']})\n")
-                    typical_index += 1
-                else:
-                    f.write(f"  {prop_type}, {prop['attribute']}\n")
-            f.write("\n")
-
-    logger.info(f"Created cocos prototype: {output_file}")
+    logger.info(f"Created cocos JSON prototype: {output_file}")
+    return cocos_json
 
 async def process_prototypes(prototype_dir: str) -> None:
     logger.info(f"Processing prototypes in {prototype_dir}")
@@ -87,14 +84,15 @@ async def process_prototypes(prototype_dir: str) -> None:
     for i, file1 in enumerate(json_files, 1):
         for j, file2 in enumerate(json_files, 1):
             if file1 != file2:
-                create_cocos(file1, file2)
+                create_cocos_json(file1, file2)
 
 def main():
     prototype_dir = '../../../data/prototypes'
     asyncio.run(process_prototypes(prototype_dir))
 
 def test():
-    create_cocos('../../../data/prototypes/Workstation.json', '../../../data/prototypes/Chromebook.json')
+    result = create_cocos_json('../../../data/prototypes/Creative.json', '../../../data/prototypes/Gaming.json')
+    print(json.dumps(result, indent=4))
 
 if __name__ == '__main__':
     main()
