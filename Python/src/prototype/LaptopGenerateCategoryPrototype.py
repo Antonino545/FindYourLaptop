@@ -29,9 +29,9 @@ def clean_word(word: str) -> str:
     match = re.match(r'\b(r\d|i\d|celeron|pentium|ryzen)\b', word)
     if match:
         return match.group(0)
-    match = re.match(r'\b(amd-athlon-gold|intel-pentium-silver|amd-athlon-silver)\b', word)
+    match = re.match(r'\b(athlon)\b', word)
     if match:
-        return match.group(0)
+        return "athlon"
     return word
 
 

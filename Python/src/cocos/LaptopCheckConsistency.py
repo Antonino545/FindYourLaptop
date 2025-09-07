@@ -108,14 +108,14 @@ def check_conflicts(typical_attributes, rigid_attributes):
                 if sign1 == '+' and sign2 == '-':
                     conflict = ('R', name1, name2)
                     conflicts.setdefault(col, set()).add(conflict)
-
     # Check rigid-typical conflicts
     for r in rigid_attributes:
         col_ryg = r[0].split(':')[0]
         name_ryg = r[0].split(':')[1]
-
         for t in typical_attributes:
             col_typ, name_typ = t[1].split(':')
+            if col_ryg != col_typ:
+                continue
             # Negative rigid attribute conflicts with typical attribute
             if r[2] == '-' and col_ryg == col_typ and col_typ == 'RAM':
                 if name_ryg == name_typ:
@@ -207,11 +207,9 @@ def laptop_check_consistency(cocs: Dict[str, Any], name: str) -> Tuple[bool, Lis
     Onto = ManageOntology(typical_ontology, rigid_ontology, scene)
     consistenza = Onto.is_consistent()
     print("The cocos file is consistent" if consistenza else "The cocos file is not consistent")
-    if consistenza:
-        print("Scene:")
-        print(f"    {scene}")
-    else:
-        scene = []
+    print("Scene:")
+    print(f"    {scene}")
+
 
     print(f"The result will be saved in the bottom ../../data/cocos/{name}")
 
@@ -283,7 +281,7 @@ async def LaptopCheckConsistency():
     process_all_cocos_files('../../../data/cocos')
 
 
-def test():#!!TODO sistemare consistency
+def test():
     file_path = "../../../data/cocos/Everyday_Gaming.json"
 
     coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
