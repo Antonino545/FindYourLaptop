@@ -239,7 +239,7 @@ def process_all_cocos_files(cocos_path: str) -> None:
         logger.error(f"Invalid directory: {cocos_path}")
         return
 
-    cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.txt')]
+    cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.json')]
     logger.info(f"Found {len(cocos_files)} cocos files in {cocos_path}")
 
     # Iterate through JSON files with a progress bar
@@ -251,16 +251,16 @@ def process_all_cocos_files(cocos_path: str) -> None:
         coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
         consistency, scene = laptop_check_consistency(coco_data, cocos)  # Pass file name directly here
 
-        # Write results to the corresponding file
-        with open(f"{cocos_path}/{cocos}", "a") as f:
-            f.write("-" * 100 + "\n")
-            f.write(f"Result of cocos {cocos.replace('.txt', '')} consistency check:\n")
-            f.write("Consistency check result: " + str(consistency) + "\n")
-            f.write("Scene: " + str(scene) + "\n")
+        # Write results into the cocos file json
+        coco_data['consistency'] = consistency
+        coco_data['scene'] = scene
+        with open(file_path, 'w', encoding='utf-8') as file:
+            import json
+            json.dump(coco_data, file, indent=4, ensure_ascii=False)
 
     print("-" * 100)
     print("All cocos files processed")
-    print("Results saved in the bottom of each file cocos in ../../data/cocos")
+    print("Results saved in the bottom of each file cocos in ../../..data/cocos")
 
 
 def checkJava():
@@ -283,10 +283,18 @@ async def LaptopCheckConsistency():
     process_all_cocos_files('../../../data/cocos')
 
 
-def test():
-    file_path = "../../data/cocos/Apple_Chromebook.txt"
-    data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-    laptop_check_consistency(data, "Apple_Chromebook.txt")
+def test():#!!TODO sistemare consistency
+    file_path = "../../../data/cocos/Everyday_Gaming.json"
+
+    coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
+    consistency, scene = laptop_check_consistency(coco_data, "Everyday_Gaming.json")  # Pass file name directly here
+
+    # Write results into the cocos file json
+    coco_data['consistency'] = consistency
+    coco_data['scene'] = scene
+    with open(file_path, 'w', encoding='utf-8') as file:
+        import json
+        json.dump(coco_data, file, indent=4, ensure_ascii=False)
 
 
 if __name__ == '__main__':
