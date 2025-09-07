@@ -28,5 +28,7 @@ Python/notebooks/Euronics/euronics_laptops_merged.csv
 Python/notebooks/Euronics/euronics_cache.sqlite
 React/node_modules
 data/processed
-data/prototypes
 Python/notebooks/Euronics/__pycache__/
+# Environment variables
+.env
+.env.local
