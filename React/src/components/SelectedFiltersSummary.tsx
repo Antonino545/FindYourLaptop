@@ -23,16 +23,16 @@ const SelectedFiltersSummary: FC<SelectedFiltersSummaryProps> = ({ selectedCateg
     const { t } = useLanguage();
     return (
         (selectedCategories.primary || selectedCategories.secondary || Object.values(filters).some(v => v !== '' && typeof v !== 'object')) && (
-            <div className="mt-8 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20">
-                <h3 className="text-lg font-bold text-white mb-4">{t('advancedFilters')}</h3>
+            <div className="mt-8 p-6 bg-[#1e1e2e]/80 backdrop-blur-md rounded-2xl border border-[#313244]">
+                <h3 className="text-lg font-bold text-[#cdd6f4] mb-4">{t('advancedFilters')}</h3>
                 <div className="flex flex-wrap gap-2">
                     {selectedCategories.primary && (
-                        <span className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                        <span className="bg-gradient-to-r from-[#f9e2af] to-[#fab387] text-[#1e1e2e] px-4 py-2 rounded-full text-sm font-medium">
                             {t('primaryUsage')}: {t(categories.find((c) => c.id === selectedCategories.primary)?.titleKey || '')}
                         </span>
                     )}
                     {selectedCategories.secondary && (
-                        <span className="bg-gradient-to-r from-blue-400 to-cyan-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                        <span className="bg-gradient-to-r from-[#89b4fa] to-[#cba6f7] text-[#1e1e2e] px-4 py-2 rounded-full text-sm font-medium">
                             {t('secondaryUsage')}: {t(categories.find((c) => c.id === selectedCategories.secondary)?.titleKey || '')}
                         </span>
                     )}
@@ -42,14 +42,14 @@ const SelectedFiltersSummary: FC<SelectedFiltersSummaryProps> = ({ selectedCateg
                             const label = t(key + 'Label') || t(key);
                             const displayValue = getDisplayValue(key, String(value).replace("-",""), t);
                             return (
-                                <span key={key} className="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                                <span key={key} className="bg-[#cba6f7] text-[#1e1e2e] px-4 py-2 rounded-full text-sm font-medium">
                                     {label}: {displayValue}
                                 </span>
                             );
                         }
                         return null;
                     })}
-                    <span className="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                    <span className="bg-[#a6e3a1] text-[#1e1e2e] px-4 py-2 rounded-full text-sm font-medium">
                         €{filters.budget.min} - €{filters.budget.max}
                     </span>
                 </div>

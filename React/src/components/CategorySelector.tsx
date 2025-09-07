@@ -1,11 +1,11 @@
-import type { FC } from 'react';
+import React, { type FC } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 export interface Category {
     id: string;
     titleKey: string;
     descriptionKey: string;
-    icon: any;
+    icon: React.ComponentType<never> ;
     color: string;
     emoji: string;
 }
@@ -78,6 +78,9 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
 };
 
 export default CategorySelector;
+
+
+
 
 
 
