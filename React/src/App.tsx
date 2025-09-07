@@ -80,9 +80,9 @@ function MainApp() {
     const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
 
     return (
-        <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        <div className="bg-[#1e1e2e]">
             <Navbar />
-            <div className="min-h-screen  ">
+            <div className="min-h-screen">
                 <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
                     {/* Header */}
                     <CategorySelector
@@ -124,7 +124,7 @@ function MainApp() {
                         filters={filters}
                     />
                     {/* Results Section */}
-                        <LaptopResults />
+                    <LaptopResults />
                     <AlertContainer />
 
                     <Footer />

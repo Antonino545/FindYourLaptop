@@ -24,27 +24,27 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
     const { t } = useLanguage();
     return (
         <div className="mb-8 sm:mb-12">
-            <div className="bg-white/10 backdrop-blur-md rounded-3xl p-4 sm:p-8 border border-white/20">
+            <div className="bg-[#181825] rounded-2xl p-4 border border-[#313244]">
                 <div
                     className="flex flex-col sm:flex-row items-start sm:items-center justify-between cursor-pointer mb-4 sm:mb-6 gap-2"
                     onClick={() => setShowFilters(!showFilters)}
                 >
-                    <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center">
-                        <Filter className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#cba6f7] flex items-center">
+                        <Filter className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-[#94e2d5]" />
                         {t('advancedFilters')}
                     </h2>
-                    <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-white transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-[#cba6f7] transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
                 </div>
                 <div className={`transition-all duration-500 overflow-hidden ${showFilters ? 'max-h-[40rem] opacity-100' : 'max-h-0 opacity-0'}`}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                         {/* Sistema Operativo */}
                         <div>
-                            <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
-                                <Smartphone className="w-4 h-4 mr-2" />
+                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                                <Smartphone className="w-4 h-4 mr-2 text-[#94e2d5]" />
                                 {t('osLabel')}
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
+                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#94e2d5] text-[#cdd6f4] focus:ring-2 focus:ring-[#94e2d5] focus:border-transparent transition-all"
                                 value={filters.os}
                                 onChange={(e) => handleFilterChange('os', e.target.value)}
                             >
@@ -59,12 +59,12 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                         </div>
                         {/* RAM */}
                         <div>
-                            <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
-                                <Cpu className="w-4 h-4 mr-2" />
+                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                                <Cpu className="w-4 h-4 mr-2 text-[#94e2d5]" />
                                 RAM
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
+                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#94e2d5] text-[#cdd6f4] focus:ring-2 focus:ring-[#94e2d5] focus:border-transparent transition-all"
                                 value={filters.ram}
                                 onChange={(e) => handleFilterChange('ram', e.target.value)}
                             >
@@ -76,12 +76,12 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                         </div>
                         {/* Storage */}
                         <div>
-                            <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">
-                                <HardDrive className="w-4 h-4 mr-2" />
+                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                                <HardDrive className="w-4 h-4 mr-2 text-[#94e2d5]" />
                                 {t('storage')}
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
+                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#94e2d5] text-[#cdd6f4] focus:ring-2 focus:ring-[#94e2d5] focus:border-transparent transition-all"
                                 value={filters.storage}
                                 onChange={(e) => handleFilterChange('storage', e.target.value)}
                             >
@@ -93,9 +93,9 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                         </div>
                         {/* Processore */}
                         <div>
-                            <label className="flex text-white font-medium mb-2 sm:mb-3 items-center">{t('processor')}</label>
+                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">{t('processor')}</label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-white/20 border border-white/30 text-white backdrop-blur-sm focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
+                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#94e2d5] text-[#cdd6f4] focus:ring-2 focus:ring-[#94e2d5] focus:border-transparent transition-all"
                                 value={filters.processor}
                                 onChange={(e) => handleFilterChange('processor', e.target.value)}
                             >
