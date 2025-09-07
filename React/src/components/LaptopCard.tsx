@@ -183,28 +183,44 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         </div>
     );
 
-    const renderSpecsGrid = () => (
-        <div className="grid grid-cols-2 gap-3">
-            {specs.map((spec, idx) => {
-                const IconComponent = spec.icon;
-                return (
-                    <div key={idx} className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm`}>
-                        <div className="flex items-center gap-2 mb-1">
-                            <div className="p-1">
-                                <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
-                            </div>
-                            <span className="font-semibold text-xs text-white">
-                {spec.label}
-              </span>
+    const renderSpecsGrid = () => {
+        // estraggo CPU e GPU
+        const cpuSpec = specs.find(spec => spec.label === "CPU");
+        const gpuSpec = specs.find(spec => spec.label === "GPU");
+        const otherSpecs = specs.filter(
+            spec => spec.label !== "CPU" && spec.label !== "GPU"
+        );
+
+        const renderSpec = (spec: SpecItem, wide = false) => {
+            if (!spec) return null;
+            const IconComponent = spec.icon;
+            return (
+                <div
+                    className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${
+                        wide ? "col-span-2" : ""
+                    }`}
+                >
+                    <div className="flex items-center gap-2 mb-1">
+                        <div className="p-1">
+                            <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
                         </div>
-                        <div className="text-sm text-white font-medium truncate ml-6">
-                            {spec.value || "N/D"}
-                        </div>
+                        <span className="font-semibold text-xs text-white">{spec.label}</span>
                     </div>
-                );
-            })}
-        </div>
-    );
+                    <div className="text-sm text-white font-medium truncate ml-6">
+                        {spec.value || "N/D"}
+                    </div>
+                </div>
+            );
+        };
+
+        return (
+            <div className="grid grid-cols-2 gap-3">
+                {cpuSpec && renderSpec(cpuSpec, true)}
+                {gpuSpec && renderSpec(gpuSpec, true)}
+                {otherSpecs.map(spec => renderSpec(spec))}
+            </div>
+        );
+    };
 
     const renderStoreModal = () => {
         if (!showStores) return null;
