@@ -5,6 +5,7 @@ from flask_cors import CORS, cross_origin
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
+from webapp.Expanded import expand_cpu, expand_gpu
 
 app = Flask(__name__)
 CORS(app, resources={r"/ClassifiedLaptop/*": {"origins": ['https://findyourlaptop.onrender.com','http://localhost:5173']}})  # Abilita CORS per tutte le rotte
@@ -27,12 +28,19 @@ def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')
     CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.json')
+    if not os.path.exists(CocosPath):
+        return 'Nodata'
+    if not os.path.exists(laptop_path):
+        return 'Nodata'
 
     try:
         result = classifier.classify_single(CocosPath, name, laptop_path)
+        df=result.df
+        df['CPU']=df['CPU'].apply(expand_cpu)
+        df['GPU']=df['GPU'].apply(expand_gpu)
         if result.df is None:
             return 'Nodata'
-        return result.df.to_json(orient='records')
+        return df.to_json(orient='records')
     except Exception as e:
         print(e)
         return "Error: " + str(e), 500
