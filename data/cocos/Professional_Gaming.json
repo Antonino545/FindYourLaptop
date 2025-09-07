@@ -51,26 +51,26 @@
             ],
             "GPU": [
                 {
-                    "attribute": "geforce-rtx-5090",
-                    "prob": 0.62,
+                    "attribute": "rtx-5060",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 6
                 },
                 {
-                    "attribute": "geforce-rtx-5070",
-                    "prob": 0.6,
+                    "attribute": "rtx-5090",
+                    "prob": 0.61,
                     "column": "GPU",
                     "index": 7
                 },
                 {
-                    "attribute": "geforce-rtx-5070-ti",
-                    "prob": 0.61,
+                    "attribute": "rtx-5070-ti",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 8
                 },
                 {
                     "attribute": "arc-graphics",
-                    "prob": 0.62,
+                    "prob": 0.61,
                     "column": "GPU",
                     "index": 9
                 },
@@ -81,13 +81,13 @@
                     "index": 10
                 },
                 {
-                    "attribute": "amd-radeon-graphics",
+                    "attribute": "rtx-4050",
                     "prob": 0.6,
                     "column": "GPU",
                     "index": 11
                 },
                 {
-                    "attribute": "intel-iris-xe",
+                    "attribute": "rtx-5050",
                     "prob": 0.6,
                     "column": "GPU",
                     "index": 12
@@ -296,46 +296,64 @@
             ],
             "GPU": [
                 {
-                    "attribute": "geforce-rtx-5070",
-                    "prob": 0.81,
+                    "attribute": "rtx-4060",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 36
                 },
                 {
-                    "attribute": "geforce-rtx-5060",
+                    "attribute": "rtx-4050",
                     "prob": 0.69,
                     "column": "GPU",
                     "index": 37
                 },
                 {
-                    "attribute": "geforce-rtx-5070ti",
-                    "prob": 0.6,
+                    "attribute": "rtx-5070",
+                    "prob": 0.81,
                     "column": "GPU",
                     "index": 38
                 },
                 {
-                    "attribute": "geforce-rtx-5090",
-                    "prob": 0.9,
+                    "attribute": "rtx-5060",
+                    "prob": 0.77,
                     "column": "GPU",
                     "index": 39
                 },
                 {
-                    "attribute": "geforce-rtx-5070-ti",
-                    "prob": 0.77,
+                    "attribute": "rtx-5070ti",
+                    "prob": 0.64,
                     "column": "GPU",
                     "index": 40
+                },
+                {
+                    "attribute": "rtx-5090",
+                    "prob": 0.9,
+                    "column": "GPU",
+                    "index": 41
+                },
+                {
+                    "attribute": "rtx-5070-ti",
+                    "prob": 0.77,
+                    "column": "GPU",
+                    "index": 42
                 },
                 {
                     "attribute": "arc-graphics",
                     "prob": 0.69,
                     "column": "GPU",
-                    "index": 41
+                    "index": 43
                 },
                 {
                     "attribute": "intel-iris-xe",
                     "prob": 0.64,
                     "column": "GPU",
-                    "index": 42
+                    "index": 44
+                },
+                {
+                    "attribute": "rtx-5050",
+                    "prob": 0.64,
+                    "column": "GPU",
+                    "index": 45
                 }
             ],
             "OS": [
@@ -343,7 +361,7 @@
                     "attribute": "windows",
                     "prob": 0.9,
                     "column": "OS",
-                    "index": 43
+                    "index": 46
                 }
             ],
             "ItemWeight": [
@@ -351,13 +369,13 @@
                     "attribute": "very-heavy",
                     "prob": 0.9,
                     "column": "ItemWeight",
-                    "index": 44
+                    "index": 47
                 },
                 {
                     "attribute": "heavy",
                     "prob": 0.6,
                     "column": "ItemWeight",
-                    "index": 45
+                    "index": 48
                 }
             ],
             "Resolution": [
@@ -365,13 +383,13 @@
                     "attribute": "2560x1600",
                     "prob": 0.9,
                     "column": "Resolution",
-                    "index": 46
+                    "index": 49
                 },
                 {
                     "attribute": "1920x1080",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 47
+                    "index": 50
                 }
             ],
             "RAM": [
@@ -379,13 +397,13 @@
                     "attribute": "32.0",
                     "prob": 0.9,
                     "column": "RAM",
-                    "index": 48
+                    "index": 51
                 },
                 {
                     "attribute": "16.0",
                     "prob": 0.6,
                     "column": "RAM",
-                    "index": 49
+                    "index": 52
                 }
             ],
             "Length": [
@@ -393,7 +411,7 @@
                     "attribute": "ultra-compact",
                     "prob": 0.9,
                     "column": "Length",
-                    "index": 50
+                    "index": 53
                 }
             ],
             "Width": [
@@ -401,7 +419,7 @@
                     "attribute": "extra-wide",
                     "prob": 0.9,
                     "column": "Width",
-                    "index": 51
+                    "index": 54
                 }
             ],
             "Height": [
@@ -409,19 +427,19 @@
                     "attribute": "thick",
                     "prob": 0.9,
                     "column": "Height",
-                    "index": 52
+                    "index": 55
                 },
                 {
                     "attribute": "medium",
                     "prob": 0.6,
                     "column": "Height",
-                    "index": 53
+                    "index": 56
                 },
                 {
                     "attribute": "thin",
                     "prob": 0.77,
                     "column": "Height",
-                    "index": 54
+                    "index": 57
                 }
             ],
             "ScreenSize": [
@@ -429,25 +447,28 @@
                     "attribute": "16.0",
                     "prob": 0.9,
                     "column": "ScreenSize",
-                    "index": 55
+                    "index": 58
                 },
                 {
                     "attribute": "18.0",
                     "prob": 0.6,
                     "column": "ScreenSize",
-                    "index": 56
+                    "index": 59
                 },
                 {
                     "attribute": "15.6",
                     "prob": 0.81,
                     "column": "ScreenSize",
-                    "index": 57
+                    "index": 60
                 }
             ]
         }
     },
     "consistency": true,
     "scene": [
+        "1",
+        "1",
+        "1",
         "1",
         "1",
         "1",

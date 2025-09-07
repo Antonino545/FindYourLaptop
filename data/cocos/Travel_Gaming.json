@@ -281,46 +281,64 @@
             ],
             "GPU": [
                 {
-                    "attribute": "geforce-rtx-5070",
-                    "prob": 0.81,
+                    "attribute": "rtx-4060",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 33
                 },
                 {
-                    "attribute": "geforce-rtx-5060",
+                    "attribute": "rtx-4050",
                     "prob": 0.69,
                     "column": "GPU",
                     "index": 34
                 },
                 {
-                    "attribute": "geforce-rtx-5070ti",
-                    "prob": 0.6,
+                    "attribute": "rtx-5070",
+                    "prob": 0.81,
                     "column": "GPU",
                     "index": 35
                 },
                 {
-                    "attribute": "geforce-rtx-5090",
-                    "prob": 0.9,
+                    "attribute": "rtx-5060",
+                    "prob": 0.77,
                     "column": "GPU",
                     "index": 36
                 },
                 {
-                    "attribute": "geforce-rtx-5070-ti",
-                    "prob": 0.77,
+                    "attribute": "rtx-5070ti",
+                    "prob": 0.64,
                     "column": "GPU",
                     "index": 37
+                },
+                {
+                    "attribute": "rtx-5090",
+                    "prob": 0.9,
+                    "column": "GPU",
+                    "index": 38
+                },
+                {
+                    "attribute": "rtx-5070-ti",
+                    "prob": 0.77,
+                    "column": "GPU",
+                    "index": 39
                 },
                 {
                     "attribute": "arc-graphics",
                     "prob": 0.69,
                     "column": "GPU",
-                    "index": 38
+                    "index": 40
                 },
                 {
                     "attribute": "intel-iris-xe",
                     "prob": 0.64,
                     "column": "GPU",
-                    "index": 39
+                    "index": 41
+                },
+                {
+                    "attribute": "rtx-5050",
+                    "prob": 0.64,
+                    "column": "GPU",
+                    "index": 42
                 }
             ],
             "OS": [
@@ -328,7 +346,7 @@
                     "attribute": "windows",
                     "prob": 0.9,
                     "column": "OS",
-                    "index": 40
+                    "index": 43
                 }
             ],
             "ItemWeight": [
@@ -336,13 +354,13 @@
                     "attribute": "very-heavy",
                     "prob": 0.9,
                     "column": "ItemWeight",
-                    "index": 41
+                    "index": 44
                 },
                 {
                     "attribute": "heavy",
                     "prob": 0.6,
                     "column": "ItemWeight",
-                    "index": 42
+                    "index": 45
                 }
             ],
             "Resolution": [
@@ -350,13 +368,13 @@
                     "attribute": "2560x1600",
                     "prob": 0.9,
                     "column": "Resolution",
-                    "index": 43
+                    "index": 46
                 },
                 {
                     "attribute": "1920x1080",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 44
+                    "index": 47
                 }
             ],
             "RAM": [
@@ -364,13 +382,13 @@
                     "attribute": "32.0",
                     "prob": 0.9,
                     "column": "RAM",
-                    "index": 45
+                    "index": 48
                 },
                 {
                     "attribute": "16.0",
                     "prob": 0.6,
                     "column": "RAM",
-                    "index": 46
+                    "index": 49
                 }
             ],
             "Length": [
@@ -378,7 +396,7 @@
                     "attribute": "ultra-compact",
                     "prob": 0.9,
                     "column": "Length",
-                    "index": 47
+                    "index": 50
                 }
             ],
             "Width": [
@@ -386,7 +404,7 @@
                     "attribute": "extra-wide",
                     "prob": 0.9,
                     "column": "Width",
-                    "index": 48
+                    "index": 51
                 }
             ],
             "Height": [
@@ -394,19 +412,19 @@
                     "attribute": "thick",
                     "prob": 0.9,
                     "column": "Height",
-                    "index": 49
+                    "index": 52
                 },
                 {
                     "attribute": "medium",
                     "prob": 0.6,
                     "column": "Height",
-                    "index": 50
+                    "index": 53
                 },
                 {
                     "attribute": "thin",
                     "prob": 0.77,
                     "column": "Height",
-                    "index": 51
+                    "index": 54
                 }
             ],
             "ScreenSize": [
@@ -414,19 +432,19 @@
                     "attribute": "16.0",
                     "prob": 0.9,
                     "column": "ScreenSize",
-                    "index": 52
+                    "index": 55
                 },
                 {
                     "attribute": "18.0",
                     "prob": 0.6,
                     "column": "ScreenSize",
-                    "index": 53
+                    "index": 56
                 },
                 {
                     "attribute": "15.6",
                     "prob": 0.81,
                     "column": "ScreenSize",
-                    "index": 54
+                    "index": 57
                 }
             ]
         }
@@ -456,6 +474,9 @@
         "1",
         "1",
         "0",
+        "1",
+        "1",
+        "1",
         "1",
         "1",
         "1",

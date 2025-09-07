@@ -251,26 +251,26 @@
             ],
             "GPU": [
                 {
-                    "attribute": "geforce-rtx-5090",
-                    "prob": 0.62,
+                    "attribute": "rtx-5060",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 33
                 },
                 {
-                    "attribute": "geforce-rtx-5070",
-                    "prob": 0.6,
+                    "attribute": "rtx-5090",
+                    "prob": 0.61,
                     "column": "GPU",
                     "index": 34
                 },
                 {
-                    "attribute": "geforce-rtx-5070-ti",
-                    "prob": 0.61,
+                    "attribute": "rtx-5070-ti",
+                    "prob": 0.6,
                     "column": "GPU",
                     "index": 35
                 },
                 {
                     "attribute": "arc-graphics",
-                    "prob": 0.62,
+                    "prob": 0.61,
                     "column": "GPU",
                     "index": 36
                 },
@@ -281,13 +281,13 @@
                     "index": 37
                 },
                 {
-                    "attribute": "amd-radeon-graphics",
+                    "attribute": "rtx-4050",
                     "prob": 0.6,
                     "column": "GPU",
                     "index": 38
                 },
                 {
-                    "attribute": "intel-iris-xe",
+                    "attribute": "rtx-5050",
                     "prob": 0.6,
                     "column": "GPU",
                     "index": 39

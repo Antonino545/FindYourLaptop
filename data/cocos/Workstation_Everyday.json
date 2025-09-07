@@ -63,31 +63,31 @@
             ],
             "GPU": [
                 {
-                    "attribute": "geforce-rtx-5070",
+                    "attribute": "rtx-5070",
                     "prob": 0.73,
                     "column": "GPU",
                     "index": 3
                 },
                 {
-                    "attribute": "geforce-rtx-5060",
+                    "attribute": "rtx-5060",
                     "prob": 0.69,
                     "column": "GPU",
                     "index": 4
                 },
                 {
-                    "attribute": "geforce-rtx-5070ti",
+                    "attribute": "rtx-5070ti",
                     "prob": 0.6,
                     "column": "GPU",
                     "index": 5
                 },
                 {
-                    "attribute": "geforce-rtx-5090",
+                    "attribute": "rtx-5090",
                     "prob": 0.9,
                     "column": "GPU",
                     "index": 6
                 },
                 {
-                    "attribute": "geforce-rtx-5070-ti",
+                    "attribute": "rtx-5070-ti",
                     "prob": 0.69,
                     "column": "GPU",
                     "index": 7

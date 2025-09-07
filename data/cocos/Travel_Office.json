@@ -254,7 +254,7 @@
                 },
                 {
                     "attribute": "radeon-graphics",
-                    "prob": 0.62,
+                    "prob": 0.61,
                     "column": "GPU",
                     "index": 34
                 },
@@ -265,16 +265,10 @@
                     "index": 35
                 },
                 {
-                    "attribute": "amd-radeon-graphics",
-                    "prob": 0.6,
-                    "column": "GPU",
-                    "index": 36
-                },
-                {
                     "attribute": "intel-iris-xe",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 37
+                    "index": 36
                 }
             ],
             "OS": [
@@ -282,7 +276,7 @@
                     "attribute": "windows",
                     "prob": 0.9,
                     "column": "OS",
-                    "index": 38
+                    "index": 37
                 }
             ],
             "ItemWeight": [
@@ -290,13 +284,13 @@
                     "attribute": "medium",
                     "prob": 0.9,
                     "column": "ItemWeight",
-                    "index": 39
+                    "index": 38
                 },
                 {
                     "attribute": "light",
                     "prob": 0.6,
                     "column": "ItemWeight",
-                    "index": 40
+                    "index": 39
                 }
             ],
             "Resolution": [
@@ -304,19 +298,19 @@
                     "attribute": "1920x1200",
                     "prob": 0.65,
                     "column": "Resolution",
-                    "index": 41
+                    "index": 40
                 },
                 {
                     "attribute": "1920x1080",
                     "prob": 0.9,
                     "column": "Resolution",
-                    "index": 42
+                    "index": 41
                 },
                 {
                     "attribute": "2880x1800",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 43
+                    "index": 42
                 }
             ],
             "RAM": [
@@ -324,7 +318,7 @@
                     "attribute": "16.0",
                     "prob": 0.9,
                     "column": "RAM",
-                    "index": 44
+                    "index": 43
                 }
             ],
             "Length": [
@@ -332,7 +326,7 @@
                     "attribute": "ultra-compact",
                     "prob": 0.9,
                     "column": "Length",
-                    "index": 45
+                    "index": 44
                 }
             ],
             "Width": [
@@ -340,7 +334,7 @@
                     "attribute": "extra-wide",
                     "prob": 0.9,
                     "column": "Width",
-                    "index": 46
+                    "index": 45
                 }
             ],
             "Height": [
@@ -348,7 +342,7 @@
                     "attribute": "thin",
                     "prob": 0.9,
                     "column": "Height",
-                    "index": 47
+                    "index": 46
                 }
             ],
             "DedicatedGPU": [
@@ -356,7 +350,7 @@
                     "attribute": "false",
                     "prob": 0.9,
                     "column": "DedicatedGPU",
-                    "index": 48
+                    "index": 47
                 }
             ],
             "Touchscreen": [
@@ -364,7 +358,7 @@
                     "attribute": "false",
                     "prob": 0.9,
                     "column": "Touchscreen",
-                    "index": 49
+                    "index": 48
                 }
             ],
             "ScreenSize": [
@@ -372,26 +366,25 @@
                     "attribute": "16.0",
                     "prob": 0.6,
                     "column": "ScreenSize",
-                    "index": 50
+                    "index": 49
                 },
                 {
                     "attribute": "15.6",
                     "prob": 0.9,
                     "column": "ScreenSize",
-                    "index": 51
+                    "index": 50
                 },
                 {
                     "attribute": "14.0",
                     "prob": 0.69,
                     "column": "ScreenSize",
-                    "index": 52
+                    "index": 51
                 }
             ]
         }
     },
     "consistency": true,
     "scene": [
-        "1",
         "1",
         "1",
         "1",
