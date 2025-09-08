@@ -3,6 +3,7 @@ import { fetchLaptops, filterLaptopsByBudget, filterLaptopsByAdvanced } from '..
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
+import LoadingSpinner from "./LoadingSpinner";
 
 interface SearchButtonProps {
     selectedCategories: {
@@ -63,8 +64,9 @@ const SearchButton: React.FC<SearchButtonProps> = ({
                 onClick={handleClick}
                 disabled={loading}
             >
-                {loading ? "Cercando..." : t('findLaptop')}
+                {t('findLaptop')}
             </button>
+            {loading && <LoadingSpinner />}
         </div>
     );
 };
