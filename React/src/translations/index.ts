@@ -97,6 +97,7 @@ const translations: Record<string, Record<string, string>> = {
     category_professional_desc: "Lavoro professionale",
     category_business_desc: "Lavoro d'ufficio",
     // UI texts for CategorySelector
+      processorLabel:"Processore",
     find_laptop_heading: "Trova il portatile perfetto per te!",
     select_usage_instruction: "Seleziona fino a due tipi di utilizzo per il tuo nuovo portatile",
     find_laptop_subheading: "E lascia a FindMyLaptop il compito di consigliarti i migliori modelli in base alle tue esigenze!",
@@ -153,6 +154,7 @@ const translations: Record<string, Record<string, string>> = {
     notAvailable: "Not available",
     affinity: "Affinity",
       storageLabel:" Storage",
+      processorLabel: "Processor",
     amazon: "Amazon",
     euronics: "Euronics",
     // Category titles

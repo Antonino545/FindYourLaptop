@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from '../context/LanguageContext';
 
 
@@ -7,9 +8,11 @@ const Navbar: React.FC = () => {
     return (
         <nav className="flex flex-col sm:flex-row items-center justify-between px-4 py-4 sm:py-6 mb-2 sm:mb-12 bg-[#1e1e2e] shadow-lg">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
-                <h1 className="text-2xl sm:text-4xl font-bold text-[#cba6f7]">
+                <Link to="/">
+                  <h1 className="text-2xl sm:text-4xl font-bold text-[#cba6f7] cursor-pointer hover:text-[#b4befe] transition-colors">
                     FindYourLaptop
-                </h1>
+                  </h1>
+                </Link>
             </div>
             <div className="flex items-center gap-4">
                 <select

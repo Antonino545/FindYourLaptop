@@ -1,52 +1,58 @@
 html, body {
-  max-width: 1280px;
-  min-height: 100vh;
-  /* Ensure background covers safe area on iOS */
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-  color: #4c4f69; /* Catppuccin Mocha main text color */
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  color: #8839ef; /* Catppuccin Mocha mauve accent for links */
-  text-align: center;
-}
-
-  color: #f5c2e7; /* Catppuccin Mocha pink accent on hover */
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  background-color: #313244; /* surface0 */
-  color: #4c4f69;
-  border: 1px solid #8839ef; /* mauve border */
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-  background-color: #cba6f7; /* mauve */
-  from {
-  border-color: #f5c2e7; /* pink */
-}
+    max-width: 1280px;
+    min-height: 100vh;
+    /* Ensure background covers safe area on iOS */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    color: #4c4f69; /* Catppuccin Mocha main text color */
   }
-  to {
-    transform: rotate(360deg);
+
+  #root {
+    max-width: 1280px;
+    margin: 0 auto;
+    color: #1e1e2e; /* Catppuccin Mocha mauve accent for links */
+    text-align: center;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .card {
+    color: #f5c2e7; /* Catppuccin Mocha pink accent on hover */
+    height: 6em;
+    padding: 1.5em;
+    will-change: filter;
+    background-color: #313244; /* surface0 */
+    border: 1px solid #8839ef; /* mauve border */
+    filter: drop-shadow(0 0 2em #646cffaa);
   }
-}
 
-.card {
-  padding: 2em;
-}
+  .logo.react:hover {
+    filter: drop-shadow(0 0 2em #61dafbaa);
+  }
 
-.read-the-docs {
-  color: #888;
-}
+  .card {
+    background-color: #cba6f7; /* mauve */
+  }
+
+  @keyframes logo-spin {
+    from {
+      border-color: #f5c2e7; /* pink */
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a:nth-of-type(2) .logo {
+      animation: logo-spin infinite 20s linear;
+    }
+  }
+
+  .card {
+    padding: 2em;
+  }
+
+  .read-the-docs {
+    color: #888;
+  }
