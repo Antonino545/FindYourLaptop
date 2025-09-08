@@ -91,26 +91,36 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         return logoMap[name] || { url: "", alt: storeName || "Store" };
     };
 
+    // === Affinity Bar Color ===
     const getScoreColorClasses = (score: number): string => {
-        if (score >= 75) return "bg-gradient-to-r from-cyan-400 to-lime-400";
-        if (score >= 50) return "bg-gradient-to-r from-yellow-400 to-orange-400";
-        return "bg-gradient-to-r from-red-400 to-pink-500";
+        // Catppuccin Mocha gradient: mauve -> blue -> lavender
+        if (score >= 75) return "bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe]";
+        if (score >= 50) return "bg-gradient-to-r from-[#fab387] via-[#f9e2af] to-[#f5c2e7]";
+        return "bg-gradient-to-r from-[#f38ba8] via-[#eba0ac] to-[#f2cdcd]";
     };
 
+    // === BUTTON COLORS ===
+    // Use Catppuccin Mocha palette for all buttons
+    const primaryButtonClass = "bg-[#cba6f7] hover:bg-[#b4befe] text-[#1e1e2e] font-bold shadow-md border-0";
+    const storeButtonClass = "bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-semibold shadow-md border-0";
+    const modalCloseButtonClass = "text-[#1e1e2e] bg-[#f5c2e7] hover:bg-[#cba6f7] rounded-full p-2 transition-colors shadow-md border-0";
+    const disabledButtonClass = "bg-[#313244] text-[#a6adc8] cursor-not-allowed border-0";
+
     // === SPECS ===
+    // Use Catppuccin Mocha palette for spec cards
     const specs: SpecItem[] = [
-        { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
-        { icon: Zap, label: "RAM", value: laptop.RAM ? `${laptop.RAM} GB` : "N/D", bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
-        { icon: Monitor, label: "GPU", value: formatGPUName(laptop.GPU), bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
-        { icon: HardDrive, label: "Storage", value: formatStorageName(laptop.Storage), bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
-        { icon: Monitor, label: "Screen", value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : "N/D", bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
-        { icon: Smartphone, label: "OS", value: formatOSName(laptop.OS), bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
-        { icon: Calendar, label: "Year", value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : "N/D", bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
-        { icon: Building, label: "Brand", value: laptop.Brand, bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
-        { icon: Weight, label: "Weight", value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : "N/D", bgColor: "bg-cyan-500/30", iconColor: "text-cyan-300" },
-        { icon: Maximize, label: "Resolution", value: laptop.Resolution || "N/D", bgColor: "bg-lime-500/30", iconColor: "text-lime-300" },
-        { icon: Hand, label: "Touchscreen", value: laptop.Touchscreen ? "Yes" : "No", bgColor: "bg-yellow-500/30", iconColor: "text-yellow-300" },
-        { icon: RotateCcw, label: "Convertible", value: laptop.Convertible ? "Yes" : "No", bgColor: "bg-orange-500/30", iconColor: "text-orange-300" },
+        { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-[#cba6f7]", iconColor: "text-[#1e1e2e]" }, // Mauve
+        { icon: Zap, label: "RAM", value: laptop.RAM ? `${laptop.RAM} GB` : "N/D", bgColor: "bg-[#a6e3a1]", iconColor: "text-[#1e1e2e]" }, // Green
+        { icon: Monitor, label: "GPU", value: formatGPUName(laptop.GPU), bgColor: "bg-[#89b4fa]", iconColor: "text-[#1e1e2e]" }, // Blue
+        { icon: HardDrive, label: "Storage", value: formatStorageName(laptop.Storage), bgColor: "bg-[#f5c2e7]", iconColor: "text-[#1e1e2e]" }, // Pink
+        { icon: Monitor, label: "Screen", value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : "N/D", bgColor: "bg-[#89dceb]", iconColor: "text-[#1e1e2e]" }, // Sky
+        { icon: Smartphone, label: "OS", value: formatOSName(laptop.OS), bgColor: "bg-[#94e2d5]", iconColor: "text-[#1e1e2e]" }, // Teal
+        { icon: Calendar, label: "Year", value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : "N/D", bgColor: "bg-[#f9e2af]", iconColor: "text-[#1e1e2e]" }, // Yellow
+        { icon: Building, label: "Brand", value: laptop.Brand, bgColor: "bg-[#fab387]", iconColor: "text-[#1e1e2e]" }, // Peach
+        { icon: Weight, label: "Weight", value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : "N/D", bgColor: "bg-[#eba0ac]", iconColor: "text-[#1e1e2e]" }, // Maroon
+        { icon: Maximize, label: "Resolution", value: laptop.Resolution || "N/D", bgColor: "bg-[#b4befe]", iconColor: "text-[#1e1e2e]" }, // Lavender
+        { icon: Hand, label: "Touchscreen", value: laptop.Touchscreen ? "Yes" : "No", bgColor: "bg-[#f38ba8]", iconColor: "text-[#1e1e2e]" }, // Red
+        { icon: RotateCcw, label: "Convertible", value: laptop.Convertible ? "Yes" : "No", bgColor: "bg-[#f2cdcd]", iconColor: "text-[#1e1e2e]" }, // Flamingo
     ];
 
     const stores: { name: string; price: number; url: string; logoUrl: string; trusted: boolean; shipping?: string; availability?: string; deliveryTime?: string; alt?: string }[] = [
@@ -143,24 +153,24 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const renderTitleAndPrice = () => (
         <div className="flex flex-col gap-3">
-            <h3 className="text-lg font-bold text-white truncate leading-tight">
+            <h3 className="text-lg font-bold text-[#cdd6f4] truncate leading-tight">
                 {laptop.Title}
             </h3>
             <div className="flex gap-2 items-center">
-        <span className="text-lime-400 font-bold text-xl">
+                <span className="text-[#f9e2af] font-bold text-xl">
           {laptop.Price ? `€${laptop.Price.toLocaleString()}` : "N/D"}
         </span>
                 {laptop.Affiliate_link ? (
                     <Button
                         onClick={() => setShowStores(true)}
                         size="sm"
-                        className="flex-1 flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white transition-all duration-200"
+                        className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
                     >
-                        <ShoppingCart className="w-4 h-4" />
+                        <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
                         Acquista
                     </Button>
                 ) : (
-                    <Button className="flex-1" variant="secondary" disabled>
+                    <Button className={`flex-1 ${disabledButtonClass}`} variant="secondary" disabled>
                         Non Disponibile
                     </Button>
                 )}
@@ -196,17 +206,16 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
             const IconComponent = spec.icon;
             return (
                 <div
-                    className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${
-                        wide ? "col-span-2" : ""
-                    }`}
+                    className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
                 >
                     <div className="flex items-center gap-2 mb-1">
                         <div className="p-1">
                             <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
                         </div>
-                        <span className="font-semibold text-xs text-white">{spec.label}</span>
+                        <span className="font-semibold text-xs text-[#4c4f69]">
+                            {spec.label}</span>
                     </div>
-                    <div className="text-sm text-white font-medium truncate ml-6">
+                    <div className="text-sm font-medium truncate ml-6 text-[#4c4f69]">
                         {spec.value || "N/D"}
                     </div>
                 </div>
@@ -225,14 +234,14 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     const renderStoreModal = () => {
         if (!showStores) return null;
         return (
-            <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-slate-900 rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-slate-700">
+            <div className="fixed inset-0 bg-[#11111b]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-[#1e1e2e] rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-[#313244]">
                     {/* Header */}
-                    <div className="sticky top-0 bg-slate-900 p-4 border-b border-slate-700 flex justify-between items-center rounded-t-2xl">
-                        <h3 className="text-xl font-bold text-white">Dove acquistare</h3>
+                    <div className="sticky top-0 bg-[#1e1e2e] p-4 border-b border-[#313244] flex justify-between items-center rounded-t-2xl">
+                        <h3 className="text-xl font-bold text-[#cdd6f4]">Dove acquistare</h3>
                         <button
                             onClick={() => setShowStores(false)}
-                            className="text-gray-400 hover:text-gray-200 transition-colors p-1"
+                            className={modalCloseButtonClass}
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -240,12 +249,12 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
                     {/* Content */}
                     <div className="p-4">
-                        <p className="text-gray-300 mb-4 text-sm">
-                            Confronta prezzi per <strong className="text-white">{laptop.Title}</strong>
+                        <p className="text-[#bac2de] mb-4 text-sm">
+                            Confronta prezzi per <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
                         </p>
                         <div className="space-y-3">
                             {stores.map((store, index) => (
-                                <div key={index} className="bg-slate-800 rounded-xl p-4 border border-slate-700 hover:bg-slate-700 transition-colors">
+                                <div key={index} className="bg-[#313244] rounded-xl p-4 border border-[#45475a] hover:bg-[#45475a] transition-colors">
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center space-x-3">
                       <span>
@@ -261,9 +270,9 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                       </span>
                                             <div>
                                                 <div className="flex items-center space-x-2">
-                                                    <h4 className="font-bold text-white">{store.name}</h4>
+                                                    <h4 className="font-bold text-[#cdd6f4]">{store.name}</h4>
                                                     {store.trusted && (
-                                                        <div className="bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full text-xs font-semibold">
+                                                        <div className="bg-[#a6e3a1]/20 text-[#a6e3a1] px-2 py-0.5 rounded-full text-xs font-semibold">
                                                             Verificato
                                                         </div>
                                                     )}
@@ -271,7 +280,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <div className="text-xl font-bold text-lime-400">
+                                            <div className="text-xl font-bold text-[#f9e2af]">
                                                 €{store.price.toLocaleString()}
                                             </div>
                                         </div>
@@ -281,10 +290,10 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                             href={store.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center transition-colors text-sm"
+                                            className={`px-4 py-2 rounded-lg flex items-center transition-colors text-sm shadow-md border-0 ${storeButtonClass}`}
                                         >
                                             Vai al negozio
-                                            <ExternalLink className="w-4 h-4 ml-2" />
+                                            <ExternalLink className="w-4 h-4 ml-2 text-[#1e1e2e]" />
                                         </a>
                                     </div>
                                 </div>
@@ -299,7 +308,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     // === MAIN ===
     return (
         <>
-            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-white/10 backdrop-blur-md border-white/20">
+            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
                 <CardContent className="flex flex-col p-6 gap-6">
                     {renderLaptopImage()}
                     {renderTitleAndPrice()}

@@ -333,7 +333,7 @@ class LaptopClassifier:
             self._classify_rows(df, name)
 
             # Filter to only classified results
-            classified_df = df.copy()
+            classified_df = df[df['Classification'] == name]
             if not classified_df.empty:
                 classified_df = classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'])
                 classified_df = classified_df[classified_df['Store'] !='Amazon']
