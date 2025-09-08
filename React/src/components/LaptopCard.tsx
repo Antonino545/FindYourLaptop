@@ -19,12 +19,11 @@ import {
     X
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
+import {useLanguage} from "@/context/LanguageContext.tsx";
 
 interface Props {
     laptop: Laptop;
 }
-
-
 
 interface SpecItem {
     icon: React.ComponentType<LucideProps>;
@@ -35,6 +34,7 @@ interface SpecItem {
 }
 
 const LaptopCard: React.FC<Props> = ({ laptop }) => {
+    const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
     const score = laptop.Score || 0;
 
@@ -110,17 +110,18 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     // Use Catppuccin Mocha palette for spec cards
     const specs: SpecItem[] = [
         { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-[#cba6f7]", iconColor: "text-[#1e1e2e]" }, // Mauve
-        { icon: Zap, label: "RAM", value: laptop.RAM ? `${laptop.RAM} GB` : "N/D", bgColor: "bg-[#a6e3a1]", iconColor: "text-[#1e1e2e]" }, // Green
-        { icon: Monitor, label: "GPU", value: formatGPUName(laptop.GPU), bgColor: "bg-[#89b4fa]", iconColor: "text-[#1e1e2e]" }, // Blue
-        { icon: HardDrive, label: "Storage", value: formatStorageName(laptop.Storage), bgColor: "bg-[#f5c2e7]", iconColor: "text-[#1e1e2e]" }, // Pink
-        { icon: Monitor, label: "Screen", value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : "N/D", bgColor: "bg-[#89dceb]", iconColor: "text-[#1e1e2e]" }, // Sky
-        { icon: Smartphone, label: "OS", value: formatOSName(laptop.OS), bgColor: "bg-[#94e2d5]", iconColor: "text-[#1e1e2e]" }, // Teal
-        { icon: Calendar, label: "Year", value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : "N/D", bgColor: "bg-[#f9e2af]", iconColor: "text-[#1e1e2e]" }, // Yellow
-        { icon: Building, label: "Brand", value: laptop.Brand, bgColor: "bg-[#fab387]", iconColor: "text-[#1e1e2e]" }, // Peach
-        { icon: Weight, label: "Weight", value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : "N/D", bgColor: "bg-[#eba0ac]", iconColor: "text-[#1e1e2e]" }, // Maroon
-        { icon: Maximize, label: "Resolution", value: laptop.Resolution || "N/D", bgColor: "bg-[#b4befe]", iconColor: "text-[#1e1e2e]" }, // Lavender
-        { icon: Hand, label: "Touchscreen", value: laptop.Touchscreen ? "Yes" : "No", bgColor: "bg-[#f38ba8]", iconColor: "text-[#1e1e2e]" }, // Red
-        { icon: RotateCcw, label: "Convertible", value: laptop.Convertible ? "Yes" : "No", bgColor: "bg-[#f2cdcd]", iconColor: "text-[#1e1e2e]" }, // Flamingo
+
+        { icon: Zap, label: t('ramLabel'), value: laptop.RAM ? `${laptop.RAM} GB` : t('notAvailable'), bgColor: "bg-[#a6e3a1]", iconColor: "text-[#1e1e2e]" }, // Green
+        { icon: Monitor, label: t('gpu'), value: formatGPUName(laptop.GPU), bgColor: "bg-[#89b4fa]", iconColor: "text-[#1e1e2e]" }, // Blue
+        { icon: HardDrive, label: t('storage'), value: formatStorageName(laptop.Storage), bgColor: "bg-[#f5c2e7]", iconColor: "text-[#1e1e2e]" }, // Pink
+        { icon: Monitor, label: t('screen'), value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : t('notAvailable'), bgColor: "bg-[#89dceb]", iconColor: "text-[#1e1e2e]" }, // Sky
+        { icon: Smartphone, label: t('os'), value: formatOSName(laptop.OS), bgColor: "bg-[#94e2d5]", iconColor: "text-[#1e1e2e]" }, // Teal
+        { icon: Calendar, label: t('year'), value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : t('notAvailable'), bgColor: "bg-[#f9e2af]", iconColor: "text-[#1e1e2e]" }, // Yellow
+        { icon: Building, label: t('brand'), value: laptop.Brand, bgColor: "bg-[#fab387]", iconColor: "text-[#1e1e2e]" }, // Peach
+        { icon: Weight, label: t('weight'), value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : t('notAvailable'), bgColor: "bg-[#eba0ac]", iconColor: "text-[#1e1e2e]" }, // Maroon
+        { icon: Maximize, label: t('resolution'), value: laptop.Resolution || t('notAvailable'), bgColor: "bg-[#b4befe]", iconColor: "text-[#1e1e2e]" }, // Lavender
+        { icon: Hand, label: t('touchscreen'), value: laptop.Touchscreen ? t('yes') : t('no'), bgColor: "bg-[#f38ba8]", iconColor: "text-[#1e1e2e]" }, // Red
+        { icon: RotateCcw, label: t('convertible'), value: laptop.Convertible ? t('yes') : t('no'), bgColor: "bg-[#f2cdcd]", iconColor: "text-[#1e1e2e]" }, // Flamingo
     ];
 
     const stores: { name: string; price: number; url: string; logoUrl: string; trusted: boolean; shipping?: string; availability?: string; deliveryTime?: string; alt?: string }[] = [
@@ -158,7 +159,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
             </h3>
             <div className="flex gap-2 items-center">
                 <span className="text-[#f9e2af] font-bold text-xl">
-          {laptop.Price ? `€${laptop.Price.toLocaleString()}` : "N/D"}
+          {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
         </span>
                 {laptop.Affiliate_link ? (
                     <Button
@@ -167,11 +168,11 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                         className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
                     >
                         <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
-                        Acquista
+                        {t('buy')}
                     </Button>
                 ) : (
                     <Button className={`flex-1 ${disabledButtonClass}`} variant="secondary" disabled>
-                        Non Disponibile
+                        {t('notAvailable')}
                     </Button>
                 )}
             </div>
@@ -181,7 +182,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     const renderScoreBar = () => (
         <div className="w-full">
             <div className="flex justify-between items-center mb-1">
-                <span className="text-xs font-semibold text-white">Affinity Score</span>
+                <span className="text-xs font-semibold text-white">{t('affinityScore')}</span>
                 <span className="text-xs font-bold text-white">{score}%</span>
             </div>
             <div className="w-full h-3 rounded-full bg-slate-700 overflow-hidden">
@@ -195,11 +196,11 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
     const renderSpecsGrid = () => {
         // estraggo CPU e GPU
-        const cpuSpec = specs.find(spec => spec.label === "CPU");
-        const gpuSpec = specs.find(spec => spec.label === "GPU");
-        const otherSpecs = specs.filter(
-            spec => spec.label !== "CPU" && spec.label !== "GPU"
-        );
+    const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
+    const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
+    const otherSpecs = specs.filter(
+        spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
+    );
 
         // Add key argument
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
@@ -240,7 +241,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                 <div className="bg-[#1e1e2e] rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-[#313244]">
                     {/* Header */}
                     <div className="sticky top-0 bg-[#1e1e2e] p-4 border-b border-[#313244] flex justify-between items-center rounded-t-2xl">
-                        <h3 className="text-xl font-bold text-[#cdd6f4]">Dove acquistare</h3>
+                        <h3 className="text-xl font-bold text-[#cdd6f4]">{t('whereToBuy')}</h3>
                         <button
                             onClick={() => setShowStores(false)}
                             className={modalCloseButtonClass}
@@ -252,7 +253,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                     {/* Content */}
                     <div className="p-4">
                         <p className="text-[#bac2de] mb-4 text-sm">
-                            Confronta prezzi per <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
+                            {t('comparePricesFor')} <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
                         </p>
                         <div className="space-y-3">
                             {stores.map((store, index) => (
@@ -275,7 +276,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                                     <h4 className="font-bold text-[#cdd6f4]">{store.name}</h4>
                                                     {store.trusted && (
                                                         <div className="bg-[#a6e3a1]/20 text-[#a6e3a1] px-2 py-0.5 rounded-full text-xs font-semibold">
-                                                            Verificato
+                                                            {t('verified')}
                                                         </div>
                                                     )}
                                                 </div>
@@ -294,7 +295,7 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                                             rel="noopener noreferrer"
                                             className={`px-4 py-2 rounded-lg flex items-center transition-colors text-sm shadow-md border-0 ${storeButtonClass}`}
                                         >
-                                            Vai al negozio
+                                            {t('buy')}
                                             <ExternalLink className="w-4 h-4 ml-2 text-[#1e1e2e]" />
                                         </a>
                                     </div>

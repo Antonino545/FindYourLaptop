@@ -51,7 +51,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             laptops = filterLaptopsByAdvanced(laptops, filters);
             laptops.sort((a, b) =>  b.Score-a.Score );
             if (setLaptops) setLaptops(laptops);
-            if (laptops.length === 0) setAlert('Nessun laptop trovato');
+            if (laptops.length === 0) setAlert('Nessun laptop trovato con i criteri selezionati o server non raggiunger riprovare piu tardi');
         } finally {
             if (setLoading) setLoading(false);
         }
