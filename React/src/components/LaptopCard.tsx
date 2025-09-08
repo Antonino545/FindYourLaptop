@@ -201,11 +201,13 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
             spec => spec.label !== "CPU" && spec.label !== "GPU"
         );
 
-        const renderSpec = (spec: SpecItem, wide = false) => {
+        // Add key argument
+        const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
             const IconComponent = spec.icon;
             return (
                 <div
+                    key={key}
                     className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
                 >
                     <div className="flex items-center gap-2 mb-1">
@@ -224,9 +226,9 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
 
         return (
             <div className="grid grid-cols-2 gap-3">
-                {cpuSpec && renderSpec(cpuSpec, true)}
-                {gpuSpec && renderSpec(gpuSpec, true)}
-                {otherSpecs.map(spec => renderSpec(spec))}
+                {cpuSpec && renderSpec(cpuSpec, true, cpuSpec.label)}
+                {gpuSpec && renderSpec(gpuSpec, true, gpuSpec.label)}
+                {otherSpecs.map(spec => renderSpec(spec, false, spec.label))}
             </div>
         );
     };
