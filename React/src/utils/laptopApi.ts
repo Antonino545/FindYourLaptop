@@ -10,7 +10,12 @@ async function retryRequest<T>(
         return await fn();
     } catch (err) {
         if (retries <= 0) throw err;
-        await new Promise(res => setTimeout(res, delay));
+
+        // No delay for the first retry
+        if (retries < 3) {
+            await new Promise(res => setTimeout(res, delay));
+        }
+
         return retryRequest(fn, retries - 1, delay * 2); // exponential backoff
     }
 }
