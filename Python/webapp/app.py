@@ -23,7 +23,8 @@ def index():
     return render_template('index.html', templates_path=templates_path)
 
 
-@app.route('/ClassifiedLaptop/<name>', methods=['POST'])
+@app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
+@cross_origin(origins=['https://findyourlaptop.onrender.com','http://localhost:5173'])  # Abilita CORS per questa rotta specifica
 def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')
