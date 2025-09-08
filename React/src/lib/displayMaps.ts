@@ -1,24 +1,23 @@
 export const filterDisplayMaps = {
   os: {
-    windows: 'osWindows',
-    macos: 'osMacos',
-    linux: 'osLinux',
+    windows: 'Windows',
+    'mac-os': 'Macos',
+    'chome-os': 'Chomeos',
   },
   ram: {
-    '4': '4',
-    '8': 'ram8',
-    '16': 'ram16',
-    '32': 'ram32',
+    '4': '4 GB',
+    '8': '8 GB',
+    '16': '16 GB',
+    '32': '32 GB',
   },
   storage: {
-    '256': 'storage256',
-    '512': 'storage512',
-    '1024': 'storage1tb',
+    '256gb': '256 gb',
+    '512gb': '512 gb',
+    '1tb': '1 tb',
   },
   processor: {
-    intel: 'cpuIntel',
-    amd: 'cpuAmd',
-    apple: 'cpuApple',
+    intel: 'Intel',
+    amd: 'AMD', apple: 'Apple Silicon',
   },
   graphics: {
     integrated: 'gpuIntegrated',
