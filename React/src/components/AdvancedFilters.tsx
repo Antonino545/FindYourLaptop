@@ -17,7 +17,7 @@ export interface AdvancedFiltersProps {
     osOptions: { value: string; label: string }[];
     ramOptions: { value: number; label: string }[];
     storageOptions: { value: string; label: string }[];
-    processorOptions: string[];
+    processorOptions: { value: string; label: string }[];
 }
 
 const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters, filters, handleFilterChange, osOptions, ramOptions, storageOptions, processorOptions }) => {
@@ -101,7 +101,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                             >
                                 <option value="">{t('processor')}</option>
                                 {processorOptions.map(processor => (
-                                    <option key={processor} value={processor} className="bg-gray-800">{processor}</option>
+                                    <option key={processor.label} value={processor.value} className="bg-gray-800">{processor.label}</option>
                                 ))}
                             </select>
                         </div>
