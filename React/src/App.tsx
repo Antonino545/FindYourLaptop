@@ -79,8 +79,15 @@ function MainApp() {
         { value: "1tb", label: t('1 TB') },
         { value: "2tb", label: '2 TB' } // Add translation key if needed
     ];
-    const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
-
+    const processorOptions = [{ value: 'i3', label: 'Intel Core i3' },
+    { value: 'i5', label: 'Intel Core i5' },
+    { value: 'i7', label: 'Intel Core i7' },
+    { value: 'i9', label: 'Intel Core i9' },
+    { value: 'ryzen3', label: 'AMD Ryzen 3' },
+    { value: 'ryzen5', label: 'AMD Ryzen 5' },
+    { value: 'ryzen7', label: 'AMD Ryzen 7' },
+    { value: 'ryzen9', label: 'AMD Ryzen 9' }
+    ];
     return (
         <BrowserRouter>
             <Routes>
