@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { DollarSign } from 'lucide-react';
+import { EuroIcon} from 'lucide-react';
 
 export interface BudgetSelectorProps {
     filters: {
@@ -11,8 +11,8 @@ export interface BudgetSelectorProps {
 const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }) => (
     <div className="mb-6">
         <div className="bg-[#181825] rounded-2xl p-4 border border-[#313244]">
-            <h2 className="text-lg font-semibold text-[#cba6f7] mb-3 flex items-center">
-                <DollarSign className="w-4 h-4 mr-2" />
+            <h2 className="text-xl sm:text-2xl font-bold text-[#cba6f7] flex items-center">
+                <EuroIcon className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-[#cba6f7]" />
                 Budget
             </h2>
             <div className="flex items-center space-x-4">
@@ -48,7 +48,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
             <div className="text-center mt-3">
                 <span className="inline-flex items-center space-x-1 bg-white/10 px-3 py-1 rounded-full text-white text-sm font-medium">
                     <span>Range:</span>
-                    <span className="text-[#94e2d5] font-bold">€{filters.budget.min} - €{filters.budget.max}</span>
+                    <span className="text-[#cba6f7] font-bold">€{filters.budget.min} - €{filters.budget.max}</span>
                 </span>
             </div>
         </div>

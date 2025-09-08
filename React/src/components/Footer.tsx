@@ -8,6 +8,9 @@ const Footer: React.FC = () => (
       <p className="text-center text-xs text-[#a6adc8] font-sans">
         &copy; {new Date().getFullYear()} Antonino Incorvaia. Product data from Euronics, Amazon or other retailers. Affiliate commissions may apply.
       </p>
+      <p className="text-center text-xs mt-2">
+        <a href="/termini" className="underline text-[#a6adc8] hover:text-[#cdd6f4]">Termini di Servizio e Copyright</a>
+      </p>
     </div>
   </footer>
 );
