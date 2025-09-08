@@ -64,10 +64,25 @@ const TermsAndCopyright: React.FC = () => {
             materia di copyright, privacy e commercio elettronico.
           </p>
           <h2 className="text-xl font-semibold text-[#cdd6f4] mt-4 mb-2">
-            Contatti
+            Privacy e Cookie Policy
           </h2>
-          <p className="text-[#cdd6f4] mb-6">
-            Per richieste legali o informazioni: ciao@antoninoincorvaia.com
+          <p className="text-[#cdd6f4] mb-4">
+            Questo sito rispetta la normativa italiana ed europea sulla privacy
+            (GDPR). Non raccogliamo dati personali degli utenti, né salviamo
+            informazioni identificative. Non utilizziamo cookie di profilazione o
+            tracciamento. Eventuali cookie tecnici sono usati solo per il
+            corretto funzionamento del sito e non raccolgono dati personali.
+            <br />
+            <br />
+            Se in futuro verranno implementate funzionalità che prevedono la
+            raccolta di dati personali (ad esempio moduli di contatto,
+            newsletter, registrazione utenti), verrà aggiornata la presente
+            informativa e verrà richiesto il consenso esplicito dell'utente.
+            <br />
+            <br />
+            Per domande sulla privacy o richieste relative ai dati personali,
+            puoi contattare il titolare del trattamento all'indirizzo:
+            ciao@antoninoincorvaia.com
           </p>
           <div className="flex justify-center">
             <Button
