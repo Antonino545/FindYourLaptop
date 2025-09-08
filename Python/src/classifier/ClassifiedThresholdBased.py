@@ -278,18 +278,25 @@ class LaptopClassifier:
         # Balanced classification with proportional requirements
         scorePercentageHead= 0.5
         scorePercentageModifier= 0.4
-
-        if name== "Gaming_Everyday" or name== "Gaming_Education":
-            scorePercentageHead= 0.8
-            scorePercentageModifier= 0.2
+        if name == "Creative_Gaming" or name== "Gaming_Creative":
+            scorePercentageHead= 0.6
+            scorePercentageModifier= 0.3
 
         balanced_mask = (
                 (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
                 (df['head_score'] >= scorePercentageHead * df['total_score']) &
                 (df['modifier_score'] >= scorePercentageModifier * df['total_score'])
         )
-
-        df['Classification'] = np.where(balanced_mask, name, 'not classified')
+        if name == "Creative_Everyday" or name== "Creative_Education":
+            df['Classification'] = np.where(df['MultiCategories'].str.contains('creative', case=False, na=False) , name, 'not classified')
+        elif name == "Gaming_Everyday" or name== "Gaming_Education":
+            df['Classification'] = np.where(df['MultiCategories'].str.contains('gaming', case=False, na=False) , name, 'not classified')
+        elif name=="Everyday_Gaming":
+            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & df['MultiCategories'].str.contains('gaming', case=False, na=False) , name, 'not classified')
+        elif name=="Everyday_Creative":
+            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & df['Score']>=70 , name, 'not classified')
+        else:
+            df['Classification'] = np.where(balanced_mask, name, 'not classified')
 
     def classify_single(self, cocos_path: Union[str, Path], name: str,
                         laptop_path: Union[str, Path]) -> ClassificationResult:
@@ -326,9 +333,9 @@ class LaptopClassifier:
             self._classify_rows(df, name)
 
             # Filter to only classified results
-            classified_df = df[df['Classification'] == name].copy()
+            classified_df = df[df['Classification'] == name]
             if not classified_df.empty:
-                classified_df = classified_df.drop(columns='Classification')
+                classified_df = classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'])
                 classified_df = classified_df[classified_df['Store'] !='Amazon']
             return ClassificationResult(name, classified_df if not classified_df.empty else None)
 

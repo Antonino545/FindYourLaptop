@@ -33,9 +33,9 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
 }): Laptop[] {
   return laptops.filter(laptop => {
     if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
-    if (filters.processor && laptop.CPU !== filters.processor) return false;
+    if (filters.processor && laptop.CPU.toLowerCase().includes(filters.processor.toLowerCase())) return false;
     if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
-    if (filters.storage && Number(laptop.Storage) !== Number(filters.storage)) return false;
+      if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
     return !(filters.graphics && laptop.GPU !== filters.graphics);
   });
 }
