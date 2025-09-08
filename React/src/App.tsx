@@ -11,6 +11,8 @@ import { useState } from 'react';
 import { CategoryData } from './lib/CategoryData';
 import AlertContainer from './components/AlertContainer';
 import Navbar from './components/Navbar';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import TermsAndCopyright from './components/TermsAndCopyright';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -59,78 +61,84 @@ function MainApp() {
     };
 
     const osOptions = [
-        { value: 'Windows', label: 'osWindows' },
-        { value: 'Macos', label: 'osMacos' },
-        { value: 'chromeos', label: 'osLinux' } // Add translation key for ChromeOS if needed
+        { value: 'windows', label: 'osWindows' },
+        { value: 'Mac-os', label: 'osMacos' },
+        { value: 'Chrome-os', label: 'ChomeOs' } // Add translation key for ChromeOS if needed
     ];
     const ramOptions = [
-        { value: 8, label: t('ram8') },
-        { value: 16, label: t('ram16') },
-        { value: 32, label: t('ram32') },
-        { value: 64, label: '64 GB+' } // Add translation key if needed
+
+        { value: 4, label: t('4 GB') },
+        { value: 8, label: t('8 GB') },
+        { value: 16, label: t('16 GB') },
+        { value: 32, label: t('32 GB') },
+        { value: 64, label: '64 GB' }
     ];
     const storageOptions = [
-        { value: 256, label: t('storage256') },
-        { value: 512, label: t('storage512') },
-        { value: 1024, label: t('storage1tb') },
-        { value: 2048, label: '2 TB+' } // Add translation key if needed
+        { value: "256gb", label: t('256 GB') },
+        { value: "512gb", label: t('512 GB') },
+        { value: "1tb", label: t('1 TB') },
+        { value: "2tb", label: '2 TB' } // Add translation key if needed
     ];
     const processorOptions = ['Intel Core i3', 'Intel Core i5', 'Intel Core i7', 'Intel Core i9', 'AMD Ryzen 5', 'AMD Ryzen 7', 'AMD Ryzen 9', 'Apple M1/M2/M3'];
-    const graphicsOptions = ['Integrata', 'NVIDIA GTX', 'NVIDIA RTX', 'AMD Radeon', 'Apple GPU'];
 
     return (
-        <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-            <Navbar />
-            <div className="min-h-screen  ">
-                <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
-                    {/* Header */}
-                    <CategorySelector
-                        selectedCategories={selectedCategories}
-                        handleCategorySelect={handleCategorySelect}
-                        categories={CategoryData.categories}
-                    />
-                    {/* Filters Section */}
-                    <AdvancedFilters
-                        showFilters={showFilters}
-                        setShowFilters={setShowFilters}
-                        filters={filters}
-                        handleFilterChange={handleFilterChange}
-                        osOptions={osOptions}
-                        ramOptions={ramOptions}
-                        storageOptions={storageOptions}
-                        processorOptions={processorOptions}
-                        graphicsOptions={graphicsOptions}
-                    />
-                    {/* Budget Section */}
-                    <BudgetSelector
-                        filters={filters}
-                        handleBudgetChange={handleBudgetChange}
-                    />
-                    {/* Search Button */}
-                    <div className="w-full flex justify-center mb-4">
-                        <SearchButton
-                            selectedCategories={selectedCategories}
-                            filters={filters}
-                            setAlert={setAlert}
-                            setLoading={setLoading}
-                            setLaptops={setLaptops}
-                            loading={loading}
-                        />
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={
+                    <div className="bg-[#1e1e2e]">
+                        <Navbar />
+                        <div className="min-h-screen">
+                            <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
+                                {/* Header */}
+                                <CategorySelector
+                                    selectedCategories={selectedCategories}
+                                    handleCategorySelect={handleCategorySelect}
+                                    categories={CategoryData.categories}
+                                />
+                                {/* Filters Section */}
+                                <AdvancedFilters
+                                    showFilters={showFilters}
+                                    setShowFilters={setShowFilters}
+                                    filters={filters}
+                                    handleFilterChange={handleFilterChange}
+                                    osOptions={osOptions}
+                                    ramOptions={ramOptions}
+                                    storageOptions={storageOptions}
+                                    processorOptions={processorOptions}
+                                />
+                                {/* Budget Section */}
+                                <BudgetSelector
+                                    filters={filters}
+                                    handleBudgetChange={handleBudgetChange}
+                                />
+                                {/* Search Button */}
+                                <div className="w-full flex justify-center mb-4">
+                                    <SearchButton
+                                        selectedCategories={selectedCategories}
+                                        filters={filters}
+                                        setAlert={setAlert}
+                                        setLoading={setLoading}
+                                        setLaptops={setLaptops}
+                                        loading={loading}
+                                    />
+                                </div>
+                                {/* Selected filters summary */}
+                                <SelectedFiltersSummary
+                                    selectedCategories={selectedCategories}
+                                    categories={CategoryData.categories}
+                                    filters={filters}
+                                />
+                                {/* Results Section */}
+                                <LaptopResults />
+                                <AlertContainer />
+                                <Footer />
+                            </div>
+                        </div>
                     </div>
-                    {/* Selected filters summary */}
-                    <SelectedFiltersSummary
-                        selectedCategories={selectedCategories}
-                        categories={CategoryData.categories}
-                        filters={filters}
-                    />
-                    {/* Results Section */}
-                        <LaptopResults />
-                    <AlertContainer />
-
-                    <Footer />
-                </div>
-            </div>
-        </div>
+                } />
+                <Route path="/termini" element={<TermsAndCopyright />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
@@ -145,3 +153,4 @@ function App() {
 }
 
 export default App;
+

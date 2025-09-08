@@ -48,6 +48,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
             laptops = filterLaptopsByBudget(laptops, filters.budget);
             laptops = filterLaptopsByAdvanced(laptops, filters);
+            laptops.sort((a, b) =>  b.Score-a.Score );
             if (setLaptops) setLaptops(laptops);
             if (laptops.length === 0) setAlert('Nessun laptop trovato');
         } finally {
@@ -58,7 +59,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     return (
         <div className="text-center">
             <button
-                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl"
+                className={`bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl disabled:bg-[#313244] disabled:text-[#a6adc8] disabled:cursor-not-allowed`}
                 onClick={handleClick}
                 disabled={loading}
             >
