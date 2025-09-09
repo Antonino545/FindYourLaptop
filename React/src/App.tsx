@@ -12,7 +12,7 @@ import { CategoryData } from './lib/CategoryData';
 import AlertContainer from './components/AlertContainer';
 import Navbar from './components/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import TermsAndCopyright from './components/TermsAndCopyright';
+import TermsAndCopyrightModal from './components/TermsAndCopyright';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -29,6 +29,7 @@ function MainApp() {
         budget: { min: 300, max: 3000 }
     });
     const [showFilters, setShowFilters] = useState(false);
+    const [showTermsModal, setShowTermsModal] = useState(false);
     const { setAlert, setLoading, setLaptops, loading } = useAppState();
 
     // Handlers
@@ -89,67 +90,69 @@ function MainApp() {
     { value: 'ryzen9', label: 'AMD Ryzen 9' }
     ];
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={
-                    <div className="bg-[#1e1e2e]">
-                        <Navbar />
-                        <div className="min-h-screen">
-                            <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
-                                {/* Header */}
-                                <CategorySelector
-                                    selectedCategories={selectedCategories}
-                                    handleCategorySelect={handleCategorySelect}
-                                    categories={CategoryData.categories}
-                                />
-                                {/* Filters Section */}
-                                <AdvancedFilters
-                                    showFilters={showFilters}
-                                    setShowFilters={setShowFilters}
-                                    filters={filters}
-                                    handleFilterChange={handleFilterChange}
-                                    osOptions={osOptions}
-                                    ramOptions={ramOptions}
-                                    storageOptions={storageOptions}
-                                    processorOptions={processorOptions}
-                                />
-                                {/* Budget Section */}
-                                <BudgetSelector
-                                    filters={filters}
-                                    handleBudgetChange={handleBudgetChange}
-                                />
-                                {/* Search Button */}
-                                <div className="w-full flex justify-center mb-4">
-                                    <SearchButton
+        <>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={
+                        <div className="bg-[#1e1e2e]">
+                            <Navbar />
+                            <div className="min-h-screen">
+                                <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
+                                    {/* Header */}
+                                    <CategorySelector
                                         selectedCategories={selectedCategories}
-                                        filters={filters}
-                                        setAlert={setAlert}
-                                        setLoading={setLoading}
-                                        setLaptops={setLaptops}
-                                        loading={loading}
+                                        handleCategorySelect={handleCategorySelect}
+                                        categories={CategoryData.categories}
                                     />
+                                    {/* Filters Section */}
+                                    <AdvancedFilters
+                                        showFilters={showFilters}
+                                        setShowFilters={setShowFilters}
+                                        filters={filters}
+                                        handleFilterChange={handleFilterChange}
+                                        osOptions={osOptions}
+                                        ramOptions={ramOptions}
+                                        storageOptions={storageOptions}
+                                        processorOptions={processorOptions}
+                                    />
+                                    {/* Budget Section */}
+                                    <BudgetSelector
+                                        filters={filters}
+                                        handleBudgetChange={handleBudgetChange}
+                                    />
+                                    {/* Search Button */}
+                                    <div className="w-full flex justify-center mb-4">
+                                        <SearchButton
+                                            selectedCategories={selectedCategories}
+                                            filters={filters}
+                                            setAlert={setAlert}
+                                            setLoading={setLoading}
+                                            setLaptops={setLaptops}
+                                            loading={loading}
+                                        />
+                                    </div>
+                                    {/* Selected filters summary */}
+                                    <SelectedFiltersSummary
+                                        selectedCategories={selectedCategories}
+                                        categories={CategoryData.categories}
+                                        filters={filters}
+                                    />
+                                    {/* Results Section */}
+                                    <LaptopResults />
+                                    <AlertContainer />
+                                    <Footer onShowTerms={() => setShowTermsModal(true)} />
                                 </div>
-                                {/* Selected filters summary */}
-                                <SelectedFiltersSummary
-                                    selectedCategories={selectedCategories}
-                                    categories={CategoryData.categories}
-                                    filters={filters}
-                                />
-                                {/* Results Section */}
-                                <LaptopResults />
-                                <AlertContainer />
-                                <Footer />
                             </div>
                         </div>
-                    </div>
-                } />
-                <Route path="/termini" element={<TermsAndCopyright />} />
-            </Routes>
-        </BrowserRouter>
+                    } />
+                </Routes>
+                <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} />
+            </BrowserRouter>
+        </>
     );
 }
 
-function App() {
+export default function App() {
     return (
         <LanguageProvider>
             <AppStateProvider>
@@ -158,6 +161,3 @@ function App() {
         </LanguageProvider>
     );
 }
-
-export default App;
-
