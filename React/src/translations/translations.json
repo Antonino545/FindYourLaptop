@@ -57,7 +57,6 @@
     "budgetVeryHigh": "Pro - 1500€ - 2000€",
     "budgetUltraHigh": "Ultra - Oltre 2000€",
     "findLaptop": "Trova il Mio Computer Ideale",
-    "loading": "Ricerca in corso...",
     "footerNote": "Prototipo  - Dati aggiornati al 2023",
     "processor": "Processore",
     "gpu": "Scheda Grafica",
@@ -100,9 +99,11 @@
     "select_primary_usage": "Seleziona l'utilizzo principale",
     "select_secondary_usage": "Poi quello secondario",
     "comparePricesFor": "Confronta prezzi per",
-    "verified": "Verificato"
+    "verified": "Verificato",
+    "loading": "Caricamento... \n Potrebbe impiegare qualche secondo la prima volta"
   },
   "en": {
+    "loading": "Loading... It may take a few seconds the first time",
     "advancedFilters": "Advanced Filters",
     "title": "FindYourLaptop",
     "langItalian": "🇮🇹",
@@ -131,7 +132,6 @@
     "budgetVeryHigh": "Pro - 1500€ - 2000€",
     "budgetUltraHigh": "Ultra - Above 2000€",
     "findLaptop": "Find My Ideal Laptop",
-    "loading": "Searching...",
     "footerNote": "Prototype - Data updated to 2023",
     "processor": "Processor",
     "gpu": "GPU",
