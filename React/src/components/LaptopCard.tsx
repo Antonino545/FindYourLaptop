@@ -16,7 +16,10 @@ import {
     RotateCcw,
     ShoppingCart,
     ExternalLink,
-    X
+    X,
+    ChevronDown,
+    Settings,
+    Check
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
@@ -36,10 +39,12 @@ interface SpecItem {
 const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
+    const [showConfigDropdown, setShowConfigDropdown] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
     const laptop = laptopGroup[selectedIdx] || laptopGroup[0];
     const score = laptop.Score || 0;
+
 
     // === FORMATTERS ===
     const formatGPUName = (gpu: string): string => {
@@ -92,6 +97,19 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
             }
         };
         return logoMap[name] || { url: "", alt: storeName || "Store" };
+    };
+
+    // === Configuration helpers ===
+    const getConfigurationKey = (laptop: Laptop): string => {
+        const ram = laptop.RAM ? `${laptop.RAM}GB RAM` : '';
+        const storage = laptop.Storage ? formatStorageName(laptop.Storage) : '';
+        const gpu = laptop.GPU && laptop.GPU !== "N/D" ? formatGPUName(laptop.GPU) : '';
+
+        return [ram, storage, gpu].filter(Boolean).join(' • ') || `${t('configuration')} ${selectedIdx + 1}`;
+    };
+
+    const getConfigurationPrice = (laptop: Laptop): string => {
+        return laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable');
     };
 
     // === Affinity Bar Color ===
@@ -161,9 +179,12 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
                 {laptop.Title}
             </h3>
             <div className="flex gap-2 items-center">
-                <span className="text-[#f9e2af] font-bold text-xl">
-          {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
-        </span>
+                {/* Only show price here if there is a single configuration */}
+                {laptopGroup.length === 1 && (
+                    <span className="text-[#f9e2af] font-bold text-xl">
+                        {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
+                    </span>
+                )}
                 {laptop.Affiliate_link ? (
                     <Button
                         onClick={() => setShowStores(true)}
@@ -199,11 +220,11 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
 
     const renderSpecsGrid = () => {
         // estraggo CPU e GPU
-    const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
-    const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
-    const otherSpecs = specs.filter(
-        spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
-    );
+        const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
+        const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
+        const otherSpecs = specs.filter(
+            spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
+        );
 
         // Add key argument
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
@@ -311,39 +332,119 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         );
     };
 
-    const renderConfigSelector = () => (
-        <div className="flex gap-2">
-            {laptopGroup.map((_, index) => (
-                <Button
-                    key={index}
-                    onClick={() => setSelectedIdx(index)}
-                    className={`flex-1 rounded-lg font-semibold transition-all py-2.5 text-sm shadow-md border-0 ${
-                        selectedIdx === index
-                            ? "bg-[#cba6f7] text-[#1e1e2e] shadow-inner"
-                            : "bg-[#313244] text-[#a6adc8] hover:bg-[#45475a]"
-                    }`}
-                >
-                    {t('configuration')} {index + 1}
-                </Button>
-            ))}
+    const renderModernConfigSelector = () => (
+        <div className="relative">
+            {/* Configuration Header */}
+            <div className="flex items-center gap-2 mb-3">
+                <Settings className="w-4 h-4 text-[#89b4fa]" />
+                <span className="text-sm font-semibold text-[#cdd6f4]">
+                    {t('configuration')}
+                </span>
+                <div className="flex-1 h-px bg-gradient-to-r from-[#89b4fa]/30 to-transparent" />
+                <span className="text-xs text-[#a6adc8] bg-[#313244] px-2 py-1 rounded-full">
+                    {laptopGroup.length} {t('options')}
+                </span>
+            </div>
+
+            {/* Selected Configuration Card */}
+            <div
+                onClick={() => setShowConfigDropdown(!showConfigDropdown)}
+                className="bg-gradient-to-r from-[#313244] to-[#45475a] rounded-xl p-4 cursor-pointer hover:from-[#45475a] hover:to-[#585b70] transition-all duration-300 shadow-lg border border-[#45475a]/50"
+            >
+                <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-[#cba6f7] to-[#89b4fa]"></div>
+                            <span className="text-sm font-semibold text-[#cdd6f4]">
+                                {/* Show config name based on specs */}
+                                {getConfigurationKey(laptop)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <span className="text-lg font-bold text-[#f9e2af]">
+                                {getConfigurationPrice(laptop)}
+                            </span>
+                        </div>
+                    </div>
+                    <ChevronDown
+                        className={`w-5 h-5 text-[#a6adc8] transition-transform duration-200 ${
+                            showConfigDropdown ? 'rotate-180' : ''
+                        }`}
+                    />
+                </div>
+            </div>
+
+            {/* Dropdown Options */}
+            {showConfigDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-[#1e1e2e] rounded-xl shadow-2xl border border-[#313244] z-20 overflow-hidden">
+                    <div className="max-h-64 overflow-y-auto">
+                        {laptopGroup.map((config, index) => (
+                            <div
+                                key={index}
+                                onClick={() => {
+                                    setSelectedIdx(index);
+                                    setShowConfigDropdown(false);
+                                }}
+                                className={`p-4 cursor-pointer transition-all duration-200 hover:bg-[#313244] border-b border-[#313244]/50 last:border-b-0 ${
+                                    selectedIdx === index ? 'bg-[#313244] border-l-4 border-l-[#cba6f7]' : ''
+                                }`}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div className="flex-1">
+                                        <div className="flex items-center gap-3 mb-1">
+                                            {selectedIdx === index ? (
+                                                <Check className="w-4 h-4 text-[#a6e3a1]" />
+                                            ) : (
+                                                <div className="w-4 h-4 rounded-full border-2 border-[#45475a]" />
+                                            )}
+                                            <span className={`text-sm font-medium ${
+                                                selectedIdx === index ? 'text-[#cdd6f4]' : 'text-[#bac2de]'
+                                            }`}>
+                                                {/* Show config name based on specs */}
+                                                {getConfigurationKey(config)}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center justify-between ml-7">
+                                            <span className={`font-bold ${
+                                                selectedIdx === index ? 'text-[#f9e2af]' : 'text-[#f38ba8]'
+                                            }`}>
+                                                {getConfigurationPrice(config)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* Overlay to close dropdown */}
+            {showConfigDropdown && (
+                <div
+                    className="fixed inset-0 z-10"
+                    onClick={() => setShowConfigDropdown(false)}
+                />
+            )}
         </div>
     );
 
-// === MAIN ===
-return (
-    <>
-        <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
-            <CardContent className="flex flex-col p-6 gap-6">
-                {renderLaptopImage()}
-                {laptopGroup.length > 1 && renderConfigSelector()}
+    // === MAIN ===
+    return (
+        <>
+            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
+                <CardContent className="flex flex-col p-6 gap-6">
+                    {renderLaptopImage()}
+                    {laptopGroup.length > 1 && renderModernConfigSelector()}
 
-                {renderTitleAndPrice()}
-                {renderScoreBar()}
-                {renderSpecsGrid()}
-            </CardContent>
-        </Card>
-        {renderStoreModal()}
-    </>
-);
+                    {renderTitleAndPrice()}
+                    {renderScoreBar()}
+                    {renderSpecsGrid()}
+                </CardContent>
+            </Card>
+            {renderStoreModal()}
+        </>
+    );
 };
 export default LaptopCard;
+
