@@ -22,7 +22,7 @@ import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
 
 interface Props {
-    laptop: Laptop;
+    laptopGroup: Laptop[];
 }
 
 interface SpecItem {
@@ -33,9 +33,12 @@ interface SpecItem {
     iconColor: string;
 }
 
-const LaptopCard: React.FC<Props> = ({ laptop }) => {
+const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
+    // State for selected configuration
+    const [selectedIdx, setSelectedIdx] = useState(0);
+    const laptop = laptopGroup[selectedIdx] || laptopGroup[0];
     const score = laptop.Score || 0;
 
     // === FORMATTERS ===
@@ -308,20 +311,39 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         );
     };
 
-    // === MAIN ===
-    return (
-        <>
-            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
-                <CardContent className="flex flex-col p-6 gap-6">
-                    {renderLaptopImage()}
-                    {renderTitleAndPrice()}
-                    {renderScoreBar()}
-                    {renderSpecsGrid()}
-                </CardContent>
-            </Card>
-            {renderStoreModal()}
-        </>
+    const renderConfigSelector = () => (
+        <div className="flex gap-2">
+            {laptopGroup.map((_, index) => (
+                <Button
+                    key={index}
+                    onClick={() => setSelectedIdx(index)}
+                    className={`flex-1 rounded-lg font-semibold transition-all py-2.5 text-sm shadow-md border-0 ${
+                        selectedIdx === index
+                            ? "bg-[#cba6f7] text-[#1e1e2e] shadow-inner"
+                            : "bg-[#313244] text-[#a6adc8] hover:bg-[#45475a]"
+                    }`}
+                >
+                    {t('configuration')} {index + 1}
+                </Button>
+            ))}
+        </div>
     );
-};
 
+// === MAIN ===
+return (
+    <>
+        <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
+            <CardContent className="flex flex-col p-6 gap-6">
+                {renderLaptopImage()}
+                {laptopGroup.length > 1 && renderConfigSelector()}
+
+                {renderTitleAndPrice()}
+                {renderScoreBar()}
+                {renderSpecsGrid()}
+            </CardContent>
+        </Card>
+        {renderStoreModal()}
+    </>
+);
+};
 export default LaptopCard;
