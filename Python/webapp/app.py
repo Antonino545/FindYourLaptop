@@ -1,6 +1,7 @@
 import os
 
-from flask import Flask, render_template
+from dotenv import load_dotenv
+from flask import Flask, render_template, redirect
 from flask_cors import CORS, cross_origin
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
@@ -13,14 +14,20 @@ CORS(app, resources={r"/ClassifiedLaptop/*": {"origins": ['https://findyourlapto
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
 
+load_dotenv()
 
 # Rotta per la pagina principale
 @app.route('/')
 def index():
     # ottieni full path della cartella templates
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    templates_path = os.path.join(base_dir, 'templates')
-    return render_template('index.html', templates_path=templates_path)
+    if os.getenv("DEBUG") == "1":
+        print("DEBUG from env:", os.getenv("DEBUG"))
+        print("Debug mode is on")
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        templates_path = os.path.join(base_dir, 'templates')
+        return render_template('index.html', templates_path=templates_path)
+    else:
+        return redirect("https://findyourlaptop.onrender.com/")
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
