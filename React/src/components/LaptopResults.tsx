@@ -17,7 +17,7 @@ const LaptopResults: React.FC = () => {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
-      {Object.entries(groupedLaptops).map(([title, group], idx) => (
+      {Object.entries(groupedLaptops).map(([title, group]) => (
         <LaptopCard laptopGroup={group} key={title} />
       ))}
     </div>
