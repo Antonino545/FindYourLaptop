@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -42,9 +42,53 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const [showConfigDropdown, setShowConfigDropdown] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
-    const laptop = laptopGroup[selectedIdx] || laptopGroup[0];
-    const score = laptop.Score || 0;
 
+    /**
+     * parseRamValue
+     * - Extracts a numeric RAM value (in GB) from a string or number.
+     * - If RAM is missing or cannot be parsed, returns a large number so that
+     *   unknown RAMs appear at the end of an ascending sort.
+     *
+     * Examples:
+     *  - "32", "32GB", "32 GB" -> 32
+     *  - 16 -> 16
+     *  - undefined / "N/D" -> Number.MAX_SAFE_INTEGER
+     */
+    const parseRamValue = (ram: string | number | undefined | null): number => {
+        if (typeof ram === 'number') return ram;
+        if (!ram) return Number.MAX_SAFE_INTEGER;
+        const matched = String(ram).match(/(\d+(\.\d+)?)/);
+        if (matched) return parseFloat(matched[1]);
+        return Number.MAX_SAFE_INTEGER;
+    };
+
+    /**
+     * sortedLaptopGroup
+     * - Returns a new array (memoized) with configurations sorted by RAM ascending.
+     *   That means 4, 8, 16, 32, 64 ... (so 32 will come before 64).
+     * - Tiebreaker: price ascending (if available), otherwise preserves relative order.
+     * - We never mutate the original `laptopGroup` prop.
+     */
+    const sortedLaptopGroup = useMemo(() => {
+        return [...laptopGroup].sort((a, b) => {
+            const ra = parseRamValue(a.RAM);
+            const rb = parseRamValue(b.RAM);
+            if (ra !== rb) return ra - rb; // ascending: smaller RAM first
+            const pa = a.Price ?? Number.MAX_SAFE_INTEGER;
+            const pb = b.Price ?? Number.MAX_SAFE_INTEGER;
+            return pa - pb;
+        });
+    }, [laptopGroup]);
+
+    // If the selected index is out of range after sorting/prop changes, reset to 0.
+    useEffect(() => {
+        if (selectedIdx >= sortedLaptopGroup.length) {
+            setSelectedIdx(0);
+        }
+    }, [sortedLaptopGroup, selectedIdx]);
+
+    const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
+    const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
     // === FORMATTERS ===
     const formatGPUName = (gpu: string): string => {
@@ -128,7 +172,6 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const disabledButtonClass = "bg-[#313244] text-[#a6adc8] cursor-not-allowed border-0";
 
     // === SPECS ===
-    // Use Catppuccin Mocha palette for spec cards
     const specs: SpecItem[] = [
         { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-[#cba6f7]", iconColor: "text-[#1e1e2e]" }, // Mauve
 
@@ -180,7 +223,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
             </h3>
             <div className="flex gap-2 items-center">
                 {/* Only show price here if there is a single configuration */}
-                {laptopGroup.length === 1 && (
+                {sortedLaptopGroup.length === 1 && (
                     <span className="text-[#f9e2af] font-bold text-xl">
                         {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
                     </span>
@@ -219,14 +262,12 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     );
 
     const renderSpecsGrid = () => {
-        // estraggo CPU e GPU
         const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
         const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
         const otherSpecs = specs.filter(
             spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
         );
 
-        // Add key argument
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
             const IconComponent = spec.icon;
@@ -342,7 +383,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
                 </span>
                 <div className="flex-1 h-px bg-gradient-to-r from-[#89b4fa]/30 to-transparent" />
                 <span className="text-xs text-[#a6adc8] bg-[#313244] px-2 py-1 rounded-full">
-                    {laptopGroup.length} {t('options')}
+                    {sortedLaptopGroup.length} {t('options')}
                 </span>
             </div>
 
@@ -378,7 +419,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
             {showConfigDropdown && (
                 <div className="absolute top-full left-0 right-0 mt-2 bg-[#1e1e2e] rounded-xl shadow-2xl border border-[#313244] z-20 overflow-hidden">
                     <div className="max-h-64 overflow-y-auto">
-                        {laptopGroup.map((config, index) => (
+                        {sortedLaptopGroup.map((config, index) => (
                             <div
                                 key={index}
                                 onClick={() => {
@@ -435,7 +476,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
             <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
                 <CardContent className="flex flex-col p-6 gap-6">
                     {renderLaptopImage()}
-                    {laptopGroup.length > 1 && renderModernConfigSelector()}
+                    {sortedLaptopGroup.length > 1 && renderModernConfigSelector()}
 
                     {renderTitleAndPrice()}
                     {renderScoreBar()}
@@ -447,4 +488,3 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     );
 };
 export default LaptopCard;
-
