@@ -100,9 +100,11 @@
     "select_secondary_usage": "Poi quello secondario",
     "comparePricesFor": "Confronta prezzi per",
     "verified": "Verificato",
-    "loading": "Caricamento... \n Potrebbe impiegare qualche secondo la prima volta"
+    "loading": "Caricamento... \n Potrebbe impiegare qualche secondo la prima volta",
+    "configuration": "Configurazione"
   },
   "en": {
+    "configuration": "Configuration",
     "loading": "Loading... It may take a few seconds the first time",
     "advancedFilters": "Advanced Filters",
     "title": "FindYourLaptop",
