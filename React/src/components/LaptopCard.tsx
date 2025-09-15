@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,13 +16,16 @@ import {
     RotateCcw,
     ShoppingCart,
     ExternalLink,
-    X
+    X,
+    ChevronDown,
+    Settings,
+    Check
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
 
 interface Props {
-    laptop: Laptop;
+    laptopGroup: Laptop[];
 }
 
 interface SpecItem {
@@ -33,10 +36,59 @@ interface SpecItem {
     iconColor: string;
 }
 
-const LaptopCard: React.FC<Props> = ({ laptop }) => {
+const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
-    const score = laptop.Score || 0;
+    const [showConfigDropdown, setShowConfigDropdown] = useState(false);
+    // State for selected configuration
+    const [selectedIdx, setSelectedIdx] = useState(0);
+
+    /**
+     * parseRamValue
+     * - Extracts a numeric RAM value (in GB) from a string or number.
+     * - If RAM is missing or cannot be parsed, returns a large number so that
+     *   unknown RAMs appear at the end of an ascending sort.
+     *
+     * Examples:
+     *  - "32", "32GB", "32 GB" -> 32
+     *  - 16 -> 16
+     *  - undefined / "N/D" -> Number.MAX_SAFE_INTEGER
+     */
+    const parseRamValue = (ram: string | number | undefined | null): number => {
+        if (typeof ram === 'number') return ram;
+        if (!ram) return Number.MAX_SAFE_INTEGER;
+        const matched = String(ram).match(/(\d+(\.\d+)?)/);
+        if (matched) return parseFloat(matched[1]);
+        return Number.MAX_SAFE_INTEGER;
+    };
+
+    /**
+     * sortedLaptopGroup
+     * - Returns a new array (memoized) with configurations sorted by RAM ascending.
+     *   That means 4, 8, 16, 32, 64 ... (so 32 will come before 64).
+     * - Tiebreaker: price ascending (if available), otherwise preserves relative order.
+     * - We never mutate the original `laptopGroup` prop.
+     */
+    const sortedLaptopGroup = useMemo(() => {
+        return [...laptopGroup].sort((a, b) => {
+            const ra = parseRamValue(a.RAM);
+            const rb = parseRamValue(b.RAM);
+            if (ra !== rb) return ra - rb; // ascending: smaller RAM first
+            const pa = a.Price ?? Number.MAX_SAFE_INTEGER;
+            const pb = b.Price ?? Number.MAX_SAFE_INTEGER;
+            return pa - pb;
+        });
+    }, [laptopGroup]);
+
+    // If the selected index is out of range after sorting/prop changes, reset to 0.
+    useEffect(() => {
+        if (selectedIdx >= sortedLaptopGroup.length) {
+            setSelectedIdx(0);
+        }
+    }, [sortedLaptopGroup, selectedIdx]);
+
+    const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
+    const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
     // === FORMATTERS ===
     const formatGPUName = (gpu: string): string => {
@@ -91,6 +143,19 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         return logoMap[name] || { url: "", alt: storeName || "Store" };
     };
 
+    // === Configuration helpers ===
+    const getConfigurationKey = (laptop: Laptop): string => {
+        const ram = laptop.RAM ? `${laptop.RAM}GB RAM` : '';
+        const storage = laptop.Storage ? formatStorageName(laptop.Storage) : '';
+        const gpu = laptop.GPU && laptop.GPU !== "N/D" ? formatGPUName(laptop.GPU) : '';
+
+        return [ram, storage, gpu].filter(Boolean).join(' • ') || `${t('configuration')} ${selectedIdx + 1}`;
+    };
+
+    const getConfigurationPrice = (laptop: Laptop): string => {
+        return laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable');
+    };
+
     // === Affinity Bar Color ===
     const getScoreColorClasses = (score: number): string => {
         // Catppuccin Mocha gradient: mauve -> blue -> lavender
@@ -107,7 +172,6 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     const disabledButtonClass = "bg-[#313244] text-[#a6adc8] cursor-not-allowed border-0";
 
     // === SPECS ===
-    // Use Catppuccin Mocha palette for spec cards
     const specs: SpecItem[] = [
         { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-[#cba6f7]", iconColor: "text-[#1e1e2e]" }, // Mauve
 
@@ -158,9 +222,12 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
                 {laptop.Title}
             </h3>
             <div className="flex gap-2 items-center">
-                <span className="text-[#f9e2af] font-bold text-xl">
-          {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
-        </span>
+                {/* Only show price here if there is a single configuration */}
+                {sortedLaptopGroup.length === 1 && (
+                    <span className="text-[#f9e2af] font-bold text-xl">
+                        {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
+                    </span>
+                )}
                 {laptop.Affiliate_link ? (
                     <Button
                         onClick={() => setShowStores(true)}
@@ -195,14 +262,12 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
     );
 
     const renderSpecsGrid = () => {
-        // estraggo CPU e GPU
-    const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
-    const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
-    const otherSpecs = specs.filter(
-        spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
-    );
+        const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
+        const gpuSpec = specs.find(spec => spec.label.toLowerCase() === t('gpu').toLowerCase());
+        const otherSpecs = specs.filter(
+            spec => spec.label.toLowerCase() !== t('processor').toLowerCase() && spec.label.toLowerCase() !== t('cpu').toLowerCase() && spec.label.toLowerCase() !== t('gpu').toLowerCase()
+        );
 
-        // Add key argument
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
             const IconComponent = spec.icon;
@@ -308,12 +373,111 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         );
     };
 
+    const renderModernConfigSelector = () => (
+        <div className="relative">
+            {/* Configuration Header */}
+            <div className="flex items-center gap-2 mb-3">
+                <Settings className="w-4 h-4 text-[#89b4fa]" />
+                <span className="text-sm font-semibold text-[#cdd6f4]">
+                    {t('configuration')}
+                </span>
+                <div className="flex-1 h-px bg-gradient-to-r from-[#89b4fa]/30 to-transparent" />
+                <span className="text-xs text-[#a6adc8] bg-[#313244] px-2 py-1 rounded-full">
+                    {sortedLaptopGroup.length} {t('options')}
+                </span>
+            </div>
+
+            {/* Selected Configuration Card */}
+            <div
+                onClick={() => setShowConfigDropdown(!showConfigDropdown)}
+                className="bg-gradient-to-r from-[#313244] to-[#45475a] rounded-xl p-4 cursor-pointer hover:from-[#45475a] hover:to-[#585b70] transition-all duration-300 shadow-lg border border-[#45475a]/50"
+            >
+                <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-[#cba6f7] to-[#89b4fa]"></div>
+                            <span className="text-sm font-semibold text-[#cdd6f4]">
+                                {/* Show config name based on specs */}
+                                {getConfigurationKey(laptop)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <span className="text-lg font-bold text-[#f9e2af]">
+                                {getConfigurationPrice(laptop)}
+                            </span>
+                        </div>
+                    </div>
+                    <ChevronDown
+                        className={`w-5 h-5 text-[#a6adc8] transition-transform duration-200 ${
+                            showConfigDropdown ? 'rotate-180' : ''
+                        }`}
+                    />
+                </div>
+            </div>
+
+            {/* Dropdown Options */}
+            {showConfigDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-[#1e1e2e] rounded-xl shadow-2xl border border-[#313244] z-20 overflow-hidden">
+                    <div className="max-h-64 overflow-y-auto">
+                        {sortedLaptopGroup.map((config, index) => (
+                            <div
+                                key={index}
+                                onClick={() => {
+                                    setSelectedIdx(index);
+                                    setShowConfigDropdown(false);
+                                }}
+                                className={`p-4 cursor-pointer transition-all duration-200 hover:bg-[#313244] border-b border-[#313244]/50 last:border-b-0 ${
+                                    selectedIdx === index ? 'bg-[#313244] border-l-4 border-l-[#cba6f7]' : ''
+                                }`}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div className="flex-1">
+                                        <div className="flex items-center gap-3 mb-1">
+                                            {selectedIdx === index ? (
+                                                <Check className="w-4 h-4 text-[#a6e3a1]" />
+                                            ) : (
+                                                <div className="w-4 h-4 rounded-full border-2 border-[#45475a]" />
+                                            )}
+                                            <span className={`text-sm font-medium ${
+                                                selectedIdx === index ? 'text-[#cdd6f4]' : 'text-[#bac2de]'
+                                            }`}>
+                                                {/* Show config name based on specs */}
+                                                {getConfigurationKey(config)}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center justify-between ml-7">
+                                            <span className={`font-bold ${
+                                                selectedIdx === index ? 'text-[#f9e2af]' : 'text-[#f38ba8]'
+                                            }`}>
+                                                {getConfigurationPrice(config)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* Overlay to close dropdown */}
+            {showConfigDropdown && (
+                <div
+                    className="fixed inset-0 z-10"
+                    onClick={() => setShowConfigDropdown(false)}
+                />
+            )}
+        </div>
+    );
+
     // === MAIN ===
     return (
         <>
             <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
                 <CardContent className="flex flex-col p-6 gap-6">
                     {renderLaptopImage()}
+                    {sortedLaptopGroup.length > 1 && renderModernConfigSelector()}
+
                     {renderTitleAndPrice()}
                     {renderScoreBar()}
                     {renderSpecsGrid()}
@@ -323,5 +487,4 @@ const LaptopCard: React.FC<Props> = ({ laptop }) => {
         </>
     );
 };
-
 export default LaptopCard;
