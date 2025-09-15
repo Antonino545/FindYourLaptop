@@ -7,11 +7,18 @@ const LaptopResults: React.FC = () => {
 
   if (loading) return null;
 
+  // Group laptops by title
+  const groupedLaptops: Record<string, typeof laptops> = {};
+  laptops.forEach(laptop => {
+    const key = laptop.Title || laptop.Product_code || "Unknown";
+    if (!groupedLaptops[key]) groupedLaptops[key] = [];
+    groupedLaptops[key].push(laptop);
+  });
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
-      {laptops.map((laptop, idx) => (
-        <LaptopCard laptop={laptop} key={laptop.Product_code || idx} />
+      {Object.entries(groupedLaptops).map(([title, group], idx) => (
+        <LaptopCard laptopGroup={group} key={title} />
       ))}
     </div>
   );
