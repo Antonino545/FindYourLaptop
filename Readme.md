@@ -67,6 +67,7 @@ TCL is a formal logic framework used to represent and reason about conceptual kn
 - Python 3.8 or higher
 - Node.js 16+ and npm
 - Git
+- Jupyter Notebook (for running data processing notebooks)
 
 ### Step 1: Clone the Repository
 
@@ -86,31 +87,180 @@ cd Python
 pip install -r requirements.txt
 ```
 
-#### Process the Data
+---
 
-Run the Jupyter notebooks in order:
+## 📋 Data Processing Pipeline (Step-by-Step)
 
-1. **Data Cleaning** - Open and run `Python/notebooks/AmazonCleaning.ipynb`:
-   - Downloads the Amazon laptop dataset
-   - Cleans and normalizes all specifications
-   - Creates SQLite database with cleaned data
+### ⚠️ Important: Follow This Exact Order!
 
-2. **Category Classification** - Open and run `Python/notebooks/Category.ipynb`:
-   - Analyzes laptop specifications
-   - Assigns category classifications
-   - Generates classification metadata
+The data processing pipeline **must be executed in the following order**. Each step depends on the output of the previous step.
 
-#### Generate Prototypes and COCOS
+---
 
+### Step 1️⃣: Amazon Data Cleaning
+
+**File**: `Python/notebooks/AmazonCleaning.ipynb`
+
+**What it does**:
+- Downloads the raw Amazon laptop dataset from Hugging Face
+- Performs initial data cleaning and normalization
+- Creates a SQLite database (`data/laptops.db`) with the raw cleaned data
+
+**Output Structure** (SQLite `laptops` table):
+```
+Columns:
+- index (Integer): Unique identifier
+- Title (Text): Product title
+- Brand (Text): Laptop manufacturer
+- Price (Float): Product price
+- ScreenSize (Float): Display size in inches
+- Resolution (Text): Screen resolution (e.g., "1920x1080")
+- CPU (Text): Processor name (raw, not yet standardized)
+- RAM (Text): RAM capacity (raw format, may include units like GB)
+- GPU (Text): Graphics card (raw format)
+- Storage (Text): Storage capacity (raw format, various units)
+- OS (Text): Operating system (raw format)
+- Length, Width, Height (Float): Physical dimensions
+- ItemWeight (Float): Laptop weight
+- ... (other metadata fields)
+```
+
+**Run the notebook**:
+1. Open Jupyter Notebook
+2. Navigate to `Python/notebooks/AmazonCleaning.ipynb`
+3. Execute all cells to create `data/laptops.db`
+
+---
+
+### Step 2️⃣: Standardize Laptop Specifications
+
+**File**: `Python/notebooks/StandardizeLaptopSpecs.ipynb`
+
+**What it does**:
+- Standardizes all laptop specifications to consistent formats
+- Normalizes CPU names (e.g., "Intel Core i7 11th Gen" → "i7")
+- Converts storage to unified units (1000GB → 1TB)
+- Standardizes OS names (e.g., "Windows 10 Pro" → "windows-10-pro")
+- Converts RAM to GB format
+- Categorizes physical dimensions (Length, Width, Height) as qualitative values
+- Categorizes weight into weight classes
+
+**Expected Input** (from Step 1):
+```
+SQLite database with raw specifications:
+- CPU: "Intel Core i7-11700H", "AMD Ryzen 5 5600H", etc.
+- Storage: "512GB SSD", "256 GB", "1TB", etc.
+- RAM: "8 GB", "16GB", etc.
+- OS: "Windows 10 Pro", "Windows 11", "macOS", etc.
+```
+
+**Output Structure** (Updated SQLite `laptops` table):
+```
+Standardized Columns:
+- CPU (Text): Normalized to format like "i7", "i5", "ryzen-5", "snapdragon-x-plus", etc.
+- Storage (Text): Standardized format "512gb", "1tb", "2tb", etc.
+- RAM (Integer): Numeric value in GB (e.g., 8, 16, 32)
+- GPU (Text): Normalized names with "integrated" flag for integrated GPUs
+- DedicatedGPU (Boolean): Whether GPU is dedicated or integrated
+- OS (Text): Standardized format "windows-10", "windows-11-pro", "mac-os", "linux-ubuntu", etc.
+- Length, Width, Height (Text): Categorical values ("Compact", "Standard", "Large", etc.)
+- ItemWeight (Text): Categorical values ("Light", "Medium", "Heavy", "Very-Heavy")
+- LaptopMeasurements (Text): Combined dimensions (e.g., "35x25x2")
+- Resolution (Text): Cleaned format (e.g., "1920x1080")
+```
+
+**Run the notebook**:
+1. Open Jupyter Notebook
+2. Navigate to `Python/notebooks/StandardizeLaptopSpecs.ipynb`
+3. Execute all cells to update `data/laptops.db` with standardized data
+
+---
+
+### Step 3️⃣: Category Classification
+
+**File**: `Python/notebooks/Category.ipynb`
+
+**What it does**:
+- Analyzes standardized laptop specifications
+- Assigns each laptop to one or more category prototypes:
+  - Gaming
+  - Professional/Workstation
+  - Creative (Video/Photo Editing)
+  - Office/Business
+  - Education
+  - Travel/Ultrabook
+  - Everyday Use
+  - Server/High-End Workstation
+- Generates classification scores for each category
+- Stores category metadata for later use
+
+**Expected Input** (from Step 2):
+```
+SQLite database with standardized specifications:
+- Normalized CPU, RAM, GPU, Storage, OS, etc.
+```
+
+**Output**:
+- Updated SQLite database with category assignments
+- Classification scores stored in the database
+- Metadata for prototype generation in next steps
+
+**Run the notebook**:
+1. Open Jupyter Notebook
+2. Navigate to `Python/notebooks/Category.ipynb`
+3. Execute all cells
+
+---
+
+### Step 4️⃣: Generate Prototypes
+
+**File**: `Python/src/prototype/LaptopGenerateCategoryPrototype.py`
+
+**What it does**:
+- Generates formal TCL prototypes for each laptop category
+- Creates conceptual definitions of what makes a "Gaming Laptop", "Professional Laptop", etc.
+- Prototypes are based on the standardized specifications and category assignments from Step 3
+- Stores prototype definitions for use in COCOS matching
+
+**Run the script**:
 ```bash
-# Generate laptop category prototypes
-python Python/src/prototype/LaptopCatalogPrototype.py
+python Python/src/prototype/LaptopGenerateCategoryPrototype.py
+```
 
-# Create COCOS and verify consistency
+**Output**:
+- Prototype files in `data/prototypes/` directory
+- Formal definitions of each category in TCL format
+
+---
+
+### Step 5️⃣: Generate COCOS and Check Consistency
+
+**File**: `Python/src/cocos/LaptopCheckConsistency.py`
+
+**What it does**:
+- Generates COCOS (Conceptual Components) for each laptop
+- Creates formal conceptual representations of laptop specifications
+- Validates consistency between laptop specifications and category prototypes
+- Ensures logical correctness of the classification system
+- Generates COCOS files for use by the classification engine
+
+**Run the script**:
+```bash
 python Python/src/cocos/LaptopCheckConsistency.py
 ```
 
-#### Run the Flask Backend
+**Output**:
+- COCOS files in `data/cocos/` directory
+- Consistency validation report
+- Ready-to-use conceptual components for the recommendation engine
+
+---
+
+## 🚀 Running the Application
+
+### Run the Flask Backend
+
+Once all data processing steps are complete:
 
 ```bash
 cd Python/webapp
@@ -119,42 +269,65 @@ python app.py
 
 The API will be available at `http://127.0.0.1:5000`
 
+This backend:
+- Loads the COCOS and prototypes generated in previous steps
+- Provides REST API endpoints for laptop recommendations
+- Implements the TCL-based matching algorithm
+- Communicates with the React frontend
+
 ---
 
-### Step 3: Frontend Setup
+### Run the Frontend
 
-#### Install Node Dependencies
+In a new terminal:
 
 ```bash
 cd React
-npm install
-```
-
-#### Run the Development Server
-
-```bash
+npm install  # (only needed first time)
 npm run dev
 ```
 
 The frontend will be available at `http://localhost:5173`
 
-#### Build for Production
+---
 
-```bash
-npm run build
+## 📊 Complete Data Flow
+
+```
+Step 1: AmazonCleaning.ipynb
+   ↓ (Raw data → SQLite database)
+   
+Step 2: StandardizeLaptopSpecs.ipynb
+   ↓ (Standardize specs → Updated database)
+   
+Step 3: Category.ipynb
+   ↓ (Categorize laptops → Add classifications)
+   
+Step 4: LaptopGenerateCategoryPrototype.py
+   ↓ (Generate prototypes → Prototype files)
+   
+Step 5: LaptopCheckConsistency.py
+   ↓ (Generate COCOS → COCOS files)
+   
+Step 6: Flask Backend (app.py)
+   ↓ (Load prototypes/COCOS → API endpoints)
+   
+Step 7: React Frontend (npm run dev)
+   ↓ (Display UI → User recommendations)
 ```
 
 ---
 
-## 📊 Data Flow
+## ⚠️ Demonstration Mode
 
-1. **Raw Data** → Amazon Laptop Catalog (Hugging Face dataset)
-2. **Data Cleaning** → Jupyter notebooks process and normalize specifications
-3. **SQLite Database** → Cleaned laptop data stored locally
-4. **Prototype Generation** → TCL prototypes for each laptop category
-5. **COCOS Creation** → User requirements converted to conceptual components
-6. **Classification** → TCL reasoning matches COCOS with prototypes
-7. **Frontend** → React UI displays recommendations to users
+This application is developed as a **Bachelor's Thesis project** for demonstrating and validating TCL-based recommendation systems. The frontend interface is provided **for demonstration purposes** to showcase:
+
+- How the recommendation engine works
+- The quality of classifications generated by the TCL logic
+- The user experience of a laptop recommendation system
+- Integration between the backend classification engine and a modern web interface
+
+The core academic contribution is in the **data processing pipeline** and **TCL-based classification logic**, not in the frontend UI itself.
 
 ---
 
