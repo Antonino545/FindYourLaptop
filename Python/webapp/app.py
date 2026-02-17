@@ -9,8 +9,6 @@ from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.Expanded import expand_cpu, expand_gpu
 
 app = Flask(__name__)
-CORS(app, resources={r"/ClassifiedLaptop/*": {"origins": ['https://findyourlaptop.onrender.com','http://localhost:5173']}})  # Abilita CORS per tutte le rotte
-
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
 
@@ -31,7 +29,6 @@ def index():
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
-@cross_origin(origins=['https://findyourlaptop.onrender.com','http://localhost:5173'])  # Abilita CORS per questa rotta specifica
 def ClassifiedLaptop(name):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')

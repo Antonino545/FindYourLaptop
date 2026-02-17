@@ -30,7 +30,7 @@ export async function fetchLaptops(
     try {
         const response = await retryRequest(() =>
             axios.post(
-                `${import.meta.env.VITE_API_URL}/${API_BASE_URL}${filename}`,
+                `${API_BASE_URL}${filename}`,
                 {},
                 { timeout: 10000 }
             )
