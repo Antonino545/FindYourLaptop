@@ -336,7 +336,8 @@ class LaptopClassifier:
             classified_df = df[df['Classification'] == name]
             if not classified_df.empty:
                 classified_df = classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'])
-                classified_df = classified_df[classified_df['Store'] !='Amazon']
+                # Commented out to allow Amazon laptops to be recommended (since all laptops in the dataset are from Amazon):
+                # classified_df = classified_df[classified_df['Store'] !='Amazon']
             return ClassificationResult(name, classified_df if not classified_df.empty else None)
 
         except Exception as e:

@@ -40,11 +40,11 @@ def ClassifiedLaptop(name):
 
     try:
         result = classifier.classify_single(CocosPath, name, laptop_path)
-        df=result.df
-        df['CPU']=df['CPU'].apply(expand_cpu)
-        df['GPU']=df['GPU'].apply(expand_gpu)
-        if result.df is None:
+        df = result.df
+        if df is None or df.empty:
             return 'Nodata'
+        df['CPU'] = df['CPU'].apply(expand_cpu)
+        df['GPU'] = df['GPU'].apply(expand_gpu)
         return df.to_json(orient='records')
     except Exception as e:
         print(e)
