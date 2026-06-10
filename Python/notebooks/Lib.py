@@ -87,23 +87,32 @@ def convert_to_gb(value):
     return int(round(gb_size))
 
 def extract_ram_from_title(title, old_ram):
+    if not isinstance(title, str):
+        title = str(title)
     pattern = r'(?i)(?:^|\b)(4|8|6|12|16|24|32|64|96|128)\s*(?:GB|G)\s+(DDR[1-5]|RAM|LPDDR[1-5])(?:\b|$)'
     match = re.search(pattern, title)
     if match:
         ram = int(match.group(1))
         if ram <= 128:
-            return ram
-    return old_ram
+            return str(ram)
+    cleaned_old = convert_to_gb(old_ram)
+    if cleaned_old is not None:
+        return str(cleaned_old)
+    return None
 
 
 def extract_harddrive_from_title(title, current_harddisk):
     """Estrae la capacità del disco rigido dal titolo"""
-    matches = re.findall(r"((128|256|512)\s*GB|(1|2|3|4)\s*TB)", title, re.IGNORECASE)
+    if not isinstance(title, str):
+        title = str(title)
+    matches = re.findall(r"((32|64|128|256|512)\s*GB|(1|2|3|4)\s*TB)", title, re.IGNORECASE)
 
     if matches:
         capacities = [match[0].replace(" ", "") for match in matches]
         return "+".join(capacities).strip()
 
+    if pd.isnull(current_harddisk) or str(current_harddisk).lower() in ('nan', 'none', ''):
+        return None
     return current_harddisk.replace(" ", "").upper() if isinstance(current_harddisk, str) else current_harddisk
 
 
@@ -118,6 +127,8 @@ def extract_gpu_from_title(title, current_gpu_model):
     Returns:
         Stringa contenente il modello GPU standardizzato
     """
+    if not isinstance(title, str):
+        title = str(title)
     gpu_patterns = [
         r"(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
         r"(Quadro\s*[A-Z]*\d{3,4})",
@@ -153,11 +164,15 @@ def extract_gpu_from_title(title, current_gpu_model):
 
 def clean_hard_drive(value):
     """Pulisce la descrizione del disco rigido"""
+    if pd.isnull(value) or str(value).lower() in ('nan', 'none', ''):
+        return None
+    value = str(value)
     value = re.sub(
         r'-hdd|-ssd|hdd|ssd|sshd|emmc|nvme|sata|flashmemory|serialata600|embeddedmultimediacard|hybrid_drive|iii|serialata|hybriddrive|hybrid|5400rpmharddrive',
         '', value, flags=re.IGNORECASE)
     value = re.sub(r'1024gb|1000gb', '1tb', value, flags=re.IGNORECASE)
-    return value
+    value = value.replace(" ", "").lower()
+    return value if value not in ('nan', 'none', '') else None
 
 
 def extract_os_from_title(title, current_os):
