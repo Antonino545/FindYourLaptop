@@ -24,7 +24,7 @@ export async function fetchLaptops(
     category1: string,
     category2: string
 ): Promise<Laptop[]> {
-    const API_BASE_URL = 'ClassifiedLaptop/';
+    const API_BASE_URL = '/ClassifiedLaptop/';
     const filename = `${category1.trim()}_${category2.trim()}`;
 
     try {
