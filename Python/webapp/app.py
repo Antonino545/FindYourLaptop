@@ -43,8 +43,8 @@ try:
     from sentence_transformers import SentenceTransformer
     embeddings_path = os.path.join(base_dir, '../../data/laptop_embeddings.npy')
     
-    print("Loading SentenceTransformer model ('all-MiniLM-L6-v2')...")
-    embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
+    print("Loading SentenceTransformer model ('paraphrase-multilingual-MiniLM-L12-v2')...")
+    embedding_model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
     
     if os.path.exists(embeddings_path):
         print(f"Loading pre-computed laptop embeddings from {embeddings_path}...")

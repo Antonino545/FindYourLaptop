@@ -1,4 +1,4 @@
-import type {FC} from 'react';
+import type { FC } from 'react';
 import { Filter, ChevronDown, Smartphone, Cpu, HardDrive } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getDisplayValue } from '../lib/displayMaps';
@@ -20,88 +20,139 @@ export interface AdvancedFiltersProps {
     processorOptions: { value: string; label: string }[];
 }
 
-const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters, filters, handleFilterChange, osOptions, ramOptions, storageOptions, processorOptions }) => {
-    const { t } = useLanguage();
+const AdvancedFilters: FC<AdvancedFiltersProps> = ({
+    showFilters,
+    setShowFilters,
+    filters,
+    handleFilterChange,
+    osOptions,
+    ramOptions,
+    storageOptions,
+    processorOptions
+}) => {
+    const { t, language } = useLanguage();
+    
+    const hasActiveFilters = filters.os !== '' || filters.ram !== '' || filters.storage !== '' || filters.processor !== '';
+    
+    const handleResetFilters = (e: React.MouseEvent) => {
+        e.stopPropagation(); // Prevent toggling the panel expansion
+        handleFilterChange('os', '');
+        handleFilterChange('ram', '');
+        handleFilterChange('storage', '');
+        handleFilterChange('processor', '');
+    };
+
     return (
         <div className="mb-8 sm:mb-12">
-            <div className="bg-[#181825] rounded-2xl p-4 border border-[#313244]">
+            <div className="bg-[#181825] rounded-2xl p-5 border border-[#313244] shadow-lg">
                 <div
-                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between cursor-pointer mb-4 sm:mb-6 gap-2"
+                    className="flex items-center justify-between cursor-pointer select-none"
                     onClick={() => setShowFilters(!showFilters)}
                 >
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#cba6f7] flex items-center">
-                        <Filter className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-[#cba6f7]" />
-                        {t('advancedFilters')}
-                    </h2>
-                    <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-[#cba6f7] transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
+                    <div className="flex items-center space-x-2.5">
+                        <Filter className="w-5 h-5 sm:w-6 sm:h-6 text-[#cba6f7]" />
+                        <h2 className="text-xl sm:text-2xl font-bold text-[#cba6f7]">
+                            {t('advancedFilters')}
+                        </h2>
+                        {hasActiveFilters && (
+                            <span className="text-[10px] bg-[#cba6f7]/20 text-[#cba6f7] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                                {language === 'it' ? 'attivo' : 'active'}
+                            </span>
+                        )}
+                    </div>
+                    <div className="flex items-center space-x-3">
+                        {hasActiveFilters && (
+                            <button
+                                onClick={handleResetFilters}
+                                className="text-xs font-bold text-[#f38ba8] hover:underline focus:outline-none cursor-pointer"
+                                type="button"
+                            >
+                                {language === 'it' ? 'Azzera Filtri' : 'Reset Filters'}
+                            </button>
+                        )}
+                        <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-[#cba6f7] transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
+                    </div>
                 </div>
-                <div className={`transition-all duration-500 overflow-hidden ${showFilters ? 'max-h-[40rem] opacity-100' : 'max-h-0 opacity-0'}`}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                
+                <div className={`transition-all duration-500 ease-in-out overflow-hidden ${showFilters ? 'max-h-[40rem] opacity-100 mt-5' : 'max-h-0 opacity-0'}`}>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        
                         {/* Sistema Operativo */}
                         <div>
-                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
                                 <Smartphone className="w-4 h-4 mr-2 text-[#cba6f7]" />
                                 {t('osLabel')}
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#cba6f7] text-[#cdd6f4] focus:ring-2 focus:ring-[#cba6f7] focus:border-transparent transition-all"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
                                 value={filters.os}
                                 onChange={(e) => handleFilterChange('os', e.target.value)}
                             >
                                 <option value="">{t('osAll')}</option>
                                 {osOptions.map(os => (
-                                    <option key={os.value} value={os.value} className="bg-gray-800">
-                                        {/* Use display mapping for label */}
+                                    <option key={os.value} value={os.value} className="bg-[#1e1e2e]">
                                         {getDisplayValue('os', os.value, t)}
                                     </option>
                                 ))}
                             </select>
                         </div>
+                        
                         {/* RAM */}
                         <div>
-                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
                                 <Cpu className="w-4 h-4 mr-2 text-[#cba6f7]" />
                                 RAM
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#cba6f7] text-[#cdd6f4] focus:ring-2 focus:ring-[#cba6f7] focus:border-transparent transition-all"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
                                 value={filters.ram}
                                 onChange={(e) => handleFilterChange('ram', e.target.value)}
                             >
                                 <option value="">{t('ramAll')}</option>
                                 {ramOptions.map(option => (
-                                    <option key={option.value} value={option.value} className="bg-gray-800">{option.label}</option>
+                                    <option key={option.value} value={option.value} className="bg-[#1e1e2e]">
+                                        {option.label}
+                                    </option>
                                 ))}
                             </select>
                         </div>
+                        
                         {/* Storage */}
                         <div>
-                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
                                 <HardDrive className="w-4 h-4 mr-2 text-[#cba6f7]" />
                                 {t('storage')}
                             </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#cba6f7] text-[#cdd6f4] focus:ring-2 focus:ring-[#cba6f7] focus:border-transparent transition-all"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
                                 value={filters.storage}
                                 onChange={(e) => handleFilterChange('storage', e.target.value)}
                             >
                                 <option value="">{t('storageAll')}</option>
                                 {storageOptions.map(option => (
-                                    <option key={option.value} value={option.value} className="bg-gray-800">{option.label}</option>
+                                    <option key={option.value} value={option.value} className="bg-[#1e1e2e]">
+                                        {option.label}
+                                    </option>
                                 ))}
                             </select>
                         </div>
+                        
                         {/* Processore */}
                         <div>
-                            <label className="flex text-[#cdd6f4] font-medium mb-2 sm:mb-3 items-center">{t('processor')}</label>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Cpu className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('processor')}
+                            </label>
                             <select
-                                className="w-full p-2 sm:p-3 rounded-xl bg-[#313244] border border-[#cba6f7] text-[#cdd6f4] focus:ring-2 focus:ring-[#cba6f7] focus:border-transparent transition-all"
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
                                 value={filters.processor}
                                 onChange={(e) => handleFilterChange('processor', e.target.value)}
                             >
                                 <option value="">{t('processorAll')}</option>
                                 {processorOptions.map(processor => (
-                                    <option key={processor.label} value={processor.value} className="bg-gray-800">{processor.label}</option>
+                                    <option key={processor.label} value={processor.value} className="bg-[#1e1e2e]">
+                                        {processor.label}
+                                    </option>
                                 ))}
                             </select>
                         </div>
