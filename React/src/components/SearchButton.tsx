@@ -16,6 +16,7 @@ interface SearchButtonProps {
         storage: string;
         processor: string;
         graphics: string;
+        store: string;
         budget: { min: number; max: number };
     };
     setLoading?: (loading: boolean) => void;

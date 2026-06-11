@@ -44,6 +44,7 @@ _EMBED_SCRIPT = _PYTHON_DIR / "src" / "classifier" / "generate_embeddings.py"
 # Map store name → (ingest function, source file)
 _STORE_SOURCES: dict[str, Path] = {
     "amazon": _RAW_DIR / "AmazonLaptopData.csv",
+    "without_store": _RAW_DIR / "laptops_specs_without_store.csv",
 }
 
 
@@ -73,6 +74,12 @@ def _elapsed(start: float) -> str:
 
 def _run_ingest(store: str) -> None:
     """Import and run the store-specific ingestor."""
+    if store == "all":
+        for s in _STORE_SOURCES.keys():
+            print(f"\n[Pipeline] Ingesting sub-store: {s}")
+            _run_ingest(s)
+        return
+
     source = _STORE_SOURCES.get(store)
     if source is None:
         print(f"[Error] Unknown store '{store}'. Available: {list(_STORE_SOURCES)}")
@@ -84,6 +91,8 @@ def _run_ingest(store: str) -> None:
     # Dynamic import so we don't import unused stores
     if store == "amazon":
         from pipeline.stores.amazon import ingest
+    elif store == "without_store":
+        from pipeline.stores.without_store import ingest
     else:
         print(f"[Error] No ingestor implemented for store '{store}'.")
         sys.exit(1)
@@ -121,9 +130,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--store",
-        default="amazon",
-        choices=list(_STORE_SOURCES.keys()),
-        help="Which store to ingest (default: amazon)",
+        default="all",
+        choices=["all"] + list(_STORE_SOURCES.keys()),
+        help="Which store to ingest (default: all)",
     )
     parser.add_argument(
         "--skip-ingest",

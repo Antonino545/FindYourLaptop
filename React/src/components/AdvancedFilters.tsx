@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { Filter, ChevronDown, Smartphone, Cpu, HardDrive } from 'lucide-react';
+import { Filter, ChevronDown, Smartphone, Cpu, HardDrive, Building } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getDisplayValue } from '../lib/displayMaps';
 
@@ -11,6 +11,7 @@ export interface AdvancedFiltersProps {
         ram: string;
         storage: string;
         processor: string;
+        store: string;
         budget: { min: number; max: number };
     };
     handleFilterChange: (filterType: string, value: string) => void;
@@ -18,6 +19,7 @@ export interface AdvancedFiltersProps {
     ramOptions: { value: number; label: string }[];
     storageOptions: { value: string; label: string }[];
     processorOptions: { value: string; label: string }[];
+    storeOptions: { value: string; label: string }[];
 }
 
 const AdvancedFilters: FC<AdvancedFiltersProps> = ({
@@ -28,11 +30,12 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
     osOptions,
     ramOptions,
     storageOptions,
-    processorOptions
+    processorOptions,
+    storeOptions
 }) => {
     const { t, language } = useLanguage();
     
-    const hasActiveFilters = filters.os !== '' || filters.ram !== '' || filters.storage !== '' || filters.processor !== '';
+    const hasActiveFilters = filters.os !== '' || filters.ram !== '' || filters.storage !== '' || filters.processor !== '' || filters.store !== '';
     
     const handleResetFilters = (e: React.MouseEvent) => {
         e.stopPropagation(); // Prevent toggling the panel expansion
@@ -40,6 +43,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
         handleFilterChange('ram', '');
         handleFilterChange('storage', '');
         handleFilterChange('processor', '');
+        handleFilterChange('store', '');
     };
 
     return (
@@ -75,7 +79,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                 </div>
                 
                 <div className={`transition-all duration-500 ease-in-out overflow-hidden ${showFilters ? 'max-h-[40rem] opacity-100 mt-5' : 'max-h-0 opacity-0'}`}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
                         
                         {/* Sistema Operativo */}
                         <div>
@@ -152,6 +156,26 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                                 {processorOptions.map(processor => (
                                     <option key={processor.label} value={processor.value} className="bg-[#1e1e2e]">
                                         {processor.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Store / Shop */}
+                        <div>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Building className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('storeLabel')}
+                            </label>
+                            <select
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
+                                value={filters.store}
+                                onChange={(e) => handleFilterChange('store', e.target.value)}
+                            >
+                                <option value="">{t('storeAll')}</option>
+                                {storeOptions.map(store => (
+                                    <option key={store.value} value={store.value} className="bg-[#1e1e2e]">
+                                        {store.label}
                                     </option>
                                 ))}
                             </select>
