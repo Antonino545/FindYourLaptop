@@ -29,6 +29,39 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
 
     # Prepare safe, normalized strings
     query_lower = query.lower()
+
+    # Define keywords for intent detection
+    gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
+    workstation_keywords = ['workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione']
+    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 'programmare', 'sviluppare']
+    study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
+                      'scuola']
+    portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
+    media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
+                      'serie tv']
+    budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
+
+    # Detect user search intents
+    is_gaming_query = any(k in query_lower for k in gaming_keywords)
+    is_workstation_query = any(k in query_lower for k in workstation_keywords) or 'workstation' in query_lower
+    is_creative_query = any(k in query_lower for k in creative_keywords) and not is_workstation_query
+    is_study_query = any(k in query_lower for k in study_keywords)
+    is_portability_query = any(k in query_lower for k in portability_keywords)
+    is_media_query = any(k in query_lower for k in media_keywords)
+    is_budget_query = any(k in query_lower for k in budget_keywords)
+
+    # ==========================================
+    # Strict Category Filtering (Ontology COCOS Respect)
+    # ==========================================
+    if 'MultiCategories' in df.columns:
+        if is_gaming_query:
+            df = df[df['MultiCategories'].str.contains('gaming', case=False, na=False)]
+        elif is_workstation_query:
+            df = df[df['MultiCategories'].str.contains('workstation', case=False, na=False)]
+        elif is_creative_query:
+            df = df[df['MultiCategories'].str.contains('creative|workstation', case=False, na=False)]
+
+    # Prepare helper series after filtering to ensure index alignment
     cpu_str = df['CPU'].astype(str).str.lower() if 'CPU' in df.columns else pd.Series("", index=df.index)
     gpu_str = df['GPU'].astype(str).str.lower() if 'GPU' in df.columns else pd.Series("", index=df.index)
     os_str = df['OS'].astype(str).str.lower() if 'OS' in df.columns else pd.Series("", index=df.index)
@@ -41,7 +74,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     weight_numeric = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
     price_numeric = pd.to_numeric(df.get('Price', 1000.0), errors='coerce').fillna(1000.0)
     year_numeric = pd.to_numeric(df.get('Year', current_year), errors='coerce').fillna(current_year)
-    dedicated_gpu = df.get('DedicatedGPU', pd.Series([False] * len(df))).fillna(False).astype(bool)
+    dedicated_gpu = df.get('DedicatedGPU', pd.Series([False] * len(df), index=df.index)).fillna(False).astype(bool)
 
     # ==========================================
     # 2. DATA QUALITY PERCENTAGE PENALTIES
@@ -61,7 +94,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     is_chromebook = os_str.str.contains('chrome', na=False) | model_str.str.contains('chromebook', na=False)
 
     # B. Percentage Malus for extremely small storage (16GB, 32GB, 64GB)
-    is_tiny_storage = storage_str.str.contains(r'\b(16|32|64)\s*gb\b|\b(16|32|64)gb\b', na=False)
+    is_tiny_storage = storage_str.str.contains(r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b', na=False)
     df.loc[is_tiny_storage & ~is_chromebook, 'Score'] *= 0.75  # -25% penalty
     df.loc[is_tiny_storage & is_chromebook, 'Score'] *= 0.90  # -10% penalty
 
@@ -80,23 +113,6 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     # 3. Hybrid Intent Scoring Heuristics
     # ==========================================
 
-    gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
-    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'cad', 'design', 'creativo', 'workstation',
-                         'sviluppo', 'programming']
-    study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
-                      'scuola']
-    portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
-    media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
-                      'serie tv']
-    budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
-
-    is_gaming_query = any(k in query_lower for k in gaming_keywords)
-    is_creative_query = any(k in query_lower for k in creative_keywords)
-    is_study_query = any(k in query_lower for k in study_keywords)
-    is_portability_query = any(k in query_lower for k in portability_keywords)
-    is_media_query = any(k in query_lower for k in media_keywords)
-    is_budget_query = any(k in query_lower for k in budget_keywords)
-
     # --- EXECUTE HEURISTIC ADJUSTMENTS ---
     if is_gaming_query:
         no_ded_gpu = ~dedicated_gpu
@@ -107,7 +123,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
             ~gpu_str.str.contains(r'780m|680m', na=False))
         df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
 
-    if is_creative_query:
+    if is_creative_query or is_workstation_query:
         df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
         df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
 
