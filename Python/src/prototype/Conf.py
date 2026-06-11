@@ -5,7 +5,7 @@ INPUT_PATH = "../../../data/LaptopDataCleanedCategory.parquet"
 LAPTOP_COLUMNS = [
     'Storage', 'CPU', 'GPU', 'OS', 'ItemWeight', 'Resolution',
     'RAM', 'Length', 'Width', 'Height', 'DedicatedGPU', 'ScreenSize',
-    'Touchscreen', 'Convertable'
+    'Touchscreen', 'Convertible'
 ]
 IGNORE_WORDS = [
     'os', 'gb', 'display', 'mojave', 'leopard', 'lion', 'sierra',
