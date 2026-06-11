@@ -1,8 +1,14 @@
 import React from 'react';
 import { useAppState } from '../context/AppStateContext';
 import LaptopCard from './LaptopCard';
+import type { Laptop } from '../types/Laptop';
 
-const LaptopResults: React.FC = () => {
+interface LaptopResultsProps {
+  comparisonList: Laptop[];
+  onToggleCompare: (laptop: Laptop) => void;
+}
+
+const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleCompare }) => {
   const { laptops, loading } = useAppState();
 
   if (loading) return null;
@@ -18,7 +24,12 @@ const LaptopResults: React.FC = () => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
       {Object.entries(groupedLaptops).map(([title, group]) => (
-        <LaptopCard laptopGroup={group} key={title} />
+        <LaptopCard
+          laptopGroup={group}
+          key={title}
+          comparisonList={comparisonList}
+          onToggleCompare={onToggleCompare}
+        />
       ))}
     </div>
   );

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
 import {
     Cpu,
     HardDrive,
@@ -23,6 +24,8 @@ import {useLanguage} from "@/context/LanguageContext.tsx";
 
 interface Props {
     laptopGroup: Laptop[];
+    comparisonList: Laptop[];
+    onToggleCompare: (laptop: Laptop) => void;
 }
 
 interface SpecItem {
@@ -33,7 +36,7 @@ interface SpecItem {
     iconColor: string;
 }
 
-const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
+const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare }) => {
     const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
     // State for selected configuration
@@ -87,6 +90,17 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
 
     const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
     const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
+
+    const isSameLaptop = (a: Laptop, b: Laptop) => {
+        return a.Product_code === b.Product_code && 
+               a.Title === b.Title && 
+               a.RAM === b.RAM && 
+               a.Storage === b.Storage && 
+               a.CPU === b.CPU && 
+               a.GPU === b.GPU &&
+               a.Price === b.Price;
+    };
+    const isCompared = comparisonList.some(item => isSameLaptop(item, laptop));
 
     const parseStorageValue = (storage: string | undefined | null): number => {
         if (!storage) return Number.MAX_SAFE_INTEGER;
@@ -214,154 +228,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         return currentValue ? formatter(currentValue) : t('notAvailable');
     };
 
-    // === FORMATTERS ===
-    const formatCPUName = (cpu: string): string => {
-        if (!cpu || cpu === "N/D" || cpu === "unknown") return "N/D";
-        let s = cpu.toLowerCase().trim();
-
-        // Check Intel Core Ultra (iu3-165h, etc.)
-        let m = s.match(/^iu([3579])-?(\w+)$/);
-        if (m) {
-            return `Intel Core Ultra ${m[1]} ${m[2].toUpperCase()}`;
-        }
-        m = s.match(/^iu([3579])$/);
-        if (m) {
-            return `Intel Core Ultra ${m[1]}`;
-        }
-
-        // Check Intel Core (i3-12700h, etc.)
-        m = s.match(/^i([3579])-?(\w+)$/);
-        if (m) {
-            return `Intel Core i${m[1]}-${m[2].toUpperCase()}`;
-        }
-        m = s.match(/^i([3579])$/);
-        if (m) {
-            return `Intel Core i${m[1]}`;
-        }
-
-        // Check AMD Ryzen (r5-3500u, r7-5800x, etc.)
-        m = s.match(/^r([3579])-?(\w+)$/);
-        if (m) {
-            return `AMD Ryzen ${m[1]} ${m[2].toUpperCase()}`;
-        }
-        m = s.match(/^r([3579])$/);
-        if (m) {
-            return `AMD Ryzen ${m[1]}`;
-        }
-
-        // Check Apple M (apple-m2-pro, apple-m1)
-        m = s.match(/^apple-m(\d+)(?:-(pro|max|ultra))?$/);
-        if (m) {
-            let suffix = m[2] ? " " + m[2].charAt(0).toUpperCase() + m[2].slice(1) : "";
-            return `Apple M${m[1]}${suffix}`;
-        }
-
-        // Check Intel Xeon
-        m = s.match(/^xeon-?(\w+)?$/);
-        if (m) {
-            let model = m[1] ? " " + m[1].toUpperCase() : "";
-            return `Intel Xeon${model}`;
-        }
-
-        // Check Intel Celeron
-        m = s.match(/^celeron-?(\w+)?$/);
-        if (m) {
-            let model = m[1] ? " " + m[1].toUpperCase() : "";
-            return `Intel Celeron${model}`;
-        }
-
-        // Check Intel Pentium
-        m = s.match(/^pentium-?(\w+)?$/);
-        if (m) {
-            let model = m[1] ? " " + m[1].toUpperCase() : "";
-            return `Intel Pentium${model}`;
-        }
-
-        // Check AMD Athlon
-        m = s.match(/^athlon-?(\w+)?$/);
-        if (m) {
-            let model = m[1] ? " " + m[1].toUpperCase() : "";
-            return `AMD Athlon${model}`;
-        }
-
-        if (s.includes('snapdragon')) {
-            return s.split('-').map(word => {
-                if (word === 'gen' || word === 'snapdragon') return word.charAt(0).toUpperCase() + word.slice(1);
-                return word.toUpperCase();
-            }).join(' ').replace('Snapdragon', 'Qualcomm Snapdragon');
-        }
-
-        return cpu
-            .split('-')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
-    };
-
-    const formatGPUName = (gpu: string): string => {
-        if (!gpu || gpu === "N/D" || gpu === "unknown") return "N/D";
-        if (gpu.toLowerCase() === "integrated") return t('gpuIntegrated') || "Integrated";
-
-        let s = gpu.toLowerCase().trim();
-        if (s.startsWith("nvidia-")) s = s.substring(7);
-        if (s.startsWith("geforce-")) s = s.substring(8);
-        
-        let name = s.replace(/-/g, " ").toUpperCase();
-        if (name.includes("RTX") || name.includes("GTX") || name.includes("MX") || name.includes("QUADRO") || name.startsWith("GT ")) {
-            if (!name.startsWith("GEFORCE")) {
-                name = "GeForce " + name;
-            }
-            name = "NVIDIA " + name;
-        } else if (name.includes("RADEON") || name.startsWith("RX") || name.startsWith("VEGA")) {
-            name = "AMD " + name;
-        } else if (name.includes("ARC")) {
-            name = "Intel " + name;
-        }
-
-        return name
-            .split(' ')
-            .map(word => {
-                if (/^\d+[a-zA-Z]*$/.test(word)) return word;
-                const upper = word.toUpperCase();
-                if (["NVIDIA", "AMD", "INTEL", "RTX", "GTX", "MX", "RX", "SSD", "HDD"].includes(upper)) {
-                    return upper;
-                }
-                return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-            })
-            .join(' ');
-    };
-
-    const formatOSName = (os: string): string => {
-        if (!os || os === "N/D") return "N/D";
-        let s = os.toLowerCase().trim();
-        if (s === "windows-10") return "Windows 10";
-        if (s === "windows-11") return "Windows 11";
-        if (s === "windows-10-pro" || s === "windows-10pro") return "Windows 10 Pro";
-        if (s === "windows-11-pro" || s === "windows-11pro") return "Windows 11 Pro";
-        if (s === "mac-os" || s === "macos") return "macOS";
-        if (s === "chrome-os" || s === "chromeos") return "ChromeOS";
-        
-        return s
-            .replace(/-/g, ' ')
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
-    };
-
-    const formatStorageName = (storage: string): string => {
-        if (!storage || storage === "N/D") return "N/D";
-        let clean = storage.toLowerCase().trim();
-        clean = clean
-            .replace(/(\d+)\s*gb/g, '$1 GB')
-            .replace(/(\d+)\s*tb/g, '$1 TB')
-            .replace(/ssd/g, 'SSD')
-            .replace(/hdd/g, 'HDD')
-            .replace(/\+/g, ' + ')
-            .replace(/-/g, ' ');
-        return clean
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
-    };
+    // Formatters are now imported from ../utils/formatters
 
     const getStoreLogo = (storeName: string) => {
         const name = storeName?.toLowerCase() || "";
@@ -422,7 +289,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         {
             icon: Monitor,
             label: t('gpu'),
-            value: renderSpecChips('GPU', laptop.GPU, (val) => formatGPUName(String(val)), 'text-[#89b4fa]'),
+            value: renderSpecChips('GPU', laptop.GPU, (val) => formatGPUName(String(val), t('gpuIntegrated')), 'text-[#89b4fa]'),
             bgColor: "bg-[#89b4fa]",
             iconColor: "text-[#1e1e2e]"
         },
@@ -649,7 +516,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
 
                     {/* Content */}
                     <div className="p-4">
-                        <p className="text-[#bac2de] mb-4 text-sm">
+                        <p className="text-[#bac2de] mb-5 text-sm">
                             {t('comparePricesFor')} <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
                         </p>
                         <div className="space-y-3">
@@ -708,8 +575,30 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     // === MAIN ===
     return (
         <>
-            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
-                <CardContent className="flex flex-col p-6 gap-6">
+            <Card className="relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-300">
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        onToggleCompare(laptop);
+                    }}
+                    className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border cursor-pointer ${
+                        isCompared
+                            ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-md'
+                            : 'bg-[#313244]/85 backdrop-blur-sm text-[#cdd6f4] border-[#45475a] hover:border-[#cba6f7] hover:text-[#cba6f7] hover:bg-[#313244]'
+                    }`}
+                >
+                    <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center transition-all">
+                        {isCompared && (
+                            <svg className="w-1.5 h-1.5 fill-current" viewBox="0 0 20 20">
+                                <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
+                            </svg>
+                        )}
+                    </span>
+                    <span>{t('compareLabel')}</span>
+                </button>
+                <CardContent className="flex flex-col pt-14 px-6 pb-6 gap-6">
                     {renderLaptopImage()}
 
                     {renderTitleAndPrice()}
