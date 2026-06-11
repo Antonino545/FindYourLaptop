@@ -1,0 +1,60 @@
+"""
+pipeline/parsers/ram.py
+-----------------------
+Parse and validate RAM capacity values.
+
+Public API
+----------
+    parse_ram(raw_ram) -> int
+        Returns RAM in GB as an integer. Returns 0 if the value is missing,
+        unparseable, or outside the set of physically plausible laptop RAM sizes.
+"""
+
+import re
+
+# All sizes that a laptop can legitimately ship with (in GB).
+_VALID_RAM_SIZES: frozenset[int] = frozenset(
+    {1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128}
+)
+
+
+def parse_ram(raw_ram) -> int:
+    """
+    Convert a raw RAM string/number to an integer number of GB.
+
+    Examples
+    --------
+    >>> parse_ram("16 GB")
+    16
+    >>> parse_ram("16384 MB")
+    16
+    >>> parse_ram("512")   # GPU VRAM leaking in — invalid, returns 0
+    0
+    >>> parse_ram(None)
+    0
+    """
+    if raw_ram is None:
+        return 0
+
+    text = str(raw_ram).strip()
+    if text.lower() in ("", "nan", "none", "n/a"):
+        return 0
+
+    # Extract first numeric value and optional unit
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(GB|MB|KB)?", text, re.IGNORECASE)
+    if not m:
+        return 0
+
+    value = float(m.group(1))
+    unit = (m.group(2) or "GB").upper()
+
+    if unit == "MB":
+        value = value / 1024
+    elif unit == "KB":
+        value = value / (1024 * 1024)
+    # GB or no unit → keep as-is
+
+    gb = int(round(value))
+
+    # Reject values that are not plausible laptop RAM sizes
+    return gb if gb in _VALID_RAM_SIZES else 0

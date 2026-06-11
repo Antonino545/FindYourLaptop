@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AlertProps {
     title: string;
@@ -19,6 +20,7 @@ const Alert: React.FC<AlertProps> = ({
                                          icon,
                                          className = ""
                                      }) => {
+    const { t } = useLanguage();
     const defaultIcon = (
         <svg
             className="w-12 h-12 text-white/80"
@@ -82,7 +84,7 @@ const Alert: React.FC<AlertProps> = ({
                             >
                                 <div className="flex items-center text-white/90">
                                     <span className="mr-2">💡</span>
-                                    <span className="font-medium">Suggerimento:</span>
+                                    <span className="font-medium">{t('suggestionLabel')}</span>
                                 </div>
                                 <div className="text-white/70 mt-1 ml-6">
                                     {suggestion}

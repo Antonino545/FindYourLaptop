@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import translations from '../translations';
 import { LanguageProviderClass } from './LanguageProviderClass';
 
-export type Language = 'it' | 'en';
+export type Language = 'it' | 'en' | 'es' | 'fr' | 'de';
 
 interface LanguageContextProps {
   language: Language;

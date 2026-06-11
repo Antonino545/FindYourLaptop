@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
 import {
     Cpu,
     HardDrive,
@@ -16,30 +17,28 @@ import {
     RotateCcw,
     ShoppingCart,
     ExternalLink,
-    X,
-    ChevronDown,
-    Settings,
-    Check
+    X
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
 
 interface Props {
     laptopGroup: Laptop[];
+    comparisonList: Laptop[];
+    onToggleCompare: (laptop: Laptop) => void;
 }
 
 interface SpecItem {
     icon: React.ComponentType<LucideProps>;
     label: string;
-    value: string;
+    value: React.ReactNode;
     bgColor: string;
     iconColor: string;
 }
 
-const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
+const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare }) => {
     const { t } = useLanguage();
     const [showStores, setShowStores] = useState(false);
-    const [showConfigDropdown, setShowConfigDropdown] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
 
@@ -80,6 +79,8 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         });
     }, [laptopGroup]);
 
+
+
     // If the selected index is out of range after sorting/prop changes, reset to 0.
     useEffect(() => {
         if (selectedIdx >= sortedLaptopGroup.length) {
@@ -90,35 +91,144 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
     const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
     const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
-    // === FORMATTERS ===
-    const formatGPUName = (gpu: string): string => {
-        if (!gpu || gpu === "N/D") return "N/D";
-        return gpu
-            .split('-')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+    const isSameLaptop = (a: Laptop, b: Laptop) => {
+        return a.Product_code === b.Product_code && 
+               a.Title === b.Title && 
+               a.RAM === b.RAM && 
+               a.Storage === b.Storage && 
+               a.CPU === b.CPU && 
+               a.GPU === b.GPU &&
+               a.Price === b.Price;
+    };
+    const isCompared = comparisonList.some(item => isSameLaptop(item, laptop));
+
+    const parseStorageValue = (storage: string | undefined | null): number => {
+        if (!storage) return Number.MAX_SAFE_INTEGER;
+        const clean = String(storage).toLowerCase();
+        let totalVal = 0;
+        // Find all numbers followed by gb or tb
+        const matches = clean.matchAll(/(\d+(\.\d+)?)\s*(gb|tb)/g);
+        let hasMatch = false;
+        for (const match of matches) {
+            hasMatch = true;
+            const num = parseFloat(match[1]);
+            const unit = match[3];
+            if (unit === 'tb') {
+                totalVal += num * 1024;
+            } else {
+                totalVal += num;
+            }
+        }
+        if (hasMatch) return totalVal;
+        return Number.MAX_SAFE_INTEGER;
     };
 
-    const formatOSName = (os: string): string => {
-        if (!os || os === "N/D") return "N/D";
-        return os
-            .replace(/-/g, ' ')
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+    const uniqueSpecs = useMemo(() => {
+        const getUnique = (key: keyof Laptop) => {
+            const values = new Set<any>();
+            sortedLaptopGroup.forEach(l => {
+                const val = l[key];
+                if (val !== undefined && val !== null && val !== "N/D" && val !== 0 && val !== "") {
+                    values.add(val);
+                }
+            });
+            const arr = Array.from(values);
+            if (key === 'RAM') {
+                return arr.sort((a, b) => parseRamValue(String(a)) - parseRamValue(String(b)));
+            }
+            if (key === 'Storage') {
+                return arr.sort((a, b) => parseStorageValue(String(a)) - parseStorageValue(String(b)));
+            }
+            if (key === 'Price' || key === 'Year' || key === 'ScreenSize' || key === 'ItemWeightKg') {
+                return arr.sort((a, b) => Number(a) - Number(b));
+            }
+            return arr.sort((a, b) => String(a).localeCompare(String(b)));
+        };
+
+        return {
+            CPU: getUnique('CPU'),
+            RAM: getUnique('RAM'),
+            GPU: getUnique('GPU'),
+            Storage: getUnique('Storage'),
+            OS: getUnique('OS'),
+            ScreenSize: getUnique('ScreenSize'),
+            Year: getUnique('Year'),
+            Resolution: getUnique('Resolution'),
+            Touchscreen: getUnique('Touchscreen'),
+            Convertible: getUnique('Convertible'),
+            Brand: getUnique('Brand'),
+            ItemWeightKg: getUnique('ItemWeightKg'),
+        };
+    }, [sortedLaptopGroup]);
+
+    const handleSpecSelect = (key: keyof Laptop, targetValue: any) => {
+        let bestIdx = -1;
+        let highestScore = -1;
+
+        const matchKeys: (keyof Laptop)[] = [
+            'CPU', 'RAM', 'GPU', 'Storage', 'OS', 'ScreenSize', 'Year',
+            'Resolution', 'Touchscreen', 'Convertible', 'Brand', 'ItemWeightKg'
+        ];
+
+        sortedLaptopGroup.forEach((l, idx) => {
+            if (String(l[key]) !== String(targetValue)) return;
+
+            let currentScore = 0;
+            matchKeys.forEach(k => {
+                if (k === key) return;
+                if (String(l[k]) === String(laptop[k])) {
+                    currentScore++;
+                }
+            });
+
+            if (currentScore > highestScore) {
+                highestScore = currentScore;
+                bestIdx = idx;
+            }
+        });
+
+        if (bestIdx !== -1) {
+            setSelectedIdx(bestIdx);
+        }
     };
 
-    const formatStorageName = (storage: string): string => {
-        if (!storage || storage === "N/D") return "N/D";
-        return storage
-            .replace('tb', ' TB')
-            .replace('ssd', 'SSD')
-            .replace('hdd', 'HDD')
-            .replace(/-/g, ' ')
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+    const renderSpecChips = (
+        key: keyof Laptop,
+        currentValue: any,
+        formatter: (val: any) => string,
+        activeColorClass: string
+    ) => {
+        const options = uniqueSpecs[key as keyof typeof uniqueSpecs] || [];
+        if (options.length > 1) {
+            return (
+                <div className="flex flex-wrap gap-1 mt-1">
+                    {options.map(opt => {
+                        const isSelected = String(opt) === String(currentValue);
+                        return (
+                            <button
+                                key={String(opt)}
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleSpecSelect(key, opt);
+                                }}
+                                className={`text-[10px] px-1.5 py-0.5 rounded font-bold transition-all duration-200 border ${
+                                    isSelected
+                                        ? `bg-[#1e1e2e] ${activeColorClass} border-[#1e1e2e] shadow-sm`
+                                        : 'bg-transparent text-[#4c4f69] border-[#4c4f69]/30 hover:bg-[#1e1e2e]/10 hover:border-[#4c4f69]/50'
+                                }`}
+                            >
+                                {formatter(opt)}
+                            </button>
+                        );
+                    })}
+                </div>
+            );
+        }
+        return currentValue ? formatter(currentValue) : t('notAvailable');
     };
+
+    // Formatters are now imported from ../utils/formatters
 
     const getStoreLogo = (storeName: string) => {
         const name = storeName?.toLowerCase() || "";
@@ -143,18 +253,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         return logoMap[name] || { url: "", alt: storeName || "Store" };
     };
 
-    // === Configuration helpers ===
-    const getConfigurationKey = (laptop: Laptop): string => {
-        const ram = laptop.RAM ? `${laptop.RAM}GB RAM` : '';
-        const storage = laptop.Storage ? formatStorageName(laptop.Storage) : '';
-        const gpu = laptop.GPU && laptop.GPU !== "N/D" ? formatGPUName(laptop.GPU) : '';
 
-        return [ram, storage, gpu].filter(Boolean).join(' • ') || `${t('configuration')} ${selectedIdx + 1}`;
-    };
-
-    const getConfigurationPrice = (laptop: Laptop): string => {
-        return laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable');
-    };
 
     // === Affinity Bar Color ===
     const getScoreColorClasses = (score: number): string => {
@@ -173,19 +272,90 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
 
     // === SPECS ===
     const specs: SpecItem[] = [
-        { icon: Cpu, label: "CPU", value: laptop.CPU, bgColor: "bg-[#cba6f7]", iconColor: "text-[#1e1e2e]" }, // Mauve
-
-        { icon: Zap, label: t('ramLabel'), value: laptop.RAM ? `${laptop.RAM} GB` : t('notAvailable'), bgColor: "bg-[#a6e3a1]", iconColor: "text-[#1e1e2e]" }, // Green
-        { icon: Monitor, label: t('gpu'), value: formatGPUName(laptop.GPU), bgColor: "bg-[#89b4fa]", iconColor: "text-[#1e1e2e]" }, // Blue
-        { icon: HardDrive, label: t('storage'), value: formatStorageName(laptop.Storage), bgColor: "bg-[#f5c2e7]", iconColor: "text-[#1e1e2e]" }, // Pink
-        { icon: Monitor, label: t('screen'), value: laptop.ScreenSize != null ? String(laptop.ScreenSize).replace('"', '') : t('notAvailable'), bgColor: "bg-[#89dceb]", iconColor: "text-[#1e1e2e]" }, // Sky
-        { icon: Smartphone, label: t('os'), value: formatOSName(laptop.OS), bgColor: "bg-[#94e2d5]", iconColor: "text-[#1e1e2e]" }, // Teal
-        { icon: Calendar, label: t('year'), value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : t('notAvailable'), bgColor: "bg-[#f9e2af]", iconColor: "text-[#1e1e2e]" }, // Yellow
-        { icon: Building, label: t('brand'), value: laptop.Brand, bgColor: "bg-[#fab387]", iconColor: "text-[#1e1e2e]" }, // Peach
-        { icon: Weight, label: t('weight'), value: laptop.ItemWeightKg ? `${laptop.ItemWeightKg} kg` : t('notAvailable'), bgColor: "bg-[#eba0ac]", iconColor: "text-[#1e1e2e]" }, // Maroon
-        { icon: Maximize, label: t('resolution'), value: laptop.Resolution || t('notAvailable'), bgColor: "bg-[#b4befe]", iconColor: "text-[#1e1e2e]" }, // Lavender
-        { icon: Hand, label: t('touchscreen'), value: laptop.Touchscreen ? t('yes') : t('no'), bgColor: "bg-[#f38ba8]", iconColor: "text-[#1e1e2e]" }, // Red
-        { icon: RotateCcw, label: t('convertible'), value: laptop.Convertible ? t('yes') : t('no'), bgColor: "bg-[#f2cdcd]", iconColor: "text-[#1e1e2e]" }, // Flamingo
+        {
+            icon: Cpu,
+            label: "CPU",
+            value: renderSpecChips('CPU', laptop.CPU, (val) => formatCPUName(String(val)), 'text-[#cba6f7]'),
+            bgColor: "bg-[#cba6f7]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Zap,
+            label: t('ramLabel'),
+            value: renderSpecChips('RAM', laptop.RAM, (val) => `${parseFloat(String(val))} GB`, 'text-[#a6e3a1]'),
+            bgColor: "bg-[#a6e3a1]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Monitor,
+            label: t('gpu'),
+            value: renderSpecChips('GPU', laptop.GPU, (val) => formatGPUName(String(val), t('gpuIntegrated')), 'text-[#89b4fa]'),
+            bgColor: "bg-[#89b4fa]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: HardDrive,
+            label: t('storage'),
+            value: renderSpecChips('Storage', laptop.Storage, (val) => formatStorageName(String(val)), 'text-[#f5c2e7]'),
+            bgColor: "bg-[#f5c2e7]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Monitor,
+            label: t('screen'),
+            value: renderSpecChips('ScreenSize', laptop.ScreenSize, (val) => val != null ? String(parseFloat(Number(val).toFixed(1))).replace('"', '') : t('notAvailable'), 'text-[#89dceb]'),
+            bgColor: "bg-[#89dceb]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Smartphone,
+            label: t('os'),
+            value: renderSpecChips('OS', laptop.OS, (val) => formatOSName(String(val)), 'text-[#94e2d5]'),
+            bgColor: "bg-[#94e2d5]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Calendar,
+            label: t('year'),
+            value: renderSpecChips('Year', laptop.Year, (val) => val && val !== 0 ? val.toString() : t('notAvailable'), 'text-[#f9e2af]'),
+            bgColor: "bg-[#f9e2af]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Building,
+            label: t('brand'),
+            value: renderSpecChips('Brand', laptop.Brand, (val) => String(val), 'text-[#fab387]'),
+            bgColor: "bg-[#fab387]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Weight,
+            label: t('weight'),
+            value: renderSpecChips('ItemWeightKg', laptop.ItemWeightKg, (val) => val ? `${parseFloat(Number(val).toFixed(2))} kg` : t('notAvailable'), 'text-[#eba0ac]'),
+            bgColor: "bg-[#eba0ac]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Maximize,
+            label: t('resolution'),
+            value: renderSpecChips('Resolution', laptop.Resolution, (val) => String(val), 'text-[#b4befe]'),
+            bgColor: "bg-[#b4befe]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: Hand,
+            label: t('touchscreen'),
+            value: renderSpecChips('Touchscreen', laptop.Touchscreen, (val) => val ? t('yes') : t('no'), 'text-[#f38ba8]'),
+            bgColor: "bg-[#f38ba8]",
+            iconColor: "text-[#1e1e2e]"
+        },
+        {
+            icon: RotateCcw,
+            label: t('convertible'),
+            value: renderSpecChips('Convertible', laptop.Convertible, (val) => val ? t('yes') : t('no'), 'text-[#f2cdcd]'),
+            bgColor: "bg-[#f2cdcd]",
+            iconColor: "text-[#1e1e2e]"
+        },
     ];
 
     const stores: { name: string; price: number; url: string; logoUrl: string; trusted: boolean; shipping?: string; availability?: string; deliveryTime?: string; alt?: string }[] = [
@@ -202,19 +372,65 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         },
     ].filter(store => store.price > 0);
 
+    const getBrandLogo = (brandName: string): string => {
+        let brand = brandName?.toLowerCase() || "";
+        // Clean common suffixes and spaces
+        brand = brand.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '').trim();
+        
+        // Match base brand name
+        if (brand.includes('apple')) brand = 'apple';
+        else if (brand.includes('asus')) brand = 'asus';
+        else if (brand.includes('acer')) brand = 'acer';
+        else if (brand.includes('hp') || brand.includes('hewlett')) brand = 'hp';
+        else if (brand.includes('lenovo')) brand = 'lenovo';
+        else if (brand.includes('msi')) brand = 'msi';
+        else if (brand.includes('dell')) brand = 'dell';
+        else if (brand.includes('samsung')) brand = 'samsung';
+        else if (brand.includes('lg')) brand = 'lg';
+        else if (brand.includes('microsoft')) brand = 'microsoft';
+        else if (brand.includes('razer')) brand = 'razer';
+        else if (brand.includes('gigabyte')) brand = 'gigabyte';
+
+        const logoMap: Record<string, string> = {
+            apple: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+            asus: "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus_Logo.svg",
+            acer: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Acer_Logo.svg",
+            hp: "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg",
+            lenovo: "https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg",
+            msi: "https://upload.wikimedia.org/wikipedia/commons/b/b8/MSI_Dragon_Logo.svg",
+            dell: "https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg",
+            samsung: "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
+            lg: "https://upload.wikimedia.org/wikipedia/commons/b/bf/LG_logo_%282015%29.svg",
+            microsoft: "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+            razer: "https://upload.wikimedia.org/wikipedia/commons/4/40/Razer_snake_logo.svg",
+            gigabyte: "https://upload.wikimedia.org/wikipedia/commons/0/05/Gigabyte_Technology_logo.svg"
+        };
+        return logoMap[brand] || "";
+    };
+
     // === RENDERS ===
-    const renderLaptopImage = () => (
-        <div className="flex justify-center items-center bg-white rounded-xl p-4 shadow-sm">
-            <a href={laptop.Images} target="_blank" rel="noopener noreferrer">
-                <img
-                    src={laptop.Images}
-                    alt={laptop.Title}
-                    className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-200"
-                    loading="lazy"
-                />
-            </a>
-        </div>
-    );
+    const renderLaptopImage = () => {
+        const brandLogo = getBrandLogo(laptop.Brand);
+        return (
+            <div className="relative flex justify-center items-center bg-white rounded-xl p-4 shadow-sm min-h-[144px]">
+                {brandLogo && (
+                    <img
+                        src={brandLogo}
+                        alt={`${laptop.Brand} logo`}
+                        className="absolute top-3 left-3 h-4 w-auto opacity-75 object-contain"
+                    />
+                )}
+                <a href={laptop.Affiliate_link || "#"} target="_blank" rel="noopener noreferrer">
+                    <img
+                        src={laptop.Images}
+                        alt={laptop.Title}
+                        className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-200 cursor-pointer"
+                        loading="lazy"
+                    />
+                </a>
+            </div>
+        );
+    };
 
     const renderTitleAndPrice = () => (
         <div className="flex flex-col gap-3">
@@ -222,12 +438,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
                 {laptop.Title}
             </h3>
             <div className="flex gap-2 items-center">
-                {/* Only show price here if there is a single configuration */}
-                {sortedLaptopGroup.length === 1 && (
-                    <span className="text-[#f9e2af] font-bold text-xl">
-                        {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
-                    </span>
-                )}
+                <span className="text-[#f9e2af] font-bold text-xl">
+                    {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
+                </span>
                 {laptop.Affiliate_link ? (
                     <Button
                         onClick={() => setShowStores(true)}
@@ -246,20 +459,23 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         </div>
     );
 
-    const renderScoreBar = () => (
-        <div className="w-full">
-            <div className="flex justify-between items-center mb-1">
-                <span className="text-xs font-semibold text-white">{t('affinityScore')}</span>
-                <span className="text-xs font-bold text-white">{score}%</span>
+    const renderScoreBar = () => {
+        const roundedScore = parseFloat(Number(score).toFixed(2));
+        return (
+            <div className="w-full">
+                <div className="flex justify-between items-center mb-1">
+                    <span className="text-xs font-semibold text-white">{t('affinityScore')}</span>
+                    <span className="text-xs font-bold text-white">{roundedScore}%</span>
+                </div>
+                <div className="w-full h-3 rounded-full bg-slate-700 overflow-hidden">
+                    <div
+                        className={`h-full transition-all duration-500 rounded-full ${getScoreColorClasses(score)}`}
+                        style={{ width: `${roundedScore}%` }}
+                    />
+                </div>
             </div>
-            <div className="w-full h-3 rounded-full bg-slate-700 overflow-hidden">
-                <div
-                    className={`h-full transition-all duration-500 rounded-full ${getScoreColorClasses(score)}`}
-                    style={{ width: `${score}%` }}
-                />
-            </div>
-        </div>
-    );
+        );
+    };
 
     const renderSpecsGrid = () => {
         const cpuSpec = specs.find(spec => spec.label.toLowerCase() === t('processor').toLowerCase() || spec.label.toLowerCase() === t('cpu').toLowerCase());
@@ -283,7 +499,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
                         <span className="font-semibold text-xs text-[#4c4f69]">
                             {spec.label}</span>
                     </div>
-                    <div className="text-sm font-medium truncate ml-6 text-[#4c4f69]">
+                    <div className={`text-sm font-medium ml-6 text-[#4c4f69] ${typeof spec.value === 'string' ? 'truncate' : ''}`}>
                         {spec.value || "N/D"}
                     </div>
                 </div>
@@ -317,7 +533,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
 
                     {/* Content */}
                     <div className="p-4">
-                        <p className="text-[#bac2de] mb-4 text-sm">
+                        <p className="text-[#bac2de] mb-5 text-sm">
                             {t('comparePricesFor')} <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
                         </p>
                         <div className="space-y-3">
@@ -373,110 +589,34 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup }) => {
         );
     };
 
-    const renderModernConfigSelector = () => (
-        <div className="relative">
-            {/* Configuration Header */}
-            <div className="flex items-center gap-2 mb-3">
-                <Settings className="w-4 h-4 text-[#89b4fa]" />
-                <span className="text-sm font-semibold text-[#cdd6f4]">
-                    {t('configuration')}
-                </span>
-                <div className="flex-1 h-px bg-gradient-to-r from-[#89b4fa]/30 to-transparent" />
-                <span className="text-xs text-[#a6adc8] bg-[#313244] px-2 py-1 rounded-full">
-                    {sortedLaptopGroup.length} {t('options')}
-                </span>
-            </div>
-
-            {/* Selected Configuration Card */}
-            <div
-                onClick={() => setShowConfigDropdown(!showConfigDropdown)}
-                className="bg-gradient-to-r from-[#313244] to-[#45475a] rounded-xl p-4 cursor-pointer hover:from-[#45475a] hover:to-[#585b70] transition-all duration-300 shadow-lg border border-[#45475a]/50"
-            >
-                <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-[#cba6f7] to-[#89b4fa]"></div>
-                            <span className="text-sm font-semibold text-[#cdd6f4]">
-                                {/* Show config name based on specs */}
-                                {getConfigurationKey(laptop)}
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <span className="text-lg font-bold text-[#f9e2af]">
-                                {getConfigurationPrice(laptop)}
-                            </span>
-                        </div>
-                    </div>
-                    <ChevronDown
-                        className={`w-5 h-5 text-[#a6adc8] transition-transform duration-200 ${
-                            showConfigDropdown ? 'rotate-180' : ''
-                        }`}
-                    />
-                </div>
-            </div>
-
-            {/* Dropdown Options */}
-            {showConfigDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-[#1e1e2e] rounded-xl shadow-2xl border border-[#313244] z-20 overflow-hidden">
-                    <div className="max-h-64 overflow-y-auto">
-                        {sortedLaptopGroup.map((config, index) => (
-                            <div
-                                key={index}
-                                onClick={() => {
-                                    setSelectedIdx(index);
-                                    setShowConfigDropdown(false);
-                                }}
-                                className={`p-4 cursor-pointer transition-all duration-200 hover:bg-[#313244] border-b border-[#313244]/50 last:border-b-0 ${
-                                    selectedIdx === index ? 'bg-[#313244] border-l-4 border-l-[#cba6f7]' : ''
-                                }`}
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-3 mb-1">
-                                            {selectedIdx === index ? (
-                                                <Check className="w-4 h-4 text-[#a6e3a1]" />
-                                            ) : (
-                                                <div className="w-4 h-4 rounded-full border-2 border-[#45475a]" />
-                                            )}
-                                            <span className={`text-sm font-medium ${
-                                                selectedIdx === index ? 'text-[#cdd6f4]' : 'text-[#bac2de]'
-                                            }`}>
-                                                {/* Show config name based on specs */}
-                                                {getConfigurationKey(config)}
-                                            </span>
-                                        </div>
-                                        <div className="flex items-center justify-between ml-7">
-                                            <span className={`font-bold ${
-                                                selectedIdx === index ? 'text-[#f9e2af]' : 'text-[#f38ba8]'
-                                            }`}>
-                                                {getConfigurationPrice(config)}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            {/* Overlay to close dropdown */}
-            {showConfigDropdown && (
-                <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setShowConfigDropdown(false)}
-                />
-            )}
-        </div>
-    );
-
     // === MAIN ===
     return (
         <>
-            <Card className="h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]">
-                <CardContent className="flex flex-col p-6 gap-6">
+            <Card className="relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-300">
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        onToggleCompare(laptop);
+                    }}
+                    className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border cursor-pointer ${
+                        isCompared
+                            ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-md'
+                            : 'bg-[#313244]/85 backdrop-blur-sm text-[#cdd6f4] border-[#45475a] hover:border-[#cba6f7] hover:text-[#cba6f7] hover:bg-[#313244]'
+                    }`}
+                >
+                    <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center transition-all">
+                        {isCompared && (
+                            <svg className="w-1.5 h-1.5 fill-current" viewBox="0 0 20 20">
+                                <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
+                            </svg>
+                        )}
+                    </span>
+                    <span>{t('compareLabel')}</span>
+                </button>
+                <CardContent className="flex flex-col pt-14 px-6 pb-6 gap-6">
                     {renderLaptopImage()}
-                    {sortedLaptopGroup.length > 1 && renderModernConfigSelector()}
 
                     {renderTitleAndPrice()}
                     {renderScoreBar()}

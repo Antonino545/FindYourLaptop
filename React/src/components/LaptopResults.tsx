@@ -1,25 +1,260 @@
-import React from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useAppState } from '../context/AppStateContext';
+import { useLanguage } from '../context/LanguageContext';
 import LaptopCard from './LaptopCard';
+import type { Laptop } from '../types/Laptop';
+import { ChevronDown, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
 
-const LaptopResults: React.FC = () => {
+interface LaptopResultsProps {
+  comparisonList: Laptop[];
+  onToggleCompare: (laptop: Laptop) => void;
+}
+
+const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleCompare }) => {
   const { laptops, loading } = useAppState();
+  const { language } = useLanguage();
 
-  if (loading) return null;
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [sortBy, setSortBy] = useState<string>('score');
+  const [showBrandDropdown, setShowBrandDropdown] = useState<boolean>(false);
+  
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Group laptops by title
-  const groupedLaptops: Record<string, typeof laptops> = {};
-  laptops.forEach(laptop => {
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowBrandDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Helper to clean and group brand names
+  const normalizeBrand = (brand: string): string => {
+    let b = brand.trim();
+    // Remove common suffixes like Inc, Co, Ltd, Corp, Corporation
+    b = b.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '');
+    const bLower = b.toLowerCase();
+    if (bLower.includes('asus')) return 'ASUS';
+    if (bLower.includes('lenovo')) return 'Lenovo';
+    if (bLower.includes('apple')) return 'Apple';
+    if (bLower.includes('dell')) return 'Dell';
+    if (bLower.includes('hp') || bLower.includes('hewlett')) return 'HP';
+    if (bLower.includes('acer')) return 'Acer';
+    if (bLower.includes('msi')) return 'MSI';
+    if (bLower.includes('gigabyte')) return 'Gigabyte';
+    if (bLower.includes('samsung')) return 'Samsung';
+    if (bLower.includes('microsoft')) return 'Microsoft';
+    return b.charAt(0).toUpperCase() + b.slice(1);
+  };
+
+  // Extract available brands dynamically and sort them
+  const availableBrands = useMemo(() => {
+    const brandsSet = new Set<string>();
+    laptops.forEach(laptop => {
+      if (laptop.Brand) {
+        brandsSet.add(normalizeBrand(laptop.Brand));
+      }
+    });
+    return Array.from(brandsSet).sort();
+  }, [laptops]);
+
+  // Reset selected brands if laptops list changes (so we don't hold filters from previous searches)
+  useEffect(() => {
+    setSelectedBrands([]);
+  }, [laptops]);
+
+  // Handle brand selection toggle
+  const handleBrandToggle = (brand: string) => {
+    setSelectedBrands(prev => {
+      if (prev.includes(brand)) {
+        return prev.filter(b => b !== brand);
+      } else {
+        return [...prev, brand];
+      }
+    });
+  };
+
+  const handleClearBrands = () => {
+    setSelectedBrands([]);
+  };
+
+  // Filter laptops by selected brands
+  const filteredLaptops = useMemo(() => {
+    return laptops.filter(laptop => {
+      if (selectedBrands.length === 0) return true;
+      const brand = normalizeBrand(laptop.Brand || '');
+      return selectedBrands.includes(brand);
+    });
+  }, [laptops, selectedBrands]);
+
+  // Sort laptops
+  const sortedLaptops = useMemo(() => {
+    const list = [...filteredLaptops];
+    if (sortBy === 'priceAsc') {
+      list.sort((a, b) => (a.Price || 0) - (b.Price || 0));
+    } else if (sortBy === 'priceDesc') {
+      list.sort((a, b) => (b.Price || 0) - (a.Price || 0));
+    } else if (sortBy === 'year') {
+      list.sort((a, b) => (b.Year || 0) - (a.Year || 0));
+    } else {
+      // score (default)
+      list.sort((a, b) => b.Score - a.Score);
+    }
+    return list;
+  }, [filteredLaptops, sortBy]);
+
+  // Early return if loading or no results
+  if (loading || laptops.length === 0) return null;
+
+  // Group sorted/filtered laptops by title
+  const groupedLaptops: Record<string, typeof sortedLaptops> = {};
+  sortedLaptops.forEach(laptop => {
     const key = laptop.Title || laptop.Product_code || "Unknown";
     if (!groupedLaptops[key]) groupedLaptops[key] = [];
     groupedLaptops[key].push(laptop);
   });
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
-      {Object.entries(groupedLaptops).map(([title, group]) => (
-        <LaptopCard laptopGroup={group} key={title} />
-      ))}
+    <div className="mt-8">
+      {/* Results Header / Control Bar */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1e1e2e]/60 backdrop-blur border border-[#313244] p-4 rounded-2xl mb-6 shadow-md relative z-30">
+        
+        {/* Results count label */}
+        <div className="text-sm font-medium text-[#a6adc8]">
+          {language === 'it' 
+            ? `Trovati ${filteredLaptops.length} portatili` 
+            : `Found ${filteredLaptops.length} laptops`}
+          {selectedBrands.length > 0 && (
+            <span className="text-xs text-[#cba6f7] ml-2">
+              ({language === 'it' ? 'filtrati' : 'filtered'})
+            </span>
+          )}
+        </div>
+
+        {/* Controls layout */}
+        <div className="flex flex-wrap items-center gap-3">
+          
+          {/* Brand Selection Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setShowBrandDropdown(prev => !prev)}
+              className="flex items-center space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none"
+              type="button"
+            >
+              <SlidersHorizontal className="w-4 h-4 text-[#cba6f7]" />
+              <span>
+                {language === 'it' ? 'Marca' : 'Brand'} 
+                {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
+              </span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
+            </button>
+
+            {showBrandDropdown && (
+              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-[#1e1e2e] border border-[#313244] rounded-2xl shadow-2xl z-50 p-3 max-h-72 overflow-y-auto">
+                <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#313244]">
+                  <span className="text-xs font-bold text-[#cba6f7] uppercase tracking-wider">
+                    {language === 'it' ? 'Filtra Marche' : 'Filter Brands'}
+                  </span>
+                  {selectedBrands.length > 0 && (
+                    <button
+                      onClick={handleClearBrands}
+                      className="text-[10px] font-bold text-[#f38ba8] hover:underline"
+                      type="button"
+                    >
+                      {language === 'it' ? 'Azzera' : 'Clear'}
+                    </button>
+                  )}
+                </div>
+                {availableBrands.length === 0 ? (
+                  <div className="text-xs text-[#a6adc8] py-2 text-center">
+                    {language === 'it' ? 'Nessuna marca disponibile' : 'No brands available'}
+                  </div>
+                ) : (
+                  <div className="space-y-1.5 py-1">
+                    {availableBrands.map(brand => (
+                      <label 
+                        key={brand} 
+                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-[#313244]/50 rounded-lg cursor-pointer text-sm text-[#cdd6f4] transition-colors"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedBrands.includes(brand)}
+                          onChange={() => handleBrandToggle(brand)}
+                          className="rounded text-[#cba6f7] focus:ring-[#cba6f7] bg-[#313244] border-[#45475a] h-4 w-4"
+                        />
+                        <span className="truncate">{brand}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Sort Selection */}
+          <div className="flex items-center space-x-2">
+            <span className="text-xs font-semibold text-[#a6adc8] hidden sm:inline">
+              {language === 'it' ? 'Ordina per:' : 'Sort by:'}
+            </span>
+            <div className="relative">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="appearance-none bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] text-[#cdd6f4] pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#cba6f7] transition-all cursor-pointer shadow-sm"
+              >
+                <option value="score">
+                  {language === 'it' ? 'Punteggio Affinità' : 'Affinity Score'}
+                </option>
+                <option value="priceAsc">
+                  {language === 'it' ? 'Prezzo: Crescente' : 'Price: Low to High'}
+                </option>
+                <option value="priceDesc">
+                  {language === 'it' ? 'Prezzo: Decrescente' : 'Price: High to Low'}
+                </option>
+                <option value="year">
+                  {language === 'it' ? 'Anno: Più Recenti' : 'Year: Newest'}
+                </option>
+              </select>
+              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#cba6f7]">
+                <ArrowUpDown className="w-4 h-4" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Laptops Grid */}
+      {Object.keys(groupedLaptops).length === 0 ? (
+        <div className="bg-[#181825] border border-[#313244] rounded-2xl p-12 text-center text-[#a6adc8]">
+          <p className="text-lg font-medium mb-2">
+            {language === 'it' 
+              ? 'Nessun computer corrisponde alle marche selezionate.' 
+              : 'No laptops match the selected brands.'}
+          </p>
+          <button
+            onClick={handleClearBrands}
+            className="text-sm text-[#cba6f7] hover:underline font-semibold"
+            type="button"
+          >
+            {language === 'it' ? 'Azzera filtri marca' : 'Reset brand filters'}
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Object.entries(groupedLaptops).map(([title, group]) => (
+            <LaptopCard
+              laptopGroup={group}
+              key={title}
+              comparisonList={comparisonList}
+              onToggleCompare={onToggleCompare}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

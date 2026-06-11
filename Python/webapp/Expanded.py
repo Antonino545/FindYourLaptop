@@ -1,82 +1,23 @@
-import re
+"""
+webapp/Expanded.py
+-------------------
+Thin compatibility adapter — re-exports display functions from the
+pipeline parsers so the webapp doesn't need to change its imports.
 
-import pandas as pd
+The actual logic lives in:
+    pipeline/parsers/cpu.py  →  expand_cpu_for_display
+    pipeline/parsers/gpu.py  →  format_gpu_for_display
+"""
 
+import sys
+from pathlib import Path
 
-def expand_cpu(cpu: str) -> str:
-    if not cpu or pd.isna(cpu):
-        return None
+# Make sure pipeline/ is importable from the webapp directory
+_PYTHON_DIR = Path(__file__).resolve().parent.parent
+if str(_PYTHON_DIR) not in sys.path:
+    sys.path.insert(0, str(_PYTHON_DIR))
 
-    cpu = cpu.lower().strip()
+from pipeline.parsers.cpu import expand_cpu_for_display as expand_cpu  # noqa: F401
+from pipeline.parsers.gpu import format_gpu_for_display as expand_gpu  # noqa: F401
 
-    # Intel Core Ultra
-    m = re.match(r'(?:iu|intel-u)(\d)-?(\d+[a-z]*)', cpu)
-    if m:
-        return f"Intel Core Ultra i{m.group(1)}-{m.group(2).upper()}"
-
-    # Intel Core standard
-    m = re.match(r'i(\d)-?(\d+[a-z]*)', cpu)
-    if m:
-        return f"Intel Core i{m.group(1)}-{m.group(2).upper()}"
-
-    # Intel Pentium / Celeron
-    m = re.match(r'pentium-(.*)', cpu)
-    if m:
-        return f"Intel Pentium {m.group(1).upper()}"
-
-    m = re.match(r'celeron-(.*)', cpu)
-    if m:
-        return f"Intel Celeron {m.group(1).upper()}"
-
-    # AMD Ryzen / Athlon
-    m = re.match(r'r(\d)-?(\d+[a-z]*)', cpu)
-    if m:
-        return f"AMD Ryzen {m.group(1)}-{m.group(2).upper()}"
-
-    m = re.match(r'athlon(?:-gold|-silver)?-?(\d+[a-z]*)', cpu)
-    if m:
-        return f"AMD Athlon {m.group(1).upper()}"
-
-    # Apple M series
-    m = re.match(r'apple-m(\d+)(?:\s*(pro|max|ultra))?', cpu)
-    if m:
-        suffix = f" {m.group(2).title()}" if m.group(2) else ""
-        return f"Apple M{m.group(1)}{suffix}"
-
-    # Snapdragon
-    if 'snapdragon' in cpu:
-        return cpu.replace('-', ' ').title()
-
-    # Fallback: return as-is
-    return cpu.upper()
-
-def expand_gpu(gpu: str) -> str:
-    if not gpu or pd.isna(gpu):
-        return None
-
-    gpu = gpu.lower().strip()
-
-    # NVIDIA GeForce
-    m = re.match(r'(gtx|rtx)?-?(\d{3,4}[a-zA-Z0-9\-]*)', gpu)
-    if m:
-        prefix = f"NVIDIA GeForce {m.group(1).upper()} " if m.group(1) else "NVIDIA GeForce "
-        return f"{prefix}{m.group(2).upper()}".strip()
-
-    # AMD Radeon
-    m = re.match(r'radeon\s*(rx)?-?(\d{3,4}[a-zA-Z0-9\-]*)', gpu)
-    if m:
-        prefix = f"AMD Radeon {m.group(1).upper()} " if m.group(1) else "AMD Radeon "
-        return f"{prefix}{m.group(2).upper()}".strip()
-
-    # Intel Iris / UHD / Xe
-    m = re.match(r'(iris|uhd|xe)\s*(graphics)?-?(\d{3,4}[a-zA-Z0-9\-]*)?', gpu)
-    if m:
-        prefix = f"Intel {m.group(1).title()} "
-        suffix = f"{m.group(3).upper()}" if m.group(3) else ""
-        return f"{prefix}{suffix}".strip()
-
-    # Apple GPU
-    if 'apple' in gpu:
-        return gpu.replace('-', ' ').title()
-    # Fallback: return as-is
-    return gpu.upper()
+__all__ = ["expand_cpu", "expand_gpu"]

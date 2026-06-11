@@ -21,7 +21,7 @@ class ManageOntology:
             'Storage', 'CPU', 'GPU', 'OS',
             'ItemWeight', 'Resolution', 'RAM',
             'Length', 'Width', 'Height',
-            'DedicatedGPU', 'ScreenSize', 'Touchscreen', 'Convertable'
+            'DedicatedGPU', 'ScreenSize', 'Touchscreen', 'Convertible'
         ]
 
         self.colum_class = [
