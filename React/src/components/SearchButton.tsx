@@ -99,6 +99,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     return (
         <div className="text-center">
             <button
+                id="find-laptop-button"
                 className={`bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl disabled:bg-[#313244] disabled:cursor-not-allowed`}
                 onClick={handleClick}
                 disabled={loading}
