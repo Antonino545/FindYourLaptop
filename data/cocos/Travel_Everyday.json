@@ -5,6 +5,7 @@
         "count": 1,
         "rigid_properties": {
             "ItemWeight": [
+                "light",
                 "-Heavy",
                 "-Very-Heavy"
             ]
@@ -12,8 +13,8 @@
         "typical_properties": {
             "Storage": [
                 {
-                    "attribute": "32gb+1tb",
-                    "prob": 0.61,
+                    "attribute": "1tb",
+                    "prob": 0.75,
                     "column": "Storage",
                     "index": 0
                 },
@@ -24,8 +25,8 @@
                     "index": 1
                 },
                 {
-                    "attribute": "1tb",
-                    "prob": 0.72,
+                    "attribute": "2tb",
+                    "prob": 0.6,
                     "column": "Storage",
                     "index": 2
                 },
@@ -37,45 +38,21 @@
                 },
                 {
                     "attribute": "128gb",
-                    "prob": 0.76,
+                    "prob": 0.79,
                     "column": "Storage",
                     "index": 4
                 },
                 {
                     "attribute": "64gb",
-                    "prob": 0.77,
+                    "prob": 0.74,
                     "column": "Storage",
                     "index": 5
                 },
                 {
-                    "attribute": "500gb",
-                    "prob": 0.6,
+                    "attribute": "32gb",
+                    "prob": 0.72,
                     "column": "Storage",
                     "index": 6
-                },
-                {
-                    "attribute": "32gb",
-                    "prob": 0.75,
-                    "column": "Storage",
-                    "index": 7
-                },
-                {
-                    "attribute": "64gb+32gb",
-                    "prob": 0.61,
-                    "column": "Storage",
-                    "index": 8
-                },
-                {
-                    "attribute": "16gb",
-                    "prob": 0.61,
-                    "column": "Storage",
-                    "index": 9
-                },
-                {
-                    "attribute": "64gb+128gb",
-                    "prob": 0.61,
-                    "column": "Storage",
-                    "index": 10
                 }
             ],
             "CPU": [
@@ -83,103 +60,103 @@
                     "attribute": "r7",
                     "prob": 0.62,
                     "column": "CPU",
-                    "index": 11
+                    "index": 7
                 },
                 {
                     "attribute": "i7",
                     "prob": 0.81,
                     "column": "CPU",
-                    "index": 12
+                    "index": 8
                 },
                 {
                     "attribute": "i5",
                     "prob": 0.81,
                     "column": "CPU",
-                    "index": 13
+                    "index": 9
                 },
                 {
                     "attribute": "athlon",
                     "prob": 0.61,
                     "column": "CPU",
-                    "index": 14
+                    "index": 10
                 },
                 {
                     "attribute": "r5",
                     "prob": 0.62,
                     "column": "CPU",
-                    "index": 15
+                    "index": 11
                 },
                 {
                     "attribute": "celeron",
                     "prob": 0.9,
                     "column": "CPU",
-                    "index": 16
+                    "index": 12
                 },
                 {
                     "attribute": "i3",
                     "prob": 0.65,
                     "column": "CPU",
-                    "index": 17
+                    "index": 13
                 },
                 {
                     "attribute": "mediatek-mt8183",
                     "prob": 0.62,
                     "column": "CPU",
-                    "index": 18
+                    "index": 14
                 },
                 {
                     "attribute": "amd-a-series",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 19
+                    "index": 15
                 },
                 {
                     "attribute": "amda4",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 20
+                    "index": 16
                 },
                 {
                     "attribute": "pentium",
                     "prob": 0.62,
                     "column": "CPU",
-                    "index": 21
+                    "index": 17
                 },
                 {
                     "attribute": "amda9",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 22
+                    "index": 18
                 },
                 {
                     "attribute": "amda6",
                     "prob": 0.61,
                     "column": "CPU",
-                    "index": 23
+                    "index": 19
                 },
                 {
                     "attribute": "r3",
                     "prob": 0.64,
                     "column": "CPU",
-                    "index": 24
+                    "index": 20
                 },
                 {
                     "attribute": "intelcorem3",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 25
+                    "index": 21
                 },
                 {
                     "attribute": "intelpentium-silver-n5030",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 26
+                    "index": 22
                 },
                 {
                     "attribute": "a4-3020e",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 27
+                    "index": 23
                 }
             ],
             "GPU": [
@@ -187,49 +164,55 @@
                     "attribute": "intel",
                     "prob": 0.62,
                     "column": "GPU",
-                    "index": 28
+                    "index": 24
                 },
                 {
                     "attribute": "integrated",
                     "prob": 0.9,
                     "column": "GPU",
-                    "index": 29
+                    "index": 25
                 },
                 {
                     "attribute": "intel-iris-plus",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 30
+                    "index": 26
                 },
                 {
                     "attribute": "amd-radeon-graphics",
                     "prob": 0.62,
                     "column": "GPU",
-                    "index": 31
+                    "index": 27
                 },
                 {
                     "attribute": "amd-radeon",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 32
+                    "index": 28
+                },
+                {
+                    "attribute": "intel-iris",
+                    "prob": 0.6,
+                    "column": "GPU",
+                    "index": 29
                 },
                 {
                     "attribute": "amd-radeon-r5",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 33
+                    "index": 30
                 },
                 {
                     "attribute": "amd-radeon-vega-3",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 34
+                    "index": 31
                 },
                 {
                     "attribute": "amd-radeon-r4",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 35
+                    "index": 32
                 }
             ],
             "OS": [
@@ -237,21 +220,13 @@
                     "attribute": "windows",
                     "prob": 0.9,
                     "column": "OS",
-                    "index": 36
+                    "index": 33
                 },
                 {
                     "attribute": "chrome-os",
                     "prob": 0.6,
                     "column": "OS",
-                    "index": 37
-                }
-            ],
-            "ItemWeight": [
-                {
-                    "attribute": "light",
-                    "prob": 0.9,
-                    "column": "ItemWeight",
-                    "index": 38
+                    "index": 34
                 }
             ],
             "Resolution": [
@@ -259,31 +234,31 @@
                     "attribute": "1920x1080",
                     "prob": 0.87,
                     "column": "Resolution",
-                    "index": 39
+                    "index": 35
                 },
                 {
                     "attribute": "1920x1200",
                     "prob": 0.61,
                     "column": "Resolution",
-                    "index": 40
+                    "index": 36
                 },
                 {
                     "attribute": "3840x2160",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 41
+                    "index": 37
                 },
                 {
                     "attribute": "2560x1600",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 42
+                    "index": 38
                 },
                 {
                     "attribute": "1366x768",
                     "prob": 0.9,
                     "column": "Resolution",
-                    "index": 43
+                    "index": 39
                 }
             ],
             "RAM": [
@@ -291,19 +266,19 @@
                     "attribute": "16",
                     "prob": 0.6,
                     "column": "RAM",
-                    "index": 44
+                    "index": 40
                 },
                 {
                     "attribute": "8",
-                    "prob": 0.71,
+                    "prob": 0.72,
                     "column": "RAM",
-                    "index": 45
+                    "index": 41
                 },
                 {
                     "attribute": "4",
                     "prob": 0.9,
                     "column": "RAM",
-                    "index": 46
+                    "index": 42
                 }
             ],
             "Length": [
@@ -311,13 +286,13 @@
                     "attribute": "compact",
                     "prob": 0.9,
                     "column": "Length",
-                    "index": 47
+                    "index": 43
                 },
                 {
                     "attribute": "ultra-compact",
                     "prob": 0.6,
                     "column": "Length",
-                    "index": 48
+                    "index": 44
                 }
             ],
             "Width": [
@@ -325,7 +300,7 @@
                     "attribute": "narrow",
                     "prob": 0.9,
                     "column": "Width",
-                    "index": 49
+                    "index": 45
                 }
             ],
             "Height": [
@@ -333,7 +308,7 @@
                     "attribute": "medium",
                     "prob": 0.9,
                     "column": "Height",
-                    "index": 50
+                    "index": 46
                 }
             ],
             "DedicatedGPU": [
@@ -341,7 +316,7 @@
                     "attribute": "false",
                     "prob": 0.9,
                     "column": "DedicatedGPU",
-                    "index": 51
+                    "index": 47
                 }
             ],
             "ScreenSize": [
@@ -349,19 +324,19 @@
                     "attribute": "14.0",
                     "prob": 0.9,
                     "column": "ScreenSize",
-                    "index": 52
+                    "index": 48
                 },
                 {
                     "attribute": "13.3",
                     "prob": 0.6,
                     "column": "ScreenSize",
-                    "index": 53
+                    "index": 49
                 },
                 {
                     "attribute": "11.6",
-                    "prob": 0.63,
+                    "prob": 0.62,
                     "column": "ScreenSize",
-                    "index": 54
+                    "index": 50
                 }
             ],
             "Touchscreen": [
@@ -369,13 +344,7 @@
                     "attribute": "0",
                     "prob": 0.9,
                     "column": "Touchscreen",
-                    "index": 55
-                },
-                {
-                    "attribute": "1",
-                    "prob": 0.6,
-                    "column": "Touchscreen",
-                    "index": 56
+                    "index": 51
                 }
             ]
         }
@@ -390,67 +359,43 @@
                     "attribute": "256gb",
                     "prob": 0.9,
                     "column": "Storage",
-                    "index": 57
+                    "index": 52
                 },
                 {
                     "attribute": "1tb",
-                    "prob": 0.67,
+                    "prob": 0.66,
                     "column": "Storage",
-                    "index": 58
+                    "index": 53
                 },
                 {
                     "attribute": "128gb",
-                    "prob": 0.79,
+                    "prob": 0.81,
                     "column": "Storage",
-                    "index": 59
+                    "index": 54
                 },
                 {
                     "attribute": "512gb",
-                    "prob": 0.74,
+                    "prob": 0.73,
                     "column": "Storage",
-                    "index": 60
-                },
-                {
-                    "attribute": "128gb+1tb",
-                    "prob": 0.6,
-                    "column": "Storage",
-                    "index": 61
-                },
-                {
-                    "attribute": "256gb+32gb",
-                    "prob": 0.6,
-                    "column": "Storage",
-                    "index": 62
+                    "index": 55
                 },
                 {
                     "attribute": "64gb",
-                    "prob": 0.71,
+                    "prob": 0.69,
                     "column": "Storage",
-                    "index": 63
+                    "index": 56
                 },
                 {
                     "attribute": "32gb",
-                    "prob": 0.68,
+                    "prob": 0.66,
                     "column": "Storage",
-                    "index": 64
+                    "index": 57
                 },
                 {
                     "attribute": "500gb",
-                    "prob": 0.61,
-                    "column": "Storage",
-                    "index": 65
-                },
-                {
-                    "attribute": "64gb+32gb",
                     "prob": 0.6,
                     "column": "Storage",
-                    "index": 66
-                },
-                {
-                    "attribute": "16gb",
-                    "prob": 0.6,
-                    "column": "Storage",
-                    "index": 67
+                    "index": 58
                 }
             ],
             "CPU": [
@@ -458,61 +403,61 @@
                     "attribute": "r5",
                     "prob": 0.67,
                     "column": "CPU",
-                    "index": 68
+                    "index": 59
                 },
                 {
                     "attribute": "athlon",
                     "prob": 0.62,
                     "column": "CPU",
-                    "index": 69
+                    "index": 60
                 },
                 {
                     "attribute": "i5",
                     "prob": 0.9,
                     "column": "CPU",
-                    "index": 70
+                    "index": 61
                 },
                 {
                     "attribute": "pentium",
                     "prob": 0.64,
                     "column": "CPU",
-                    "index": 71
+                    "index": 62
                 },
                 {
                     "attribute": "i3",
                     "prob": 0.73,
                     "column": "CPU",
-                    "index": 72
+                    "index": 63
                 },
                 {
                     "attribute": "celeron",
                     "prob": 0.89,
                     "column": "CPU",
-                    "index": 73
+                    "index": 64
                 },
                 {
                     "attribute": "amda4",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 74
+                    "index": 65
                 },
                 {
                     "attribute": "amda9",
                     "prob": 0.6,
                     "column": "CPU",
-                    "index": 75
+                    "index": 66
                 },
                 {
                     "attribute": "amda6",
                     "prob": 0.61,
                     "column": "CPU",
-                    "index": 76
+                    "index": 67
                 },
                 {
                     "attribute": "r3",
                     "prob": 0.64,
                     "column": "CPU",
-                    "index": 77
+                    "index": 68
                 }
             ],
             "GPU": [
@@ -520,73 +465,73 @@
                     "attribute": "gtx-1650",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 78
+                    "index": 69
                 },
                 {
                     "attribute": "amd-radeon-graphics",
                     "prob": 0.62,
                     "column": "GPU",
-                    "index": 79
+                    "index": 70
                 },
                 {
                     "attribute": "amd-radeon-vega-3",
                     "prob": 0.61,
                     "column": "GPU",
-                    "index": 80
+                    "index": 71
                 },
                 {
                     "attribute": "intel-iris-plus",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 81
+                    "index": 72
                 },
                 {
                     "attribute": "integrated",
                     "prob": 0.9,
                     "column": "GPU",
-                    "index": 82
+                    "index": 73
                 },
                 {
                     "attribute": "amd-radeon",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 83
+                    "index": 74
                 },
                 {
                     "attribute": "amd",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 84
+                    "index": 75
                 },
                 {
                     "attribute": "intel",
                     "prob": 0.62,
                     "column": "GPU",
-                    "index": 85
+                    "index": 76
                 },
                 {
                     "attribute": "amd-radeon-vega-8",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 86
+                    "index": 77
                 },
                 {
                     "attribute": "amd-radeon-r3",
                     "prob": 0.6,
                     "column": "GPU",
-                    "index": 87
+                    "index": 78
                 },
                 {
                     "attribute": "amd-radeon-r5",
                     "prob": 0.61,
                     "column": "GPU",
-                    "index": 88
+                    "index": 79
                 },
                 {
                     "attribute": "amd-radeon-r4",
                     "prob": 0.61,
                     "column": "GPU",
-                    "index": 89
+                    "index": 80
                 }
             ],
             "OS": [
@@ -594,13 +539,13 @@
                     "attribute": "windows",
                     "prob": 0.9,
                     "column": "OS",
-                    "index": 90
+                    "index": 81
                 },
                 {
                     "attribute": "chrome-os",
                     "prob": 0.6,
                     "column": "OS",
-                    "index": 91
+                    "index": 82
                 }
             ],
             "ItemWeight": [
@@ -608,13 +553,13 @@
                     "attribute": "medium",
                     "prob": 0.9,
                     "column": "ItemWeight",
-                    "index": 92
+                    "index": 83
                 },
                 {
                     "attribute": "light",
                     "prob": 0.6,
                     "column": "ItemWeight",
-                    "index": 93
+                    "index": 84
                 }
             ],
             "Resolution": [
@@ -622,19 +567,19 @@
                     "attribute": "1920x1080",
                     "prob": 0.86,
                     "column": "Resolution",
-                    "index": 94
+                    "index": 85
                 },
                 {
                     "attribute": "1600x900",
                     "prob": 0.6,
                     "column": "Resolution",
-                    "index": 95
+                    "index": 86
                 },
                 {
                     "attribute": "1366x768",
                     "prob": 0.9,
                     "column": "Resolution",
-                    "index": 96
+                    "index": 87
                 }
             ],
             "RAM": [
@@ -642,13 +587,13 @@
                     "attribute": "8",
                     "prob": 0.9,
                     "column": "RAM",
-                    "index": 97
+                    "index": 88
                 },
                 {
                     "attribute": "4",
                     "prob": 0.6,
                     "column": "RAM",
-                    "index": 98
+                    "index": 89
                 }
             ],
             "Length": [
@@ -656,13 +601,13 @@
                     "attribute": "standard",
                     "prob": 0.6,
                     "column": "Length",
-                    "index": 99
+                    "index": 90
                 },
                 {
                     "attribute": "compact",
                     "prob": 0.9,
                     "column": "Length",
-                    "index": 100
+                    "index": 91
                 }
             ],
             "Width": [
@@ -670,13 +615,13 @@
                     "attribute": "medium",
                     "prob": 0.6,
                     "column": "Width",
-                    "index": 101
+                    "index": 92
                 },
                 {
                     "attribute": "narrow",
                     "prob": 0.9,
                     "column": "Width",
-                    "index": 102
+                    "index": 93
                 }
             ],
             "Height": [
@@ -684,7 +629,7 @@
                     "attribute": "medium",
                     "prob": 0.9,
                     "column": "Height",
-                    "index": 103
+                    "index": 94
                 }
             ],
             "DedicatedGPU": [
@@ -692,7 +637,7 @@
                     "attribute": "false",
                     "prob": 0.9,
                     "column": "DedicatedGPU",
-                    "index": 104
+                    "index": 95
                 }
             ],
             "ScreenSize": [
@@ -700,31 +645,31 @@
                     "attribute": "17.3",
                     "prob": 0.62,
                     "column": "ScreenSize",
-                    "index": 105
+                    "index": 96
                 },
                 {
                     "attribute": "14.0",
                     "prob": 0.87,
                     "column": "ScreenSize",
-                    "index": 106
+                    "index": 97
                 },
                 {
                     "attribute": "15.6",
                     "prob": 0.9,
                     "column": "ScreenSize",
-                    "index": 107
+                    "index": 98
                 },
                 {
                     "attribute": "13.3",
                     "prob": 0.6,
                     "column": "ScreenSize",
-                    "index": 108
+                    "index": 99
                 },
                 {
                     "attribute": "11.6",
                     "prob": 0.65,
                     "column": "ScreenSize",
-                    "index": 109
+                    "index": 100
                 }
             ],
             "Touchscreen": [
@@ -732,7 +677,7 @@
                     "attribute": "0",
                     "prob": 0.9,
                     "column": "Touchscreen",
-                    "index": 110
+                    "index": 101
                 }
             ]
         }
@@ -822,16 +767,7 @@
         "1",
         "1",
         "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
-        "1",
+        "0",
         "1",
         "1",
         "1",

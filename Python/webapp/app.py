@@ -115,7 +115,6 @@ def SemanticSearch():
         if top_df.empty:
             return jsonify([])
 
-        top_df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return top_df.to_json(orient='records')
 
     except Exception as e:
