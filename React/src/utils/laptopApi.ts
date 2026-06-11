@@ -79,6 +79,7 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     storage: string;
     processor: string;
     graphics: string;
+    store: string;
     budget: { min: number; max: number };
 }): Laptop[] {
     console.log(filters);
@@ -86,7 +87,8 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
     if (filters.processor && !laptop.CPU.toLowerCase().includes(filters.processor.toLowerCase())) return false;
     if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
-      if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
+    if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
+    if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
     return !(filters.graphics && laptop.GPU !== filters.graphics);
   });
 }

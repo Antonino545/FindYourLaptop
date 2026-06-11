@@ -248,9 +248,24 @@ def _write_to_db(df: pd.DataFrame, db_path: str) -> None:
     conn.close()
 
 
-# ---------------------------------------------------------------------------
-# Public ingest function
-# ---------------------------------------------------------------------------
+def _extract_screen_size_ingest(row) -> float:
+    val = pd.to_numeric(row.get("ScreenSize"), errors="coerce")
+    if pd.notna(val) and val > 0.0:
+        return float(val)
+    pattern = r'\b(1[0-9](?:\.[0-9]+)?)\s*(?:-inch|inch|inches|in\b|\"|\'\'|”|“|fhd|hd|uhd|ips|oled|display|screen|lcd|led)'
+    for col in ("Title", "Description"):
+        text = row.get(col)
+        if isinstance(text, str) and text.strip():
+            m = re.search(pattern, text, re.IGNORECASE)
+            if m:
+                try:
+                    v = float(m.group(1))
+                    if 10.0 <= v <= 22.0:
+                        return v
+                except ValueError:
+                    pass
+    return 0.0
+
 
 def ingest(csv_path: str | Path, db_path: str | Path) -> int:
     """

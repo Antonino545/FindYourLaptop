@@ -13,7 +13,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     const { language } = useLanguage();
 
     const presets = [
-        { labelIT: 'Economico (< 600€)', labelEN: 'Budget (< 600€)', min: 300, max: 600 },
+        { labelIT: 'Economico (< 600€)', labelEN: 'Budget (< 600€)', min: 0, max: 600 },
         { labelIT: 'Medio (600€ - 1200€)', labelEN: 'Medium (600€ - 1200€)', min: 600, max: 1200 },
         { labelIT: 'Avanzato (1200€ - 2000€)', labelEN: 'Advanced (1200€ - 2000€)', min: 1200, max: 2000 },
         { labelIT: 'Premium (2000€+)', labelEN: 'Premium (2000€+)', min: 2000, max: 3000 },
@@ -25,8 +25,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinNumberChange = (valStr: string) => {
-        const val = parseInt(valStr) || 300;
-        const boundedVal = Math.max(300, Math.min(val, filters.budget.max));
+        const val = parseInt(valStr) || 0;
+        const boundedVal = Math.max(0, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
@@ -37,7 +37,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinSliderChange = (valStr: string) => {
-        const val = parseInt(valStr) || 300;
+        const val = parseInt(valStr) || 0;
         const boundedVal = Math.min(val, filters.budget.max);
         handleBudgetChange('min', boundedVal.toString());
     };
@@ -65,19 +65,19 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                     <div>
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Min (€)</label>
                         <input
-                            type="number"
-                            min="300"
-                            max="3000"
-                            value={filters.budget.min}
-                            onChange={(e) => handleMinNumberChange(e.target.value)}
-                            className="w-full px-4 py-2 bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] rounded-xl text-[#cdd6f4] text-base focus:outline-none transition-all shadow-inner font-semibold"
+                             type="number"
+                             min="0"
+                             max="3000"
+                             value={filters.budget.min}
+                             onChange={(e) => handleMinNumberChange(e.target.value)}
+                             className="w-full px-4 py-2 bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] rounded-xl text-[#cdd6f4] text-base focus:outline-none transition-all shadow-inner font-semibold"
                         />
                     </div>
                     <div>
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Max (€)</label>
                         <input
                             type="number"
-                            min="300"
+                            min="0"
                             max="3000"
                             value={filters.budget.max}
                             onChange={(e) => handleMaxNumberChange(e.target.value)}
@@ -95,7 +95,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="300"
+                            min="0"
                             max="3000"
                             step="50"
                             value={filters.budget.min}
@@ -110,7 +110,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="300"
+                            min="0"
                             max="3000"
                             step="50"
                             value={filters.budget.max}
