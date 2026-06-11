@@ -57,20 +57,23 @@ class LaptopClassifier:
         self.config = config
         self.logger = logging.getLogger(__name__)
 
-    def _load_laptop_data(self, laptop_path: Union[str, Path]) -> pd.DataFrame:
+    def _load_laptop_data(self, laptop_path: Union[str, Path, pd.DataFrame]) -> pd.DataFrame:
         """
-        Load laptop data from file with format detection.
+        Load laptop data from file with format detection or copy existing DataFrame.
 
         Args:
-            laptop_path: Path to the laptop data file
+            laptop_path: Path to the laptop data file or loaded DataFrame
 
         Returns:
-            Loaded DataFrame
+            Loaded DataFrame copy
 
         Raises:
             ValueError: If file format is not supported
             FileNotFoundError: If file doesn't exist
         """
+        if isinstance(laptop_path, pd.DataFrame):
+            return laptop_path.copy()
+
         laptop_path = Path(laptop_path)
 
         if not laptop_path.exists():
@@ -132,9 +135,11 @@ class LaptopClassifier:
                 return pd.Series([False] * len(df), index=df.index)
 
         # Handle string properties with different matching strategies
-        if prop_type in ['CPU', 'GPU', 'DiskCapacity', 'OS']:
+        if prop_type in ['CPU', 'GPU', 'Storage', 'OS']:
+            # Use raw column for ontology matching if available
+            col_name = f"{prop_type}_raw" if f"{prop_type}_raw" in df.columns else prop_type
             # Partial matching for these categories
-            return df[prop_type].astype(str).str.contains(
+            return df[col_name].astype(str).str.contains(
                 clean_prop, na=False, case=False, regex=False
             )
         else:
@@ -174,16 +179,21 @@ class LaptopClassifier:
             if is_rigid and attribute.startswith('-'):
                 mask = ~mask
 
-            # Apply rigid property penalties
+            # Apply rigid property penalties (checking notna() to avoid penalizing null data)
             if is_rigid:
-                penalty_mask = (~mask) & (df[prop_type] != 'Unknown')
+                penalty_mask = (~mask) & df[prop_type].notna() & (df[prop_type] != 'Unknown')
                 df.loc[penalty_mask, ['head_score', 'modifier_score']] = -1000
 
             # Add positive scores (skip negative attributes)
             if not attribute.startswith('-'):
+                # Incorporate probability weight 'prob' into typical scores
+                prob_val = float(prop.get('prob', 1.0)) if isinstance(prop, dict) else 1.0
+                actual_score = score_value * prob_val
+                
                 # Only update if column score is below maximum
                 score_mask = mask & (df[column_score_col] < self.config.MAX_SCORE_FOR_COLUMN)
-                df.loc[score_mask, [score_type, column_score_col]] += score_value
+                df.loc[score_mask, score_type] += actual_score
+                df.loc[score_mask, column_score_col] += actual_score
 
     def _process_all_properties(self, df: pd.DataFrame, cocos_data: Dict) -> None:
         """
@@ -194,15 +204,20 @@ class LaptopClassifier:
             cocos_data: cocos data dictionary
         """
         property_configs = [
-            ('typical', cocos_data['head_concept']['typical_properties'],
+            ('typical', cocos_data['head_concept'].get('typical_properties', {}),
              self.config.HEAD_TYPICAL_WEIGHT, 'head_score', False),
-            ('typical', cocos_data['modifier_concept']['typical_properties'],
-             self.config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score', False),
-            ('rigid', cocos_data['head_concept']['rigid_properties'],
+            ('rigid', cocos_data['head_concept'].get('rigid_properties', {}),
              self.config.HEAD_RIGID_WEIGHT, 'head_score', True),
-            ('rigid', cocos_data['modifier_concept']['rigid_properties'],
-             self.config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score', True),
         ]
+        
+        # Only add modifier properties if modifier_concept is present
+        if 'modifier_concept' in cocos_data and cocos_data['modifier_concept']:
+            property_configs.extend([
+                ('typical', cocos_data['modifier_concept'].get('typical_properties', {}),
+                 self.config.MODIFIER_TYPICAL_WEIGHT, 'modifier_score', False),
+                ('rigid', cocos_data['modifier_concept'].get('rigid_properties', {}),
+                 self.config.MODIFIER_RIGID_WEIGHT, 'modifier_score', True), # Note: Fixed MODIFIER_TYPICAL_WEIGHT -> MODIFIER_RIGID_WEIGHT
+            ])
 
         for _, properties, score_value, score_type, is_rigid in property_configs:
             for prop_type, props in properties.items():
@@ -244,49 +259,83 @@ class LaptopClassifier:
 
         return df[creative_mask]
 
-    def _calculate_final_scores(self, df: pd.DataFrame) -> None:
+    def _calculate_final_scores(self, df: pd.DataFrame, cocos_data: Dict) -> None:
         """
         Calculate final scores and classifications with improved logic.
 
         Args:
             df: DataFrame to update with final scores
+            cocos_data: cocos data dictionary
         """
         # Clean up temporary column score columns
         score_columns = [col for col in df.columns if col.startswith('column_score_')]
-        df.drop(columns=score_columns, inplace=True)
+        df.drop(columns=score_columns, inplace=True, errors='ignore')
 
         # Round and calculate scores
         df['head_score'] = df['head_score'].round(2)
         df['modifier_score'] = df['modifier_score'].round(2)
         df['total_score'] = (df['head_score'] + df['modifier_score']).round(2)
 
-        # Improved score normalization
-        df['Score'] = np.where(
-            df['total_score'] > self.config.CLASSIFICATION_THRESHOLD,
-            100.0,
-            np.maximum(0, (df['total_score'] / self.config.CLASSIFICATION_THRESHOLD) * 100)
-        ).round(2)
+        # Calculate max possible score dynamically
+        head_cols = set(list(cocos_data['head_concept'].get('typical_properties', {}).keys()) +
+                        list(cocos_data['head_concept'].get('rigid_properties', {}).keys()))
+        
+        mod_cols = set()
+        has_modifier = 'modifier_concept' in cocos_data and cocos_data['modifier_concept']
+        if has_modifier:
+            mod_cols = set(list(cocos_data['modifier_concept'].get('typical_properties', {}).keys()) +
+                           list(cocos_data['modifier_concept'].get('rigid_properties', {}).keys()))
+        
+        max_possible_score = (len(head_cols) + len(mod_cols)) * self.config.MAX_SCORE_FOR_COLUMN
+        
+        # Dynamic threshold scaling
+        thresh = self.config.CLASSIFICATION_THRESHOLD
+        if not has_modifier:
+            thresh = thresh / 2.0
 
-    def _classify_rows(self, df: pd.DataFrame, name: str) -> None:
+        if max_possible_score <= thresh:
+            max_possible_score = thresh + 1.0
+
+        # Piecewise linear normalization
+        df['Score'] = np.where(
+            df['total_score'] >= thresh,
+            (70 + ((df['total_score'] - thresh) / (max_possible_score - thresh)) * 30),
+            ((df['total_score'] / thresh) * 70)
+        )
+        df['Score'] = np.maximum(0, np.minimum(100.0, df['Score'])).round(2)
+
+    def _classify_rows(self, df: pd.DataFrame, name: str, cocos_data: Dict) -> None:
         """
         Classify rows based on scoring with improved logic.
 
         Args:
             df: DataFrame to classify
             name: Classification name
+            cocos_data: cocos data dictionary
         """
         # Balanced classification with proportional requirements
-        scorePercentageHead= 0.5
-        scorePercentageModifier= 0.4
-        if name == "Creative_Gaming" or name== "Gaming_Creative":
-            scorePercentageHead= 0.6
-            scorePercentageModifier= 0.3
+        has_modifier = 'modifier_concept' in cocos_data and cocos_data['modifier_concept']
+        
+        scorePercentageHead = 0.5
+        scorePercentageModifier = 0.4
+        if name in ["Creative_Gaming", "Gaming_Creative"]:
+            scorePercentageHead = 0.6
+            scorePercentageModifier = 0.3
 
-        balanced_mask = (
-                (df['total_score'] > self.config.CLASSIFICATION_THRESHOLD) &
-                (df['head_score'] >= scorePercentageHead * df['total_score']) &
-                (df['modifier_score'] >= scorePercentageModifier * df['total_score'])
-        )
+        # Dynamic threshold scaling
+        thresh = self.config.CLASSIFICATION_THRESHOLD
+        if not has_modifier:
+            thresh = thresh / 2.0
+
+        if has_modifier:
+            balanced_mask = (
+                    (df['total_score'] > thresh) &
+                    (df['head_score'] >= scorePercentageHead * df['total_score']) &
+                    (df['modifier_score'] >= scorePercentageModifier * df['total_score'])
+            )
+        else:
+            balanced_mask = df['total_score'] > thresh
+
         if name == "Creative_Everyday" or name== "Creative_Education":
             df['Classification'] = np.where(df['MultiCategories'].str.contains('creative', case=False, na=False) , name, 'not classified')
         elif name == "Gaming_Everyday" or name== "Gaming_Education":
@@ -294,12 +343,13 @@ class LaptopClassifier:
         elif name=="Everyday_Gaming":
             df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & df['MultiCategories'].str.contains('gaming', case=False, na=False) , name, 'not classified')
         elif name=="Everyday_Creative":
-            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & df['Score']>=70 , name, 'not classified')
+            # Added parentheses to fix operator precedence
+            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & (df['Score']>=70) , name, 'not classified')
         else:
             df['Classification'] = np.where(balanced_mask, name, 'not classified')
 
     def classify_single(self, cocos_path: Union[str, Path], name: str,
-                        laptop_path: Union[str, Path]) -> ClassificationResult:
+                        laptop_path: Union[str, Path, pd.DataFrame]) -> ClassificationResult:
         """
         Classify a single cocos file with improved error handling.
 
@@ -319,7 +369,39 @@ class LaptopClassifier:
             # Load cocos data
             cocos_data = read_cocos_with_scene(str(cocos_path))
             if cocos_data is None:
-                return ClassificationResult(name, None, "Failed to load cocos data")
+                # Try raw prototype conversion fallback for single category searches
+                try:
+                    import json
+                    with open(cocos_path, 'r', encoding='utf-8') as f:
+                        raw_data = json.load(f)
+                    
+                    category_key = name if name in raw_data else list(raw_data.keys())[0]
+                    concept_data = raw_data[category_key]
+                    
+                    rigid_props = {}
+                    typical_props = {}
+                    for column, col_props in concept_data.items():
+                        for attribute, score in col_props.items():
+                            if float(score) >= 1.0:
+                                rigid_props.setdefault(column, []).append(attribute)
+                            else:
+                                typical_props.setdefault(column, []).append({
+                                    "attribute": attribute,
+                                    "prob": float(score),
+                                    "column": column
+                                })
+                    
+                    cocos_data = {
+                        "title": name,
+                        "head_concept": {
+                            "name": name,
+                            "count": 1,
+                            "rigid_properties": rigid_props,
+                            "typical_properties": typical_props
+                        }
+                    }
+                except Exception as parse_err:
+                    return ClassificationResult(name, None, f"Failed to load cocos/prototype data: {parse_err}")
 
             # Process properties
             self._process_all_properties(df, cocos_data)
@@ -329,15 +411,23 @@ class LaptopClassifier:
                 df = self._apply_creative_filter(df)
 
             # Calculate final scores and classify
-            self._calculate_final_scores(df)
-            self._classify_rows(df, name)
+            self._calculate_final_scores(df, cocos_data)
+            self._classify_rows(df, name, cocos_data)
 
             # Filter to only classified results
-            classified_df = df[df['Classification'] == name]
+            classified_df = df[df['Classification'] == name].copy()
             if not classified_df.empty:
-                classified_df = classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'])
-                # Commented out to allow Amazon laptops to be recommended (since all laptops in the dataset are from Amazon):
-                # classified_df = classified_df[classified_df['Store'] !='Amazon']
+                classified_df.drop(columns=['Length','Width','Height','ItemWeight','MultiCategories'], inplace=True, errors='ignore')
+                
+                # Sort recommendations by Score (desc), Price (asc, with 0.00 at the end), and Year (desc)
+                classified_df['Price_is_zero'] = (classified_df['Price'] == 0.0).astype(int)
+                classified_df.sort_values(
+                    by=['Score', 'Price_is_zero', 'Price', 'Year'],
+                    ascending=[False, True, True, False],
+                    inplace=True
+                )
+                classified_df.drop(columns=['Price_is_zero'], inplace=True, errors='ignore')
+                
             return ClassificationResult(name, classified_df if not classified_df.empty else None)
 
         except Exception as e:
@@ -376,7 +466,7 @@ class LaptopClassifier:
         with tqdm(cocos_files, desc="Processing files", unit="file") as pbar:
             for cocos_file in pbar:
                 name = cocos_file.stem
-                result = self.classify_single(cocos_file, name, laptop_path, balanced)
+                result = self.classify_single(cocos_file, name, laptop_path)
 
                 if result.error:
                     stats.failed_files += 1

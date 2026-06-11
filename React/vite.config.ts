@@ -26,11 +26,23 @@ export default ({ mode }: { mode: string }) => {
                     secure: false,
                     rewrite: (path) => path,
                 },
+                '/SemanticSearch': {
+                    target: apiUrl,
+                    changeOrigin: true,
+                    secure: false,
+                    rewrite: (path) => path,
+                },
             },
         },
         preview: {
             proxy: {
                 '/ClassifiedLaptop': {
+                    target: apiUrl,
+                    changeOrigin: true,
+                    secure: false,
+                    rewrite: (path) => path,
+                },
+                '/SemanticSearch': {
                     target: apiUrl,
                     changeOrigin: true,
                     secure: false,
