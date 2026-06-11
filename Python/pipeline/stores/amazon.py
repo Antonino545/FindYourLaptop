@@ -379,7 +379,7 @@ def ingest(csv_path: str | Path, db_path: str | Path) -> int:
 
     # ---- Step 13: Add constant fields ---------------------------------------
     df["Store"]         = "Amazon"
-    df["Affiliate_link"] = "Not-Defined"
+    df["Affiliate_link"] = "https://www.amazon.com/dp/" + df["Product_code"].astype(str)
     df["Category"]      = None
     df["BatteryLife"]   = np.nan
 
