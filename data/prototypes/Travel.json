@@ -1,0 +1,111 @@
+{
+  "Travel": {
+    "Storage": {
+      "512gb": 0.87,
+      "256gb": 0.9,
+      "500gb": 0.6,
+      "64gb": 0.74,
+      "1tb": 0.78,
+      "16gb": 0.62,
+      "128gb": 0.75,
+      "32gb": 0.75,
+      "2tb": 0.6
+    },
+    "CPU": {
+      "i7": 0.9,
+      "celeron": 0.89,
+      "i3": 0.66,
+      "i5": 0.88,
+      "mediatek-mt8183": 0.61,
+      "r5": 0.63,
+      "amd-a-series": 0.62,
+      "r7": 0.62,
+      "pentium": 0.64,
+      "intel-celeron-d": 0.6,
+      "amda9": 0.6,
+      "amd-a6": 0.6,
+      "amd-r-series": 0.61,
+      "r3": 0.62,
+      "athlon": 0.61,
+      "core_m": 0.6,
+      "intel-2-duo": 0.6,
+      "intel-mobile-cpu": 0.6,
+      "intel-atom": 0.61,
+      "a4-3020e": 0.6,
+      "i9": 0.6,
+      "amda6": 0.6
+    },
+    "GPU": {
+      "integrated": 0.9,
+      "intel": 0.61,
+      "amd-radeon-graphics": 0.61,
+      "intel-iris-plus": 0.6,
+      "amd-radeon-r7": 0.6,
+      "amd-radeon-r3": 0.6,
+      "amd-radeon-r5": 0.6,
+      "geforce-gtx-1650": 0.6,
+      "amd": 0.6,
+      "amd-radeon": 0.6,
+      "powervr-gx6250": 0.6,
+      "amd-radeon-vega-3": 0.6,
+      "amd-radeon-r4": 0.6,
+      "intel-iris": 0.6,
+      "geforce-mx150": 0.6
+    },
+    "OS": {
+      "windows": 0.9,
+      "chrome-os": 0.63,
+      "unknown-os": 0.6
+    },
+    "ItemWeight": {
+      "light": 1.0,
+      "-Heavy": 1,
+      "-Very-Heavy": 1
+    },
+    "Resolution": {
+      "pixels": 0.89,
+      "1920": 0.72,
+      "x": 0.9,
+      "1080": 0.71,
+      "1366": 0.72,
+      "768": 0.72,
+      "1920x1080": 0.63,
+      "2560": 0.6,
+      "1600": 0.6,
+      "3840": 0.6,
+      "2160": 0.6,
+      "1366x768": 0.63,
+      "1200": 0.6
+    },
+    "RAM": {
+      "16": 0.6,
+      "4": 0.9,
+      "8": 0.85,
+      "0": 0.68
+    },
+    "Length": {
+      "compact": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "14.0": 0.9,
+      "13.3": 0.6,
+      "11.6": 0.62,
+      "13.0": 0.62
+    },
+    "Touchscreen": {
+      "0": 0.9
+    },
+    "Convertible": {
+      "0": 0.9
+    }
+  }
+}
