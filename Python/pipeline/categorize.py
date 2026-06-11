@@ -29,22 +29,13 @@ def categorize(df: pd.DataFrame) -> pd.DataFrame:
     year = pd.to_numeric(df["Year"], errors="coerce").fillna(0).astype(int)
 
     # 1. Workstation
-    cpu_models_ws = 'xeon|i9|ryzen-9|ryzen-7|r7|r9|iu7|iu9|threadripper'
-    cpu_models_not_ws = 'i5|i3|celeron|pentium|athlon|a9|a6|a4|a12|a10|a8|a-series|intel-core-duo|intel-core-2-duo'
-    gpu_keywords_ws = 'quadro|firepro|radeon-pro|t1000|t2000|t3000|t4000|t5000|rtx-a2000|rtx-a3000|rtx-a4000|rtx-a5000|rtx'
-    apple_m_series_ws = 'apple-m4-pro|apple-m4-max|apple-m3-pro|apple-m3-max|apple-m2-pro|apple-m2-max|apple-m1-pro|apple-m1-max'
-
-    workstation_non_apple = (
-        cpu.str.contains(cpu_models_ws, na=False) &
-        ~cpu.str.contains(cpu_models_not_ws, na=False) &
+    workstation_cpus = 'xeon|i9|ryzen-9|ryzen 9|threadripper|m1-pro|m1-max|m2-pro|m2-max|m3-pro|m3-max|m4-pro|m4-max'
+    workstation_gpus = 'quadro|firepro|radeon-pro|rtx-a|t1000|t2000|t3000|t4000|t5000|rtx-3070|rtx-3080|rtx-4070|rtx-4080|rtx-4090|rx-6800|rx-6900|rx-7800|rx-7900'
+    is_workstation = (
         (ram >= 16) &
-        gpu.str.contains(gpu_keywords_ws, na=False)
+        cpu.str.contains(workstation_cpus, na=False) &
+        (gpu.str.contains(workstation_gpus, na=False) | brand.str.contains('apple', na=False))
     )
-    workstation_apple = (
-        cpu.str.contains(apple_m_series_ws, na=False) &
-        (ram >= 16)
-    )
-    is_workstation = workstation_non_apple | workstation_apple
 
     # 2. Creative
     creative_keywords = [
@@ -53,31 +44,36 @@ def categorize(df: pd.DataFrame) -> pd.DataFrame:
         'mac studio', 'studio edition', 'creator series', 'creator z',
         'yoga creator', 'legion slim', 'ideapad creator'
     ]
-    creative_cpu_patterns = r'i7|i9|r7|r9|iu7|iu9|h|hx|hk|m1-pro|m1-max|m2-pro|m2-max|m3-pro|m3-max'
-
-    is_creative = (
+    has_creative_keyword = (
         title.str.contains('|'.join(creative_keywords), na=False) |
         description.str.contains('|'.join(creative_keywords), na=False) |
-        (
-            cpu.str.contains('m', na=False) &
-            brand.str.contains('apple', na=False) &
-            ((year >= 2020) | (year == 0))
-        ) |
-        (
-            cpu.str.contains(creative_cpu_patterns, na=False) &
-            (dedicated == True)
-        ) |
         store_cat.str.contains('grafico', na=False)
     )
+    apple_m_creative = (
+        cpu.str.contains('m', na=False) &
+        brand.str.contains('apple', na=False) &
+        ((year >= 2020) | (year == 0))
+    )
+    high_performance_spec = (
+        cpu.str.contains(r'i7|i9|r7|r9|ryzen-7|ryzen-9|ryzen 7|ryzen 9|m1-pro|m1-max|m2-pro|m2-max|m3-pro|m3-max|-[0-9]*h|-[0-9]*hx|-[0-9]*hk|-[0-9]*hs', na=False) &
+        (dedicated == True) &
+        (ram >= 16)
+    )
+    high_res_spec = (
+        (title.str.contains('2560x|2880x|3000x|3200x|3840x|4k|3k|uhd|qhd|retina', na=False) |
+         description.str.contains('2560x|2880x|3000x|3200x|3840x|4k|3k|uhd|qhd|retina', na=False)) &
+        (dedicated == True)
+    )
+    is_creative = has_creative_keyword | apple_m_creative | high_performance_spec | high_res_spec
 
     # 3. Travel
-    is_travel = (weight_kg <= 1.5) & (screen <= 15.0)
+    is_travel = (screen > 0) & (screen <= 14.5) & (weight_kg > 0) & (weight_kg <= 1.5)
 
     # 4. Everyday
-    everyday_cpus = 'celeron|pentium|i3|i5|r3|r5|athlon|a9|a6|a4|a12|a10|a8|a-series|amd-a-series'
+    everyday_cpus = 'celeron|pentium|i3|r3|ryzen-3|ryzen 3|athlon|a9|a6|a4|a12|a10|a8|a-series|amd-a-series|mediatek'
     is_everyday = (
-        (cpu.str.contains(everyday_cpus, na=False) & (ram <= 8)) |
-        store_cat.str.contains('family-home|everyday', na=False)
+        (ram <= 8) &
+        (cpu.str.contains(everyday_cpus, na=False) | (ram <= 4))
     )
 
     # 5. Professional
@@ -98,29 +94,34 @@ def categorize(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     # 6. Office
-    office_cpu_models = 'i5|i7|ryzen-5|ryzen-7|u-series|p-series|r5|r7|iu5|iu7|m1|m2|m3'
-    office_not_cpu_models = 'celeron|pentium|i3|i9|ryzen-3|ryzen-9|h-series|hx|hk|threadripper|xeon|m1-pro|m1-max|m2-pro|m2-max|m3-pro|m3-max'
+    office_cpus = 'i5|i7|ryzen-5|ryzen-7|ryzen 5|ryzen 7|u-series|p-series|m1|m2|m3'
+    has_high_gpu = gpu.str.contains('rtx|rx-', na=False)
     is_office = (
-        (
-            cpu.str.contains(office_cpu_models, na=False) &
-            ~cpu.str.contains(office_not_cpu_models, na=False)
-        ) |
-        store_cat.str.contains('office', na=False)
-    ) & (ram >= 8) & (ram <= 32)
+        (ram >= 8) & (ram <= 32) &
+        cpu.str.contains(office_cpus, na=False) &
+        ~has_high_gpu &
+        ((weight_kg > 0) & (weight_kg <= 2.2))
+    )
 
     # 7. Gaming
     gaming_keywords = [
         'gaming', 'gamer', 'game', 'rog', 'republic of gamers', 'tuf', 'strix',
         'zephyrus', 'predator', 'nitro', 'helios', 'alienware', 'omen',
-        'pavilion gaming', 'legion', 'razer', 'blade', '144hz', '165hz', '240hz', '360hz'
-    ]
+        'pavilion gaming', 'legion', 'razer', 'blade'
+     ]
+    has_gaming_keyword = (
+        title.str.contains('|'.join(gaming_keywords), na=False) |
+        description.str.contains('|'.join(gaming_keywords), na=False) |
+        store_cat.str.contains('gaming', na=False)
+    )
+    has_gaming_gpu = gpu.str.contains('rtx|gtx|rx-|arc|radeon-rx', na=False)
+    has_gaming_refresh = (
+        title.str.contains('120hz|144hz|165hz|240hz|360hz', na=False) |
+        description.str.contains('120hz|144hz|165hz|240hz|360hz', na=False)
+    )
     is_gaming = (
-        (
-            title.str.contains('|'.join(gaming_keywords), na=False) |
-            description.str.contains('|'.join(gaming_keywords), na=False) |
-            store_cat.str.contains('gaming', na=False)
-        ) &
-        ~cpu.str.contains('celeron|pentium', na=False) &
+        (has_gaming_keyword | has_gaming_gpu | has_gaming_refresh) &
+        ~cpu.str.contains('celeron|pentium|i3|ryzen-3|ryzen 3', na=False) &
         (dedicated == True)
     )
 

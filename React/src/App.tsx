@@ -106,6 +106,13 @@ function MainApp() {
         }));
     };
 
+    const triggerSearch = () => {
+        const btn = document.getElementById('find-laptop-button');
+        if (btn) {
+            btn.click();
+        }
+    };
+
     const osOptions = [
         { value: 'windows', label: 'osWindows' },
         { value: 'Mac-os', label: 'osMacos' },
@@ -184,29 +191,58 @@ function MainApp() {
                                         </div>
                                     ) : (
                                         <div className="w-full max-w-2xl mx-auto mb-12 px-4 transition-all duration-300">
-                                            <div className="relative">
-                                                <span className="absolute inset-y-0 left-0 flex items-center pl-4">
-                                                    <svg className="w-5 h-5 text-[#89b4fa]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <div className="relative flex items-center">
+                                                <button
+                                                    onClick={triggerSearch}
+                                                    type="button"
+                                                    className="absolute left-0 flex items-center pl-4 text-[#89b4fa] hover:text-[#cba6f7] transition-colors focus:outline-none"
+                                                    title={t('findLaptop') || 'Search'}
+                                                    disabled={loading}
+                                                >
+                                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                                     </svg>
-                                                </span>
+                                                </button>
                                                 <input
                                                     type="text"
-                                                    className="w-full pl-11 pr-10 py-3.5 bg-[#313244] border border-[#45475a] text-[#cdd6f4] rounded-full focus:outline-none focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] transition-all placeholder-[#a6adc8] shadow-inner text-base"
+                                                    className="w-full pl-11 pr-24 py-3.5 bg-[#313244] border border-[#45475a] text-[#cdd6f4] rounded-full focus:outline-none focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] transition-all placeholder-[#a6adc8] shadow-inner text-base"
                                                     placeholder={t('searchPlaceholder') || "Descrivi il computer ideale (es. 'laptop da gaming per ufficio', 'portatile economico da viaggio')..."}
                                                     value={semanticQuery}
                                                     onChange={(e) => setSemanticQuery(e.target.value)}
+                                                    onKeyDown={(e) => {
+                                                        if (e.key === 'Enter') {
+                                                            triggerSearch();
+                                                        }
+                                                    }}
                                                 />
-                                                {semanticQuery && (
+                                                <div className="absolute right-0 flex items-center pr-3 space-x-1">
+                                                    {semanticQuery && (
+                                                        <button 
+                                                            onClick={() => setSemanticQuery('')}
+                                                            className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#45475a]/30 transition-all focus:outline-none"
+                                                            type="button"
+                                                        >
+                                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                            </svg>
+                                                        </button>
+                                                    )}
                                                     <button 
-                                                        onClick={() => setSemanticQuery('')}
-                                                        className="absolute inset-y-0 right-0 flex items-center pr-4 text-[#a6adc8] hover:text-[#f38ba8]"
+                                                        onClick={triggerSearch}
+                                                        className={`p-1.5 rounded-full transition-all duration-200 focus:outline-none ${
+                                                            semanticQuery.trim() 
+                                                                ? 'text-[#cba6f7] hover:bg-[#45475a] hover:scale-105' 
+                                                                : 'text-[#585b70] cursor-not-allowed'
+                                                        }`}
+                                                        disabled={!semanticQuery.trim() || loading}
+                                                        type="button"
+                                                        title={t('findLaptop') || 'Search'}
                                                     >
-                                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                        <svg className="w-5 h-5 text-current" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
                                                         </svg>
                                                     </button>
-                                                )}
+                                                </div>
                                             </div>
                                             <p className="text-center text-xs text-[#a6adc8] mt-2 mb-4">
                                                 {t('searchHint') || "💡 Scrivi liberamente le tue esigenze. L'algoritmo semantico AI ti mostrerà i prodotti perfetti."}
