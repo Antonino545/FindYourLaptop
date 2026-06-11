@@ -397,7 +397,7 @@ def ingest(csv_path: str | Path, db_path: str | Path) -> int:
 if __name__ == "__main__":
     base = Path(__file__).resolve().parents[3]
     csv  = base / "data" / "raw" / "AmazonLaptopData.csv"
-    db   = base / "data" / "laptops.db"
+    db   = base / "data" / "intermediate" / "laptops.db"
 
     if not csv.exists():
         print(f"Error: {csv} not found.")

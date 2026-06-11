@@ -2,17 +2,6 @@
 pipeline/standardize.py
 ------------------------
 Universal standardization stage.
-
-Reads raw laptop records from laptops.db, applies all parsers to each
-field, then writes a clean Parquet file ready for search and embeddings.
-
-Flow
-----
-    laptops.db  →  [parsers]  →  [categorize]  →  LaptopDataCleanedCategory.parquet
-
-Usage
------
-    python -m pipeline.standardize
 """
 
 import os
@@ -29,7 +18,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
 
 from pipeline.parsers.cpu import parse_cpu
-from pipeline.parsers.gpu import parse_gpu, is_dedicated_gpu
+from pipeline.parsers.gpu import parse_gpu
 from pipeline.parsers.ram import parse_ram
 from pipeline.parsers.storage import parse_storage
 from pipeline.parsers.os_parser import parse_os
@@ -44,9 +33,9 @@ def _bin(value: float, thresholds: list[float], labels: list[str]) -> str:
     """Map a numeric value to a label based on ascending thresholds."""
     if pd.isna(value) or value == 0:
         return "Unknown"
-    for threshold, label in zip(thresholds, labels[:-1]):
+    for i, threshold in enumerate(thresholds):
         if value < threshold:
-            return label
+            return labels[i]
     return labels[-1]
 
 
@@ -63,15 +52,17 @@ _WEIGHT_LABELS  = ["Light", "Medium", "Heavy", "Very-Heavy"]
 def _standardize_row(row: pd.Series) -> dict:
     """
     Apply all parsers to a single laptop row.
-
-    Returns a dict of the standardized fields (merged back into the DataFrame).
     """
-    # CPU
-    cpu = parse_cpu(row.get("CPU"), row.get("Title", ""))
-    cpu_slug = (cpu or "unknown").lower()
-
     # RAM
     ram_gb = parse_ram(row.get("RAM"))
+
+    # CPU
+    cpu = parse_cpu(
+        row.get("CPU"), 
+        row.get("Title", ""), 
+        row.get("Brand", "Unknown"), 
+        row.get("Year", 0)
+    )
 
     # Storage
     storage = parse_storage(
@@ -80,23 +71,26 @@ def _standardize_row(row: pd.Series) -> dict:
         ram_gb=ram_gb,
     )
 
-    # GPU + VRAM
-    gpu_slug, vram = parse_gpu(
+    # GPU
+    gpu_slug, dedicated_gpu = parse_gpu(
         raw_gpu=row.get("GPU"),
         title=row.get("Title", ""),
     )
 
     # OS
-    os_slug = parse_os(row.get("OS"), row.get("Brand", ""))
+    os_slug = parse_os(
+        row.get("OS"), 
+        row.get("Title", ""), 
+        row.get("Brand", "")
+    )
 
     return {
-        "CPU":         cpu_slug,
-        "RAM":         ram_gb,
-        "Storage":     storage,
-        "GPU":         gpu_slug,
-        "VRAM":        vram,
-        "DedicatedGPU": is_dedicated_gpu(gpu_slug),
-        "OS":          os_slug,
+        "CPU":          cpu if cpu else "unknown",
+        "RAM":          ram_gb,
+        "Storage":      storage,
+        "GPU":          gpu_slug,
+        "DedicatedGPU": dedicated_gpu,
+        "OS":           os_slug if os_slug else "unknown-os",
     }
 
 
@@ -112,17 +106,35 @@ def _add_physical_columns(df: pd.DataFrame) -> pd.DataFrame:
     for col in ["Length", "Width", "Height", "ItemWeight"]:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
 
-    # Weight kg (ItemWeight is in pounds from Amazon)
-    df["ItemWeightKg"] = (df["ItemWeight"] * 0.45359237).round(4)
+    # Sort length, width, height: Height=min, Width=median, Length=max (cell 23 of AmazonCleaning)
+    # Perform this row-wise for valid records
+    dims = df[["Length", "Width", "Height"]].values
+    dims_sorted = np.sort(dims, axis=1)
+    df["Height"] = dims_sorted[:, 0]
+    df["Width"] = dims_sorted[:, 1]
+    df["Length"] = dims_sorted[:, 2]
 
-    # Compact measurement string
+    # Apply min/max limits from notebook cells 25 and 26
+    df.loc[df['Length'] < 18, 'Length'] = 0
+    df.loc[df['Width'] < 12, 'Width'] = 0
+    df.loc[df['Height'] < 1, 'Height'] = 0
+    
+    df.loc[df['Length'] > 50, 'Length'] = 0
+    df.loc[df['Width'] > 40, 'Width'] = 0
+    df.loc[df['Height'] > 10, 'Height'] = 0
+
+    # Weight kg (ItemWeight is in pounds from Amazon)
+    # Wait, the weight in kg in the notebook was computed using: ItemWeight_pounds * 0.453592
+    df["ItemWeightKg"] = (df["ItemWeight"] * 0.453592).round(6)
+
+    # Compact measurement string (using regular 'x' like 36x26x2)
     df["LaptopMeasurements"] = df.apply(
-        lambda r: f"{int(r['Length'])}×{int(r['Width'])}×{int(r['Height'])} cm"
+        lambda r: f"{int(round(r['Length']))}x{int(round(r['Width']))}x{int(round(r['Height']))}"
         if r["Length"] > 0 and r["Width"] > 0 and r["Height"] > 0 else None,
         axis=1,
     )
 
-    # Categorized labels
+    # Categorized labels (using get_categorize_measurement thresholds)
     df["Length"]     = df["Length"].apply(_bin, args=([30, 35, 40], _LENGTH_LABELS))
     df["Width"]      = df["Width"].apply(_bin, args=([25, 30, 35], _WIDTH_LABELS))
     df["Height"]     = df["Height"].apply(_bin, args=([2, 2.5, 3, 4], _HEIGHT_LABELS))
@@ -132,6 +144,49 @@ def _add_physical_columns(df: pd.DataFrame) -> pd.DataFrame:
     df["Price"]      = pd.to_numeric(df["Price"],      errors="coerce").fillna(0.0)
 
     return df
+
+
+# ---------------------------------------------------------------------------
+# Final storage RAM cleaning helper
+# ---------------------------------------------------------------------------
+
+def _clean_storage_val(storage_str, ram_val) -> str | None:
+    if not storage_str or pd.isna(storage_str):
+        return storage_str
+    
+    storage = str(storage_str).lower().strip()
+    ram = str(ram_val).lower().strip()
+    
+    parts = [p.strip() for p in storage.split('+') if p.strip()]
+    cleaned_parts = []
+    
+    # Check if there is any large storage component (>= 120GB/128GB or TB)
+    has_large_storage = any(
+        ('tb' in p) or 
+        (re.search(r'^(120|128|256|512|500|960)\s*gb$', p))
+        for p in parts
+    )
+    
+    for p in parts:
+        m = re.search(r'^(\d+)\s*(gb|tb)?$', p)
+        if m:
+            num = m.group(1)
+            unit = m.group(2) or ''
+            
+            # 1. If this part represents the RAM
+            if num == ram and unit == 'gb':
+                continue
+            
+            # 2. If we have a large storage component, remove any small parts that look like RAM
+            if has_large_storage and unit == 'gb' and num in ['8', '12', '16', '24', '32', '64']:
+                continue
+                
+        cleaned_parts.append(p)
+        
+    if not cleaned_parts:
+        cleaned_parts = parts
+        
+    return '+'.join(cleaned_parts)
 
 
 # ---------------------------------------------------------------------------
@@ -155,19 +210,7 @@ def _clean_for_parquet(df: pd.DataFrame) -> pd.DataFrame:
 def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     """
     Read raw records from laptops.db, apply all parsers, categorize,
-    and write the result as a Parquet file.
-
-    Parameters
-    ----------
-    db_path : str | Path
-        Path to the unified SQLite database.
-    parquet_path : str | Path
-        Destination path for the cleaned Parquet file.
-
-    Returns
-    -------
-    int
-        Number of unique laptops written.
+    apply final storage cleaning, and write exactly 26 columns to Parquet.
     """
     db_path      = Path(db_path)
     parquet_path = Path(parquet_path)
@@ -182,15 +225,23 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     conn.close()
     print(f"[Standardize] Loaded {len(df):,} records.")
 
-    # Preserve raw CPU/GPU for reference (used by SemanticSearch)
-    df["CPU_raw"] = df["CPU"].fillna("unknown")
-    df["GPU_raw"] = df["GPU"].fillna("integrated")
-
     # ---- Apply all parsers (row-by-row) -------------------------------------
     print("[Standardize] Applying parsers (CPU, RAM, Storage, GPU, OS) ...")
     parsed = df.apply(_standardize_row, axis=1, result_type="expand")
     for col in parsed.columns:
         df[col] = parsed[col]
+
+    # ---- Clean Resolution ---------------------------------------------------
+    print("[Standardize] Cleaning screen resolution ...")
+    def _clean_res(val):
+        if pd.isnull(val):
+            return None
+        s = str(val).strip()
+        s = re.sub(r'(?i)\s*(?:pixels|pixel|mp)\b', '', s)
+        s = re.sub(r'\s*x\s*', ' x ', s)
+        return s.strip() if s else None
+
+    df["Resolution"] = df["Resolution"].apply(_clean_res)
 
     # ---- Booleans -----------------------------------------------------------
     def _to_bool(val) -> bool:
@@ -198,20 +249,42 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
             return val
         return str(val).lower().strip() in ("true", "1", "yes")
 
-    df["Touchscreen"]  = df["Touchscreen"].apply(_to_bool)
-    df["Convertible"]  = df["Convertible"].apply(_to_bool)
+    df["Touchscreen"]  = df["Touchscreen"].apply(_to_bool).astype(int)
+    df["Convertible"]  = df["Convertible"].apply(_to_bool).astype(int)
     df["DedicatedGPU"] = df["DedicatedGPU"].apply(_to_bool)
 
     # ---- Physical dimension columns -----------------------------------------
     print("[Standardize] Computing physical dimension labels ...")
     df = _add_physical_columns(df)
 
+    # ---- Save intermediate cleaned CSV ---------------------------------------
+    csv_path = db_path.parent / "LaptopDataCleaned.csv"
+    print(f"[Standardize] Saving intermediate cleaned CSV to {csv_path} ...")
+    df.to_csv(csv_path, index=True, index_label='index')
+
     # ---- Categorize ---------------------------------------------------------
     print("[Standardize] Categorizing laptops ...")
     df = categorize(df)
 
-    # ---- Drop helper columns not needed in final output ---------------------
-    df.drop(columns=["Description", "Category"], errors="ignore", inplace=True)
+    # ---- Final storage RAM filter (standardize_dataset.py logic) ------------
+    print("[Standardize] Running final storage clean pass ...")
+    df['Storage'] = df.apply(lambda r: _clean_storage_val(r['Storage'], r['RAM']), axis=1)
+
+    # Filter out records where OS parser returned None (Windows 7/vista/etc. filter)
+    df = df.dropna(subset=['OS'])
+
+    # Filter out records where CPU is unknown or null
+    df = df[df['CPU'] != 'unknown']
+    df = df.dropna(subset=['CPU'])
+
+    # ---- Output exactly the 26 target columns in order ----------------------
+    target_cols = [
+        "Affiliate_link", "Title", "Images", "Price", "Brand", "CPU", "RAM", "Storage", 
+        "GPU", "DedicatedGPU", "OS", "Resolution", "ScreenSize", "Touchscreen", "Convertible", 
+        "Width", "Length", "Height", "ItemWeight", "BatteryLife", "Store", "Product_code", 
+        "Year", "LaptopMeasurements", "ItemWeightKg", "MultiCategories"
+    ]
+    df = df[target_cols]
 
     # ---- Write Parquet ------------------------------------------------------
     df = _clean_for_parquet(df)
@@ -224,12 +297,8 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     return len(df)
 
 
-# ---------------------------------------------------------------------------
-# CLI entry point
-# ---------------------------------------------------------------------------
-
 if __name__ == "__main__":
     base   = Path(__file__).resolve().parents[2]
-    db     = base / "data" / "laptops.db"
+    db     = base / "data" / "intermediate" / "laptops.db"
     output = base / "data" / "LaptopDataCleanedCategory.parquet"
     standardize(db, output)

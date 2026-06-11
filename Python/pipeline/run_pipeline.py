@@ -36,7 +36,7 @@ _PROJECT_DIR = _PYTHON_DIR.parent                        # → FindYourLaptop/
 _DATA_DIR    = _PROJECT_DIR / "data"
 _RAW_DIR     = _DATA_DIR / "raw"
 
-_DB_PATH      = _DATA_DIR / "laptops.db"
+_DB_PATH      = _DATA_DIR / "intermediate" / "laptops.db"
 _PARQUET_PATH = _DATA_DIR / "LaptopDataCleanedCategory.parquet"
 _EMBED_PATH   = _DATA_DIR / "laptop_embeddings.npy"
 _EMBED_SCRIPT = _PYTHON_DIR / "src" / "classifier" / "generate_embeddings.py"

@@ -7,236 +7,172 @@ and expand slugs back to display names for the UI.
 Slug format (what gets stored in the DB / parquet):
     r5-3500u        AMD Ryzen 5 3500U
     i7-12700h       Intel Core i7-12700H
-    iu7-165h        Intel Core Ultra 7 165H
     apple-m2-pro    Apple M2 Pro
-    celeron-n4020   Intel Celeron N4020
-    pentium-n5030   Intel Pentium N5030
-    xeon-w11855m    Intel Xeon W-11855M
-    athlon-3050u    AMD Athlon 3050U
-    a6-9220e        AMD A6-9220e
-
-The slug is what the cocos / prototype system reads. The prototype
-generator splits slugs by spaces (there are none) so each slug is
-one token. clean_word() in the prototype matches r\\d, i\\d etc
-from the beginning of the slug — that's the canonical interface.
-
-Public API
-----------
-    parse_cpu(raw_cpu, title="") -> str | None
-        Returns a slug, or None if nothing can be determined.
-
-    expand_cpu_for_display(slug) -> str
-        Converts a stored slug back to a human-readable name for the UI.
 """
 
 import re
+import pandas as pd
+
+APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
+
+PRIMARY_PATTERN = re.compile(
+    r"(Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+    r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
+    r"i[3579][- ]?\d{4}[A-Z]?|"
+    r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
+    r"Celeron\s*\d{4}[A-Z]?|"
+    r"Celeron\s*N\d{4}|"
+    r"Intel\s*Core\s*m\d|"
+    r"PowerPC\s*G\d|"
+    r"Snapdragon\s*\d+(?:cx|Gen)?\s*\d?|"
+    r"Exynos\s*\d+|"
+    r"PowerPC\s*G4|"
+    r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?|"
+    r"AMD\s*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U|"
+    r"Intel\s*Core\s*H\s*Series|"
+    r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
+    r"AMD\s*A[4-9]-Series|"
+    r"AMD\s*A(?:10|12|13|14|8|9|6|4|2|1))",
+    re.IGNORECASE
+)
+
+FALLBACK_PATTERN = re.compile(r"Intel\s*Core\s*i[579]\b", re.IGNORECASE)
 
 
-# ---------------------------------------------------------------------------
-# Slug builders — each returns a lowercase dash-separated string
-# ---------------------------------------------------------------------------
-
-def _slug(*parts) -> str:
-    """Join non-empty parts with dashes, lowercase."""
-    return "-".join(p.lower().strip("-") for p in parts if p).strip("-")
+def score_cpu_candidate(candidate):
+    digit_count = sum(1 for c in candidate if c.isdigit())
+    bonus = 1 if ('-' in candidate or ' ' in candidate) else 0
+    length_bonus = len(candidate) / 10
+    return digit_count + bonus + length_bonus
 
 
-def _clean_input(text: str) -> str:
-    """Normalize separators and strip noise."""
-    t = text.lower().strip()
-    t = re.sub(r"[\s/,]+", "-", t)        # spaces/slashes → dash
-    t = re.sub(r"-{2,}", "-", t)           # collapse multiple dashes
-    return t.strip("-")
+def extract_cpu_from_title(title, current_cpu_model, brand, year):
+    if not isinstance(title, str):
+        title = str(title)
+    if not isinstance(brand, str):
+        brand = str(brand)
+    try:
+        year = int(year)
+    except:
+        year = 0
+
+    if brand.lower() == "apple" and year >= 2020:
+        match_apple = APPLE_PATTERN.search(title)
+        if match_apple:
+            return match_apple.group(0).strip().upper().replace(" ", "")
+
+    matches = list(PRIMARY_PATTERN.finditer(title))
+    if matches:
+        candidates = [m.group(0).strip() for m in matches]
+        best_candidate = max(candidates, key=score_cpu_candidate)
+        return best_candidate.upper().replace(" ", "")
+
+    match_fallback = FALLBACK_PATTERN.search(title)
+    if match_fallback:
+        return match_fallback.group(0).strip().upper().replace(" ", "")
+
+    return current_cpu_model
 
 
-# ---------------------------------------------------------------------------
-# Strategy functions — return slug string or None
-# ---------------------------------------------------------------------------
+def clean_cpu_single(raw: str) -> str | None:
+    if pd.isna(raw) or not str(raw).strip():
+        return None
+    s = str(raw).strip().lower()
 
-def _intel_core_ultra(s: str):
-    """iu7-165h, intel-core-ultra-7-165h → iu7-165h"""
-    m = re.match(
-        r"(?:intel-core-ultra-?|iu)(\d)-?(\d{3,4}[a-z]*)",
-        s,
-    )
+    # Handle Intel Core Ultra
+    s = re.sub(r'(?:intel\s*)?core\s*ultra\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'IU\1-\2', s)
+    # Handle normal Intel Core i3/i5/i7/i9
+    s = re.sub(r'(?:intel\s*)?core\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'I\1-\2', s)
+    s = re.sub(r'core-?i(3|5|7|9)', r'i\1', s)
+
+    # Apple M-series
+    m = re.search(r'apple\s*(m\d+)(?:\s*(pro|max|ultra))?', s, re.I)
     if m:
-        return f"iu{m.group(1)}-{m.group(2)}"
-    return None
+        mnum = m.group(1).upper()
+        suffix = m.group(2).title() if m.group(2) else ''
+        return f"APPLE-{mnum}" + (f" {suffix}" if suffix else "")
+
+    # AMD Ryzen
+    s = re.sub(r'(?:amd\s*)?ryzen\s*(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'R\1-\2', s)
+    # AMD Athlon
+    s = re.sub(r'(?:amd\s*)?athlon\s*gold\s*(\d+[a-zA-Z]*)', r'Athlon-Gold-\1', s)
+    s = re.sub(r'(?:amd\s*)?athlon\s*silver\s*(\d+[a-zA-Z]*)', r'Athlon-Silver-\1', s)
+    s = re.sub(r'(?:amd\s*)?athlon\s*(\d+[a-zA-Z]*)', r'Athlon-\1', s)
+
+    # Intel Pentium / Celeron cleanup
+    s = re.sub(r'celeron\s*-?\s*n?(\d+[a-zA-Z]*)', r'Celeron-N\1', s)
+    s = re.sub(r'pentium\s*silver\s*n?(\d+[a-zA-Z]*)', r'Pentium-Silver-N\1', s)
+
+    # Remove unwanted characters
+    s = re.sub(r'[\(\),;:\s]+$', '', s)
+    s = re.sub(r'\s{2,}', ' ', s).strip()
+    s = re.sub(r'-+$', '', s)
+
+    # Standardize dashes
+    s = re.sub(r'[-\s]+', '-', s)
+    s = s.upper()
+
+    return s if s != 'NAN' else None
 
 
-def _intel_core(s: str):
-    """i7-12700h, intel-i5-1235u, core-i3-1115g4 → i7-12700h"""
-    m = re.match(
-        r"(?:intel-)?(?:core-)?i([3579])-?(\d{4,5}[a-z]*)",
-        s,
-    )
-    if m:
-        return f"i{m.group(1)}-{m.group(2)}"
-    # Simple (no model number): i7, intel-i5
-    m = re.match(r"^(?:intel-)?(?:core-)?i([3579])$", s)
-    if m:
-        return f"i{m.group(1)}"
-    return None
-
-
-def _amd_ryzen(s: str):
-    """r7-5800h, ryzen-9-5900x, amd-ryzen-5-5600u → r5-5600u"""
-    m = re.match(
-        r"(?:amd-)?(?:ryzen-)?r?([3579])-?(\d{4,5}[a-z]*)",
-        s,
-    )
-    if m:
-        return f"r{m.group(1)}-{m.group(2)}"
-    # Simple: r5, ryzen-7
-    m = re.match(r"^(?:amd-)?(?:ryzen-)?r?([3579])$", s)
-    if m:
-        return f"r{m.group(1)}"
-    return None
-
-
-def _apple_m(s: str):
-    """apple-m2-pro, m3-max, m1 → apple-m2-pro"""
-    m = re.match(r"(?:apple-)?m(\d+)(?:-?(pro|max|ultra))?", s)
-    if m:
-        suffix = f"-{m.group(2)}" if m.group(2) else ""
-        return f"apple-m{m.group(1)}{suffix}"
-    return None
-
-
-def _intel_xeon(s: str):
-    """xeon-w11855m, intel-xeon-e5 → xeon-w11855m"""
-    m = re.match(r"(?:intel-)?xeon-?([a-z]?\d+[a-z0-9]*)?", s)
-    if m:
-        model = m.group(1) or ""
-        return f"xeon-{model}" if model else "xeon"
-    return None
-
-
-def _intel_celeron(s: str):
-    """celeron-n4020, intel-celeron-j4125 → celeron-n4020"""
-    m = re.match(r"(?:intel-)?celeron-?([a-z]?\d+[a-z0-9]*)?", s)
-    if m:
-        model = m.group(1) or ""
-        return f"celeron-{model}" if model else "celeron"
-    return None
-
-
-def _intel_pentium(s: str):
-    """pentium-silver-n5030, intel-pentium-gold → pentium-n5030"""
-    m = re.match(r"(?:intel-)?pentium(?:-(?:silver|gold|silver-|gold-))?-?([a-z]?\d+[a-z0-9]*)?", s)
-    if m:
-        model = m.group(1) or ""
-        return f"pentium-{model}" if model else "pentium"
-    return None
-
-
-def _amd_athlon(s: str):
-    """athlon-3050u, amd-athlon-gold-3150u → athlon-3050u"""
-    m = re.match(r"(?:amd-)?athlon(?:-(?:gold|silver))?-?(\d+[a-z]*)?", s)
-    if m:
-        model = m.group(1) or ""
-        return f"athlon-{model}" if model else "athlon"
-    return None
-
-
-def _amd_a_series(s: str):
-    """a6-9220e, amd-a10, a4 → a6-9220e"""
-    m = re.match(r"(?:amd-)?a(\d{1,2})-?(\d{4,5}[a-z]*)?$", s)
-    if m:
-        model = f"-{m.group(2)}" if m.group(2) else ""
-        return f"a{m.group(1)}{model}"
-    return None
-
-
-def _snapdragon(s: str):
-    """snapdragon-8cx → snapdragon-8cx"""
-    if "snapdragon" in s:
-        return s  # already slug-friendly
-    return None
-
-
-# Ordered list — most specific first
-_STRATEGIES = [
-    _intel_core_ultra,
-    _intel_core,
-    _amd_ryzen,
-    _apple_m,
-    _intel_xeon,
-    _intel_celeron,
-    _intel_pentium,
-    _amd_athlon,
-    _amd_a_series,
-    _snapdragon,
-]
-
-
-# ---------------------------------------------------------------------------
-# Public: parse to slug
-# ---------------------------------------------------------------------------
-
-def parse_cpu(raw_cpu, title: str = "") -> str | None:
+def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -> str | None:
     """
     Parse a raw CPU value into a compact slug for storage.
-
-    The slug is what gets written to the database / parquet and consumed
-    by the cocos prototype system.
-
-    Examples
-    --------
-    >>> parse_cpu("AMD Ryzen 5 3500U")
-    'r5-3500u'
-    >>> parse_cpu("Intel Core i7-12700H")
-    'i7-12700h'
-    >>> parse_cpu("Apple M2 Pro")
-    'apple-m2-pro'
-    >>> parse_cpu("Intel Celeron N4020")
-    'celeron-n4020'
     """
-    for source in [raw_cpu, title]:
-        if not source or str(source).lower() in ("nan", "none", ""):
-            continue
-        cleaned = _clean_input(str(source))
-        for strategy in _STRATEGIES:
-            result = strategy(cleaned)
-            if result:
-                return result.lower()
+    extracted = extract_cpu_from_title(title, raw_cpu, brand, year)
+    cleaned = clean_cpu_single(extracted)
+    if not cleaned:
+        return None
 
-    return None
+    cpu_val = cleaned.lower()
 
+    # Apply notebook replacements
+    replacements = {
+        r'pentium-pentium': 'pentium',
+        r'celeron-celeron': 'celeron',
+        r'intel-core-7': 'i7',
+        r'intel-core-5': 'i5',
+        r'intel-core-3': 'i3',
+        r'intel-core-ultra-': 'iu',
+        r'processore-': '',
+        r'raptor-lake-': '',
+        r'core-': '',
+        r':': ''
+    }
 
-# ---------------------------------------------------------------------------
-# Public: expand slug → display name
-# ---------------------------------------------------------------------------
+    for pattern, repl in replacements.items():
+        cpu_val = re.sub(pattern, repl, cpu_val)
+
+    # Handle Snapdragon CPUs explicitly
+    if 'snapdragon-x-plus' in cpu_val:
+        cpu_val = 'snapdragon-x-plus'
+    elif 'snapdragon-8cx-gen3' in cpu_val:
+        cpu_val = 'snapdragon-8cx-gen3'
+    elif 'snapdragon-8cx-gen2' in cpu_val:
+        cpu_val = 'snapdragon-8cx-gen2'
+
+    cpu_val = cpu_val.strip()
+    cpu_val = re.sub(r'-+$', '', cpu_val)
+
+    return cpu_val if cpu_val else None
+
 
 def expand_cpu_for_display(slug: str) -> str:
     """
     Convert a stored CPU slug back to a human-readable display name.
-
-    Used by the webapp layer (via webapp/Expanded.py adapter).
-
-    Examples
-    --------
-    >>> expand_cpu_for_display("r5-3500u")
-    'AMD Ryzen 5 3500U'
-    >>> expand_cpu_for_display("i7-12700h")
-    'Intel Core i7-12700H'
-    >>> expand_cpu_for_display("apple-m2-pro")
-    'Apple M2 Pro'
-    >>> expand_cpu_for_display("celeron-n4020")
-    'Intel Celeron N4020'
     """
-    if not slug or str(slug).lower() in ("nan", "none", ""):
+    if not slug or str(slug).lower() in ("nan", "none", "", "unknown"):
         return "Unknown CPU"
 
     s = str(slug).lower().strip()
 
     # Intel Core Ultra (iu7-165h)
-    m = re.match(r"iu([3579])-?(\w+)", s)
+    m = re.match(r"^iu([3579])-?(\w+)$", s)
     if m:
-        return f"Intel Core Ultra {m.group(1)}-{m.group(2).upper()}"
+        return f"Intel Core Ultra {m.group(1)} {m.group(2).upper()}"
 
     # Intel Core (i7-12700h)
-    m = re.match(r"i([3579])-?(\w+)", s)
+    m = re.match(r"^i([3579])-?(\w+)$", s)
     if m:
         return f"Intel Core i{m.group(1)}-{m.group(2).upper()}"
 
@@ -246,7 +182,7 @@ def expand_cpu_for_display(slug: str) -> str:
         return f"Intel Core i{m.group(1)}"
 
     # AMD Ryzen (r5-3500u)
-    m = re.match(r"r([3579])-?(\w+)", s)
+    m = re.match(r"^r([3579])-?(\w+)$", s)
     if m:
         return f"AMD Ryzen {m.group(1)} {m.group(2).upper()}"
 
@@ -255,41 +191,40 @@ def expand_cpu_for_display(slug: str) -> str:
     if m:
         return f"AMD Ryzen {m.group(1)}"
 
-    # Apple M (apple-m2-pro)
-    m = re.match(r"apple-m(\d+)(?:-(pro|max|ultra))?", s)
+    # Apple M (apple-m2-pro, apple-m1)
+    m = re.match(r"^apple-m(\d+)(?:-(pro|max|ultra))?$", s)
     if m:
         suffix = f" {m.group(2).title()}" if m.group(2) else ""
         return f"Apple M{m.group(1)}{suffix}"
 
     # Intel Xeon
-    m = re.match(r"xeon-?(\w+)?", s)
+    m = re.match(r"^xeon-?(\w+)?$", s)
     if m:
         model = m.group(1).upper() if m.group(1) else ""
         return f"Intel Xeon {model}".strip()
 
     # Intel Celeron
-    m = re.match(r"celeron-?(\w+)?", s)
+    m = re.match(r"^celeron-?(\w+)?$", s)
     if m:
         model = m.group(1).upper() if m.group(1) else ""
         return f"Intel Celeron {model}".strip()
 
     # Intel Pentium
-    m = re.match(r"pentium-?(\w+)?", s)
+    m = re.match(r"^pentium-?(\w+)?$", s)
     if m:
         model = m.group(1).upper() if m.group(1) else ""
         return f"Intel Pentium {model}".strip()
 
     # AMD Athlon
-    m = re.match(r"athlon-?(\w+)?", s)
+    m = re.match(r"^athlon-?(\w+)?$", s)
     if m:
         model = m.group(1).upper() if m.group(1) else ""
         return f"AMD Athlon {model}".strip()
 
     # AMD A-series
-    m = re.match(r"a(\d{1,2})-?(\w+)?", s)
+    m = re.match(r"^a(\d{1,2})-?(\w+)?$", s)
     if m:
         model = f"-{m.group(2).upper()}" if m.group(2) else ""
         return f"AMD A{m.group(1)}{model}"
 
-    # Fallback: prettify slug
     return slug.replace("-", " ").title()
