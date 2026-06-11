@@ -5,7 +5,6 @@ import pandas as pd
 # Add the directory to python path if needed
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from Expanded import expand_cpu, expand_gpu
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -17,20 +16,6 @@ def main():
 
     print(f"Loading dataset from {parquet_path}...")
     df = pd.read_parquet(parquet_path)
-
-    # Preserve raw values if not already preserved
-    if 'CPU_raw' not in df.columns:
-        print("Preserving raw CPU column as CPU_raw...")
-        df['CPU_raw'] = df['CPU']
-    if 'GPU_raw' not in df.columns:
-        print("Preserving raw GPU column as GPU_raw...")
-        df['GPU_raw'] = df['GPU']
-
-    # Standardize CPU and GPU columns
-    print("Standardizing CPU column...")
-    df['CPU'] = df['CPU_raw'].apply(expand_cpu)
-    print("Standardizing GPU column...")
-    df['GPU'] = df['GPU_raw'].apply(expand_gpu)
 
     # Clean Storage column (removing redundant RAM parts)
     import re
