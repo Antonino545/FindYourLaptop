@@ -49,8 +49,10 @@ try:
     if os.path.exists(embeddings_path):
         print(f"Loading pre-computed laptop embeddings from {embeddings_path}...")
         laptop_embeddings = np.load(embeddings_path)
+        print("--> Pre-computed laptop embeddings loaded successfully!")
     else:
         print(f"Warning: Pre-computed embeddings not found at {embeddings_path}. Run generate_embeddings.py first.")
+    print("--> Flask API initialization completed. Ready to receive requests!")
 except Exception as e:
     print(f"Error initializing SentenceTransformer or loading embeddings: {e}")
 
@@ -64,7 +66,14 @@ def index():
         templates_path = os.path.join(base_dir, 'templates')
         return render_template('index.html', templates_path=templates_path)
     else:
-        return redirect("https://findyourlaptop.onrender.com/")
+        return jsonify({
+            "status": "online",
+            "message": "FindYourLaptop Flask API is running successfully!",
+            "endpoints": {
+                "/ClassifiedLaptop/<name>": "POST",
+                "/SemanticSearch": "POST"
+            }
+        })
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
