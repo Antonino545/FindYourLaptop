@@ -1,0 +1,113 @@
+"""
+pipeline/parsers/gpu.py
+------------------------
+Extract and normalize GPU model from raw fields and titles.
+"""
+
+import re
+import pandas as pd
+
+def extract_gpu_from_title(title, current_gpu_model):
+    if not isinstance(title, str):
+        title = str(title)
+    
+    gpu_patterns = [
+        r"(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
+        r"(Quadro\s*[A-Z]*\d{3,4})",
+        r"(Radeon\s*(RX|Pro|Vega)\s*\d{3,4}(\s*M|Mobile|XT)?)",
+    ]
+
+    full_pattern = "|".join(gpu_patterns)
+    match = re.search(full_pattern, title, flags=re.IGNORECASE)
+
+    if match:
+        gpu_model = match.group(0).strip().upper()
+        gpu_model = re.sub(r'[()]', '', gpu_model)
+        gpu_model = re.sub(r'\s+', '-', gpu_model)
+        gpu_model = re.sub(r'(GTX|RTX)(?!-)', r'\1-', gpu_model)
+        gpu_model = re.sub(r'TI(?!-)|-TI', '-TI', gpu_model)
+        gpu_model = gpu_model.lower()
+        if gpu_model.__contains__("rtx") or gpu_model.__contains__("gtx") or gpu_model.__contains__(
+                "mx") or gpu_model.__contains__("gt") or gpu_model.__contains__("quadro") or gpu_model.__contains__(
+            "geforce"):
+            return "NVIDIA-" + gpu_model
+        return gpu_model
+
+    return current_gpu_model
+
+
+def parse_gpu(raw_gpu, title: str = "") -> tuple[str, bool]:
+    """
+    Extract the GPU model slug and return (gpu_slug, dedicated_gpu_bool).
+    """
+    extracted = extract_gpu_from_title(title, raw_gpu)
+    
+    if pd.isnull(extracted) or str(extracted).lower() in ('nan', 'none', ''):
+        gpu_val = 'integrated'
+    else:
+        gpu_val = str(extracted).lower().strip()
+
+    # Apply standardization steps from cell 27 and 29 of notebook
+    gpu_val = gpu_val.replace('geforce-', '')
+    
+    # Define integrated patterns
+    integrated_patterns = r"(integrated|intel.*graphics|apple gpu|iris xe graphics|uhd|hd|qualcomm)"
+    if re.search(integrated_patterns, gpu_val, re.IGNORECASE):
+        gpu_val = 'integrated'
+        
+    gpu_val = gpu_val.replace(' ', '-')
+    gpu_val = gpu_val.replace('nvidia-', '')
+    
+    # Clean up prefix/suffix and normalize GPU names
+    while True:
+        prev = gpu_val
+        gpu_val = re.sub(r'^(?:nvidia|geforce|dedicated|the-latest|graphics|laptops|‎)[-\s]?', '', gpu_val, flags=re.IGNORECASE)
+        if gpu_val == prev:
+            break
+
+    # Normalize ti suffix spacing (e.g. 3050ti -> 3050-ti)
+    gpu_val = re.sub(r'(\d+)(ti)\b', r'\1-\2', gpu_val, flags=re.IGNORECASE)
+
+    while True:
+        prev = gpu_val
+        gpu_val = re.sub(r'(?:-graphics|-laptop-gpu|-laptop|-gpu|-with-.*|-max-q.*)$', '', gpu_val, flags=re.IGNORECASE)
+        if gpu_val == prev:
+            break
+
+    # If there are commas or messy text like boost/power
+    if ',' in gpu_val or 'boost' in gpu_val or 'clock' in gpu_val or 'power' in gpu_val or len(gpu_val) > 40:
+        m = re.search(r'(rtx|gtx|mx|radeon|rx|vega|arc|celeron|uhd|iris)[-\s]?\d{3,4}(?:[-\s]?ti)?', gpu_val, re.IGNORECASE)
+        if m:
+            gpu_val = m.group(0).lower().replace(' ', '-')
+            
+    # Final dash clean up
+    gpu_val = re.sub(r'-+', '-', gpu_val).strip('-')
+    
+    if gpu_val in ('nan', 'none', ''):
+        gpu_val = 'integrated'
+        
+    dedicated_gpu = gpu_val != 'integrated'
+    
+    return gpu_val, dedicated_gpu
+
+
+def format_gpu_for_display(gpu_slug: str, vram: str | None = None) -> str:
+    """
+    Convert a stored GPU slug back to a human-readable display name.
+    """
+    if not gpu_slug or gpu_slug == "integrated":
+        return "Integrated Graphics"
+
+    name = gpu_slug.replace("-", " ").upper()
+    # Re-add known brand prefixes
+    if name.startswith("RTX") or name.startswith("GTX") or name.startswith("MX") or name.startswith("QUADRO") or name.startswith("GT "):
+        name = "NVIDIA " + name
+    elif name.startswith("RADEON") or name.startswith("RX"):
+        name = "AMD " + name
+    elif name.startswith("ARC"):
+        name = "Intel " + name
+
+    if vram:
+        name = f"{name} {vram}"
+
+    return name.strip()

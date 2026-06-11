@@ -1,5 +1,5 @@
 import React from 'react';
-import { fetchLaptops, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
+import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -22,6 +22,8 @@ interface SearchButtonProps {
     setLaptops?: (laptops: Laptop[]) => void;
     loading?: boolean;
     setAlert?: (msg: string) => void;
+    semanticQuery: string;
+    searchMode: 'classic' | 'semantic';
 }
 
 const SearchButton: React.FC<SearchButtonProps> = ({
@@ -29,37 +31,75 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     filters,
     setLoading,
     setLaptops,
-    loading
+    loading,
+    semanticQuery,
+    searchMode
 }) => {
     const { setAlert } = useAppState();
     const { t } = useLanguage();
+    
     const handleClick = async () => {
-        if (!selectedCategories.primary || !selectedCategories.secondary) {
-            setAlert(t('selectPrimaryUse'));
-            return;
-        }
-        if (selectedCategories.primary === selectedCategories.secondary) {
-            setAlert(t('selectSecondaryUse'));
-            return;
-        }
-        setAlert('');
-        if (setLoading) setLoading(true);
-        if (setLaptops) setLaptops([]);
-        try {
-            let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
-            laptops = filterLaptopsByBudget(laptops, filters.budget);
-            laptops = filterLaptopsByAdvanced(laptops, filters);
-            laptops.sort((a, b) =>  b.Score-a.Score );
-            if (setLaptops) setLaptops(laptops);
-            if (laptops.length === 0) setAlert('Nessun laptop trovato con i criteri selezionati o server non raggiunger riprovare piu tardi');
-        } finally {
-            if (setLoading) setLoading(false);
+        if (searchMode === 'semantic') {
+            const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
+            if (!hasSemanticQuery) {
+                setAlert(t('enterSemanticQuery') || 'Per favore, inserisci una descrizione per la ricerca semantica.');
+                return;
+            }
+            
+            setAlert('');
+            if (setLoading) setLoading(true);
+            if (setLaptops) setLaptops([]);
+            
+            try {
+                const laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                if (setLaptops) setLaptops(laptops);
+                if (laptops.length === 0) {
+                    setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                }
+            } catch (error) {
+                console.error(error);
+                setAlert('Errore durante il caricamento dei dati.');
+            } finally {
+                if (setLoading) setLoading(false);
+            }
+        } else {
+            // Classic category search
+            if (!selectedCategories.primary) {
+                setAlert(t('selectPrimaryUse'));
+                return;
+            }
+            if (selectedCategories.secondary && selectedCategories.primary === selectedCategories.secondary) {
+                setAlert(t('selectSecondaryUse'));
+                return;
+            }
+            
+            setAlert('');
+            if (setLoading) setLoading(true);
+            if (setLaptops) setLaptops([]);
+            
+            try {
+                let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
+                laptops = filterLaptopsByBudget(laptops, filters.budget);
+                laptops = filterLaptopsByAdvanced(laptops, filters);
+                laptops.sort((a, b) => b.Score - a.Score);
+                
+                if (setLaptops) setLaptops(laptops);
+                if (laptops.length === 0) {
+                    setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                }
+            } catch (error) {
+                console.error(error);
+                setAlert('Errore durante il caricamento dei dati.');
+            } finally {
+                if (setLoading) setLoading(false);
+            }
         }
     };
 
     return (
         <div className="text-center">
             <button
+                id="find-laptop-button"
                 className={`bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl disabled:bg-[#313244] disabled:cursor-not-allowed`}
                 onClick={handleClick}
                 disabled={loading}
