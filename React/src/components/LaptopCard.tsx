@@ -372,54 +372,12 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         },
     ].filter(store => store.price > 0);
 
-    const getBrandLogo = (brandName: string): string => {
-        let brand = brandName?.toLowerCase() || "";
-        // Clean common suffixes and spaces
-        brand = brand.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '').trim();
-        
-        // Match base brand name
-        if (brand.includes('apple')) brand = 'apple';
-        else if (brand.includes('asus')) brand = 'asus';
-        else if (brand.includes('acer')) brand = 'acer';
-        else if (brand.includes('hp') || brand.includes('hewlett')) brand = 'hp';
-        else if (brand.includes('lenovo')) brand = 'lenovo';
-        else if (brand.includes('msi')) brand = 'msi';
-        else if (brand.includes('dell')) brand = 'dell';
-        else if (brand.includes('samsung')) brand = 'samsung';
-        else if (brand.includes('lg')) brand = 'lg';
-        else if (brand.includes('microsoft')) brand = 'microsoft';
-        else if (brand.includes('razer')) brand = 'razer';
-        else if (brand.includes('gigabyte')) brand = 'gigabyte';
-
-        const logoMap: Record<string, string> = {
-            apple: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
-            asus: "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus_Logo.svg",
-            acer: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Acer_Logo.svg",
-            hp: "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg",
-            lenovo: "https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg",
-            msi: "https://upload.wikimedia.org/wikipedia/commons/b/b8/MSI_Dragon_Logo.svg",
-            dell: "https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg",
-            samsung: "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
-            lg: "https://upload.wikimedia.org/wikipedia/commons/b/bf/LG_logo_%282015%29.svg",
-            microsoft: "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
-            razer: "https://upload.wikimedia.org/wikipedia/commons/4/40/Razer_snake_logo.svg",
-            gigabyte: "https://upload.wikimedia.org/wikipedia/commons/0/05/Gigabyte_Technology_logo.svg"
-        };
-        return logoMap[brand] || "";
-    };
 
     // === RENDERS ===
     const renderLaptopImage = () => {
-        const brandLogo = getBrandLogo(laptop.Brand);
         return (
             <div className="relative flex justify-center items-center bg-white rounded-xl p-4 shadow-sm min-h-[144px]">
-                {brandLogo && (
-                    <img
-                        src={brandLogo}
-                        alt={`${laptop.Brand} logo`}
-                        className="absolute top-3 left-3 h-4 w-auto opacity-75 object-contain"
-                    />
-                )}
+
                 <a href={laptop.Affiliate_link || "#"} target="_blank" rel="noopener noreferrer">
                     <img
                         src={laptop.Images}
