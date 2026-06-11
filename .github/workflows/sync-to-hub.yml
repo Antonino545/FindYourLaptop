@@ -31,7 +31,7 @@ jobs:
           
           # Remove unused scripts, tests, and logs
           git rm -rf Python/test/ || true
-          git rm -rf data/prototype/ || true
+          git rm -rf data/prototypes/ || true
           git rm -f Python/download_laptop_spec.py || true
           git rm -f Python/try.ipynb || true
           git rm -f Python/test_laptop.xml || true
