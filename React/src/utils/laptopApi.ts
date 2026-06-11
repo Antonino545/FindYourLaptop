@@ -1,5 +1,8 @@
 import axios from 'axios';
-import type {Laptop} from '../types/Laptop';
+import type { Laptop } from '../types/Laptop';
+
+// Retrieve the token from Vite's environment variables
+const HF_TOKEN = import.meta.env.VITE_TOKEN_KEY_SERVER;
 
 async function retryRequest<T>(
     fn: () => Promise<T>,
@@ -11,7 +14,6 @@ async function retryRequest<T>(
     } catch (err) {
         if (retries <= 0) throw err;
 
-        // No delay for the first retry
         if (retries < 3) {
             await new Promise(res => setTimeout(res, delay));
         }
@@ -32,7 +34,11 @@ export async function fetchLaptops(
             axios.post(
                 `${API_BASE_URL}${filename}`,
                 {},
-                { timeout: 10000 }
+                {
+                    timeout: 10000,
+                    // Pass the token inside the headers configuration
+                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {}
+                }
             )
         );
 
@@ -55,7 +61,11 @@ export async function fetchLaptopsSemantic(
             axios.post(
                 API_BASE_URL,
                 { query, filters },
-                { timeout: 15000 }
+                {
+                    timeout: 15000,
+                    // Pass the token inside the headers configuration
+                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {}
+                }
             )
         );
 
@@ -68,9 +78,8 @@ export async function fetchLaptopsSemantic(
     }
 }
 
-
 export function filterLaptopsByBudget(laptops: Laptop[], budget: { min: number; max: number }): Laptop[] {
-  return laptops.filter(laptop => laptop.Price >= budget.min && laptop.Price <= budget.max);
+    return laptops.filter(laptop => laptop.Price >= budget.min && laptop.Price <= budget.max);
 }
 
 export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
@@ -83,12 +92,12 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     budget: { min: number; max: number };
 }): Laptop[] {
     console.log(filters);
-  return laptops.filter(laptop => {
-    if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
-    if (filters.processor && !laptop.CPU.toLowerCase().includes(filters.processor.toLowerCase())) return false;
-    if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
-    if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
-    if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
-    return !(filters.graphics && laptop.GPU !== filters.graphics);
-  });
+    return laptops.filter(laptop => {
+        if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
+        if (filters.processor && !laptop.CPU.toLowerCase().includes(filters.processor.toLowerCase())) return false;
+        if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
+        if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
+        if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
+        return !(filters.graphics && laptop.GPU !== filters.graphics);
+    });
 }
