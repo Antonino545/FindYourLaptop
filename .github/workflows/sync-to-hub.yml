@@ -12,6 +12,32 @@ jobs:
           fetch-depth: 0
           lfs: true
 
+      - name: Keep only required files for Hugging Face Space
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          
+          # Remove frontend
+          git rm -rf React/
+          
+          # Remove data pipeline and unused data folders
+          git rm -rf Python/pipeline/
+          git rm -rf data/raw/ || true
+          git rm -rf data/intermediate/ || true
+          
+          # Remove unused logical engines (not needed by classifier)
+          git rm -rf Python/src/cocos/ || true
+          git rm -rf Python/src/onto/ || true
+          git rm -rf Python/src/prototype/ || true
+          
+          # Remove unused scripts and logs
+          git rm -f Python/download_laptop_spec.py || true
+          git rm -f Python/try.ipynb || true
+          git rm -f Python/test_laptop.xml || true
+          git rm -f Python/file.xml || true
+          
+          git commit -m "Keep only required files for Hugging Face backend deployment"
+
       - name: Push to Hugging Face
         uses: huggingface/hub-sync@v0.1.0
         with:
