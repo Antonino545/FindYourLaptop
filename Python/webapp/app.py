@@ -1,4 +1,16 @@
 import os
+import sys
+base_dir = os.path.dirname(os.path.abspath(__file__))
+print("DEBUG sys.path:", sys.path)
+print("DEBUG cwd:", os.getcwd())
+try:
+    src_dir = os.path.join(base_dir, '../src')
+    print("DEBUG contents of Python/src:", os.listdir(src_dir))
+    cocos_dir = os.path.join(src_dir, 'cocos')
+    print("DEBUG contents of Python/src/cocos:", os.listdir(cocos_dir))
+except Exception as e:
+    print("DEBUG error listing directories:", e)
+
 from dotenv import load_dotenv
 from flask import Flask, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
