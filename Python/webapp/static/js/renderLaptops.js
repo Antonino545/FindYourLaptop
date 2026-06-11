@@ -348,6 +348,14 @@ else if (laptop.Store && laptop.Store.toLowerCase() === "acer it" && laptop.Affi
         </div>
     `;
 }
+else if (laptop.Store && laptop.Store.toLowerCase() === "google" && laptop.Affiliate_link) {
+    // Google search fallback link
+    acquistaHTML = `
+        <a class="btn btn-outline-primary btn-sm w-100" href="${laptop.Affiliate_link}" target="_blank" rel="noopener">
+            <i class="bi bi-search"></i> ${t('searchGoogle')}
+        </a>
+    `;
+}
 else {
     // Not available
     acquistaHTML = `

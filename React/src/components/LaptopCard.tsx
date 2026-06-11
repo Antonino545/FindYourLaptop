@@ -442,14 +442,31 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
                 </span>
                 {laptop.Affiliate_link ? (
-                    <Button
-                        onClick={() => setShowStores(true)}
-                        size="sm"
-                        className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
-                    >
-                        <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
-                        {t('buy')}
-                    </Button>
+                    laptop.Store && laptop.Store.toLowerCase() === "google" ? (
+                        <a
+                            href={laptop.Affiliate_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1"
+                        >
+                            <Button
+                                size="sm"
+                                className={`w-full flex items-center justify-center gap-2 ${primaryButtonClass}`}
+                            >
+                                <ExternalLink className="w-4 h-4 text-[#1e1e2e]" />
+                                {t('searchGoogle')}
+                            </Button>
+                        </a>
+                    ) : (
+                        <Button
+                            onClick={() => setShowStores(true)}
+                            size="sm"
+                            className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
+                        >
+                            <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
+                            {t('buy')}
+                        </Button>
+                    )
                 ) : (
                     <Button className={`flex-1 ${disabledButtonClass}`} variant="secondary" disabled>
                         {t('notAvailable')}

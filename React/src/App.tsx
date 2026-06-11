@@ -30,7 +30,8 @@ function MainApp() {
         storage: '',
         processor: '',
         graphics: '',
-        budget: { min: 300, max: 3000 }
+        store: '',
+        budget: { min: 0, max: 3000 }
     });
     const [showFilters, setShowFilters] = useState(false);
     const [showTermsModal, setShowTermsModal] = useState(false);
@@ -140,6 +141,12 @@ function MainApp() {
     { value: 'ryzen5', label: 'AMD Ryzen 5' },
     { value: 'ryzen7', label: 'AMD Ryzen 7' },
     { value: 'ryzen9', label: 'AMD Ryzen 9' }
+    ];
+    const storeOptions = [
+        { value: 'google', label: 'Google' },
+        { value: 'amazon', label: 'Amazon' },
+        { value: 'euronics', label: 'Euronics' },
+        { value: 'acer', label: 'Acer IT' }
     ];
     return (
         <>
@@ -279,6 +286,7 @@ function MainApp() {
                                         ramOptions={ramOptions}
                                         storageOptions={storageOptions}
                                         processorOptions={processorOptions}
+                                        storeOptions={storeOptions}
                                     />
                                     {/* Budget Section */}
                                     <BudgetSelector
