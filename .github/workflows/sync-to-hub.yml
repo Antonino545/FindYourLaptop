@@ -30,7 +30,8 @@ jobs:
           git rm -rf Python/src/onto/ || true
           git rm -rf Python/src/prototype/ || true
           
-          # Remove unused scripts and logs
+          # Remove unused scripts, tests, and logs
+          git rm -rf Python/test/ || true
           git rm -f Python/download_laptop_spec.py || true
           git rm -f Python/try.ipynb || true
           git rm -f Python/test_laptop.xml || true

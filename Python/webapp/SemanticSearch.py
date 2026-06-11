@@ -1,7 +1,65 @@
+import os
+import json
 import numpy as np
 import pandas as pd
 import re
 
+def apply_cocos_rigid_filters(df, category_name, base_dir):
+    """
+    Dynamically loads the prototype JSON file for the category and filters df
+    to only keep laptops that satisfy all rigid properties (positive and negative).
+    """
+    filename = category_name.capitalize() if category_name.lower() != 'everyday' else 'Everyday'
+    prototype_path = os.path.join(base_dir, f'../../data/prototypes/{filename}.json')
+    if not os.path.exists(prototype_path):
+        return df
+
+    try:
+        with open(prototype_path, 'r', encoding='utf-8') as f:
+            raw_data = json.load(f)
+        
+        category_key = list(raw_data.keys())[0]
+        concept_data = raw_data[category_key]
+        
+        filtered_df = df.copy()
+        
+        for col_name, attributes in concept_data.items():
+            if col_name not in filtered_df.columns:
+                continue
+                
+            for attr, val in attributes.items():
+                if float(val) >= 1.0:  # Rigid property
+                    is_negative = attr.startswith('-')
+                    clean_attr = attr.lstrip('-').strip()
+                    
+                    if col_name in ['RAM', 'ScreenSize']:
+                        try:
+                            attr_val = float(clean_attr)
+                            col_vals = pd.to_numeric(filtered_df[col_name], errors='coerce')
+                            if is_negative:
+                                filtered_df = filtered_df[col_vals != attr_val]
+                            else:
+                                filtered_df = filtered_df[col_vals == attr_val]
+                        except (ValueError, TypeError):
+                            pass
+                    elif col_name == 'DedicatedGPU':
+                        is_true = clean_attr.lower() == 'true'
+                        col_vals = filtered_df[col_name].astype(bool)
+                        if is_negative:
+                            filtered_df = filtered_df[col_vals != is_true]
+                        else:
+                            filtered_df = filtered_df[col_vals == is_true]
+                    else:
+                        col_str = filtered_df[col_name].astype(str)
+                        if is_negative:
+                            filtered_df = filtered_df[~col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+                        else:
+                            filtered_df = filtered_df[col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+                            
+        return filtered_df
+    except Exception as e:
+        print(f"Error applying dynamic COCOS filters for {category_name}: {e}")
+        return df
 
 def perform_semantic_search(query, client_filters, df, embedding_model, laptop_embeddings):
     """
@@ -40,6 +98,9 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
                       'serie tv']
     budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
+    office_keywords = ['office', 'business', 'lavoro', 'ufficio', 'azienda']
+    professional_keywords = ['professional', 'professionista', 'developer', 'programmatore']
+    everyday_keywords = ['everyday', 'giornaliero', 'casa', 'standard', 'base']
 
     # Detect user search intents
     is_gaming_query = any(k in query_lower for k in gaming_keywords)
@@ -49,17 +110,31 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     is_portability_query = any(k in query_lower for k in portability_keywords)
     is_media_query = any(k in query_lower for k in media_keywords)
     is_budget_query = any(k in query_lower for k in budget_keywords)
+    is_office_query = any(k in query_lower for k in office_keywords)
+    is_professional_query = any(k in query_lower for k in professional_keywords)
+    is_everyday_query = any(k in query_lower for k in everyday_keywords)
 
     # ==========================================
     # Strict Category Filtering (Ontology COCOS Respect)
     # ==========================================
-    if 'MultiCategories' in df.columns:
-        if is_gaming_query:
-            df = df[df['MultiCategories'].str.contains('gaming', case=False, na=False)]
-        elif is_workstation_query:
-            df = df[df['MultiCategories'].str.contains('workstation', case=False, na=False)]
-        elif is_creative_query:
-            df = df[df['MultiCategories'].str.contains('creative|workstation', case=False, na=False)]
+    # Dynamically apply rigid properties from COCOS files (no hardcoded specs)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    if is_gaming_query:
+        df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
+    if is_workstation_query:
+        df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
+    if is_creative_query:
+        df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
+    if is_study_query:
+        df = apply_cocos_rigid_filters(df, 'Education', base_dir)
+    if is_portability_query:
+        df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
+    if is_office_query:
+        df = apply_cocos_rigid_filters(df, 'Office', base_dir)
+    if is_professional_query:
+        df = apply_cocos_rigid_filters(df, 'Professional', base_dir)
+    if is_everyday_query:
+        df = apply_cocos_rigid_filters(df, 'Everyday', base_dir)
 
     # Prepare helper series after filtering to ensure index alignment
     cpu_str = df['CPU'].astype(str).str.lower() if 'CPU' in df.columns else pd.Series("", index=df.index)
