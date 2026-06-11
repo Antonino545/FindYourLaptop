@@ -1,9 +1,11 @@
 import React, { useRef, useEffect } from 'react';
 import { useAppState } from '../context/AppStateContext';
+import { useLanguage } from '../context/LanguageContext';
 import Alert from './ui/Alert';
 
 const AlertContainer: React.FC = () => {
   const { alert, setAlert } = useAppState();
+  const { t } = useLanguage();
   const alertRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,9 +19,9 @@ const AlertContainer: React.FC = () => {
   return (
     <div ref={alertRef}>
       <Alert
-        title="Attenzione"
+        title={t('attention')}
         description={alert}
-        actionLabel="Chiudi"
+        actionLabel={t('close')}
         onAction={() => setAlert('')}
       />
     </div>

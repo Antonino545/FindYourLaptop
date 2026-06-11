@@ -1,23 +1,58 @@
 import os
-
 from dotenv import load_dotenv
-from flask import Flask, render_template, redirect
+from flask import Flask, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
+import numpy as np
+import pandas as pd
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.Expanded import expand_cpu, expand_gpu
+from webapp.SemanticSearch import perform_semantic_search
 
 app = Flask(__name__)
+CORS(app) # Enable CORS for all routes
+
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
 
 load_dotenv()
 
-# Rotta per la pagina principale
+base_dir = os.path.dirname(os.path.abspath(__file__))
+laptop_path = os.path.join(base_dir, '../../data/LaptopDataCleanedCategory.parquet')
+laptop_df = None
+
+try:
+    if os.path.exists(laptop_path):
+        print(f"Pre-loading laptop dataset from {laptop_path}...")
+        laptop_df = pd.read_parquet(laptop_path)
+    else:
+        print(f"Warning: Laptop dataset not found at {laptop_path}")
+except Exception as e:
+    print(f"Error loading laptop dataset: {e}")
+
+# Initialize SentenceTransformer model and load vector embeddings
+embedding_model = None
+laptop_embeddings = None
+
+try:
+    from sentence_transformers import SentenceTransformer
+    embeddings_path = os.path.join(base_dir, '../../data/laptop_embeddings.npy')
+    
+    print("Loading SentenceTransformer model ('all-MiniLM-L6-v2')...")
+    embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
+    
+    if os.path.exists(embeddings_path):
+        print(f"Loading pre-computed laptop embeddings from {embeddings_path}...")
+        laptop_embeddings = np.load(embeddings_path)
+    else:
+        print(f"Warning: Pre-computed embeddings not found at {embeddings_path}. Run generate_embeddings.py first.")
+except Exception as e:
+    print(f"Error initializing SentenceTransformer or loading embeddings: {e}")
+
+# Route for main page
 @app.route('/')
 def index():
-    # ottieni full path della cartella templates
     if os.getenv("DEBUG") == "1":
         print("DEBUG from env:", os.getenv("DEBUG"))
         print("Debug mode is on")
@@ -30,26 +65,62 @@ def index():
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
 def ClassifiedLaptop(name):
+    if laptop_df is None:
+        return 'Nodata', 503
+
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    laptop_path = os.path.join(base_dir, f'../../data/LaptopDataCleanedCategory.parquet')
+    # Try combined category first (in data/cocos)
     CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.json')
+    # Fallback to single category (in data/prototypes) if combined not found
     if not os.path.exists(CocosPath):
-        return 'Nodata'
-    if not os.path.exists(laptop_path):
+        CocosPath = os.path.join(base_dir, f'../../data/prototypes/{name}.json')
+
+    if not os.path.exists(CocosPath):
         return 'Nodata'
 
     try:
-        result = classifier.classify_single(CocosPath, name, laptop_path)
+        result = classifier.classify_single(CocosPath, name, laptop_df)
         df = result.df
         if df is None or df.empty:
             return 'Nodata'
-        df['CPU'] = df['CPU'].apply(expand_cpu)
-        df['GPU'] = df['GPU'].apply(expand_gpu)
+        df = df.copy()
+        df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return df.to_json(orient='records')
     except Exception as e:
         print(e)
         return "Error: " + str(e), 500
 
+
+@app.route('/SemanticSearch', methods=['POST', 'OPTIONS'])
+@cross_origin()
+def SemanticSearch():
+    # Check if embeddings are available
+    if embedding_model is None or laptop_embeddings is None or laptop_df is None:
+        return jsonify({"error": "Semantic search engine is currently unavailable or indexing embeddings."}), 503
+
+    try:
+        # Get request params
+        req_data = request.get_json() or {}
+        query = req_data.get('query', '').strip()
+        client_filters = req_data.get('filters', {})
+        
+        if not query:
+            return jsonify([])
+
+        # Perform semantic search with custom hybrid scorer
+        top_df = perform_semantic_search(
+            query, client_filters, laptop_df, embedding_model, laptop_embeddings
+        )
+
+        if top_df.empty:
+            return jsonify([])
+
+        top_df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
+        return top_df.to_json(orient='records')
+
+    except Exception as e:
+        print(f"Error in SemanticSearch: {e}")
+        return "Error: " + str(e), 500
 
 
 if __name__ == '__main__':

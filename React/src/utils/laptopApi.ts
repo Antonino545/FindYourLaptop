@@ -22,10 +22,10 @@ async function retryRequest<T>(
 
 export async function fetchLaptops(
     category1: string,
-    category2: string
+    category2?: string | null
 ): Promise<Laptop[]> {
     const API_BASE_URL = '/ClassifiedLaptop/';
-    const filename = `${category1.trim()}_${category2.trim()}`;
+    const filename = category2 ? `${category1.trim()}_${category2.trim()}` : category1.trim();
 
     try {
         const response = await retryRequest(() =>
@@ -33,6 +33,29 @@ export async function fetchLaptops(
                 `${API_BASE_URL}${filename}`,
                 {},
                 { timeout: 10000 }
+            )
+        );
+
+        if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
+            return [];
+        }
+        return Array.isArray(response.data) ? response.data.map((l: Laptop) => ({ ...l })) : [];
+    } catch {
+        return [];
+    }
+}
+
+export async function fetchLaptopsSemantic(
+    query: string,
+    filters: any
+): Promise<Laptop[]> {
+    const API_BASE_URL = '/SemanticSearch';
+    try {
+        const response = await retryRequest(() =>
+            axios.post(
+                API_BASE_URL,
+                { query, filters },
+                { timeout: 15000 }
             )
         );
 

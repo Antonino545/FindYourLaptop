@@ -85,7 +85,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                                 value={filters.storage}
                                 onChange={(e) => handleFilterChange('storage', e.target.value)}
                             >
-                                <option value="">{t('storage')}</option>
+                                <option value="">{t('storageAll')}</option>
                                 {storageOptions.map(option => (
                                     <option key={option.value} value={option.value} className="bg-gray-800">{option.label}</option>
                                 ))}
@@ -99,7 +99,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({ showFilters, setShowFilters
                                 value={filters.processor}
                                 onChange={(e) => handleFilterChange('processor', e.target.value)}
                             >
-                                <option value="">{t('processor')}</option>
+                                <option value="">{t('processorAll')}</option>
                                 {processorOptions.map(processor => (
                                     <option key={processor.label} value={processor.value} className="bg-gray-800">{processor.label}</option>
                                 ))}
