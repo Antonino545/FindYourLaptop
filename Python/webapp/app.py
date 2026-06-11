@@ -19,7 +19,6 @@ import pandas as pd
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
-from webapp.Expanded import expand_cpu, expand_gpu
 from webapp.SemanticSearch import perform_semantic_search
 
 app = Flask(__name__)
