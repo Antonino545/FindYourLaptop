@@ -26,7 +26,6 @@ jobs:
           git rm -rf data/intermediate/ || true
           
           # Remove unused logical engines (not needed by classifier)
-          git rm -rf Python/src/cocos/ || true
           git rm -rf Python/src/onto/ || true
           git rm -rf Python/src/prototype/ || true
           
