@@ -32,3 +32,6 @@ Python/notebooks/Euronics/__pycache__/
 # Environment variables
 .env
 .env.local
+
+# Intermediate data files
+data/intermediate/
