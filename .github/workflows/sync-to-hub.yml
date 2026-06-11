@@ -31,11 +31,14 @@ jobs:
           
           # Remove unused scripts, tests, and logs
           git rm -rf Python/test/ || true
+          git rm -rf data/prototype/ || true
           git rm -f Python/download_laptop_spec.py || true
           git rm -f Python/try.ipynb || true
           git rm -f Python/test_laptop.xml || true
           git rm -f Python/file.xml || true
-          
+          gir rm -f Python/src/cocos/LaptopCheckConsistency.py || true
+          gir rm -f Python/src/cocos/CocosGenerator.py || true
+
           git commit -m "Keep only required files for Hugging Face backend deployment"
 
       - name: Push to Hugging Face
