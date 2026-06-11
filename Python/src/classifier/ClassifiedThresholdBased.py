@@ -228,7 +228,24 @@ class LaptopClassifier:
         cpu_t3 = cpu.str.contains('i5|ryzen-5|r5|iu5|m3|m2|m1', na=False)
         cpu_t2 = cpu.str.contains('i3|ryzen-3|r3|iu3', na=False)
         
-        hci += np.where(cpu_t5, 3.0, np.where(cpu_t4, 2.5, np.where(cpu_t3, 2.0, np.where(cpu_t2, 1.0, 0.5))))
+        cpu_score = np.where(cpu_t5, 3.0, np.where(cpu_t4, 2.5, np.where(cpu_t3, 2.0, np.where(cpu_t2, 1.0, 0.5))))
+        
+        # Apply CPU Generation Penalties (for older generations)
+        # Intel pre-10th gen Core
+        intel_gen9_8 = cpu.str.contains(r'i[3579]-[89]\d{3}', na=False)
+        intel_gen7_6 = cpu.str.contains(r'i[3579]-[67]\d{3}', na=False)
+        intel_gen_older = cpu.str.contains(r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b', na=False)
+        
+        # Ryzen pre-4000 series
+        ryzen_old = cpu.str.contains(r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}', na=False)
+        
+        cpu_penalty = np.where(intel_gen_older, -1.0,
+                               np.where(intel_gen7_6, -0.7,
+                                        np.where(intel_gen9_8, -0.4,
+                                                 np.where(ryzen_old, -0.6, 0.0))))
+        
+        cpu_score = np.maximum(0.2, cpu_score + cpu_penalty)
+        hci += cpu_score
         
         # 2. RAM Capability Tiers (max 2 points)
         hci += np.where(ram >= 64, 2.0, np.where(ram >= 32, 1.8, np.where(ram >= 16, 1.5, np.where(ram >= 8, 1.0, 0.5))))
@@ -239,6 +256,23 @@ class LaptopClassifier:
         gpu_entry = gpu.str.contains('gtx-1650|gtx-1050|mx-', na=False)
         
         gpu_score = np.where(gpu_high, 3.0, np.where(gpu_mid, 2.2, np.where(gpu_entry, 1.5, 0.5)))
+        
+        # Apply GPU Generation Penalties
+        # RTX 20-series
+        gpu_rtx20 = gpu.str.contains('rtx-20', na=False)
+        # GTX 16-series
+        gpu_gtx16 = gpu.str.contains('gtx-16', na=False)
+        # GTX 10-series
+        gpu_gtx10 = gpu.str.contains('gtx-10', na=False)
+        # GTX 9-series and older
+        gpu_gtx_older = gpu.str.contains('gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7', na=False)
+        
+        gpu_penalty = np.where(gpu_gtx_older, -1.0,
+                               np.where(gpu_gtx10, -0.7,
+                                        np.where(gpu_gtx16, -0.4,
+                                                 np.where(gpu_rtx20, -0.2, 0.0))))
+        
+        gpu_score = np.maximum(0.2, gpu_score + gpu_penalty)
         gpu_score = np.where(dedicated, gpu_score, 0.8)  # Integrated GPUs capped at 0.8 points
         hci += gpu_score
         

@@ -47,8 +47,8 @@ def main():
     print("Importing sentence-transformers and loading model...")
     from sentence_transformers import SentenceTransformer
     
-    # Initialize the lightweight, fast MiniLM model
-    model = SentenceTransformer('all-MiniLM-L6-v2')
+    # Initialize the lightweight, fast multilingual MiniLM model
+    model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
     
     print("Generating vector embeddings (this might take a minute)...")
     # Generate embeddings in batches

@@ -373,7 +373,24 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     ].filter(store => store.price > 0);
 
     const getBrandLogo = (brandName: string): string => {
-        const brand = brandName?.toLowerCase() || "";
+        let brand = brandName?.toLowerCase() || "";
+        // Clean common suffixes and spaces
+        brand = brand.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '').trim();
+        
+        // Match base brand name
+        if (brand.includes('apple')) brand = 'apple';
+        else if (brand.includes('asus')) brand = 'asus';
+        else if (brand.includes('acer')) brand = 'acer';
+        else if (brand.includes('hp') || brand.includes('hewlett')) brand = 'hp';
+        else if (brand.includes('lenovo')) brand = 'lenovo';
+        else if (brand.includes('msi')) brand = 'msi';
+        else if (brand.includes('dell')) brand = 'dell';
+        else if (brand.includes('samsung')) brand = 'samsung';
+        else if (brand.includes('lg')) brand = 'lg';
+        else if (brand.includes('microsoft')) brand = 'microsoft';
+        else if (brand.includes('razer')) brand = 'razer';
+        else if (brand.includes('gigabyte')) brand = 'gigabyte';
+
         const logoMap: Record<string, string> = {
             apple: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
             asus: "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus_Logo.svg",
