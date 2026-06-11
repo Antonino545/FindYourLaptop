@@ -24,7 +24,7 @@ export async function fetchLaptops(
     category1: string,
     category2?: string | null
 ): Promise<Laptop[]> {
-    const API_BASE_URL = '/ClassifiedLaptop/';
+    const API_BASE_URL = import.meta.env.DEV ? '/ClassifiedLaptop/' : (import.meta.env.VITE_API_URL || '') + '/ClassifiedLaptop/';
     const filename = category2 ? `${category1.trim()}_${category2.trim()}` : category1.trim();
 
     try {
@@ -49,7 +49,7 @@ export async function fetchLaptopsSemantic(
     query: string,
     filters: any
 ): Promise<Laptop[]> {
-    const API_BASE_URL = '/SemanticSearch';
+    const API_BASE_URL = import.meta.env.DEV ? '/SemanticSearch' : (import.meta.env.VITE_API_URL || '') + '/SemanticSearch';
     try {
         const response = await retryRequest(() =>
             axios.post(
