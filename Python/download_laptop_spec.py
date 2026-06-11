@@ -107,7 +107,7 @@ def parse_icecat_xml_with_pandas(xml_content):
     final_row = {
         "product_id": features.get("product_id"),
         "Title": features.get("Title"),
-        "description": bullet_text_combined,
+        "Description": bullet_text_combined,
         "Storage": storage,
         "CPU": cpu,
         "GPU": gpu,

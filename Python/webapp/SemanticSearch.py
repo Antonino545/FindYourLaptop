@@ -129,6 +129,9 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         df = apply_cocos_rigid_filters(df, 'Education', base_dir)
     if is_portability_query:
         df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
+        weight_temp = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
+        screen_temp = pd.to_numeric(df.get('ScreenSize', 0.0), errors='coerce').fillna(0.0)
+        df = df[(screen_temp <= 14.5) & (weight_temp <= 1.5)]
     if is_office_query:
         df = apply_cocos_rigid_filters(df, 'Office', base_dir)
     if is_professional_query:
@@ -291,8 +294,21 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         if gpu_val:
             df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
 
+        store_val = client_filters.get('store')
+        if store_val:
+            df = df[df['Store'].astype(str).str.contains(store_val, case=False, na=False)]
+
     if df.empty:
-        return pd.DataFrame()
+        df = df.copy()
+        df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
+        return df
+
+    # Filter by affinity score threshold (Score >= 50.0)
+    df = df[df['Score'] >= 50.0]
+    if df.empty:
+        df = df.copy()
+        df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
+        return df
 
     # 5. Clean up, format columns, and sort
     df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
@@ -305,4 +321,4 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     )
     df.drop(columns=['Price_is_zero'], inplace=True, errors='ignore')
 
-    return df.head(100).copy()
+    return df.copy()
