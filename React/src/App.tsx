@@ -21,7 +21,7 @@ import type { Laptop } from './types/Laptop';
 
 
 function MainApp() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [selectedCategories, setSelectedCategories] = useState({
         primary: null as string | null,
         secondary: null as string | null
@@ -364,25 +364,48 @@ function MainApp() {
                                             <p className="text-center text-sm md:text-xs text-[#a6adc8] mt-2.5 mb-4">
                                                 {t('searchHint') || "💡 Scrivi liberamente le tue esigenze. L'algoritmo semantico AI ti mostrerà i prodotti perfetti."}
                                             </p>
-                                            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full px-2 sm:px-0">
-                                                <span className="text-sm md:text-xs text-[#a6adc8] mr-1">{t('trySearching')}</span>
-                                                {INSPIRING_PROMPTS.map((prompt, idx) => {
-                                                    const displayText = t(prompt.textKey);
-                                                    const { language } = useLanguage();
-                                                    const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
-                                                    return (
-                                                        <button
-                                                            key={idx}
-                                                            type="button"
-                                                            onClick={() => setSemanticQuery(queryText)}
-                                                            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm opacity-0 animate-slide-in"
-                                                            style={{ animationDelay: `${idx * 80}ms` }}
-                                                        >
-                                                            <span>{prompt.emoji}</span>
-                                                            <span>{displayText}</span>
-                                                        </button>
-                                                    );
-                                                })}
+                                            <div className="flex flex-col items-center justify-center mt-4 w-full">
+                                                <span className="text-sm md:text-xs text-[#a6adc8] mb-2.5 font-medium">{t('trySearching')}</span>
+                                                <div className="w-full overflow-hidden relative py-1">
+                                                    {/* Left & Right fading gradient masks to make it look premium */}
+                                                    <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                                                    <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                                                    
+                                                    <div className="flex items-center space-x-3.5 animate-scroll-right whitespace-nowrap">
+                                                        {/* First copy of prompts */}
+                                                        {INSPIRING_PROMPTS.map((prompt, idx) => {
+                                                            const displayText = t(prompt.textKey);
+                                                            const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
+                                                            return (
+                                                                <button
+                                                                    key={`c1-${idx}`}
+                                                                    type="button"
+                                                                    onClick={() => setSemanticQuery(queryText)}
+                                                                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm shrink-0"
+                                                                >
+                                                                    <span>{prompt.emoji}</span>
+                                                                    <span>{displayText}</span>
+                                                                </button>
+                                                            );
+                                                        })}
+                                                        {/* Second copy of prompts for seamless loop */}
+                                                        {INSPIRING_PROMPTS.map((prompt, idx) => {
+                                                            const displayText = t(prompt.textKey);
+                                                            const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
+                                                            return (
+                                                                <button
+                                                                    key={`c2-${idx}`}
+                                                                    type="button"
+                                                                    onClick={() => setSemanticQuery(queryText)}
+                                                                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm shrink-0"
+                                                                >
+                                                                    <span>{prompt.emoji}</span>
+                                                                    <span>{displayText}</span>
+                                                                </button>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     )}

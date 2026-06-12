@@ -18,16 +18,70 @@ export default function ComparisonModal({
     const { t } = useLanguage();
     const { bestPriceIdx, bestScoreIdx, bestRamIdx, bestStorageIdx, bestGpuIdx, bestWeightIdx, bestResolutionIdx } = useLaptopComparison(comparisonList);
     const [showOnlyDiffs, setShowOnlyDiffs] = useState(false);
-    const [showAllSpecsMobile, setShowAllSpecsMobile] = useState(false);
-    const mobileSpecsEndRef = useRef<HTMLDivElement>(null);
+    const [showAllSpecs, setShowAllSpecs] = useState(false);
+    const modalBodyRef = useRef<HTMLDivElement>(null);
+    const expandButtonRef = useRef<HTMLButtonElement>(null);
+    const scrollAnimRef = useRef<number | null>(null);
+    const isFirstRender = useRef(true);
 
     useEffect(() => {
-        if (showAllSpecsMobile && mobileSpecsEndRef.current) {
-            setTimeout(() => {
-                mobileSpecsEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 100);
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
         }
-    }, [showAllSpecsMobile]);
+
+        if (modalBodyRef.current) {
+            const container = modalBodyRef.current;
+            
+            const performScroll = () => {
+                // Cancel any running animation
+                if (scrollAnimRef.current !== null) {
+                    cancelAnimationFrame(scrollAnimRef.current);
+                }
+
+                const targetScrollTop = container.scrollHeight - container.clientHeight;
+                if (targetScrollTop > container.scrollTop) {
+                    const start = container.scrollTop;
+                    const change = targetScrollTop - start;
+                    const duration = 450; // ms
+                    const startTime = performance.now();
+
+                    const animate = (currentTime: number) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease in-out quadratic formula
+                        const ease = progress < 0.5 
+                            ? 2 * progress * progress 
+                            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                        
+                        container.scrollTop = start + change * ease;
+
+                        if (progress < 1) {
+                            scrollAnimRef.current = requestAnimationFrame(animate);
+                        } else {
+                            scrollAnimRef.current = null;
+                        }
+                    };
+
+                    scrollAnimRef.current = requestAnimationFrame(animate);
+                }
+            };
+
+            // Staggered timeouts to ensure rendering/layout calculation is complete
+            const timer1 = setTimeout(performScroll, 50);
+            const timer2 = setTimeout(performScroll, 150);
+            const timer3 = setTimeout(performScroll, 300);
+
+            return () => {
+                clearTimeout(timer1);
+                clearTimeout(timer2);
+                clearTimeout(timer3);
+                if (scrollAnimRef.current !== null) {
+                    cancelAnimationFrame(scrollAnimRef.current);
+                }
+            };
+        }
+    }, [showAllSpecs, showOnlyDiffs]);
 
     const laptopBadges = [
                         { text: 'text-[#cba6f7]', bg: 'bg-[#cba6f7]/10', border: 'border-[#cba6f7]/30' },
@@ -292,7 +346,7 @@ export default function ComparisonModal({
                                 </div>
 
                                 {/* Modal Body (Scrollable) */}
-                                <div className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent">
+                                <div ref={modalBodyRef} className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent">
                                     {/* Controls bar (Only if comparing multiple laptops) */}
                                     {comparisonList.length > 1 && (
                                         <div className="flex items-center justify-between mb-4 bg-[#313244]/15 border border-[#313244]/30 rounded-xl p-3">
@@ -349,10 +403,16 @@ export default function ComparisonModal({
                                             <tbody>
                                                 {specRows
                                                     .filter(row => {
-                                                        if (!showOnlyDiffs) return true;
-                                                        if (row.label === t('budget') || row.label === t('affinityScore')) return true;
-                                                        const firstVal = row.getValue(comparisonList[0]);
-                                                        return comparisonList.some(item => row.getValue(item) !== firstVal);
+                                                        if (showOnlyDiffs) {
+                                                            if (row.label === t('budget') || row.label === t('affinityScore')) return true;
+                                                            const firstVal = row.getValue(comparisonList[0]);
+                                                            const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
+                                                            if (!isDiff) return false;
+                                                        }
+                                                        if (!showAllSpecs && row.isSecondary) {
+                                                            return false;
+                                                        }
+                                                        return true;
                                                     })
                                                     .map((row, rIdx) => {
                                                         const isDifferent = comparisonList.length > 1 && (() => {
@@ -502,7 +562,7 @@ export default function ComparisonModal({
                                                         const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
                                                         if (!isDiff) return false;
                                                     }
-                                                    if (!showAllSpecsMobile && row.isSecondary) {
+                                                    if (!showAllSpecs && row.isSecondary) {
                                                         return false;
                                                     }
                                                     return true;
@@ -567,22 +627,23 @@ export default function ComparisonModal({
                                                 );
                                             })}
                                         </div>
+                                    </div>
 
-                                        <div className="flex justify-center mt-3">
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowAllSpecsMobile(prev => !prev)}
-                                                className="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#313244] border border-[#45475a] text-[#cba6f7] hover:bg-[#313244]/80 hover:border-[#cba6f7]/45 transition-all duration-300 shadow-sm flex items-center space-x-1"
-                                            >
-                                                <span>{showAllSpecsMobile ? '↑' : '↓'}</span>
-                                                <span>
-                                                    {showAllSpecsMobile 
-                                                        ? (t('showLessSpecs') || 'Mostra meno specifiche') 
-                                                        : (t('showAllSpecs') || 'Mostra tutte le specifiche')}
-                                                </span>
-                                            </button>
-                                        </div>
-                                        <div ref={mobileSpecsEndRef} className="h-2" />
+                                    {/* Expand/Collapse Button (for both desktop and mobile layouts) */}
+                                    <div className="flex justify-center mt-6">
+                                        <button
+                                            ref={expandButtonRef}
+                                            type="button"
+                                            onClick={() => setShowAllSpecs(prev => !prev)}
+                                            className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#313244] border border-[#45475a] text-[#cba6f7] hover:bg-[#313244]/80 hover:border-[#cba6f7]/45 transition-all duration-300 shadow-sm flex items-center space-x-1.5"
+                                        >
+                                            <span>{showAllSpecs ? '↑' : '↓'}</span>
+                                            <span>
+                                                {showAllSpecs 
+                                                    ? (t('showLessSpecs') || 'Mostra meno specifiche') 
+                                                    : (t('showAllSpecs') || 'Mostra tutte le specifiche')}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
