@@ -20,7 +20,7 @@ LAPTOP_CATEGORY_ID = "151"
 # File paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_FILE_PATH = os.path.join(BASE_DIR, "files.index.csv.gz")
-OUTPUT_CSV_PATH = os.path.join(BASE_DIR, "laptops_dataset.csv")
+OUTPUT_CSV_PATH = os.path.join("../data/raw", "laptops_specs_without_store.csv")
 
 # ==========================================
 # PRE-COMPILE REGEX FOR SPEED
@@ -56,6 +56,9 @@ def parse_icecat_xml_with_pandas(xml_content):
             product = root
         else:
             return pd.DataFrame()
+
+    # --- NEW: Extract the Pic500x500 attribute ---
+    pic_500x500 = product.attrib.get("Pic500x500", "")
 
     # 1. EXTRACT DICT & TITLE
     features = {
@@ -107,6 +110,7 @@ def parse_icecat_xml_with_pandas(xml_content):
     final_row = {
         "product_id": features.get("product_id"),
         "Title": features.get("Title"),
+        "Images": pic_500x500,  # <--- NEW FIELD MAPPED HERE
         "Description": bullet_text_combined,
         "Storage": storage,
         "CPU": cpu,
@@ -125,7 +129,6 @@ def parse_icecat_xml_with_pandas(xml_content):
     }
 
     return pd.DataFrame([final_row])
-
 
 # --- MAIN DOWNLOAD EXECUTION ---
 if __name__ == "__main__":
@@ -146,6 +149,7 @@ if __name__ == "__main__":
                         "id": row.get("product_id"),
                         "product_id": row.get("model_name"),
                         "path": row.get("path"),
+                        "Year": parsed_date.year
                     })
 
     print(f"[+] Found {len(laptop_queue)} laptops in index.")
@@ -205,7 +209,7 @@ if __name__ == "__main__":
                     if not df_laptop.empty:
                         df_laptop["xml_id"] = file_name
                         df_laptop["product_id"] = df_laptop["product_id"].fillna(item["product_id"])
-
+                        df_laptop["Year"] = item["Year"]
                         # Reorder columns to put xml_id at the front
                         cols = df_laptop.columns.tolist()
                         cols = ["xml_id"] + [c for c in cols if c != "xml_id"]
