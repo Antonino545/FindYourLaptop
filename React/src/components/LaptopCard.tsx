@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, getGpuPerformance } from '../utils/formatters';
 import {
     Cpu,
     HardDrive,
@@ -520,19 +520,41 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
             const IconComponent = spec.icon;
+            const isCpu = spec === cpuSpec;
+            const isGpu = spec === gpuSpec;
+
+            let ratingBadge = null;
+            if (isCpu) {
+                const perf = getCpuPerformance(laptop.CPU);
+                ratingBadge = (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#1e1e2e]/10 text-[#1e1e2e] border border-[#1e1e2e]/10 shrink-0">
+                        {t(perf.labelKey)} ({perf.score}%)
+                    </span>
+                );
+            } else if (isGpu) {
+                const perf = getGpuPerformance(laptop.GPU);
+                ratingBadge = (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#1e1e2e]/10 text-[#1e1e2e] border border-[#1e1e2e]/10 shrink-0">
+                        {t(perf.labelKey)} ({perf.score}%)
+                    </span>
+                );
+            }
+
             return (
                 <div
                     key={key}
-                    className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
+                    className={`${spec.bgColor} rounded-xl p-2.5 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
                 >
-                    <div className="flex items-center gap-2 mb-1">
-                        <div className="p-1">
-                            <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
+                    <div className="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                            <IconComponent className={`w-3.5 h-3.5 ${spec.iconColor} shrink-0`} />
+                            <span className="font-bold text-[10px] text-[#1e1e2e]/80 uppercase tracking-wider truncate">
+                                {spec.label}
+                            </span>
                         </div>
-                        <span className="font-semibold text-xs text-[#4c4f69]">
-                            {spec.label}</span>
+                        {ratingBadge}
                     </div>
-                    <div className={`text-sm font-medium ml-6 text-[#4c4f69] ${typeof spec.value === 'string' ? 'truncate' : ''}`}>
+                    <div className="text-xs sm:text-sm font-extrabold ml-5 text-[#1e1e2e] whitespace-normal break-words leading-tight">
                         {spec.value || "N/D"}
                     </div>
                 </div>

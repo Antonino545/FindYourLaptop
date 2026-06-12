@@ -16,115 +16,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import TermsAndCopyrightModal from './components/TermsAndCopyright';
 import CookieConsent from './components/CookieConsent';
 import type { Laptop } from './types/Laptop';
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from './utils/formatters';
-
-interface CpuPerformance {
-    score: number;
-    labelKey: string;
-    descKey: string;
-    color: string;
-    bgClass: string;
-    borderClass: string;
-}
-
-const getCpuPerformance = (cpu: string): CpuPerformance => {
-    if (!cpu || cpu === "N/D" || cpu === "unknown") {
-        return {
-            score: 0,
-            labelKey: 'cpuBasicLabel',
-            descKey: 'cpuBasicDesc',
-            color: 'from-[#f9e2af] to-[#f9e2af]',
-            bgClass: 'bg-[#f9e2af]/10',
-            borderClass: 'border-[#f9e2af]/30'
-        };
-    }
-    
-    const s = cpu.toLowerCase().trim();
-
-    // 1. Extreme Power
-    if (
-        s.includes('i9') || 
-        s.includes('r9') || 
-        s.includes('xeon') || 
-        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')))
-    ) {
-        return {
-            score: 100,
-            labelKey: 'cpuExtremeLabel',
-            descKey: 'cpuExtremeDesc',
-            color: 'from-[#cba6f7] to-[#f5c2e7]',
-            bgClass: 'bg-[#cba6f7]/10',
-            borderClass: 'border-[#cba6f7]/30'
-        };
-    }
-
-    // 2. High Power
-    if (
-        s.includes('i7') || 
-        s.includes('r7') || 
-        s.includes('apple-m') || 
-        s.includes('snapdragon')
-    ) {
-        return {
-            score: 75,
-            labelKey: 'cpuHighLabel',
-            descKey: 'cpuHighDesc',
-            color: 'from-[#89b4fa] to-[#b4befe]',
-            bgClass: 'bg-[#89b4fa]/10',
-            borderClass: 'border-[#89b4fa]/30'
-        };
-    }
-
-    // 3. Standard Power
-    if (
-        s.includes('i5') || 
-        s.includes('r5')
-    ) {
-        return {
-            score: 50,
-            labelKey: 'cpuStandardLabel',
-            descKey: 'cpuStandardDesc',
-            color: 'from-[#a6e3a1] to-[#94e2d5]',
-            bgClass: 'bg-[#a6e3a1]/10',
-            borderClass: 'border-[#a6e3a1]/30'
-        };
-    }
-
-    // 4. Basic Use
-    return {
-        score: 25,
-        labelKey: 'cpuBasicLabel',
-        descKey: 'cpuBasicDesc',
-        color: 'from-[#f9e2af] to-[#fab387]',
-        bgClass: 'bg-[#f9e2af]/10',
-        borderClass: 'border-[#f9e2af]/30'
-    };
-};
-
-const parseStorageToGb = (storageStr: string): number => {
-    if (!storageStr || storageStr === "N/D") return 0;
-    const s = storageStr.toLowerCase().trim();
-    let totalGb = 0;
-    const matches = s.matchAll(/(\d+(?:\.\d+)?)\s*(gb|tb)/g);
-    for (const match of matches) {
-        const num = parseFloat(match[1]);
-        const unit = match[2];
-        if (unit === 'tb') {
-            totalGb += num * 1024;
-        } else {
-            totalGb += num;
-        }
-    }
-    if (totalGb > 0) return totalGb;
-    
-    const numMatch = s.match(/(\d+)/);
-    if (numMatch) {
-        const val = parseFloat(numMatch[1]);
-        if (s.includes('tb')) return val * 1024;
-        return val;
-    }
-    return 0;
-};
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, parseStorageToGb } from './utils/formatters';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -576,7 +468,7 @@ function MainApp() {
                         getValue: (item: Laptop) => string;
                         isBest?: (idx: number) => boolean;
                         highlight?: boolean;
-                        renderCustom?: (item: Laptop, _idx: number, isBest: boolean) => React.ReactNode;
+                        renderCustom?: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => React.ReactNode;
                     }[] = [
                         { 
                             label: t('budget'), 
@@ -671,8 +563,15 @@ function MainApp() {
                             label: t('ramLabel'), 
                             getValue: (item: Laptop) => item.RAM ? `${parseFloat(item.RAM)} GB` : t('notAvailable'),
                             isBest: (idx: number) => idx === bestRamIdx,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => {
                                 const ramGb = parseFloat(item.RAM) || 0;
+                                if (!isDifferent) {
+                                    return (
+                                        <div className="text-xs sm:text-sm font-bold text-[#cdd6f4] text-center w-full">
+                                            {ramGb ? `${ramGb} GB` : t('notAvailable')}
+                                        </div>
+                                    );
+                                }
                                 const pct = Math.min(100, (ramGb / 32) * 100);
                                 const colorClass = isBest ? 'from-[#a6e3a1] to-[#89b4fa]' : 'from-[#89b4fa] to-[#74c7ec]';
                                 return (
@@ -703,10 +602,17 @@ function MainApp() {
                             label: t('storage'), 
                             getValue: (item: Laptop) => formatStorageName(item.Storage),
                             isBest: (idx: number) => idx === bestStorageIdx,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => {
+                                const formatted = formatStorageName(item.Storage);
+                                if (!isDifferent) {
+                                    return (
+                                        <div className="text-xs sm:text-sm font-bold text-[#cdd6f4] text-center w-full">
+                                            {formatted}
+                                        </div>
+                                    );
+                                }
                                 const storageGb = parseStorageToGb(item.Storage);
                                 const pct = Math.min(100, (storageGb / 1024) * 100);
-                                const formatted = formatStorageName(item.Storage);
                                 const colorClass = isBest ? 'from-[#a6e3a1] to-[#b4befe]' : 'from-[#89b4fa] to-[#b4befe]';
                                 return (
                                     <div className="flex flex-col w-full text-left">
@@ -829,7 +735,7 @@ function MainApp() {
                                                                     return (
                                                                         <td key={idx} className="p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px]">
                                                                             <div className="flex items-center justify-start w-full">
-                                                                                {row.renderCustom(item, idx, isBest)}
+                                                                                {row.renderCustom(item, idx, isBest, isDifferent)}
                                                                             </div>
                                                                         </td>
                                                                     );
@@ -971,7 +877,7 @@ function MainApp() {
                                                                             #{idx + 1}
                                                                         </span>
                                                                         {row.renderCustom ? (
-                                                                            row.renderCustom(item, idx, isBest)
+                                                                            row.renderCustom(item, idx, isBest, isDifferent)
                                                                         ) : (
                                                                             <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
                                                                                 <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
