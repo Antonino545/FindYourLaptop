@@ -9,14 +9,52 @@ export interface BudgetSelectorProps {
     handleBudgetChange: (type: string, value: string) => void;
 }
 
+const getPresetLabel = (min: number, max: number, lang: string) => {
+    if (min === 0 && max === 600) {
+        switch (lang) {
+            case 'it': return 'Economico (< 600€)';
+            case 'es': return 'Económico (< 600€)';
+            case 'fr': return 'Économique (< 600€)';
+            case 'de': return 'Günstig (< 600€)';
+            default: return 'Budget (< 600€)';
+        }
+    }
+    if (min === 600 && max === 1200) {
+        switch (lang) {
+            case 'it': return 'Medio (600€ - 1200€)';
+            case 'es': return 'Medio (600€ - 1200€)';
+            case 'fr': return 'Moyen (600€ - 1200€)';
+            case 'de': return 'Mittel (600€ - 1200€)';
+            default: return 'Medium (600€ - 1200€)';
+        }
+    }
+    if (min === 1200 && max === 2000) {
+        switch (lang) {
+            case 'it': return 'Avanzato (1200€ - 2000€)';
+            case 'es': return 'Avanzado (1200€ - 2000€)';
+            case 'fr': return 'Avancé (1200€ - 2000€)';
+            case 'de': return 'Fortgeschritten (1200€ - 2000€)';
+            default: return 'Advanced (1200€ - 2000€)';
+        }
+    }
+    // 2000+
+    switch (lang) {
+        case 'it': return 'Premium (2000€+)';
+        case 'es': return 'Premium (2000€+)';
+        case 'fr': return 'Premium (2000€+)';
+        case 'de': return 'Premium (2000€+)';
+        default: return 'Premium (2000€+)';
+    }
+};
+
 const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }) => {
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
 
     const presets = [
-        { labelIT: 'Economico (< 600€)', labelEN: 'Budget (< 600€)', min: 300, max: 600 },
-        { labelIT: 'Medio (600€ - 1200€)', labelEN: 'Medium (600€ - 1200€)', min: 600, max: 1200 },
-        { labelIT: 'Avanzato (1200€ - 2000€)', labelEN: 'Advanced (1200€ - 2000€)', min: 1200, max: 2000 },
-        { labelIT: 'Premium (2000€+)', labelEN: 'Premium (2000€+)', min: 2000, max: 3000 },
+        { min: 0, max: 600 },
+        { min: 600, max: 1200 },
+        { min: 1200, max: 2000 },
+        { min: 2000, max: 3000 },
     ];
 
     const applyPreset = (min: number, max: number) => {
@@ -25,8 +63,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinNumberChange = (valStr: string) => {
-        const val = parseInt(valStr) || 300;
-        const boundedVal = Math.max(300, Math.min(val, filters.budget.max));
+        const val = parseInt(valStr) || 0;
+        const boundedVal = Math.max(0, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
@@ -37,7 +75,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinSliderChange = (valStr: string) => {
-        const val = parseInt(valStr) || 300;
+        const val = parseInt(valStr) || 0;
         const boundedVal = Math.min(val, filters.budget.max);
         handleBudgetChange('min', boundedVal.toString());
     };
@@ -65,19 +103,19 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                     <div>
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Min (€)</label>
                         <input
-                            type="number"
-                            min="300"
-                            max="3000"
-                            value={filters.budget.min}
-                            onChange={(e) => handleMinNumberChange(e.target.value)}
-                            className="w-full px-4 py-2 bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] rounded-xl text-[#cdd6f4] text-base focus:outline-none transition-all shadow-inner font-semibold"
+                             type="number"
+                             min="0"
+                             max="3000"
+                             value={filters.budget.min}
+                             onChange={(e) => handleMinNumberChange(e.target.value)}
+                             className="w-full px-4 py-2 bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] rounded-xl text-[#cdd6f4] text-base focus:outline-none transition-all shadow-inner font-semibold"
                         />
                     </div>
                     <div>
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Max (€)</label>
                         <input
                             type="number"
-                            min="300"
+                            min="0"
                             max="3000"
                             value={filters.budget.max}
                             onChange={(e) => handleMaxNumberChange(e.target.value)}
@@ -95,7 +133,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="300"
+                            min="0"
                             max="3000"
                             step="50"
                             value={filters.budget.min}
@@ -110,7 +148,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="300"
+                            min="0"
                             max="3000"
                             step="50"
                             value={filters.budget.max}
@@ -123,7 +161,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                 {/* Presets Grid */}
                 <div>
                     <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2">
-                        {language === 'it' ? 'Scelta Rapida' : 'Quick Presets'}
+                        {t('quickPresets')}
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {presets.map((p, idx) => (
@@ -131,13 +169,13 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                                 key={idx}
                                 type="button"
                                 onClick={() => applyPreset(p.min, p.max)}
-                                className={`px-2.5 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
+                                className={`px-2.5 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${
                                     isPresetActive(p)
                                         ? 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] border-transparent shadow-md'
                                         : 'bg-[#313244] text-[#cdd6f4] border-[#45475a] hover:border-[#cba6f7] hover:text-[#cba6f7]'
                                 }`}
                             >
-                                {language === 'it' ? p.labelIT : p.labelEN}
+                                {getPresetLabel(p.min, p.max, language)}
                             </button>
                         ))}
                     </div>

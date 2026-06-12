@@ -85,14 +85,12 @@ async function getExchangeRateUsdToEur() {
 }
 
 function filterLaptopsByBudget(laptops, budget, rate) {
-    // Convert prices to EUR
-    
     // Filtra in base al budget selezionato
     let filteredLaptops;
     switch (budget) {
         case "VeryLow":
             filteredLaptops = laptops.filter(
-                (laptop) => laptop.Price < 300 && laptop.Price > 0,
+                (laptop) => laptop.Price >= 0 && laptop.Price < 300,
             );
             break;
         case "Low":
@@ -107,7 +105,7 @@ function filterLaptopsByBudget(laptops, budget, rate) {
             break;
         case "High":
             filteredLaptops = laptops.filter(
-                (laptop) => laptop.price > 1000 && laptop.Price <= 1500,
+                (laptop) => laptop.Price > 1000 && laptop.Price <= 1500,
             );
             break;
         case "VeryHigh":
@@ -119,7 +117,7 @@ function filterLaptopsByBudget(laptops, budget, rate) {
             filteredLaptops = laptops.filter((laptop) => laptop.Price > 2000);
             break;
         default:
-            // Se l'opzione è "", mostra tutti
+            // Se l'opzione è "", mostra tutti (inclusi quelli con prezzo 0)
             filteredLaptops = laptops;
             break;
     }

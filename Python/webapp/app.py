@@ -1,4 +1,16 @@
 import os
+import sys
+base_dir = os.path.dirname(os.path.abspath(__file__))
+print("DEBUG sys.path:", sys.path)
+print("DEBUG cwd:", os.getcwd())
+try:
+    src_dir = os.path.join(base_dir, '../src')
+    print("DEBUG contents of Python/src:", os.listdir(src_dir))
+    cocos_dir = os.path.join(src_dir, 'cocos')
+    print("DEBUG contents of Python/src/cocos:", os.listdir(cocos_dir))
+except Exception as e:
+    print("DEBUG error listing directories:", e)
+
 from dotenv import load_dotenv
 from flask import Flask, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
@@ -7,7 +19,6 @@ import pandas as pd
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
-from webapp.Expanded import expand_cpu, expand_gpu
 from webapp.SemanticSearch import perform_semantic_search
 
 app = Flask(__name__)
@@ -49,8 +60,10 @@ try:
     if os.path.exists(embeddings_path):
         print(f"Loading pre-computed laptop embeddings from {embeddings_path}...")
         laptop_embeddings = np.load(embeddings_path)
+        print("--> Pre-computed laptop embeddings loaded successfully!")
     else:
         print(f"Warning: Pre-computed embeddings not found at {embeddings_path}. Run generate_embeddings.py first.")
+    print("--> Flask API initialization completed. Ready to receive requests!")
 except Exception as e:
     print(f"Error initializing SentenceTransformer or loading embeddings: {e}")
 
@@ -64,7 +77,14 @@ def index():
         templates_path = os.path.join(base_dir, 'templates')
         return render_template('index.html', templates_path=templates_path)
     else:
-        return redirect("https://findyourlaptop.onrender.com/")
+        return jsonify({
+            "status": "online",
+            "message": "FindYourLaptop Flask API is running successfully!",
+            "endpoints": {
+                "/ClassifiedLaptop/<name>": "POST",
+                "/SemanticSearch": "POST"
+            }
+        })
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])

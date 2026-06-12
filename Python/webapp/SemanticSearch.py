@@ -1,7 +1,65 @@
+import os
+import json
 import numpy as np
 import pandas as pd
 import re
 
+def apply_cocos_rigid_filters(df, category_name, base_dir):
+    """
+    Dynamically loads the prototype JSON file for the category and filters df
+    to only keep laptops that satisfy all rigid properties (positive and negative).
+    """
+    filename = category_name.capitalize() if category_name.lower() != 'everyday' else 'Everyday'
+    prototype_path = os.path.join(base_dir, f'../../data/prototypes/{filename}.json')
+    if not os.path.exists(prototype_path):
+        return df
+
+    try:
+        with open(prototype_path, 'r', encoding='utf-8') as f:
+            raw_data = json.load(f)
+        
+        category_key = list(raw_data.keys())[0]
+        concept_data = raw_data[category_key]
+        
+        filtered_df = df.copy()
+        
+        for col_name, attributes in concept_data.items():
+            if col_name not in filtered_df.columns:
+                continue
+                
+            for attr, val in attributes.items():
+                if float(val) >= 1.0:  # Rigid property
+                    is_negative = attr.startswith('-')
+                    clean_attr = attr.lstrip('-').strip()
+                    
+                    if col_name in ['RAM', 'ScreenSize']:
+                        try:
+                            attr_val = float(clean_attr)
+                            col_vals = pd.to_numeric(filtered_df[col_name], errors='coerce')
+                            if is_negative:
+                                filtered_df = filtered_df[col_vals != attr_val]
+                            else:
+                                filtered_df = filtered_df[col_vals == attr_val]
+                        except (ValueError, TypeError):
+                            pass
+                    elif col_name == 'DedicatedGPU':
+                        is_true = clean_attr.lower() == 'true'
+                        col_vals = filtered_df[col_name].astype(bool)
+                        if is_negative:
+                            filtered_df = filtered_df[col_vals != is_true]
+                        else:
+                            filtered_df = filtered_df[col_vals == is_true]
+                    else:
+                        col_str = filtered_df[col_name].astype(str)
+                        if is_negative:
+                            filtered_df = filtered_df[~col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+                        else:
+                            filtered_df = filtered_df[col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+                            
+        return filtered_df
+    except Exception as e:
+        print(f"Error applying dynamic COCOS filters for {category_name}: {e}")
+        return df
 
 def perform_semantic_search(query, client_filters, df, embedding_model, laptop_embeddings):
     """
@@ -29,6 +87,59 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
 
     # Prepare safe, normalized strings
     query_lower = query.lower()
+
+    # Define keywords for intent detection
+    gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
+    workstation_keywords = ['workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione']
+    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 'programmare', 'sviluppare']
+    study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
+                      'scuola']
+    portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
+    media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
+                      'serie tv']
+    budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
+    office_keywords = ['office', 'business', 'lavoro', 'ufficio', 'azienda']
+    professional_keywords = ['professional', 'professionista', 'developer', 'programmatore']
+    everyday_keywords = ['everyday', 'giornaliero', 'casa', 'standard', 'base']
+
+    # Detect user search intents
+    is_gaming_query = any(k in query_lower for k in gaming_keywords)
+    is_workstation_query = any(k in query_lower for k in workstation_keywords) or 'workstation' in query_lower
+    is_creative_query = any(k in query_lower for k in creative_keywords) and not is_workstation_query
+    is_study_query = any(k in query_lower for k in study_keywords)
+    is_portability_query = any(k in query_lower for k in portability_keywords)
+    is_media_query = any(k in query_lower for k in media_keywords)
+    is_budget_query = any(k in query_lower for k in budget_keywords)
+    is_office_query = any(k in query_lower for k in office_keywords)
+    is_professional_query = any(k in query_lower for k in professional_keywords)
+    is_everyday_query = any(k in query_lower for k in everyday_keywords)
+
+    # ==========================================
+    # Strict Category Filtering (Ontology COCOS Respect)
+    # ==========================================
+    # Dynamically apply rigid properties from COCOS files (no hardcoded specs)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    if is_gaming_query:
+        df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
+    if is_workstation_query:
+        df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
+    if is_creative_query:
+        df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
+    if is_study_query:
+        df = apply_cocos_rigid_filters(df, 'Education', base_dir)
+    if is_portability_query:
+        df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
+        weight_temp = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
+        screen_temp = pd.to_numeric(df.get('ScreenSize', 0.0), errors='coerce').fillna(0.0)
+        df = df[(screen_temp <= 14.5) & (weight_temp <= 1.5)]
+    if is_office_query:
+        df = apply_cocos_rigid_filters(df, 'Office', base_dir)
+    if is_professional_query:
+        df = apply_cocos_rigid_filters(df, 'Professional', base_dir)
+    if is_everyday_query:
+        df = apply_cocos_rigid_filters(df, 'Everyday', base_dir)
+
+    # Prepare helper series after filtering to ensure index alignment
     cpu_str = df['CPU'].astype(str).str.lower() if 'CPU' in df.columns else pd.Series("", index=df.index)
     gpu_str = df['GPU'].astype(str).str.lower() if 'GPU' in df.columns else pd.Series("", index=df.index)
     os_str = df['OS'].astype(str).str.lower() if 'OS' in df.columns else pd.Series("", index=df.index)
@@ -41,7 +152,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     weight_numeric = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
     price_numeric = pd.to_numeric(df.get('Price', 1000.0), errors='coerce').fillna(1000.0)
     year_numeric = pd.to_numeric(df.get('Year', current_year), errors='coerce').fillna(current_year)
-    dedicated_gpu = df.get('DedicatedGPU', pd.Series([False] * len(df))).fillna(False).astype(bool)
+    dedicated_gpu = df.get('DedicatedGPU', pd.Series([False] * len(df), index=df.index)).fillna(False).astype(bool)
 
     # ==========================================
     # 2. DATA QUALITY PERCENTAGE PENALTIES
@@ -61,7 +172,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     is_chromebook = os_str.str.contains('chrome', na=False) | model_str.str.contains('chromebook', na=False)
 
     # B. Percentage Malus for extremely small storage (16GB, 32GB, 64GB)
-    is_tiny_storage = storage_str.str.contains(r'\b(16|32|64)\s*gb\b|\b(16|32|64)gb\b', na=False)
+    is_tiny_storage = storage_str.str.contains(r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b', na=False)
     df.loc[is_tiny_storage & ~is_chromebook, 'Score'] *= 0.75  # -25% penalty
     df.loc[is_tiny_storage & is_chromebook, 'Score'] *= 0.90  # -10% penalty
 
@@ -80,23 +191,6 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     # 3. Hybrid Intent Scoring Heuristics
     # ==========================================
 
-    gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
-    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'cad', 'design', 'creativo', 'workstation',
-                         'sviluppo', 'programming']
-    study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
-                      'scuola']
-    portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
-    media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
-                      'serie tv']
-    budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
-
-    is_gaming_query = any(k in query_lower for k in gaming_keywords)
-    is_creative_query = any(k in query_lower for k in creative_keywords)
-    is_study_query = any(k in query_lower for k in study_keywords)
-    is_portability_query = any(k in query_lower for k in portability_keywords)
-    is_media_query = any(k in query_lower for k in media_keywords)
-    is_budget_query = any(k in query_lower for k in budget_keywords)
-
     # --- EXECUTE HEURISTIC ADJUSTMENTS ---
     if is_gaming_query:
         no_ded_gpu = ~dedicated_gpu
@@ -107,7 +201,7 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
             ~gpu_str.str.contains(r'780m|680m', na=False))
         df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
 
-    if is_creative_query:
+    if is_creative_query or is_workstation_query:
         df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
         df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
 
@@ -200,8 +294,21 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         if gpu_val:
             df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
 
+        store_val = client_filters.get('store')
+        if store_val:
+            df = df[df['Store'].astype(str).str.contains(store_val, case=False, na=False)]
+
     if df.empty:
-        return pd.DataFrame()
+        df = df.copy()
+        df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
+        return df
+
+    # Filter by affinity score threshold (Score >= 50.0)
+    df = df[df['Score'] >= 50.0]
+    if df.empty:
+        df = df.copy()
+        df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
+        return df
 
     # 5. Clean up, format columns, and sort
     df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'], inplace=True, errors='ignore')
@@ -214,4 +321,4 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     )
     df.drop(columns=['Price_is_zero'], inplace=True, errors='ignore')
 
-    return df.head(100).copy()
+    return df.copy()

@@ -16,6 +16,7 @@ interface SearchButtonProps {
         storage: string;
         processor: string;
         graphics: string;
+        store: string;
         budget: { min: number; max: number };
     };
     setLoading?: (loading: boolean) => void;
@@ -38,6 +39,15 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     const { setAlert } = useAppState();
     const { t } = useLanguage();
     
+    const scrollToLoader = () => {
+        setTimeout(() => {
+            const btn = document.getElementById('find-laptop-button');
+            if (btn) {
+                btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 100);
+    };
+
     const handleClick = async () => {
         if (searchMode === 'semantic') {
             const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
@@ -48,6 +58,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             
             setAlert('');
             if (setLoading) setLoading(true);
+            scrollToLoader();
             if (setLaptops) setLaptops([]);
             
             try {
@@ -75,6 +86,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             
             setAlert('');
             if (setLoading) setLoading(true);
+            scrollToLoader();
             if (setLaptops) setLaptops([]);
             
             try {
