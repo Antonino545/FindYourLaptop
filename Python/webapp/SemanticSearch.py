@@ -213,8 +213,8 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
 
     # Define keywords for intent detection
     gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
-    workstation_keywords = ['workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione']
-    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 'programmare', 'sviluppare']
+    workstation_keywords = ['workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione', 'autocad', 'revit', 'solidworks', 'catia', 'architettura', 'architect']
+    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 'programmare', 'sviluppare', 'blender', 'premiere', 'after effects', 'montaggio video', 'video editing']
     study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
                       'scuola']
     portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
@@ -249,7 +249,13 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if is_gaming_query:
         df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
     if is_workstation_query:
-        df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
+        # Only apply restrictive Workstation COCOS for explicit "workstation" keyword
+        explicit_workstation = any(k in query_lower for k in ['workstation', 'work-station', 'calcolo pesante'])
+        if explicit_workstation:
+            df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
+        else:
+            # Software-triggered (autocad, revit, etc.) — use Creative filters which are less restrictive
+            df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
     if is_creative_query:
         df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
     if is_study_query:
@@ -331,6 +337,11 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if is_creative_query or is_workstation_query:
         df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
         df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
+        # Boost good hardware for creative/workstation intent
+        df.loc[dedicated_gpu, 'Score'] += 10.0
+        df.loc[(ram_numeric >= 16.0), 'Score'] += 8.0
+        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
+        df.loc[cpu_str.str.contains(r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra', na=False), 'Score'] += 5.0
 
     if is_portability_query:
         df.loc[(weight_numeric > 0.1) & (weight_numeric <= 1.5), 'Score'] *= 1.15
@@ -353,9 +364,22 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         df.loc[cpu_str.str.contains(r'h\b|hx\b', na=False), 'Score'] *= 0.85 # Penalize power hungry CPUs
         
     if is_power_query:
+        # --- Strong penalties for low-end hardware ---
+        # Crush low-end CPUs (Celeron, Pentium, Atom, etc.) — these are the opposite of "high performance"
+        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo', na=False), 'Score'] *= 0.3
+        # Penalize integrated GPUs when user wants power
+        is_integrated_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
+            ~gpu_str.str.contains(r'780m|680m|arc', na=False))
+        df.loc[is_integrated_gpu & ~dedicated_gpu, 'Score'] *= 0.5
+        # Aggressively penalize very low RAM
+        df.loc[(ram_numeric <= 4.0), 'Score'] *= 0.4
+        df.loc[(ram_numeric < 8.0) & (ram_numeric > 4.0), 'Score'] *= 0.6
+
+        # --- Bonuses for high-end hardware ---
+        df.loc[dedicated_gpu, 'Score'] += 8.0
         df.loc[(ram_numeric >= 16.0), 'Score'] += 10.0
-        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(pro|max)', na=False), 'Score'] += 10.0
-        df.loc[(ram_numeric < 8.0), 'Score'] *= 0.6
+        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
+        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)', na=False), 'Score'] += 10.0
 
     if is_study_query:
         if is_gaming_query:

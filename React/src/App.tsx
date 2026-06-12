@@ -9,7 +9,7 @@ import SearchButton from './components/SearchButton';
 import SelectedFiltersSummary from './components/SelectedFiltersSummary';
 import FloatingComparisonBar from './components/FloatingComparisonBar';
 import ComparisonModal from './components/ComparisonModal';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { CategoryData } from './lib/CategoryData';
 import { INSPIRING_PROMPTS } from './lib/InspiringPrompts';
 import AlertContainer from './components/AlertContainer';
@@ -48,6 +48,17 @@ function MainApp() {
     const [showComparisonModal, setShowComparisonModal] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
     const { setAlert, setLoading, setLaptops, loading } = useAppState();
+
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+    useEffect(() => {
+        const textarea = textareaRef.current;
+        if (textarea) {
+            textarea.style.height = 'auto';
+            const nextHeight = Math.min(textarea.scrollHeight, 200);
+            textarea.style.height = `${nextHeight}px`;
+        }
+    }, [semanticQuery]);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -284,7 +295,7 @@ function MainApp() {
                                                 <button
                                                     onClick={triggerSearch}
                                                     type="button"
-                                                    className="absolute left-0 flex items-center pl-4 text-[#89b4fa] hover:text-[#cba6f7] transition-colors focus:outline-none"
+                                                    className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center pl-4 text-[#89b4fa] hover:text-[#cba6f7] transition-colors focus:outline-none"
                                                     title={t('findLaptop') || 'Search'}
                                                     disabled={loading}
                                                 >
@@ -292,19 +303,21 @@ function MainApp() {
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                                     </svg>
                                                 </button>
-                                                <input
-                                                    type="text"
-                                                    className="w-full pl-11 pr-24 py-3.5 bg-[#313244] border border-[#45475a] text-[#cdd6f4] rounded-full focus:outline-none focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] transition-all placeholder-[#a6adc8] shadow-inner text-base"
+                                                <textarea
+                                                    ref={textareaRef}
+                                                    rows={1}
+                                                    className="w-full pl-11 pr-24 py-3 bg-[#313244] border border-[#45475a] text-[#cdd6f4] rounded-[24px] focus:outline-none focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] transition-all placeholder-[#a6adc8] shadow-inner text-base resize-none overflow-hidden"
                                                     placeholder={t('searchPlaceholder') || "Descrivi il computer ideale (es. 'laptop da gaming per ufficio', 'portatile economico da viaggio')..."}
                                                     value={semanticQuery}
                                                     onChange={(e) => setSemanticQuery(e.target.value)}
                                                     onKeyDown={(e) => {
-                                                        if (e.key === 'Enter') {
+                                                        if (e.key === 'Enter' && !e.shiftKey) {
+                                                            e.preventDefault();
                                                             triggerSearch();
                                                         }
                                                     }}
                                                 />
-                                                <div className="absolute right-0 flex items-center pr-3 space-x-1">
+                                                <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-3 space-x-1">
                                                     {semanticQuery && (
                                                         <button 
                                                             onClick={() => setSemanticQuery('')}
