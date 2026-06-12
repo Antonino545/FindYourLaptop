@@ -30,5 +30,5 @@ ENV PYTHONUNBUFFERED=1
 # Expose the port Hugging Face Spaces expects
 EXPOSE 7860
 
-# Run the application using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:7860", "--timeout", "120", "--pythonpath", "Python", "webapp.app:app"]
+# Run the application using Gunicorn with explicit request and output logging
+CMD ["gunicorn", "--bind", "0.0.0.0:7860", "--timeout", "120", "--pythonpath", "Python", "--access-logfile", "-", "--capture-output", "--log-level", "info", "webapp.app:app"]
