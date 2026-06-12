@@ -12,6 +12,7 @@ import {
     ArrowRight, 
     Search, 
     Check, 
+    ChevronDown,
     Trash2,
     Euro
 } from 'lucide-react';
@@ -50,6 +51,7 @@ interface GuidedFinderWizardProps {
     ramOptions: { value: number; label: string }[];
     storageOptions: { value: string; label: string }[];
     processorOptions: { value: string; label: string }[];
+    graphicsOptions: { value: string; label: string }[];
     brandOptions: { value: string; label: string }[];
     gpuTypeOptions: { value: string; label: string }[];
     screenSizeOptions: { value: string; label: string }[];
@@ -72,6 +74,8 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     osOptions,
     ramOptions,
     storageOptions,
+    processorOptions,
+    graphicsOptions,
     brandOptions,
     gpuTypeOptions,
     screenSizeOptions,
@@ -79,7 +83,11 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 }) => {
     const { t, language } = useLanguage();
     const [currentStep, setCurrentStep] = useState(1);
+    const [smartRecCpu, setSmartRecCpu] = useState<'intel' | 'amd'>('intel');
+    const [smartRecGpu, setSmartRecGpu] = useState<'nvidia' | 'amd'>('nvidia');
+    const [showAdvancedSpecs, setShowAdvancedSpecs] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const advancedFiltersRef = useRef<HTMLDivElement>(null);
 
     // Auto-adjust textarea height in Step 1
     useEffect(() => {
@@ -108,17 +116,29 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         }
     }, [semanticQuery, currentStep]);
 
+    // Scroll advanced filters into view when expanded
+    useEffect(() => {
+        if (showAdvancedSpecs && advancedFiltersRef.current) {
+            const timer = setTimeout(() => {
+                advancedFiltersRef.current?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 150);
+            return () => clearTimeout(timer);
+        }
+    }, [showAdvancedSpecs]);
+
     // Steps list
     const steps = [
         { id: 1, name: t('wizard_step_usage') },
         { id: 2, name: t('wizard_step_budget') },
-        { id: 3, name: t('wizard_step_specs') },
-        { id: 4, name: t('wizard_step_confirm') }
+        { id: 3, name: t('wizard_step_confirm') }
     ];
 
     // Navigation logic
     const handleNext = () => {
-        if (currentStep < 4) {
+        if (currentStep < 3) {
             setCurrentStep(currentStep + 1);
         }
     };
@@ -261,7 +281,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             if (diffX > 0) {
                 handleBack();
             } else {
-                if (currentStep < 4 && isStep1Valid()) {
+                if (currentStep < 3 && isStep1Valid()) {
                     handleNext();
                 }
             }
@@ -781,329 +801,10 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                         </div>
                     )}
 
-                    {/* ================= STEP 3: HARDWARE SPECS ================= */}
+                    {/* ================= STEP 3: SUMMARY & OPTIONAL SPECS ================= */}
                     {currentStep === 3 && (
                         <div className="animate-slide-in">
-                            <div className="text-center mb-3.5 md:mb-6">
-                                <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-1.5">
-                                    {t('advancedFilters')}
-                                </h2>
-                                <p className="text-[#a6adc8] text-xs sm:text-base">
-                                    {t('wizard_specs_subtitle')}
-                                </p>
-                            </div>
-
-                            {/* Smart Recommendations Alert Block */}
-                            {recInfo.type && (
-                                <div className={`mb-3 md:mb-6 p-3 md:p-4.5 rounded-2xl border flex flex-row items-center justify-between gap-3 transition-all duration-300 ${
-                                    isRecommendationApplied()
-                                        ? 'bg-[#a6e3a1]/10 border-[#a6e3a1] text-[#a6e3a1]'
-                                        : 'bg-[#cba6f7]/10 border-[#cba6f7] text-[#cba6f7]'
-                                }`}>
-                                    <div className="flex items-start gap-2.5">
-                                        <div className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
-                                            isRecommendationApplied() ? 'bg-[#a6e3a1]/10' : 'bg-[#cba6f7]/10'
-                                        }`}>
-                                            <Zap className="w-4 h-4" />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-extrabold text-xs sm:text-sm text-white">
-                                                {t('wizard_smart_rec_title')} {recInfo.title}
-                                            </h4>
-                                            <p className="text-[10px] sm:text-xs text-[#bac2de] mt-0.5 leading-normal max-w-[180px] xs:max-w-none">
-                                                {recInfo.desc}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={applySmartRecommendations}
-                                        disabled={isRecommendationApplied()}
-                                        className={`px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-extrabold shrink-0 transition-all duration-200 cursor-pointer border-0 ${
-                                            isRecommendationApplied()
-                                                ? 'bg-[#a6e3a1]/20 text-[#a6e3a1] cursor-default'
-                                                : 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] hover:scale-105 active:scale-95 shadow-md shadow-[#cba6f7]/10'
-                                        }`}
-                                    >
-                                        {isRecommendationApplied() ? '✓ Applica' : t('wizard_smart_rec_apply')}
-                                    </button>
-                                </div>
-                            )}
-
-                            {/* Row-Based Option Selectors */}
-                            <div className="space-y-3.5 md:space-y-5 bg-[#1e1e2e]/30 border border-[#313244]/85 p-3.5 md:p-6 rounded-2xl max-h-[180px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
-                                {/* OS Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#cba6f7] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Laptop className="w-4 h-4 shrink-0" />
-                                        <span>{t('osLabel')}</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('os', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.os === ''
-                                                    ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('osAll')}
-                                        </button>
-                                        {osOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('os', opt.value)}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.os === opt.value
-                                                        ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {getDisplayValue('os', opt.value, t)}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* RAM Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#a6e3a1] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Zap className="w-4 h-4 shrink-0" />
-                                        <span>RAM</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('ram', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.ram === ''
-                                                    ? 'bg-[#a6e3a1] text-[#1e1e2e] border-[#a6e3a1] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#a6e3a1]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('ramAll')}
-                                        </button>
-                                        {ramOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('ram', opt.value.toString())}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.ram === opt.value.toString()
-                                                        ? 'bg-[#a6e3a1] text-[#1e1e2e] border-[#a6e3a1] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#a6e3a1]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {opt.label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Storage Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#f5c2e7] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <HardDrive className="w-4 h-4 shrink-0" />
-                                        <span>{t('storage')}</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('storage', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.storage === ''
-                                                    ? 'bg-[#f5c2e7] text-[#1e1e2e] border-[#f5c2e7] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f5c2e7]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('storageAll')}
-                                        </button>
-                                        {storageOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('storage', opt.value)}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.storage === opt.value
-                                                        ? 'bg-[#f5c2e7] text-[#1e1e2e] border-[#f5c2e7] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f5c2e7]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {opt.label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* GPU Type Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#89b4fa] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Cpu className="w-4 h-4 shrink-0" />
-                                        <span>GPU</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('gpuType', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.gpuType === ''
-                                                    ? 'bg-[#89b4fa] text-[#1e1e2e] border-[#89b4fa] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89b4fa]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('gpuAll')}
-                                        </button>
-                                        {gpuTypeOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('gpuType', opt.value)}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.gpuType === opt.value
-                                                        ? 'bg-[#89b4fa] text-[#1e1e2e] border-[#89b4fa] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89b4fa]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {t(opt.label)}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Screen Size Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#89dceb] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Monitor className="w-4 h-4 shrink-0" />
-                                        <span>{t('screen')}</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('screenSize', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.screenSize === ''
-                                                    ? 'bg-[#89dceb] text-[#1e1e2e] border-[#89dceb] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89dceb]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            <div className="flex items-center gap-1.5">
-                                                {renderScreenSizeIcon('', filters.screenSize === '')}
-                                                <span>{t('screenSizeAll')}</span>
-                                            </div>
-                                        </button>
-                                        {screenSizeOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('screenSize', opt.value)}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.screenSize === opt.value
-                                                        ? 'bg-[#89dceb] text-[#1e1e2e] border-[#89dceb] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89dceb]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                <div className="flex items-center gap-1.5">
-                                                    {renderScreenSizeIcon(opt.value, filters.screenSize === opt.value)}
-                                                    <span>{t(opt.label)}</span>
-                                                </div>
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Special Features Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
-                                    <div className="flex items-center gap-2 text-[#fab387] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Sliders className="w-4 h-4 shrink-0" />
-                                        <span>{t('specialFeaturesLabel')}</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('feature', '')}
-                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                filters.feature === ''
-                                                    ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('specialFeaturesAll')}
-                                        </button>
-                                        {featureOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('feature', opt.value)}
-                                                className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                                                    filters.feature === opt.value
-                                                        ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {t(opt.label)}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Brand Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-2">
-                                    <div className="flex items-center gap-2 text-[#b4befe] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
-                                        <Tag className="w-4 h-4 shrink-0" />
-                                        <span>{t('brandLabel')}</span>
-                                    </div>
-                                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleFilterChange('brand', '')}
-                                            className={`px-2 py-2 rounded-xl text-[10px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer col-span-3 sm:col-span-2 ${
-                                                filters.brand === ''
-                                                    ? 'bg-[#b4befe] text-[#1e1e2e] border-[#b4befe] shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold'
-                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#b4befe]/50 hover:bg-[#313244]/80'
-                                            }`}
-                                        >
-                                            {t('brandAll')}
-                                        </button>
-                                        {brandOptions.map(opt => (
-                                            <button
-                                                key={opt.value}
-                                                type="button"
-                                                onClick={() => handleFilterChange('brand', opt.value)}
-                                                className={`px-2 py-2 rounded-xl text-[10px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer text-center truncate ${
-                                                    filters.brand === opt.value
-                                                        ? 'bg-[#b4befe] text-[#1e1e2e] border-[#b4befe] shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold'
-                                                        : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#b4befe]/50 hover:bg-[#313244]/80'
-                                                }`}
-                                            >
-                                                {opt.label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Reset option */}
-                            {hasActiveSpecs && (
-                                <div className="mt-3 flex justify-end">
-                                    <button
-                                        type="button"
-                                        onClick={resetSpecs}
-                                        className="text-[#f38ba8] hover:underline font-bold text-xs flex items-center gap-1.5 cursor-pointer bg-transparent border-0"
-                                    >
-                                        <Trash2 className="w-3.5 h-3.5" />
-                                        {t('resetFilters')}
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {/* ================= STEP 4: SUMMARY & CONFIRM ================= */}
-                    {currentStep === 4 && (
-                        <div className="animate-slide-in">
-                            <div className="text-center mb-8">
+                            <div className="text-center mb-6">
                                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
                                     {t('wizard_confirm_subtitle').split(". ")[0] + "."}
                                 </h2>
@@ -1113,35 +814,37 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                             </div>
 
                             {/* Ticket-style Summary Card */}
-                            <div className="bg-[#1e1e2e]/60 border border-[#313244]/80 rounded-3xl p-6 mb-8 max-w-xl mx-auto shadow-xl relative border-t-white/3 border-l-white/3 overflow-hidden select-none">
+                            <div className="bg-[#1e1e2e]/60 border border-[#313244]/80 rounded-3xl p-6 mb-6 max-w-xl mx-auto shadow-xl relative border-t-white/3 border-l-white/3 overflow-hidden select-none animate-slide-in">
                                 {/* Ticket top notches for premium ticket effect */}
-                                <div className="absolute top-1/2 -left-3 w-6 h-6 bg-[#181825] rounded-full border-r border-[#313244]/80 -translate-y-1/2 pointer-events-none" />
-                                <div className="absolute top-1/2 -right-3 w-6 h-6 bg-[#181825] rounded-full border-l border-[#313244]/80 -translate-y-1/2 pointer-events-none" />
+                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#cba6f7] to-[#89b4fa]" />
+                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-6 bg-[#181825] rounded-full border border-[#313244]" />
+                                <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#181825] rounded-full border border-[#313244]" />
+                                <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#181825] rounded-full border border-[#313244]" />
                                 
-                                <div className="space-y-4 px-2">
-                                    {/* Search Mode */}
-                                    <div className="flex justify-between items-center border-b border-[#313244]/50 pb-3">
-                                        <span className="text-[#a6adc8] text-xs font-bold uppercase tracking-wider">{t('wizard_summary_mode')}</span>
-                                        <span className="text-sm font-extrabold text-white">
-                                            {searchMode === 'semantic' ? '🤖 AI Semantic Search' : '🧩 Classic Categories'}
-                                        </span>
-                                    </div>
-
-                                    {/* Details */}
+                                <div className="flex flex-col gap-4.5 mt-2">
+                                    {/* Mode & Description summary */}
                                     <div className="flex justify-between items-start border-b border-[#313244]/50 pb-3">
-                                        <span className="text-[#a6adc8] text-xs font-bold uppercase tracking-wider">{t('wizard_summary_desc')}</span>
-                                        <span className="text-sm font-extrabold text-white text-right max-w-xs break-words">
-                                            {searchMode === 'semantic' 
-                                                ? `"${semanticQuery}"`
-                                                : [
-                                                    selectedCategories.primary ? t(CategoryData.categories.find(c => c.id === selectedCategories.primary)?.titleKey || '') : '',
-                                                    selectedCategories.secondary ? t(CategoryData.categories.find(c => c.id === selectedCategories.secondary)?.titleKey || '') : ''
-                                                  ].filter(Boolean).join(' + ')
-                                            }
-                                        </span>
+                                        <div className="flex flex-col gap-0.5">
+                                            <span className="text-[#a6adc8] text-xs font-bold uppercase tracking-wider">{t('wizard_summary_mode')}</span>
+                                            <span className="text-sm font-extrabold text-white">
+                                                {searchMode === 'semantic' ? '🤖 AI Semantic Search' : '🧩 Classic Categories'}
+                                            </span>
+                                        </div>
+                                        <div className="flex flex-col items-end gap-0.5 max-w-[200px] text-right">
+                                            <span className="text-[#a6adc8] text-xs font-bold uppercase tracking-wider">{t('wizard_summary_desc')}</span>
+                                            <span className="text-sm font-bold text-white truncate max-w-full">
+                                                {searchMode === 'semantic' 
+                                                    ? `"${semanticQuery || t('none')}"`
+                                                    : [
+                                                        selectedCategories.primary ? t(CategoryData.categories.find(c => c.id === selectedCategories.primary)?.titleKey || '') : '',
+                                                        selectedCategories.secondary ? t(CategoryData.categories.find(c => c.id === selectedCategories.secondary)?.titleKey || '') : ''
+                                                      ].filter(Boolean).join(' + ')
+                                                }
+                                            </span>
+                                        </div>
                                     </div>
 
-                                    {/* Budget */}
+                                    {/* Budget summary */}
                                     <div className="flex justify-between items-center border-b border-[#313244]/50 pb-3">
                                         <span className="text-[#a6adc8] text-xs font-bold uppercase tracking-wider">{t('wizard_summary_budget')}</span>
                                         <span className="text-sm font-extrabold text-[#cba6f7] bg-[#cba6f7]/10 border border-[#cba6f7]/20 px-3 py-0.5 rounded-lg shadow-sm">
@@ -1169,9 +872,19 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                                                         Disk: {getDisplayValue('storage', filters.storage, t)}
                                                     </span>
                                                 )}
+                                                {filters.processor && (
+                                                    <span className="text-xs bg-[#313244]/80 px-3 py-1.5 rounded-full text-[#cdd6f4] border border-[#45475a] font-bold shadow-sm">
+                                                        CPU: {getDisplayValue('processor', filters.processor, t)}
+                                                    </span>
+                                                )}
                                                 {filters.gpuType && (
                                                     <span className="text-xs bg-[#313244]/80 px-3 py-1.5 rounded-full text-[#cdd6f4] border border-[#45475a] font-bold shadow-sm">
                                                         GPU: {t(filters.gpuType === 'dedicated' ? 'gpuTypeDedicated' : 'gpuTypeIntegrated')}
+                                                    </span>
+                                                )}
+                                                {filters.graphics && (
+                                                    <span className="text-xs bg-[#313244]/80 px-3 py-1.5 rounded-full text-[#cdd6f4] border border-[#45475a] font-bold shadow-sm">
+                                                        GPU Brand: {getDisplayValue('graphics', filters.graphics, t)}
                                                     </span>
                                                 )}
                                                 {filters.screenSize && (
@@ -1198,6 +911,468 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                                     </div>
                                 </div>
                             </div>
+
+                            {/* Collapsible Advanced Filters Section */}
+                            <div 
+                                ref={advancedFiltersRef} 
+                                className="max-w-xl mx-auto mb-6 scroll-mt-6"
+                                style={{ scrollMarginTop: '24px' }}
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAdvancedSpecs(!showAdvancedSpecs)}
+                                    className="w-full flex items-center justify-between p-3.5 bg-[#1e1e2e]/40 hover:bg-[#1e1e2e]/75 border border-[#313244]/80 rounded-2xl text-xs sm:text-sm font-extrabold text-white transition-all duration-200 cursor-pointer border-0"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <Sliders className="w-4 h-4 text-[#cba6f7]" />
+                                        <span>{t('advancedFilters')} ({t('optional') || 'Opzionale'})</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-[10px] bg-[#cba6f7]/15 text-[#cba6f7] px-2.5 py-0.5 rounded-full border border-[#cba6f7]/25 font-bold">
+                                            {showAdvancedSpecs ? t('wizard_hide') : t('wizard_show')}
+                                        </span>
+                                        <ChevronDown className={`w-4 h-4 text-[#cba6f7] transition-transform duration-300 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
+                                    </div>
+                                </button>
+
+                                {showAdvancedSpecs && (
+                                    <div className="mt-3.5 p-3.5 sm:p-5 bg-[#1e1e2e]/25 border border-[#313244]/60 rounded-2xl animate-slide-in">
+                                        {/* Smart Recommendations Alert Block */}
+                                        {recInfo.type && (
+                                            <div className={`mb-3 md:mb-6 p-3 md:p-4 rounded-2xl border flex flex-col justify-between gap-3.5 transition-all duration-300 ${
+                                                isRecommendationApplied()
+                                                    ? 'bg-[#a6e3a1]/10 border-[#a6e3a1] text-[#a6e3a1]'
+                                                    : 'bg-[#cba6f7]/10 border-[#cba6f7] text-[#cba6f7]'
+                                            }`}>
+                                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full">
+                                                    <div className="flex items-start gap-2.5">
+                                                        <div className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
+                                                            isRecommendationApplied() ? 'bg-[#a6e3a1]/10' : 'bg-[#cba6f7]/10'
+                                                        }`}>
+                                                            <Zap className="w-4 h-4" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className="font-extrabold text-xs sm:text-sm text-white">
+                                                                {t('wizard_smart_rec_title')} {recInfo.title}
+                                                            </h4>
+                                                            <p className="text-[10px] sm:text-xs text-[#bac2de] mt-0.5 leading-normal max-w-xl">
+                                                                {recInfo.desc}
+                                                            </p>
+                                                            
+                                                            {/* Brand Toggles inside the Recommendation Box */}
+                                                            <div className="flex flex-wrap gap-2.5 mt-2.5">
+                                                                {/* CPU Choice toggle */}
+                                                                <div className="flex items-center gap-1 bg-[#1e1e2e]/60 p-0.5 px-1 rounded-lg border border-[#313244]/65">
+                                                                    <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">CPU:</span>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setSmartRecCpu('intel')}
+                                                                        className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
+                                                                            smartRecCpu === 'intel'
+                                                                                ? 'bg-[#89b4fa] text-[#1e1e2e]'
+                                                                                : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                                        }`}
+                                                                    >
+                                                                        Intel
+                                                                    </button>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setSmartRecCpu('amd')}
+                                                                        className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
+                                                                            smartRecCpu === 'amd'
+                                                                                ? 'bg-[#f9e2af] text-[#1e1e2e]'
+                                                                                : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                                        }`}
+                                                                    >
+                                                                        AMD
+                                                                    </button>
+                                                                </div>
+
+                                                                {/* GPU Choice toggle */}
+                                                                <div className="flex items-center gap-1 bg-[#1e1e2e]/60 p-0.5 px-1 rounded-lg border border-[#313244]/65">
+                                                                    <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">GPU:</span>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setSmartRecGpu('nvidia')}
+                                                                        className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
+                                                                            smartRecGpu === 'nvidia'
+                                                                                ? 'bg-[#a6e3a1] text-[#1e1e2e]'
+                                                                                : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                                        }`}
+                                                                    >
+                                                                        NVIDIA
+                                                                    </button>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setSmartRecGpu('amd')}
+                                                                        className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
+                                                                            smartRecGpu === 'amd'
+                                                                                ? 'bg-[#fab387] text-[#1e1e2e]'
+                                                                                : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                                        }`}
+                                                                    >
+                                                                        AMD
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={applySmartRecommendations}
+                                                        disabled={isRecommendationApplied()}
+                                                        className={`px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 transition-all duration-200 cursor-pointer border-0 w-full sm:w-auto text-center ${
+                                                            isRecommendationApplied()
+                                                                ? 'bg-[#a6e3a1]/20 text-[#a6e3a1] cursor-default'
+                                                                : 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] hover:scale-105 active:scale-95 shadow-md shadow-[#cba6f7]/10'
+                                                        }`}
+                                                    >
+                                                        {isRecommendationApplied() ? '✓ Applica' : t('wizard_smart_rec_apply')}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {/* Row-Based Option Selectors */}
+                                        <div className="space-y-3.5 md:space-y-5 bg-[#1e1e2e]/30 border border-[#313244]/85 p-3.5 md:p-6 rounded-2xl max-h-[180px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
+                                            {/* OS Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#cba6f7] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Laptop className="w-4 h-4 shrink-0" />
+                                                    <span>{t('osLabel')}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('os', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.os === ''
+                                                                ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('osAll')}
+                                                    </button>
+                                                    {osOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('os', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.os === opt.value
+                                                                    ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {getDisplayValue('os', opt.value, t)}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* RAM Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#a6e3a1] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Zap className="w-4 h-4 shrink-0" />
+                                                    <span>RAM</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('ram', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.ram === ''
+                                                                ? 'bg-[#a6e3a1] text-[#1e1e2e] border-[#a6e3a1] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#a6e3a1]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('ramAll')}
+                                                    </button>
+                                                    {ramOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('ram', opt.value.toString())}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.ram === opt.value.toString()
+                                                                    ? 'bg-[#a6e3a1] text-[#1e1e2e] border-[#a6e3a1] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#a6e3a1]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {opt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Storage Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#f5c2e7] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <HardDrive className="w-4 h-4 shrink-0" />
+                                                    <span>{t('storage')}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('storage', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.storage === ''
+                                                                ? 'bg-[#f5c2e7] text-[#1e1e2e] border-[#f5c2e7] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f5c2e7]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('storageAll')}
+                                                    </button>
+                                                    {storageOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('storage', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.storage === opt.value
+                                                                    ? 'bg-[#f5c2e7] text-[#1e1e2e] border-[#f5c2e7] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f5c2e7]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {opt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Processor Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#f9e2af] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Cpu className="w-4 h-4 shrink-0" />
+                                                    <span>{t('processorLabel')}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('processor', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.processor === ''
+                                                                ? 'bg-[#f9e2af] text-[#1e1e2e] border-[#f9e2af] shadow-[0_0_10px_rgba(249,226,175,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f9e2af]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('processorAll') || 'Tutti'}
+                                                    </button>
+                                                    {processorOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('processor', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.processor === opt.value
+                                                                    ? 'bg-[#f9e2af] text-[#1e1e2e] border-[#f9e2af] shadow-[0_0_10px_rgba(249,226,175,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f9e2af]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {opt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* GPU Type Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#89b4fa] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Cpu className="w-4 h-4 shrink-0" />
+                                                    <span>GPU</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('gpuType', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.gpuType === ''
+                                                                ? 'bg-[#89b4fa] text-[#1e1e2e] border-[#89b4fa] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89b4fa]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('gpuAll')}
+                                                    </button>
+                                                    {gpuTypeOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('gpuType', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.gpuType === opt.value
+                                                                    ? 'bg-[#89b4fa] text-[#1e1e2e] border-[#89b4fa] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89b4fa]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {t(opt.label)}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* GPU Brand Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#fab387] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Sliders className="w-4 h-4 shrink-0" />
+                                                    <span>{t('graphicsLabel') || 'Brand GPU'}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('graphics', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.graphics === ''
+                                                                ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('gpuAll') || 'Qualsiasi GPU'}
+                                                    </button>
+                                                    {graphicsOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('graphics', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.graphics === opt.value
+                                                                    ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {opt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Screen Size Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#89dceb] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Monitor className="w-4 h-4 shrink-0" />
+                                                    <span>{t('screen')}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('screenSize', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.screenSize === ''
+                                                                ? 'bg-[#89dceb] text-[#1e1e2e] border-[#89dceb] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89dceb]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-1.5">
+                                                            {renderScreenSizeIcon('', filters.screenSize === '')}
+                                                            <span>{t('screenSizeAll')}</span>
+                                                        </div>
+                                                    </button>
+                                                    {screenSizeOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('screenSize', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.screenSize === opt.value
+                                                                    ? 'bg-[#89dceb] text-[#1e1e2e] border-[#89dceb] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89dceb]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            <div className="flex items-center gap-1.5">
+                                                                {renderScreenSizeIcon(opt.value, filters.screenSize === opt.value)}
+                                                                <span>{t(opt.label)}</span>
+                                                            </div>
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Special Features Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-3 md:pb-4 border-b border-[#313244]/40">
+                                                <div className="flex items-center gap-2 text-[#fab387] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Sliders className="w-4 h-4 shrink-0" />
+                                                    <span>{t('specialFeaturesLabel')}</span>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('feature', '')}
+                                                        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                            filters.feature === ''
+                                                                ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('specialFeaturesAll')}
+                                                    </button>
+                                                    {featureOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('feature', opt.value)}
+                                                            className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                                                                filters.feature === opt.value
+                                                                    ? 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {t(opt.label)}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            {/* Brand Row */}
+                                            <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 pb-2">
+                                                <div className="flex items-center gap-2 text-[#b4befe] font-bold text-xs uppercase tracking-wider md:pt-2 select-none">
+                                                    <Tag className="w-4 h-4 shrink-0" />
+                                                    <span>{t('brandLabel')}</span>
+                                                </div>
+                                                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleFilterChange('brand', '')}
+                                                        className={`px-2 py-2 rounded-xl text-[10px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer col-span-3 sm:col-span-2 ${
+                                                            filters.brand === ''
+                                                                ? 'bg-[#b4befe] text-[#1e1e2e] border-[#b4befe] shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold'
+                                                                : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#b4befe]/50 hover:bg-[#313244]/80'
+                                                        }`}
+                                                    >
+                                                        {t('brandAll')}
+                                                    </button>
+                                                    {brandOptions.map(opt => (
+                                                        <button
+                                                            key={opt.value}
+                                                            type="button"
+                                                            onClick={() => handleFilterChange('brand', opt.value)}
+                                                            className={`px-2 py-2 rounded-xl text-[10px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer text-center truncate ${
+                                                                filters.brand === opt.value
+                                                                    ? 'bg-[#b4befe] text-[#1e1e2e] border-[#b4befe] shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold'
+                                                                    : 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#b4befe]/50 hover:bg-[#313244]/80'
+                                                            }`}
+                                                        >
+                                                            {opt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Reset option */}
+                                        {hasActiveSpecs && (
+                                            <div className="mt-3 flex justify-end">
+                                                <button
+                                                    type="button"
+                                                    onClick={resetSpecs}
+                                                    className="text-[#f38ba8] hover:underline font-bold text-xs flex items-center gap-1.5 cursor-pointer bg-transparent border-0"
+                                                >
+                                                    <Trash2 className="w-3.5 h-3.5" />
+                                                    {t('resetFilters')}
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     )}
                 </div>
@@ -1220,7 +1395,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     </button>
 
                     {/* Next/Find Button */}
-                    {currentStep < 4 ? (
+                    {currentStep < 3 ? (
                         <button
                             onClick={handleNext}
                             disabled={!isStep1Valid()}

@@ -736,11 +736,22 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
 
         cpu_val = client_filters.get('processor')
         if cpu_val:
-            df = df[df['CPU'].astype(str).str.contains(cpu_val, case=False, na=False)]
+            cpu_val_str = str(cpu_val).lower().strip()
+            if cpu_val_str.startswith('ryzen'):
+                cpu_val_mapped = cpu_val_str.replace('ryzen', 'r')
+            else:
+                cpu_val_mapped = cpu_val_str
+            df = df[df['CPU'].astype(str).str.contains(cpu_val_mapped, case=False, na=False)]
 
         gpu_val = client_filters.get('graphics')
         if gpu_val:
-            df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
+            gpu_val_lower = str(gpu_val).lower().strip()
+            if gpu_val_lower == 'nvidia':
+                df = df[df['GPU'].astype(str).str.contains(r'nvidia|rtx|gtx|geforce|quadro', case=False, na=False, regex=True)]
+            elif gpu_val_lower == 'amd':
+                df = df[df['GPU'].astype(str).str.contains(r'amd|radeon|rx', case=False, na=False, regex=True)]
+            else:
+                df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
 
         store_val = client_filters.get('store')
         if store_val:

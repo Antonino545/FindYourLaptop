@@ -216,6 +216,11 @@ function MainApp() {
         { value: 'integrated', label: 'gpuTypeIntegrated' }
     ];
 
+    const graphicsOptions = [
+        { value: 'nvidia', label: 'NVIDIA' },
+        { value: 'amd', label: 'AMD Radeon' }
+    ];
+
     const screenSizeOptions = [
         { value: 'compact', label: 'screenSizeCompact' },
         { value: 'medium', label: 'screenSizeMedium' },
@@ -254,6 +259,7 @@ function MainApp() {
                                         ramOptions={ramOptions}
                                         storageOptions={storageOptions}
                                         processorOptions={processorOptions}
+                                        graphicsOptions={graphicsOptions}
                                         brandOptions={brandOptions}
                                         gpuTypeOptions={gpuTypeOptions}
                                         screenSizeOptions={screenSizeOptions}
