@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
+import { getSimpleSpecExplanations, getSimpleModeLabels } from '../utils/simpleSpecs';
 
 interface Props {
     laptopGroup: Laptop[];
@@ -37,7 +38,9 @@ interface SpecItem {
 }
 
 const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare }) => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
+    const [simpleMode, setSimpleMode] = useState(false);
+    const modeLabels = getSimpleModeLabels(language);
     const [showStores, setShowStores] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
@@ -570,6 +573,74 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         );
     };
 
+    const renderSimpleSpecs = () => {
+        const simpleExplanations = getSimpleSpecExplanations(laptop, language);
+        
+        const simpleItems = [
+            {
+                key: 'CPU',
+                icon: Cpu,
+                bgColor: 'bg-[#cba6f7]/15 border-[#cba6f7]/25',
+                iconColor: 'text-[#cba6f7]'
+            },
+            {
+                key: 'RAM',
+                icon: Zap,
+                bgColor: 'bg-[#a6e3a1]/15 border-[#a6e3a1]/25',
+                iconColor: 'text-[#a6e3a1]'
+            },
+            {
+                key: 'GPU',
+                icon: Monitor,
+                bgColor: 'bg-[#89b4fa]/15 border-[#89b4fa]/25',
+                iconColor: 'text-[#89b4fa]'
+            },
+            {
+                key: 'Storage',
+                icon: HardDrive,
+                bgColor: 'bg-[#f5c2e7]/15 border-[#f5c2e7]/25',
+                iconColor: 'text-[#f5c2e7]'
+            },
+            {
+                key: 'Weight',
+                icon: Weight,
+                bgColor: 'bg-[#eba0ac]/15 border-[#eba0ac]/25',
+                iconColor: 'text-[#eba0ac]'
+            }
+        ];
+
+        return (
+            <div className="flex flex-col gap-3">
+                {simpleItems.map(item => {
+                    const data = simpleExplanations[item.key];
+                    if (!data) return null;
+                    const IconComponent = item.icon;
+
+                    return (
+                        <div
+                            key={item.key}
+                            className={`flex items-start gap-3 p-3 rounded-xl border ${item.bgColor} backdrop-blur-sm`}
+                        >
+                            <div className="flex-shrink-0 mt-0.5">
+                                <div className="p-1.5 rounded-lg bg-[#1e1e2e]/55 border border-white/5">
+                                    <IconComponent className={`w-3.5 h-3.5 ${item.iconColor}`} />
+                                </div>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <h4 className="text-[10px] font-bold text-[#a6adc8] uppercase tracking-wider mb-0.5">
+                                    {data.label}
+                                </h4>
+                                <p className="text-xs font-semibold text-[#cdd6f4] leading-relaxed">
+                                    {data.value}
+                                </p>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        );
+    };
+
     const renderStoreModal = () => {
         if (!showStores) return null;
         return (
@@ -680,7 +751,34 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
 
                     {renderTitleAndPrice()}
                     {renderScoreBar()}
-                    {renderSpecsGrid()}
+
+                    {/* Simplified Specifications Toggle (Excellent for non-technical parents/grandparents on mobile) */}
+                    <div className="flex justify-center p-0.5 rounded-xl bg-[#11111b]/55 border border-[#313244]/50 select-none">
+                        <button
+                            type="button"
+                            onClick={() => setSimpleMode(true)}
+                            className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
+                                simpleMode 
+                                    ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
+                                    : 'text-[#bac2de] hover:text-[#cdd6f4]'
+                            }`}
+                        >
+                            {modeLabels.simple}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setSimpleMode(false)}
+                            className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
+                                !simpleMode 
+                                    ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
+                                    : 'text-[#bac2de] hover:text-[#cdd6f4]'
+                            }`}
+                        >
+                            {modeLabels.tech}
+                        </button>
+                    </div>
+
+                    {simpleMode ? renderSimpleSpecs() : renderSpecsGrid()}
                 </CardContent>
             </Card>
             {renderStoreModal()}
