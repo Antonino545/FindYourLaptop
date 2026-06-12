@@ -19,7 +19,7 @@ export default function FloatingComparisonBar({
     if (comparisonList.length === 0) return null;
 
     return (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#1e1e2e]/90 backdrop-blur-md border border-[#313244] shadow-2xl rounded-2xl md:rounded-full px-4 py-3 md:px-6 md:py-4 flex flex-col md:flex-row items-center gap-3 md:gap-6 animate-in slide-in-from-bottom-10 duration-300 w-[calc(100vw-3rem)] md:w-auto max-w-lg md:max-w-none">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-gradient-to-b from-[#1e1e2e]/90 to-[#11111b]/95 backdrop-blur-md border border-[#cba6f7]/20 shadow-[0_12px_40px_rgba(0,0,0,0.5),_0_0_20px_rgba(203,166,247,0.1)] rounded-2xl md:rounded-full px-4 py-3 md:px-6 md:py-4 flex flex-col md:flex-row items-center gap-3 md:gap-6 animate-in slide-in-from-bottom-10 duration-500 ease-out w-[calc(100vw-3rem)] md:w-auto max-w-lg md:max-w-none hover:border-[#cba6f7]/30 transition-all duration-300">
             <div className="flex items-center gap-2">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-[#cba6f7] animate-pulse" />
                 <span className="text-sm font-bold text-[#cdd6f4]">
