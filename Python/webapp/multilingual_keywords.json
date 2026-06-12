@@ -1,0 +1,96 @@
+{
+  "lightweight": [
+    "leggero", "leggerissimo", "sottile", "portabilità", "viaggiare", "viaggio",
+    "ligero", "delgado", "portabilidad", "viajar", "viaje",
+    "léger", "mince", "portabilité", "voyager", "voyage",
+    "leicht", "dünn", "tragbar", "reisen", "reise"
+  ],
+  "cheap": [
+    "economico", "economici", "risparmio", "sconto", "prezzo basso",
+    "barato", "económico", "ahorro", "descuento", "precio bajo",
+    "pas cher", "bon marché", "remise", "prix bas", "économique",
+    "günstig", "billig", "preiswert", "sparen", "niedriger preis"
+  ],
+  "powerful": [
+    "potente", "veloce", "scheggia", "prestazioni", "velocità", "potenza",
+    "rápido", "rendimiento", "velocidad", "potencia",
+    "puissant", "rapide", "performance", "vitesse", "puissance",
+    "leistungsstark", "schnell", "leistung", "geschwindigkeit", "power"
+  ],
+  "battery": [
+    "autonomia", "batteria", "dura tanto",
+    "autonomía", "batería", "larga durata", "lunga durata",
+    "longue durée", "autonomie", "durée",
+    "akkulaufzeit", "langlebig"
+  ],
+  "fanless": [
+    "silenzioso", "senza ventole",
+    "silencioso", "sin ventilador",
+    "silencieux", "sans ventilateur",
+    "leise", "lüfterlos"
+  ],
+  "office": [
+    "ufficio", "lavoro", "aziendale", "smart working",
+    "oficina", "trabajo", "empresarial", "teletrabajo",
+    "bureau", "travail", "entreprise", "télétravail",
+    "büro", "arbeit", "geschäftlich", "homeoffice"
+  ],
+  "dedicated gpu": [
+    "scheda video dedicata", "scheda grafica dedicata", "gpu dedicata", "gpu rtx", "gpu nvidia", "grafica dedicata",
+    "tarjeta gráfica dedicada", "tarjeta de video dedicada", "gpu dedicada",
+    "carte graphique dédiée", "gpu dédié",
+    "dedizierte grafikkarte", "dedizierte gpu"
+  ],
+  "gpu": [
+    "scheda video", "scheda grafica",
+    "tarjeta gráfica", "tarjeta de video",
+    "carte graphique",
+    "grafikkarte"
+  ],
+  "ssd": [
+    "disco rigido", "disco fisso", "archiviazione", "spazio archiviazione", "unità ssd", "memoria interna",
+    "disco duro", "almacenamiento", "espacio almacenamiento", "unidad ssd",
+    "disque dur", "stockage", "espace stockage", "disque ssd",
+    "festplatte", "speicherplatz", "ssd-laufwerk"
+  ],
+  "touchscreen": [
+    "schermo tattile", "schermo touch",
+    "pantalla táctil", "pantalla touch",
+    "écran tactile",
+    "touchscreen-bildschirm", "berührungsbildschirm"
+  ],
+  "convertible": [
+    "pieghevole", "girevole",
+    "giratorio",
+    "pliable",
+    "faltbar"
+  ],
+  "cpu": [
+    "processore",
+    "procesador",
+    "processeur",
+    "prozessor"
+  ],
+  "ram": [
+    "memoria ram", "giga ram",
+    "arbeitsspeicher"
+  ],
+  "gaming": [
+    "giocare", "giochi", "videogiochi", "ludico", "videogioco", "gioco",
+    "jugar", "juegos", "videojuegos", "videojuego", "juego",
+    "jouer", "jeux", "jeux vidéo", "jeu",
+    "spielen", "spiele", "videospiele", "spiel"
+  ],
+  "creative": [
+    "montaggio video", "fotoritocco", "editing video", "disegnare", "modellazione", "progettazione",
+    "edición de video", "edición de fotos", "diseño gráfico", "modelado", "diseñar",
+    "montage vidéo", "retouche photo", "conception graphique", "modélisation", "dessiner",
+    "videobearbeitung", "fotobearbeitung", "grafikdesign", "modellierung", "zeichnen"
+  ],
+  "student": [
+    "università", "studiare", "studente", "scuola", "liceo", "didattica", "appunti",
+    "universidad", "estudiar", "estudiante", "escuela",
+    "université", "étudier", "étudiant", "école",
+    "universität", "studieren", "student", "schule"
+  ]
+}
