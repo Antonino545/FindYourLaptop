@@ -15,6 +15,11 @@ export interface SelectedFiltersSummaryProps {
         storage: string;
         processor: string;
         graphics: string;
+        brand: string;
+        gpuType: string;
+        screenSize: string;
+        feature: string;
+        store: string;
         budget: { min: number; max: number };
     };
 }

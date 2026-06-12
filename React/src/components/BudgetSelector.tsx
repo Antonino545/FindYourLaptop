@@ -10,7 +10,7 @@ export interface BudgetSelectorProps {
 }
 
 const getPresetLabel = (min: number, max: number, lang: string) => {
-    if (min === 0 && max === 600) {
+    if (min === 1 && max === 600) {
         switch (lang) {
             case 'it': return 'Economico (< 600€)';
             case 'es': return 'Económico (< 600€)';
@@ -51,7 +51,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     const { language, t } = useLanguage();
 
     const presets = [
-        { min: 0, max: 600 },
+        { min: 1, max: 600 },
         { min: 600, max: 1200 },
         { min: 1200, max: 2000 },
         { min: 2000, max: 3000 },
@@ -63,8 +63,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinNumberChange = (valStr: string) => {
-        const val = parseInt(valStr) || 0;
-        const boundedVal = Math.max(0, Math.min(val, filters.budget.max));
+        const val = parseInt(valStr) || 1;
+        const boundedVal = Math.max(1, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
@@ -75,8 +75,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinSliderChange = (valStr: string) => {
-        const val = parseInt(valStr) || 0;
-        const boundedVal = Math.min(val, filters.budget.max);
+        const val = parseInt(valStr) || 1;
+        const boundedVal = Math.max(1, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
@@ -104,7 +104,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Min (€)</label>
                         <input
                              type="number"
-                             min="0"
+                             min="1"
                              max="3000"
                              value={filters.budget.min}
                              onChange={(e) => handleMinNumberChange(e.target.value)}
@@ -115,7 +115,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         <label className="block text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-1.5">Max (€)</label>
                         <input
                             type="number"
-                            min="0"
+                            min="1"
                             max="3000"
                             value={filters.budget.max}
                             onChange={(e) => handleMaxNumberChange(e.target.value)}
@@ -133,7 +133,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="0"
+                            min="1"
                             max="3000"
                             step="50"
                             value={filters.budget.min}
@@ -148,7 +148,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         </div>
                         <input
                             type="range"
-                            min="0"
+                            min="1"
                             max="3000"
                             step="50"
                             value={filters.budget.max}

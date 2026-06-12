@@ -88,6 +88,10 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     storage: string;
     processor: string;
     graphics: string;
+    brand: string;
+    gpuType: string;
+    screenSize: string;
+    feature: string;
     store: string;
     budget: { min: number; max: number };
 }): Laptop[] {
@@ -98,6 +102,35 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
         if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
         if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
         if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
+        if (filters.brand && (!laptop.Brand || !laptop.Brand.toLowerCase().includes(filters.brand.toLowerCase()))) return false;
+        
+        if (filters.gpuType) {
+            const isDedicated = !!laptop.DedicatedGPU;
+            if (filters.gpuType === 'dedicated' && !isDedicated) return false;
+            if (filters.gpuType === 'integrated' && isDedicated) return false;
+        }
+
+        if (filters.screenSize) {
+            const size = parseFloat(String(laptop.ScreenSize));
+            if (!isNaN(size)) {
+                if (filters.screenSize === 'compact' && size >= 14) return false;
+                if (filters.screenSize === 'medium' && (size < 14 || size >= 15.6)) return false;
+                if (filters.screenSize === 'large' && (size < 15.6 || size >= 16)) return false;
+                if (filters.screenSize === 'huge' && size < 16) return false;
+            } else {
+                return false;
+            }
+        }
+
+        if (filters.feature) {
+            if (filters.feature === 'touchscreen' && !laptop.Touchscreen) return false;
+            if (filters.feature === 'convertible' && !laptop.Convertible) return false;
+            if (filters.feature === 'lightweight') {
+                const w = parseFloat(String(laptop.ItemWeightKg));
+                if (isNaN(w) || w <= 0 || w > 1.5) return false;
+            }
+        }
+
         return !(filters.graphics && laptop.GPU !== filters.graphics);
     });
 }

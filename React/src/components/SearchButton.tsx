@@ -16,6 +16,10 @@ interface SearchButtonProps {
         storage: string;
         processor: string;
         graphics: string;
+        brand: string;
+        gpuType: string;
+        screenSize: string;
+        feature: string;
         store: string;
         budget: { min: number; max: number };
     };
@@ -25,6 +29,7 @@ interface SearchButtonProps {
     setAlert?: (msg: string) => void;
     semanticQuery: string;
     searchMode: 'classic' | 'semantic';
+    onSearchStart?: () => void;
 }
 
 const SearchButton: React.FC<SearchButtonProps> = ({
@@ -34,7 +39,8 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     setLaptops,
     loading,
     semanticQuery,
-    searchMode
+    searchMode,
+    onSearchStart
 }) => {
     const { setAlert } = useAppState();
     const { t } = useLanguage();
@@ -49,6 +55,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     };
 
     const handleClick = async () => {
+        if (onSearchStart) onSearchStart();
         if (searchMode === 'semantic') {
             const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
             if (!hasSemanticQuery) {
@@ -62,7 +69,8 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             if (setLaptops) setLaptops([]);
             
             try {
-                const laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                let laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
                 if (laptops.length === 0) {
                     setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
