@@ -164,7 +164,16 @@
     "termsTabContact": "Contatti",
     "termsCookieText": "Questo sito utilizza esclusivamente cookie tecnici ed elementi di memoria locale (localStorage) per garantire il corretto funzionamento del servizio:\\n- **cookieConsentAccepted**: Ricorda se hai accettato l'uso dei cookie (così non mostrerà di nuovo il banner).\\n- **language**: Ricorda la lingua preferita (italiano, inglese, ecc.).\\n\\nNon vengono utilizzati cookie di terze parti o di profilazione per scopi pubblicitari.",
     "termsAffiliateText": "Partecipazione a Programmi di Affiliazione:\\nQuesto sito partecipa ai programmi di affiliazione tramite la piattaforma AWIN (Amazon, Euronics, Acer). Quando clicchi su un link per visualizzare o acquistare un laptop, il gestore del sito potrebbe ricevere una piccola commissione sull'acquisto finale. Questo non comporta alcun costo aggiuntivo per l'utente, e il prezzo del prodotto rimane invariato.",
-    "termsContactText": "Titolare del sito ed elaborazione:\\n- **Nome**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Scopo**: Questo sito è un motore di ricerca e confronto per aiutare a trovare il portatile ideale. Non effettua vendita diretta. Tutti gli acquisti avvengono sui siti dei rispettivi venditori."
+    "termsContactText": "Titolare del sito ed elaborazione:\\n- **Nome**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Scopo**: Questo sito è un motore di ricerca e confronto per aiutare a trovare il portatile ideale. Non effettua vendita diretta. Tutti gli acquisti avvengono sui siti dei rispettivi venditori.",
+    "cpuExtremeLabel": "Prestazioni Estreme",
+    "cpuExtremeDesc": "Per video editing 4K/8K, rendering 3D, programmazione complessa e gaming al massimo.",
+    "cpuHighLabel": "Alta Potenza",
+    "cpuHighDesc": "Per gaming avanzato, fotoritocco, video editing leggero e multitasking pesante.",
+    "cpuStandardLabel": "Potenza Standard",
+    "cpuStandardDesc": "Ottimo tuttofare per studio, lavoro d'ufficio, navigazione e intrattenimento.",
+    "cpuBasicLabel": "Uso Base",
+    "cpuBasicDesc": "Per compiti semplici come navigazione web, email, scrittura documenti e video.",
+    "affordabilityLabel": "Convenienza"
   },
   "en": {
     "title": "FindYourLaptop",
@@ -331,7 +340,16 @@
     "termsTabContact": "Contact & Impressum",
     "termsCookieText": "This site uses only technical cookies and local storage items (localStorage) to function correctly:\\n- **cookieConsentAccepted**: Remembers if you accepted the use of cookies (so the banner won't show again).\\n- **language**: Remembers your preferred language (English, Italian, etc.).\\n\\nNo third-party or tracking cookies are used for advertising purposes.",
     "termsAffiliateText": "Participation in Affiliate Programs:\\nThis site participates in affiliate programs via the AWIN platform (Amazon, Euronics, Acer). When you click on a link to view or buy a laptop, the site manager may receive a small commission on the final purchase. This does not involve any additional costs for you, and the product price remains unchanged.",
-    "termsContactText": "Site owner and data controller:\\n- **Name**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Purpose**: This site is a search and comparison engine to help find the ideal laptop. It does not sell anything directly. All purchases are completed on the respective sellers' sites."
+    "termsContactText": "Site owner and data controller:\\n- **Name**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Purpose**: This site is a search and comparison engine to help find the ideal laptop. It does not sell anything directly. All purchases are completed on the respective sellers' sites.",
+    "cpuExtremeLabel": "Extreme Power",
+    "cpuExtremeDesc": "For 4K/8K video editing, 3D rendering, heavy software development, and max gaming.",
+    "cpuHighLabel": "High Power",
+    "cpuHighDesc": "For intensive gaming, photo/video editing, coding, and heavy multitasking.",
+    "cpuStandardLabel": "Standard Power",
+    "cpuStandardDesc": "Great all-rounder for study, office work, web browsing, and streaming.",
+    "cpuBasicLabel": "Basic Use",
+    "cpuBasicDesc": "For simple tasks like web browsing, emails, writing documents, and videos.",
+    "affordabilityLabel": "Affordability"
   },
   "es": {
     "title": "FindYourLaptop",
@@ -498,7 +516,16 @@
     "termsTabContact": "Contacto e Impressum",
     "termsCookieText": "Este sitio utiliza únicamente cookies técnicas y elementos de memoria local (localStorage) para funcionar correctamente:\\n- **cookieConsentAccepted**: Recuerda si has aceptado el uso de cookies (así no se volverá a mostrar el banner).\\n- **language**: Recuerda tu idioma preferido (español, inglés, etc.).\\n\\nNo se utilizan cookies de terceros ni de seguimiento con fines publicitarios.",
     "termsAffiliateText": "Participación en Programas de Afiliación:\\nEste sitio participa en programas de afiliación a través de la plataforma AWIN (Amazon, Euronics, Acer). Cuando haces clic en un enlace para ver o comprar un portátil, el administrador del sitio puede recibir una pequeña comisión por la compra final. Esto no implica ningún coste adicional para ti, y el precio del producto sigue siendo el mismo.",
-    "termsContactText": "Propietario del sitio y responsable del tratamiento:\\n- **Nombre**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Propósito**: Este sitio es un motor de búsqueda y comparación para ayudar a encontrar el portátil ideal. No realiza ventas directas. Todas las compras se realizan en los sitios web de los respectivos vendedores."
+    "termsContactText": "Propietario del sitio y responsable del tratamiento:\\n- **Nombre**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Propósito**: Este sitio es un motor de búsqueda y comparación para ayudar a encontrar el portátil ideal. No realiza ventas directas. Todas las compras se realizan en los sitios web de los respectivos vendedores.",
+    "cpuExtremeLabel": "Rendimiento Extremo",
+    "cpuExtremeDesc": "Para edición de video 4K/8K, renderizado 3D, desarrollo de software y gaming al máximo.",
+    "cpuHighLabel": "Alta Potencia",
+    "cpuHighDesc": "Para gaming intensivo, edición de fotos/videos, programación y multitarea pesada.",
+    "cpuStandardLabel": "Potencia Estándar",
+    "cpuStandardDesc": "Excelente todo en uno: estudio, trabajo de oficina, navegación web y streaming.",
+    "cpuBasicLabel": "Uso Básico",
+    "cpuBasicDesc": "Para tareas sencillas como navegación web, correos, procesador de textos y videos.",
+    "affordabilityLabel": "Asequibilidad"
   },
   "fr": {
     "title": "FindYourLaptop",
@@ -665,7 +692,16 @@
     "termsTabContact": "Contact & Impressum",
     "termsCookieText": "Ce site utilise uniquement des cookies techniques et des éléments de stockage local (localStorage) pour fonctionner correctement :\\n- **cookieConsentAccepted**: Se souvient si vous avez accepté l'utilisation des cookies (ainsi la bannière ne s'affichera plus).\\n- **language**: Se souvient de votre langue préférée (français, anglais, etc.).\\n\\nAucun cookie tiers ou de suivi n'est utilisé à des fins publicitaires.",
     "termsAffiliateText": "Participation aux Programmes d'Affiliation :\\nCe site participe à des programmes d'affiliation via la plateforme AWIN (Amazon, Euronics, Acer). Lorsque vous cliquez sur un lien pour voir ou acheter un ordinateur portable, le gestionnaire du site peut recevoir une petite commission sur l'achat final. Cela n'entraîne aucun coût supplémentaire pour vous, et le prix du produit reste inchangé.",
-    "termsContactText": "Propriétaire du site et responsable du traitement :\\n- **Nom**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Objectif**: Ce site est un moteur de recherche et de comparaison pour aider à trouver l'ordinateur portable idéal. Il ne vend rien directement. Tous les achats sont effectués sur les sites des vendeurs respectifs."
+    "termsContactText": "Propriétaire du site et responsable du traitement :\\n- **Nom**: Antonino Incorvaia\\n- **Email**: incorvaiaantonino54@gmail.com\\n- **Objectif**: Ce site est un moteur de recherche et de comparaison pour aider à trouver l'ordinateur portable idéal. Il ne vend rien directement. Tous les achats sont effectués sur les sites des vendeurs respectifs.",
+    "cpuExtremeLabel": "Puissance Extrême",
+    "cpuExtremeDesc": "Pour montage vidéo 4K/8K, rendu 3D, développement de logiciels et gaming ultime.",
+    "cpuHighLabel": "Haute Puissance",
+    "cpuHighDesc": "Pour gaming intensif, retouche photo/vidéo, programmation et multitâche lourd.",
+    "cpuStandardLabel": "Puissance Standard",
+    "cpuStandardDesc": "Excellent polyvalent : études, travail de bureau, navigation internet et streaming.",
+    "cpuBasicLabel": "Usage Basique",
+    "cpuBasicDesc": "Pour tâches de base : navigation web, e-mails, traitement de texte et vidéos.",
+    "affordabilityLabel": "Rapport Qualité/Prix"
   },
   "de": {
     "title": "FindYourLaptop",
@@ -832,6 +868,15 @@
     "termsTabContact": "Kontakt & Impressum",
     "termsCookieText": "Diese Website verwendet ausschließlich technische Cookies und lokalen Speicher (localStorage), um ordnungsgemäß zu funktionieren:\\n- **cookieConsentAccepted**: Speichert, ob Sie der Verwendung von Cookies zugestimmt haben (damit das Banner nicht erneut angezeigt wird).\\n- **language**: Speichert Ihre bevorzugte Sprache (Deutsch, Englisch usw.).\\n\\nEs werden keine Cookies von Drittanbietern oder Tracking-Cookies zu Werbezwecken verwendet.",
     "termsAffiliateText": "Teilnahme an Partnerprogrammen:\\nDiese Website nimmt an Partnerprogrammen über die AWIN-Plattform teil (Amazon, Euronics, Acer). Wenn Sie auf einen Link klicken, um einen Laptop anzusehen oder zu kaufen, kann der Website-Betreiber eine kleine Provision auf den endgültigen Kauf erhalten. Dies führt für Sie zu keinen zusätzlichen Kosten, und der Produktpreis bleibt unverändert.",
-    "termsContactText": "Website-Eigentümer und Datenverantwortlicher:\\n- **Name**: Antonino Incorvaia\\n- **E-Mail**: incorvaiaantonino54@gmail.com\\n- **Zweck**: Diese Website ist eine Such- und Vergleichsmaschine, die hilft, den idealen Laptop zu finden. Sie verkauft nichts direkt. Alle Einkäufe werden auf den Websites der jeweiligen Verkäufer getätigt."
+    "termsContactText": "Website-Eigentümer und Datenverantwortlicher:\\n- **Name**: Antonino Incorvaia\\n- **E-Mail**: incorvaiaantonino54@gmail.com\\n- **Zweck**: Diese Website ist eine Such- und Vergleichsmaschine, die hilft, den Laptop zu finden. Sie verkauft nichts direkt. Alle Einkäufe werden auf den Websites der jeweiligen Verkäufer getätigt.",
+    "cpuExtremeLabel": "Extreme Leistung",
+    "cpuExtremeDesc": "Für 4K/8K-Videobearbeitung, 3D-Rendering, Softwareentwicklung und maximales Gaming.",
+    "cpuHighLabel": "Hohe Leistung",
+    "cpuHighDesc": "Für intensives Gaming, Foto-/Videobearbeitung, Programmierung und starkes Multitasking.",
+    "cpuStandardLabel": "Standard-Leistung",
+    "cpuStandardDesc": "Toller Allrounder: Studium, Büroarbeit, Surfen im Web und Video-Streaming.",
+    "cpuBasicLabel": "Basis-Nutzung",
+    "cpuBasicDesc": "Für einfache Aufgaben wie Web-Browsing, E-Mails, Textverarbeitung und Videos.",
+    "affordabilityLabel": "Erschwinglichkeit"
   }
 }

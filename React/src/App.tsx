@@ -18,6 +18,114 @@ import CookieConsent from './components/CookieConsent';
 import type { Laptop } from './types/Laptop';
 import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from './utils/formatters';
 
+interface CpuPerformance {
+    score: number;
+    labelKey: string;
+    descKey: string;
+    color: string;
+    bgClass: string;
+    borderClass: string;
+}
+
+const getCpuPerformance = (cpu: string): CpuPerformance => {
+    if (!cpu || cpu === "N/D" || cpu === "unknown") {
+        return {
+            score: 0,
+            labelKey: 'cpuBasicLabel',
+            descKey: 'cpuBasicDesc',
+            color: 'from-[#f9e2af] to-[#f9e2af]',
+            bgClass: 'bg-[#f9e2af]/10',
+            borderClass: 'border-[#f9e2af]/30'
+        };
+    }
+    
+    const s = cpu.toLowerCase().trim();
+
+    // 1. Extreme Power
+    if (
+        s.includes('i9') || 
+        s.includes('r9') || 
+        s.includes('xeon') || 
+        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')))
+    ) {
+        return {
+            score: 100,
+            labelKey: 'cpuExtremeLabel',
+            descKey: 'cpuExtremeDesc',
+            color: 'from-[#cba6f7] to-[#f5c2e7]',
+            bgClass: 'bg-[#cba6f7]/10',
+            borderClass: 'border-[#cba6f7]/30'
+        };
+    }
+
+    // 2. High Power
+    if (
+        s.includes('i7') || 
+        s.includes('r7') || 
+        s.includes('apple-m') || 
+        s.includes('snapdragon')
+    ) {
+        return {
+            score: 75,
+            labelKey: 'cpuHighLabel',
+            descKey: 'cpuHighDesc',
+            color: 'from-[#89b4fa] to-[#b4befe]',
+            bgClass: 'bg-[#89b4fa]/10',
+            borderClass: 'border-[#89b4fa]/30'
+        };
+    }
+
+    // 3. Standard Power
+    if (
+        s.includes('i5') || 
+        s.includes('r5')
+    ) {
+        return {
+            score: 50,
+            labelKey: 'cpuStandardLabel',
+            descKey: 'cpuStandardDesc',
+            color: 'from-[#a6e3a1] to-[#94e2d5]',
+            bgClass: 'bg-[#a6e3a1]/10',
+            borderClass: 'border-[#a6e3a1]/30'
+        };
+    }
+
+    // 4. Basic Use
+    return {
+        score: 25,
+        labelKey: 'cpuBasicLabel',
+        descKey: 'cpuBasicDesc',
+        color: 'from-[#f9e2af] to-[#fab387]',
+        bgClass: 'bg-[#f9e2af]/10',
+        borderClass: 'border-[#f9e2af]/30'
+    };
+};
+
+const parseStorageToGb = (storageStr: string): number => {
+    if (!storageStr || storageStr === "N/D") return 0;
+    const s = storageStr.toLowerCase().trim();
+    let totalGb = 0;
+    const matches = s.matchAll(/(\d+(?:\.\d+)?)\s*(gb|tb)/g);
+    for (const match of matches) {
+        const num = parseFloat(match[1]);
+        const unit = match[2];
+        if (unit === 'tb') {
+            totalGb += num * 1024;
+        } else {
+            totalGb += num;
+        }
+    }
+    if (totalGb > 0) return totalGb;
+    
+    const numMatch = s.match(/(\d+)/);
+    if (numMatch) {
+        const val = parseFloat(numMatch[1]);
+        if (s.includes('tb')) return val * 1024;
+        return val;
+    }
+    return 0;
+};
+
 function MainApp() {
     const { t } = useLanguage();
     const [selectedCategories, setSelectedCategories] = useState({
@@ -463,27 +571,129 @@ function MainApp() {
                         { text: 'text-[#a6e3a1]', bg: 'bg-[#a6e3a1]/10', border: 'border-[#a6e3a1]/30' }
                     ];
 
-                    const specRows = [
+                    const specRows: {
+                        label: string;
+                        getValue: (item: Laptop) => string;
+                        isBest?: (idx: number) => boolean;
+                        highlight?: boolean;
+                        renderCustom?: (item: Laptop, _idx: number, isBest: boolean) => React.ReactNode;
+                    }[] = [
                         { 
                             label: t('budget'), 
                             getValue: (item: Laptop) => item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable'), 
                             isBest: (idx: number) => idx === bestPriceIdx,
-                            highlight: true 
+                            highlight: true,
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                                const priceVal = item.Price || 0;
+                                const affordability = priceVal ? Math.max(8, Math.min(100, 100 - (priceVal / 2500) * 100)) : 0;
+                                const colorClass = isBest ? 'from-[#a6e3a1] to-[#94e2d5]' : 'from-[#89b4fa] to-[#b4befe]';
+                                return (
+                                    <div className="flex flex-col w-full text-left">
+                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
+                                            <span className={isBest ? 'text-[#a6e3a1]' : 'text-[#f9e2af]'}>
+                                                {item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable')}
+                                            </span>
+                                            <span className="text-[10px] text-[#a6adc8] font-normal">
+                                                {t('affordabilityLabel') || 'Affordability'}: {Math.round(affordability)}%
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden mt-1 border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                style={{ width: `${affordability}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: t('affinityScore'), 
                             getValue: (item: Laptop) => `${parseFloat(Number(item.Score).toFixed(2))}%`, 
                             isBest: (idx: number) => idx === bestScoreIdx,
-                            highlight: true 
+                            highlight: true,
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                                const scoreVal = parseFloat(Number(item.Score).toFixed(2));
+                                const colorClass = isBest ? 'from-[#a6e3a1] to-[#cba6f7]' : 'from-[#89b4fa] to-[#cba6f7]';
+                                return (
+                                    <div className="flex flex-col w-full text-left">
+                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
+                                            <span className={isBest ? 'text-[#a6e3a1]' : 'text-[#cdd6f4]'}>
+                                                {scoreVal}%
+                                            </span>
+                                            <span className="text-[10px] text-[#a6adc8] font-normal">
+                                                {t('affinityScore')}
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden mt-1 border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                style={{ width: `${scoreVal}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: "CPU", 
-                            getValue: (item: Laptop) => formatCPUName(item.CPU) 
+                            getValue: (item: Laptop) => formatCPUName(item.CPU),
+                            renderCustom: (item: Laptop, _idx: number, _isBest: boolean) => {
+                                const perf = getCpuPerformance(item.CPU);
+                                const formattedName = formatCPUName(item.CPU);
+                                return (
+                                    <div className="flex flex-col w-full text-left gap-1">
+                                        <div className="text-xs sm:text-sm font-bold text-[#cdd6f4] leading-tight">
+                                            {formattedName}
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${perf.bgClass} ${perf.borderClass} text-transparent bg-clip-text bg-gradient-to-r ${perf.color}`}>
+                                                {t(perf.labelKey)}
+                                            </span>
+                                            <span className="text-[9px] text-[#a6adc8] font-medium leading-none">
+                                                {Math.round(perf.score)}% Power
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${perf.color} transition-all duration-500`}
+                                                style={{ width: `${perf.score}%` }}
+                                            />
+                                        </div>
+                                        <div className="text-[10px] text-[#a6adc8]/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
+                                            {t(perf.descKey)}
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: t('ramLabel'), 
                             getValue: (item: Laptop) => item.RAM ? `${parseFloat(item.RAM)} GB` : t('notAvailable'),
-                            isBest: (idx: number) => idx === bestRamIdx
+                            isBest: (idx: number) => idx === bestRamIdx,
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                                const ramGb = parseFloat(item.RAM) || 0;
+                                const pct = Math.min(100, (ramGb / 32) * 100);
+                                const colorClass = isBest ? 'from-[#a6e3a1] to-[#89b4fa]' : 'from-[#89b4fa] to-[#74c7ec]';
+                                return (
+                                    <div className="flex flex-col w-full text-left">
+                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
+                                            <span className={isBest ? 'text-[#a6e3a1]' : 'text-[#cdd6f4]'}>
+                                                {ramGb ? `${ramGb} GB` : t('notAvailable')}
+                                            </span>
+                                            <span className="text-[10px] text-[#a6adc8] font-normal">
+                                                RAM
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden mt-1 border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                style={{ width: `${pct}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: t('gpu'), 
@@ -492,7 +702,31 @@ function MainApp() {
                         { 
                             label: t('storage'), 
                             getValue: (item: Laptop) => formatStorageName(item.Storage),
-                            isBest: (idx: number) => idx === bestStorageIdx
+                            isBest: (idx: number) => idx === bestStorageIdx,
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                                const storageGb = parseStorageToGb(item.Storage);
+                                const pct = Math.min(100, (storageGb / 1024) * 100);
+                                const formatted = formatStorageName(item.Storage);
+                                const colorClass = isBest ? 'from-[#a6e3a1] to-[#b4befe]' : 'from-[#89b4fa] to-[#b4befe]';
+                                return (
+                                    <div className="flex flex-col w-full text-left">
+                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
+                                            <span className={isBest ? 'text-[#a6e3a1]' : 'text-[#cdd6f4]'}>
+                                                {formatted}
+                                            </span>
+                                            <span className="text-[10px] text-[#a6adc8] font-normal">
+                                                {t('storage')}
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden mt-1 border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                style={{ width: `${pct}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: t('screen'), 
@@ -590,6 +824,17 @@ function MainApp() {
                                                             </td>
                                                             {comparisonList.map((item, idx) => {
                                                                 const isBest = row.isBest ? row.isBest(idx) : false;
+                                                                
+                                                                if (row.renderCustom) {
+                                                                    return (
+                                                                        <td key={idx} className="p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px]">
+                                                                            <div className="flex items-center justify-start w-full">
+                                                                                {row.renderCustom(item, idx, isBest)}
+                                                                            </div>
+                                                                        </td>
+                                                                    );
+                                                                }
+
                                                                 let cellColorClass = 'text-[#a6adc8]';
                                                                 if (row.highlight) {
                                                                     cellColorClass = 'text-[#f9e2af] font-bold';
@@ -725,10 +970,14 @@ function MainApp() {
                                                                             <span className={`w-1.5 h-1.5 rounded-full ${badge.text.replace('text-', 'bg-')}`} />
                                                                             #{idx + 1}
                                                                         </span>
-                                                                        <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
-                                                                            <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
-                                                                            {isBest && <span className="text-xs shrink-0">🏆</span>}
-                                                                        </div>
+                                                                        {row.renderCustom ? (
+                                                                            row.renderCustom(item, idx, isBest)
+                                                                        ) : (
+                                                                            <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
+                                                                                <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
+                                                                                {isBest && <span className="text-xs shrink-0">🏆</span>}
+                                                                            </div>
+                                                                        )}
                                                                     </div>
                                                                 );
                                                             })}
