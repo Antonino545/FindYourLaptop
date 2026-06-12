@@ -1,28 +1,78 @@
 import React from 'react';
 import { Separator } from "@/components/ui/separator";
+import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onShowTerms?: () => void;
+  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onShowTerms }) => (
-  <footer className="w-full mt-12 bg-transparent">
-    <Separator className="bg-[#313244]" />
-    <div className="max-w-2xl mx-auto px-4 py-6">
-      <p className="text-center text-xs text-[#a6adc8] font-sans">
-        &copy; {new Date().getFullYear()} Antonino Incorvaia. Product data from Euronics, Amazon or other retailers. Affiliate commissions may apply.
-      </p>
-      <p className="text-center text-xs mt-2">
-        <button
-          type="button"
-          className="underline text-[#a6adc8] hover:text-[#cdd6f4] bg-transparent border-none cursor-pointer p-0 font-inherit"
-          onClick={onShowTerms}
-        >
-          Termini di Servizio e Copyright
-        </button>
-      </p>
-    </div>
-  </footer>
-);
+const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
+  const { t } = useLanguage();
+
+  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
+    if (onShowTab) {
+      onShowTab(tab);
+    }
+  };
+
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="w-full mt-16 bg-transparent">
+      <Separator className="bg-[#313244]/50" />
+      <div className="max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-4">
+        
+        {/* Legal Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-[#a6adc8]">
+          <button
+            type="button"
+            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            onClick={() => handleLinkClick('terms')}
+          >
+            {t('termsTabTerms')}
+          </button>
+          <span className="text-[#313244] select-none">•</span>
+          <button
+            type="button"
+            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            onClick={() => handleLinkClick('privacy')}
+          >
+            {t('termsTabPrivacy')}
+          </button>
+          <span className="text-[#313244] select-none">•</span>
+          <button
+            type="button"
+            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            onClick={() => handleLinkClick('cookies')}
+          >
+            {t('termsTabCookies')}
+          </button>
+          <span className="text-[#313244] select-none">•</span>
+          <button
+            type="button"
+            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            onClick={() => handleLinkClick('affiliate')}
+          >
+            {t('termsTabAffiliate')}
+          </button>
+          <span className="text-[#313244] select-none">•</span>
+          <button
+            type="button"
+            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            onClick={() => handleLinkClick('contact')}
+          >
+            {t('termsTabContact')}
+          </button>
+        </div>
+
+        {/* Affiliate disclaimer footnote */}
+        <p className="text-center text-[11px] text-[#a6adc8]/60 leading-relaxed font-sans max-w-2xl mt-2">
+          &copy; {currentYear} Antonino Incorvaia. {t('termsAffiliationText').replace(/\\n/g, ' ')}
+        </p>
+
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

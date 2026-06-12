@@ -35,11 +35,17 @@ function MainApp() {
     });
     const [showFilters, setShowFilters] = useState(false);
     const [showTermsModal, setShowTermsModal] = useState(false);
+    const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact'>('terms');
     const [semanticQuery, setSemanticQuery] = useState('');
     const [searchMode, setSearchMode] = useState<'classic' | 'semantic'>('semantic');
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
     const [showComparisonModal, setShowComparisonModal] = useState(false);
     const { setAlert, setLoading, setLaptops, loading } = useAppState();
+
+    const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
+        setTermsTab(tab);
+        setShowTermsModal(true);
+    };
 
     const handleToggleCompare = (laptop: Laptop) => {
         const isSameLaptop = (a: Laptop, b: Laptop) => {
@@ -316,14 +322,14 @@ function MainApp() {
                                     />
                                     {/* Results Section */}
                                     <LaptopResults comparisonList={comparisonList} onToggleCompare={handleToggleCompare} />
-                                    <Footer onShowTerms={() => setShowTermsModal(true)} />
+                                    <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
                             </div>
                         </div>
                     } />
                 </Routes>
-                <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} />
-                <CookieConsent onOpenTerms={() => setShowTermsModal(true)} />
+                <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} defaultTab={termsTab} />
+                <CookieConsent onOpenTab={handleOpenTermsTab} />
                 
                 {/* Floating Comparison Bar */}
                 {comparisonList.length > 0 && (

@@ -33,7 +33,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
     processorOptions,
     storeOptions
 }) => {
-    const { t, language } = useLanguage();
+    const { t } = useLanguage();
     
     const hasActiveFilters = filters.os !== '' || filters.ram !== '' || filters.storage !== '' || filters.processor !== '' || filters.store !== '';
     
@@ -60,7 +60,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                         </h2>
                         {hasActiveFilters && (
                             <span className="text-[10px] bg-[#cba6f7]/20 text-[#cba6f7] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                                {language === 'it' ? 'attivo' : 'active'}
+                                {t('active')}
                             </span>
                         )}
                     </div>
@@ -71,7 +71,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                                 className="text-xs font-bold text-[#f38ba8] hover:underline focus:outline-none cursor-pointer"
                                 type="button"
                             >
-                                {language === 'it' ? 'Azzera Filtri' : 'Reset Filters'}
+                                {t('resetFilters')}
                             </button>
                         )}
                         <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-[#cba6f7] transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
