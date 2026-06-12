@@ -36,15 +36,13 @@ jobs:
           git rm -f Python/try.ipynb || true
           git rm -f Python/test_laptop.xml || true
           git rm -f Python/file.xml || true
-          gir rm -f Python/src/cocos/LaptopCheckConsistency.py || true
-          gir rm -f Python/src/cocos/CocosGenerator.py || true
+          git rm -f Python/src/cocos/LaptopCheckConsistency.py || true
+          git rm -f Python/src/cocos/CocosGenerator.py || true
 
           git commit -m "Keep only required files for Hugging Face backend deployment"
 
       - name: Push to Hugging Face
-        uses: huggingface/hub-sync@v0.1.0
-        with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: Antonino54/findyourlaptop
-          hf_token: ${{ secrets.HF_TOKEN }}
-          space_sdk: docker
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git push -f https://Antonino54:$HF_TOKEN@huggingface.co/spaces/Antonino54/findyourlaptop HEAD:main
