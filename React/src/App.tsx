@@ -57,13 +57,21 @@ function MainApp() {
                    a.GPU === b.GPU &&
                    a.Price === b.Price;
         };
+
+        const isSmallDevice = window.innerWidth < 768;
+        const maxLimit = isSmallDevice ? 2 : 3;
+
         setComparisonList(prev => {
             const exists = prev.some(item => isSameLaptop(item, laptop));
             if (exists) {
                 return prev.filter(item => !isSameLaptop(item, laptop));
             } else {
-                if (prev.length >= 3) {
-                    setAlert(t('comparisonLimitWarning') || "You can select a maximum of 3 laptops to compare.");
+                if (prev.length >= maxLimit) {
+                    if (isSmallDevice) {
+                        setAlert(t('comparisonLimitWarningMobile') || "On mobile devices, I can select a maximum of 2 laptops to compare.");
+                    } else {
+                        setAlert(t('comparisonLimitWarning') || "I can select a maximum of 3 laptops to compare.");
+                    }
                     return prev;
                 }
                 return [...prev, laptop];
