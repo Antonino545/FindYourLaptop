@@ -25,6 +25,7 @@ interface SearchButtonProps {
     setAlert?: (msg: string) => void;
     semanticQuery: string;
     searchMode: 'classic' | 'semantic';
+    onSearchStart?: () => void;
 }
 
 const SearchButton: React.FC<SearchButtonProps> = ({
@@ -34,7 +35,8 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     setLaptops,
     loading,
     semanticQuery,
-    searchMode
+    searchMode,
+    onSearchStart
 }) => {
     const { setAlert } = useAppState();
     const { t } = useLanguage();
@@ -49,6 +51,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     };
 
     const handleClick = async () => {
+        if (onSearchStart) onSearchStart();
         if (searchMode === 'semantic') {
             const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
             if (!hasSemanticQuery) {
