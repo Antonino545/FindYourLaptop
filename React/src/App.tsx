@@ -7,7 +7,7 @@ import AdvancedFilters from './components/AdvancedFilters';
 import BudgetSelector from './components/BudgetSelector';
 import SearchButton from './components/SearchButton';
 import SelectedFiltersSummary from './components/SelectedFiltersSummary';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CategoryData } from './lib/CategoryData';
 import { INSPIRING_PROMPTS } from './lib/InspiringPrompts';
 import AlertContainer from './components/AlertContainer';
@@ -40,7 +40,21 @@ function MainApp() {
     const [searchMode, setSearchMode] = useState<'classic' | 'semantic'>('semantic');
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
     const [showComparisonModal, setShowComparisonModal] = useState(false);
+    const [hasSearched, setHasSearched] = useState(false);
     const { setAlert, setLoading, setLaptops, loading } = useAppState();
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setShowComparisonModal(false);
+                setShowTermsModal(false);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
 
     const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
         setTermsTab(tab);
@@ -122,11 +136,26 @@ function MainApp() {
     };
 
     const triggerSearch = () => {
+        setHasSearched(true);
         const btn = document.getElementById('find-laptop-button');
         if (btn) {
             btn.click();
         }
     };
+
+    // Auto-trigger search if filters change after the initial search
+    useEffect(() => {
+        if (!hasSearched) return;
+        
+        const timer = setTimeout(() => {
+            const btn = document.getElementById('find-laptop-button');
+            if (btn) {
+                btn.click();
+            }
+        }, 500); // 500ms debounce for sliders
+
+        return () => clearTimeout(timer);
+    }, [filters]); // Only trigger when filters change, not when hasSearched changes
 
     const osOptions = [
         { value: 'windows', label: 'osWindows' },
@@ -320,6 +349,7 @@ function MainApp() {
                                             loading={loading}
                                             semanticQuery={semanticQuery}
                                             searchMode={searchMode}
+                                            onSearchStart={() => setHasSearched(true)}
                                         />
                                     </div>
                                     {/* Selected filters summary */}
