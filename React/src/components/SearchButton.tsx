@@ -56,6 +56,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
 
     const handleClick = async () => {
         if (onSearchStart) onSearchStart();
+        console.log(searchMode)
         if (searchMode === 'semantic') {
             const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
             if (!hasSemanticQuery) {
@@ -85,25 +86,32 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             // Classic category search
             if (!selectedCategories.primary) {
                 setAlert(t('selectPrimaryUse'));
-                return;
+                return; // Keep this, because we CANNOT search without a primary category
             }
             if (selectedCategories.secondary && selectedCategories.primary === selectedCategories.secondary) {
                 setAlert(t('selectSecondaryUse'));
                 return;
             }
-            
+
+            // Clear previous alerts first
             setAlert('');
+
             if (setLoading) setLoading(true);
             scrollToLoader();
             if (setLaptops) setLaptops([]);
-            
+
             try {
-                let laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
+                // Pass a fallback string or handle null in your fetchLaptops API if secondary is missing
+                let laptops = await fetchLaptops(
+                    selectedCategories.primary,
+                    selectedCategories.secondary || ''
+                );
                 laptops = filterLaptopsByBudget(laptops, filters.budget);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 laptops.sort((a, b) => b.Score - a.Score);
-                
+
                 if (setLaptops) setLaptops(laptops);
+
                 if (laptops.length === 0) {
                     setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
                 }
@@ -113,8 +121,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             } finally {
                 if (setLoading) setLoading(false);
             }
-        }
-    };
+        }}
 
     return (
         <div className="text-center">
