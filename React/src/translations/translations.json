@@ -173,7 +173,15 @@
     "cpuStandardDesc": "Ottimo tuttofare per studio, lavoro d'ufficio, navigazione e intrattenimento.",
     "cpuBasicLabel": "Uso Base",
     "cpuBasicDesc": "Per compiti semplici come navigazione web, email, scrittura documenti e video.",
-    "affordabilityLabel": "Convenienza"
+    "affordabilityLabel": "Convenienza",
+    "gpuExtremeLabel": "Grafica Estrema",
+    "gpuExtremeDesc": "Per modellazione 3D pesante, rendering VR e gaming 4K con ray tracing.",
+    "gpuHighLabel": "Grafica Avanzata",
+    "gpuHighDesc": "Per video editing, modellazione 3D leggera ed eccellente gaming in 1080p/1440p.",
+    "gpuStandardLabel": "Grafica Standard",
+    "gpuStandardDesc": "Per video editing di base, casual gaming e programmi creativi leggeri.",
+    "gpuBasicLabel": "Grafica Base",
+    "gpuBasicDesc": "Scheda integrata per navigazione, streaming video e attività quotidiane."
   },
   "en": {
     "title": "FindYourLaptop",
@@ -349,7 +357,15 @@
     "cpuStandardDesc": "Great all-rounder for study, office work, web browsing, and streaming.",
     "cpuBasicLabel": "Basic Use",
     "cpuBasicDesc": "For simple tasks like web browsing, emails, writing documents, and videos.",
-    "affordabilityLabel": "Affordability"
+    "affordabilityLabel": "Affordability",
+    "gpuExtremeLabel": "Extreme Graphics",
+    "gpuExtremeDesc": "For heavy 3D modeling, VR rendering, and 4K gaming with ray tracing.",
+    "gpuHighLabel": "High Graphics",
+    "gpuHighDesc": "For video editing, light 3D modeling, and excellent 1080p/1440p gaming.",
+    "gpuStandardLabel": "Standard Graphics",
+    "gpuStandardDesc": "For basic video editing, casual gaming, and light creative software.",
+    "gpuBasicLabel": "Basic Graphics",
+    "gpuBasicDesc": "Integrated graphics for web browsing, video streaming, and daily tasks."
   },
   "es": {
     "title": "FindYourLaptop",
@@ -525,7 +541,15 @@
     "cpuStandardDesc": "Excelente todo en uno: estudio, trabajo de oficina, navegación web y streaming.",
     "cpuBasicLabel": "Uso Básico",
     "cpuBasicDesc": "Para tareas sencillas como navegación web, correos, procesador de textos y videos.",
-    "affordabilityLabel": "Asequibilidad"
+    "affordabilityLabel": "Asequibilidad",
+    "gpuExtremeLabel": "Gráficos Extremos",
+    "gpuExtremeDesc": "Para modelado 3D pesado, renderizado VR y gaming 4K con ray tracing.",
+    "gpuHighLabel": "Gráficos Avanzados",
+    "gpuHighDesc": "Para edición de video, modelado 3D ligero y excelente gaming en 1080p/1440p.",
+    "gpuStandardLabel": "Gráficos Estándar",
+    "gpuStandardDesc": "Para edición de video básica, gaming casual y software creativo ligero.",
+    "gpuBasicLabel": "Gráficos Básicos",
+    "gpuBasicDesc": "Gráficos integrados para navegación web, streaming de video y tareas cotidianas."
   },
   "fr": {
     "title": "FindYourLaptop",
@@ -701,7 +725,15 @@
     "cpuStandardDesc": "Excellent polyvalent : études, travail de bureau, navigation internet et streaming.",
     "cpuBasicLabel": "Usage Basique",
     "cpuBasicDesc": "Pour tâches de base : navigation web, e-mails, traitement de texte et vidéos.",
-    "affordabilityLabel": "Rapport Qualité/Prix"
+    "affordabilityLabel": "Rapport Qualité/Prix",
+    "gpuExtremeLabel": "Graphismes Extrêmes",
+    "gpuExtremeDesc": "Pour la modélisation 3D lourde, le rendu VR et le gaming 4K avec ray tracing.",
+    "gpuHighLabel": "Graphismes Avancés",
+    "gpuHighDesc": "Pour le montage vidéo, la modélisation 3D légère et un excellent gaming en 1080p/1440p.",
+    "gpuStandardLabel": "Graphismes Standard",
+    "gpuStandardDesc": "Pour le montage vidéo de base, le gaming occasionnel et les logiciels créatifs légers.",
+    "gpuBasicLabel": "Graphismes Basiques",
+    "gpuBasicDesc": "Graphiques intégrés pour la navigation web, le streaming vidéo et les tâches quotidiennes."
   },
   "de": {
     "title": "FindYourLaptop",
@@ -877,6 +909,14 @@
     "cpuStandardDesc": "Toller Allrounder: Studium, Büroarbeit, Surfen im Web und Video-Streaming.",
     "cpuBasicLabel": "Basis-Nutzung",
     "cpuBasicDesc": "Für einfache Aufgaben wie Web-Browsing, E-Mails, Textverarbeitung und Videos.",
-    "affordabilityLabel": "Erschwinglichkeit"
+    "affordabilityLabel": "Erschwinglichkeit",
+    "gpuExtremeLabel": "Extreme Grafik",
+    "gpuExtremeDesc": "Für intensives 3D-Modellierung, VR-Rendering und 4K-Gaming mit Raytracing.",
+    "gpuHighLabel": "Hohe Grafik",
+    "gpuHighDesc": "Für Videobearbeitung, leichte 3D-Modellierung und exzellentes 1080p/1440p-Gaming.",
+    "gpuStandardLabel": "Standardgrafik",
+    "gpuStandardDesc": "Für einfache Videobearbeitung, Gelegenheitsspiele und leichte Kreativsoftware.",
+    "gpuBasicLabel": "Basisgrafik",
+    "gpuBasicDesc": "Integrierte Grafik für Web-Surfen, Video-Streaming und alltägliche Aufgaben."
   }
 }
