@@ -9,9 +9,9 @@ import {
     Monitor,
     Zap,
     Weight,
-    Smartphone,
+    Laptop as LaptopIcon,
     Calendar,
-    Building,
+    Tag,
     Maximize,
     Hand,
     RotateCcw,
@@ -346,7 +346,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             iconColor: "text-[#1e1e2e]"
         },
         {
-            icon: Monitor,
+            icon: Cpu,
             label: t('gpu'),
             value: renderSpecChips('GPU', laptop.GPU, (val) => formatGPUName(String(val), t('gpuIntegrated')), 'text-[#89b4fa]'),
             bgColor: "bg-[#89b4fa]",
@@ -367,7 +367,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             iconColor: "text-[#1e1e2e]"
         },
         {
-            icon: Smartphone,
+            icon: LaptopIcon,
             label: t('os'),
             value: renderSpecChips('OS', laptop.OS, (val) => formatOSName(String(val)), 'text-[#94e2d5]'),
             bgColor: "bg-[#94e2d5]",
@@ -381,7 +381,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             iconColor: "text-[#1e1e2e]"
         },
         {
-            icon: Building,
+            icon: Tag,
             label: t('brand'),
             value: renderSpecChips('Brand', laptop.Brand, (val) => String(val), 'text-[#fab387]'),
             bgColor: "bg-[#fab387]",
@@ -591,7 +591,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             },
             {
                 key: 'GPU',
-                icon: Monitor,
+                icon: Cpu,
                 bgColor: 'bg-[#89b4fa]/15 border-[#89b4fa]/25',
                 iconColor: 'text-[#89b4fa]'
             },
