@@ -27,7 +27,6 @@ jobs:
           
           # Remove unused scripts, tests, and logs
           rm -rf Python/test || true
-          rm -rf data/prototypes || true
           rm -f Python/download_laptop_spec.py || true
           rm -f Python/try.ipynb || true
           rm -f Python/test_laptop.xml || true
