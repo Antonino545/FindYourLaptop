@@ -21,8 +21,7 @@ import pandas as pd
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.SemanticSearch import perform_semantic_search
-from pipeline.parsers.cpu import expand_cpu_for_display as expand_cpu
-from pipeline.parsers.gpu import format_gpu_for_display as expand_gpu
+
 
 app = Flask(__name__)
 ALLOWED_ORIGINS = [
@@ -47,10 +46,6 @@ try:
     if os.path.exists(laptop_path):
         print(f"Pre-loading laptop dataset from {laptop_path}...")
         laptop_df = pd.read_parquet(laptop_path)
-        if laptop_df is not None and not laptop_df.empty:
-            print("Pre-computing CPU and GPU display columns...")
-            laptop_df['CPU_display'] = laptop_df['CPU'].apply(expand_cpu)
-            laptop_df['GPU_display'] = laptop_df['GPU'].apply(lambda g: expand_gpu(g))
     else:
         print(f"Warning: Laptop dataset not found at {laptop_path}")
 except Exception as e:
