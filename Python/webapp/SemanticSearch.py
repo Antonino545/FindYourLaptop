@@ -8,6 +8,25 @@ import re
 # Set to False to run completely locally (CPU-only, no API calls, no rate limits).
 USE_HF_INFERENCE_API = False
 
+# Simple cache to hold query embeddings (keys: expanded_query, values: numpy array embedding)
+# Saves duplicate embedding generations, making clicked suggestions load instantly (0ms latency).
+_QUERY_EMBEDDING_CACHE = {}
+_MAX_CACHE_SIZE = 128
+
+def get_cached_query_embedding(query, embedding_model):
+    if query in _QUERY_EMBEDDING_CACHE:
+        return _QUERY_EMBEDDING_CACHE[query]
+    
+    # Maintain cache size
+    if len(_QUERY_EMBEDDING_CACHE) >= _MAX_CACHE_SIZE:
+        # Evict oldest entry (FIFO)
+        oldest_key = next(iter(_QUERY_EMBEDDING_CACHE))
+        _QUERY_EMBEDDING_CACHE.pop(oldest_key)
+        
+    embedding = embedding_model.encode(query, convert_to_numpy=True)
+    _QUERY_EMBEDDING_CACHE[query] = embedding
+    return embedding
+
 
 def _load_multilingual_map():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -391,8 +410,8 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         else:
             expanded_query = query
 
-    # 1. Encode query and calculate cosine similarity
-    query_embedding = embedding_model.encode(expanded_query, convert_to_numpy=True)
+    # 1. Encode query and calculate cosine similarity (utilize simple query cache for 0ms repeated responses)
+    query_embedding = get_cached_query_embedding(expanded_query, embedding_model)
 
     dot_product = np.dot(laptop_embeddings, query_embedding)
     embeddings_norm = np.linalg.norm(laptop_embeddings, axis=1)
