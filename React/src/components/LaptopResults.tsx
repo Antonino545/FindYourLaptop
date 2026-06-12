@@ -17,8 +17,10 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>('score');
   const [showBrandDropdown, setShowBrandDropdown] = useState<boolean>(false);
+  const [displayLimit, setDisplayLimit] = useState<number>(9);
   
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -74,10 +76,43 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
     return Array.from(brandsSet).sort();
   }, [laptops]);
 
-  // Reset selected brands if laptops list changes (so we don't hold filters from previous searches)
+  // Reset selected brands and display limit if laptops list changes (so we don't hold filters/limit from previous searches)
   useEffect(() => {
     setSelectedBrands([]);
+    setDisplayLimit(9);
   }, [laptops]);
+
+  // Reset display limit when sorting or brand filters change
+  useEffect(() => {
+    setDisplayLimit(9);
+  }, [sortBy, selectedBrands]);
+
+  // Infinite scroll logic using IntersectionObserver
+  useEffect(() => {
+    if (loading || laptops.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setDisplayLimit(prev => prev + 9);
+        }
+      },
+      {
+        rootMargin: '250px', // trigger loading a bit before reaching the bottom for a seamless feel
+      }
+    );
+
+    const currentSentinel = sentinelRef.current;
+    if (currentSentinel) {
+      observer.observe(currentSentinel);
+    }
+
+    return () => {
+      if (currentSentinel) {
+        observer.unobserve(currentSentinel);
+      }
+    };
+  }, [loading, laptops.length, displayLimit]);
 
   // Handle brand selection toggle
   const handleBrandToggle = (brand: string) => {
@@ -119,9 +154,6 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
     return list;
   }, [filteredLaptops, sortBy]);
 
-  // Early return if loading or no results
-  if (loading || laptops.length === 0) return null;
-
   // Group sorted/filtered laptops by title
   const groupedLaptops: Record<string, typeof sortedLaptops> = {};
   sortedLaptops.forEach(laptop => {
@@ -129,6 +161,17 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
     if (!groupedLaptops[key]) groupedLaptops[key] = [];
     groupedLaptops[key].push(laptop);
   });
+
+  const groupedEntries = useMemo(() => {
+    return Object.entries(groupedLaptops);
+  }, [groupedLaptops]);
+
+  const visibleEntries = useMemo(() => {
+    return groupedEntries.slice(0, displayLimit);
+  }, [groupedEntries, displayLimit]);
+
+  // Early return if loading or no results (must be declared AFTER all hook calls)
+  if (loading || laptops.length === 0) return null;
 
   return (
     <div id="results-section" className="mt-8">
@@ -317,16 +360,23 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Object.entries(groupedLaptops).map(([title, group]) => (
-            <LaptopCard
-              laptopGroup={group}
-              key={title}
-              comparisonList={comparisonList}
-              onToggleCompare={onToggleCompare}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleEntries.map(([title, group]) => (
+              <LaptopCard
+                laptopGroup={group}
+                key={title}
+                comparisonList={comparisonList}
+                onToggleCompare={onToggleCompare}
+              />
+            ))}
+          </div>
+          {displayLimit < groupedEntries.length && (
+            <div ref={sentinelRef} className="flex justify-center items-center py-12">
+              <div className="w-8 h-8 border-2 border-t-transparent border-[#cba6f7] rounded-full animate-spin"></div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
