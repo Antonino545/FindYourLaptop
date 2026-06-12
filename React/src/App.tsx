@@ -60,7 +60,12 @@ function MainApp() {
             } else {
                 textarea.style.height = 'auto';
                 const scrollHeight = textarea.scrollHeight;
-                const nextHeight = Math.max(Math.min(scrollHeight + 8, 180), 40);
+                let nextHeight = scrollHeight;
+                if (scrollHeight <= 44) {
+                    nextHeight = 40;
+                } else {
+                    nextHeight = Math.min(scrollHeight + 4, 180);
+                }
                 textarea.style.height = `${nextHeight}px`;
 
                 if (scrollHeight > 180) {
@@ -359,7 +364,7 @@ function MainApp() {
                                             <p className="text-center text-sm md:text-xs text-[#a6adc8] mt-2.5 mb-4">
                                                 {t('searchHint') || "💡 Scrivi liberamente le tue esigenze. L'algoritmo semantico AI ti mostrerà i prodotti perfetti."}
                                             </p>
-                                            <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+                                            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full px-2 sm:px-0">
                                                 <span className="text-sm md:text-xs text-[#a6adc8] mr-1">{t('trySearching')}</span>
                                                 {INSPIRING_PROMPTS.map((prompt, idx) => {
                                                     const displayText = t(prompt.textKey);
@@ -370,7 +375,8 @@ function MainApp() {
                                                             key={idx}
                                                             type="button"
                                                             onClick={() => setSemanticQuery(queryText)}
-                                                            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm"
+                                                            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm opacity-0 animate-slide-in"
+                                                            style={{ animationDelay: `${idx * 80}ms` }}
                                                         >
                                                             <span>{prompt.emoji}</span>
                                                             <span>{displayText}</span>

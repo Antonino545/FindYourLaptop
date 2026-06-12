@@ -268,10 +268,10 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                                     e.stopPropagation();
                                     handleSpecSelect(key, opt);
                                 }}
-                                className={`text-[10px] px-1.5 py-0.5 rounded font-bold transition-all duration-200 border ${
+                                className={`text-[10px] px-1.5 py-0.5 rounded font-bold transition-all duration-300 border active:scale-95 transform cursor-pointer ${
                                     isSelected
-                                        ? `bg-[#1e1e2e] ${activeColorClass} border-[#1e1e2e] shadow-sm`
-                                        : 'bg-transparent text-[#4c4f69] border-[#4c4f69]/30 hover:bg-[#1e1e2e]/10 hover:border-[#4c4f69]/50'
+                                        ? `bg-[#1e1e2e] ${activeColorClass} border-[#1e1e2e] shadow-md`
+                                        : 'bg-transparent text-[#4c4f69] border-[#4c4f69]/30 hover:bg-[#1e1e2e]/20 hover:border-[#4c4f69]/60 hover:text-white'
                                 }`}
                             >
                                 {formatter(opt)}
@@ -432,13 +432,13 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     // === RENDERS ===
     const renderLaptopImage = () => {
         return (
-            <div className="relative flex justify-center items-center bg-white rounded-xl p-4 shadow-sm min-h-[144px]">
+            <div className="relative flex justify-center items-center bg-white rounded-2xl p-4 shadow-[inset_0_2px_8px_rgba(0,0,0,0.06)] min-h-[144px] transition-all duration-300 hover:shadow-md group">
 
                 <a href={laptop.Affiliate_link || "#"} target="_blank" rel="noopener noreferrer">
                     <img
                         src={laptop.Images}
                         alt={laptop.Title}
-                        className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-200 cursor-pointer"
+                        className="max-h-32 w-auto object-contain transition-all duration-500 ease-out cursor-pointer filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.15)] group-hover:scale-110 group-hover:-rotate-1 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
                         loading="lazy"
                         onLoad={() => setImageLoaded(true)}
                         onError={() => setImageLoaded(true)}
