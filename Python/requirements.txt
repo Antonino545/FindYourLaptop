@@ -7,3 +7,4 @@ pyarrow
 sentence-transformers
 torch
 gunicorn
+requests

@@ -4,6 +4,52 @@ import numpy as np
 import pandas as pd
 import re
 
+
+def expand_query_via_hf_api(query):
+    hf_token = os.getenv("HF_TOKEN")
+    if not hf_token:
+        return query
+
+    # Use a high-quality public non-gated model
+    model_id = "Qwen/Qwen2.5-7B-Instruct"
+    api_url = f"https://api-inference.huggingface.co/models/{model_id}"
+    headers = {"Authorization": f"Bearer {hf_token}"}
+    
+    prompt = (
+        f"Task: Translate the user's laptop search query to English if it is in another language, "
+        f"and expand it with key search keywords, technical specs, and synonyms. "
+        f"Output ONLY the final expanded query string. Do not include explanations, code, or markdown.\n\n"
+        f"User Query: {query}\n"
+        f"Expanded Query:"
+    )
+    
+    payload = {
+        "inputs": prompt,
+        "parameters": {
+            "max_new_tokens": 60,
+            "temperature": 0.1,
+            "return_full_text": False
+        }
+    }
+    
+    try:
+        import requests
+        response = requests.post(api_url, headers=headers, json=payload, timeout=2.5)
+        if response.status_code == 200:
+            res_json = response.json()
+            if isinstance(res_json, list) and len(res_json) > 0:
+                expanded = res_json[0].get("generated_text", "").strip()
+                if expanded:
+                    expanded = expanded.split("\n")[0].strip()
+                    print(f"DEBUG: Expanded query via HF API: '{query}' -> '{expanded}'")
+                    return expanded
+        else:
+            print(f"DEBUG: HF API returned status {response.status_code} (e.g. 404/429). Falling back to original query.")
+    except Exception as e:
+        print(f"HF Inference API Error: {e}")
+        
+    return query
+
 def apply_cocos_rigid_filters(df, category_name, base_dir):
     """
     Dynamically loads the prototype JSON file for the category and filters df
@@ -181,8 +227,11 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if df is None or df.empty:
         return pd.DataFrame()
 
+    # 0. Try to expand query via HF Serverless API if token is present
+    expanded_query = expand_query_via_hf_api(query)
+
     # 1. Encode query and calculate cosine similarity
-    query_embedding = embedding_model.encode(query, convert_to_numpy=True)
+    query_embedding = embedding_model.encode(expanded_query, convert_to_numpy=True)
 
     dot_product = np.dot(laptop_embeddings, query_embedding)
     embeddings_norm = np.linalg.norm(laptop_embeddings, axis=1)
@@ -211,21 +260,59 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if not extracted_df.empty:
         df = extracted_df
 
-    # Define keywords for intent detection
-    gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
-    workstation_keywords = ['workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione', 'autocad', 'revit', 'solidworks', 'catia', 'architettura', 'architect']
-    creative_keywords = ['rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 'programmare', 'sviluppare', 'blender', 'premiere', 'after effects', 'montaggio video', 'video editing']
-    study_keywords = ['study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
-                      'scuola']
-    portability_keywords = ['light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile']
-    media_keywords = ['watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
-                      'serie tv']
-    budget_keywords = ['cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico']
-    office_keywords = ['office', 'business', 'lavoro', 'ufficio', 'azienda']
-    professional_keywords = ['professional', 'professionista', 'developer', 'programmatore']
-    everyday_keywords = ['everyday', 'giornaliero', 'casa', 'standard', 'base']
-    battery_keywords = ['battery', 'batteria', 'long lasting', 'durata']
-    power_keywords = ['fast', 'powerful', 'veloce', 'potente', 'prestazioni', 'performance']
+    # Define expanded keywords for intent detection (optimized for English & Italian, including popular games/software)
+    gaming_keywords = [
+        'gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante',
+        'fortnite', 'minecraft', 'gta', 'fifa', 'cod', 'call of duty', 'cyberpunk', 'league of legends', 
+        'lol', 'csgo', 'cs2', 'valorant', 'roblox', 'sims', 'warzone', 'hogwarts legacy', 'diablo',
+        'ludico', 'giochi', 'console'
+    ]
+    workstation_keywords = [
+        'workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione', 
+        'autocad', 'revit', 'solidworks', 'catia', 'architettura', 'architect', 'modellazione 3d',
+        'engineering', 'ingegneria', 'simulazione', 'ansys', 'matlab'
+    ]
+    creative_keywords = [
+        'rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 
+        'programmare', 'sviluppare', 'blender', 'premiere', 'after effects', 'montaggio video', 
+        'video editing', 'fotoritocco', 'illustrator', 'indesign', 'lightroom', 'vegas', 'davinci', 
+        'fl studio', 'ableton', 'music production', 'audio editing', 'disegnare', 'tavoletta grafica'
+    ]
+    study_keywords = [
+        'study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
+        'scuola', 'università', 'studente', 'scolastico', 'compiti', 'liceo', 'dad', 'didattica', 
+        'lezioni', 'appunti', 'slide', 'classroom'
+    ]
+    portability_keywords = [
+        'light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile',
+        'leggerissimo', 'portabilità', 'treno', 'aereo', 'zaino', 'ultrabook'
+    ]
+    media_keywords = [
+        'watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
+        'serie tv', 'multimedia', 'multimediale', 'schermo', 'display', 'cinema'
+    ]
+    budget_keywords = [
+        'cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico', 'risparmio',
+        'sconto', 'prezzo basso', 'economici', 'offertissima'
+    ]
+    office_keywords = [
+        'office', 'business', 'lavoro', 'ufficio', 'azienda', 'aziendale', 'smart working', 
+        'excel', 'word', 'powerpoint', 'documenti', 'lavorare'
+    ]
+    professional_keywords = [
+        'professional', 'professionista', 'developer', 'programmatore', 'sviluppatore', 'codice',
+        'coding', 'sysadmin', 'devops', 'vscode', 'visual studio', 'pycharm', 'intellij', 'docker', 'git'
+    ]
+    everyday_keywords = [
+        'everyday', 'giornaliero', 'casa', 'standard', 'base', 'quotidiano', 'semplice', 'home'
+    ]
+    battery_keywords = [
+        'battery', 'batteria', 'long lasting', 'durata', 'autonomia', 'caricatore', 'autonomy'
+    ]
+    power_keywords = [
+        'fast', 'powerful', 'veloce', 'potente', 'prestazioni', 'performance', 'velocità', 
+        'potenza', 'reattivo', 'reattività', 'scheggia', 'speed'
+    ]
 
     # Detect user search intents
     is_gaming_query = any(k in query_lower for k in gaming_keywords)
