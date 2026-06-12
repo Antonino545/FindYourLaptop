@@ -4,8 +4,160 @@ import numpy as np
 import pandas as pd
 import re
 
+# Set this to True to enable query translation/expansion via Hugging Face Serverless API.
+# Set to False to run completely locally (CPU-only, no API calls, no rate limits).
+USE_HF_INFERENCE_API = False
+
+
+def _load_multilingual_map():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    json_path = os.path.join(base_dir, "multilingual_keywords.json")
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception as e:
+            print(f"DEBUG: Failed to load multilingual_keywords.json: {e}")
+            
+    # Fallback to local hardcoded map if file is missing/unreadable
+    return {
+        # Light / Portable
+        'lightweight': [
+            'leggero', 'leggerissimo', 'sottile', 'portabilità', 'viaggiare', 'viaggio',
+            'ligero', 'delgado', 'portabilidad', 'viajar', 'viaje',
+            'léger', 'mince', 'portabilité', 'voyager', 'voyage',
+            'leicht', 'dünn', 'tragbar', 'reisen', 'reise'
+        ],
+        # Cheap / Budget
+        'cheap': [
+            'economico', 'economici', 'risparmio', 'sconto', 'prezzo basso',
+            'barato', 'económico', 'ahorro', 'descuento', 'precio bajo',
+            'pas cher', 'bon marché', 'remise', 'prix bas', 'économique',
+            'günstig', 'billig', 'preiswert', 'sparen', 'niedriger preis'
+        ],
+        # Powerful / Fast
+        'powerful': [
+            'potente', 'veloce', 'scheggia', 'prestazioni', 'velocità', 'potenza',
+            'rápido', 'rendimiento', 'velocidad', 'potencia',
+            'puissant', 'rapide', 'performance', 'vitesse', 'puissance',
+            'leistungsstark', 'schnell', 'leistung', 'geschwindigkeit', 'power'
+        ],
+        # Battery / Long life
+        'battery': [
+            'autonomia', 'batteria', 'dura tanto',
+            'autonomía', 'batería', 'larga durata', 'lunga durata',
+            'longue durée', 'autonomie', 'durée',
+            'akkulaufzeit', 'langlebig'
+        ],
+        # Silent / Fanless
+        'fanless': [
+            'silenzioso', 'senza ventole',
+            'silencioso', 'sin ventilador',
+            'silencieux', 'sans ventilateur',
+            'leise', 'lüfterlos'
+        ],
+        # Office / Work
+        'office': [
+            'ufficio', 'lavoro', 'aziendale', 'smart working',
+            'oficina', 'trabajo', 'empresarial', 'teletrabajo',
+            'bureau', 'travail', 'entreprise', 'télétravail',
+            'büro', 'arbeit', 'geschäftlich', 'homeoffice'
+        ],
+        # Dedicated GPU
+        'dedicated gpu': [
+            'scheda video dedicata', 'scheda grafica dedicata', 'gpu dedicata', 'gpu rtx', 'gpu nvidia', 'grafica dedicata',
+            'tarjeta gráfica dedicada', 'tarjeta de video dedicada', 'gpu dedicata',
+            'carte graphique dédiée', 'gpu dédié',
+            'dedizierte grafikkarte', 'dedizierte gpu'
+        ],
+        # GPU / Graphics
+        'gpu': [
+            'scheda video', 'scheda grafica',
+            'tarjeta gráfica', 'tarjeta de video',
+            'carte graphique',
+            'grafikkarte'
+        ],
+        # Storage / SSD
+        'ssd': [
+            'disco rigido', 'disco fisso', 'archiviazione', 'spazio archiviazione', 'unità ssd', 'memoria interna',
+            'disco duro', 'almacenamiento', 'espacio almacenamiento', 'unidad ssd',
+            'disque dur', 'stockage', 'espace stockage', 'disque ssd',
+            'festplatte', 'speicherplatz', 'ssd-laufwerk'
+        ],
+        # Touchscreen
+        'touchscreen': [
+            'schermo tattile', 'schermo touch',
+            'pantalla táctil', 'pantalla touch',
+            'écran tactile',
+            'touchscreen-bildschirm', 'berührungsbildschirm'
+        ],
+        # Convertible / 2-in-1
+        'convertible': [
+            'pieghevole', 'girevole',
+            'giratorio',
+            'pliable',
+            'faltbar'
+        ],
+        # CPU / Processor
+        'cpu': [
+            'processore',
+            'procesador',
+            'processeur',
+            'prozessor'
+        ],
+        # RAM / Memory
+        'ram': [
+            'memoria ram', 'giga ram',
+            'arbeitsspeicher'
+        ],
+        # Gaming
+        'gaming': [
+            'giocare', 'giochi', 'videogiochi', 'ludico', 'videogioco', 'gioco',
+            'jugar', 'juegos', 'videojuegos', 'videojuego', 'juego',
+            'jouer', 'jeux', 'jeux vidéo', 'jeu',
+            'spielen', 'spiele', 'videospiele', 'spiel'
+        ],
+        # Creative
+        'creative': [
+            'montaggio video', 'fotoritocco', 'editing video', 'disegnare', 'modellazione', 'progettazione',
+            'edición de video', 'edición de fotos', 'diseño gráfico', 'modelado', 'diseñar',
+            'montage vidéo', 'retouche photo', 'conception graphique', 'modélisation', 'dessiner',
+            'videobearbeitung', 'fotobearbeitung', 'grafikdesign', 'modellierung', 'zeichnen'
+        ],
+        # Student / University
+        'student': [
+            'università', 'studiare', 'studente', 'scuola', 'liceo', 'didattica', 'appunti',
+            'universidad', 'estudiar', 'estudiante', 'escuela',
+            'université', 'étudier', 'étudiant', 'école',
+            'universität', 'studieren', 'student', 'schule'
+        ]
+    }
+
+MULTILINGUAL_MAP = _load_multilingual_map()
+
+
+def translate_and_expand_multilingual(query_lower):
+    expansions = []
+    for eng_word, translations in MULTILINGUAL_MAP.items():
+        if any(re.search(rf'\b{t}\b', query_lower) for t in translations):
+            expansions.append(eng_word)
+    return expansions
+
+
 
 def expand_query_via_hf_api(query):
+    # Load .env file if HF_TOKEN is not already in the active environment variables
+    if not os.getenv("HF_TOKEN"):
+        try:
+            from dotenv import load_dotenv
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+            # Load from webapp/, Python/ or root directories
+            load_dotenv(os.path.join(base_dir, ".env"))
+            load_dotenv(os.path.join(base_dir, "../.env"))
+            load_dotenv(os.path.join(base_dir, "../../.env"))
+        except ImportError:
+            pass
+
     hf_token = os.getenv("HF_TOKEN")
     if not hf_token:
         return query
@@ -148,33 +300,33 @@ def extract_and_apply_text_filters(query_lower, df):
         filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
 
     # 3. RAM
-    ram_match = re.search(r'\b(\d+)\s*gb\s*ram\b|\bram\s*(\d+)\s*gb\b|\b(\d+)\s*giga\b', query_lower)
+    ram_match = re.search(r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b', query_lower)
     if not ram_match:
-        generic_gb = re.findall(r'\b(\d+)\s*gb\b', query_lower)
+        generic_gb = re.findall(r'\b(\d+)\s*(?:gb|go)\b', query_lower)
         for g in generic_gb:
             val = int(g)
             if val in [4, 8, 12, 16, 24, 32, 64]:
                 filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
                 break
     else:
-        val = int(ram_match.group(1) or ram_match.group(2) or ram_match.group(3))
+        val = int(ram_match.group(1) or ram_match.group(2))
         filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
 
     # 4. Storage
-    tb_match = re.search(r'\b(\d+)\s*tb\b', query_lower)
+    tb_match = re.search(r'\b(\d+)\s*(?:tb|to|tera)\b', query_lower)
     if tb_match:
         val = int(tb_match.group(1))
-        filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*tb\b|\b{val}tb\b', na=False)]
+        filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:tb|to)\b|\b{val}(?:tb|to)\b', na=False)]
     else:
-        generic_gb = re.findall(r'\b(\d+)\s*gb\b', query_lower)
+        generic_gb = re.findall(r'\b(\d+)\s*(?:gb|go)\b', query_lower)
         for g in generic_gb:
             val = int(g)
             if val in [128, 256, 512]:
-                filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*gb\b|\b{val}gb\b', na=False)]
+                filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:gb|go)\b|\b{val}(?:gb|go)\b', na=False)]
                 break
 
     # 5. Screen Size
-    screen_match = re.search(r'\b(\d+(?:\.\d+)?)\s*(?:inch|pollici|")', query_lower)
+    screen_match = re.search(r'\b(\d+(?:\.\d+)?)\s*(?:inch|pollici|pouces|pulgadas|zoll|")', query_lower)
     if screen_match:
         val = float(screen_match.group(1))
         screen_numeric = pd.to_numeric(filtered_df.get('ScreenSize', 0), errors='coerce')
@@ -203,15 +355,15 @@ def extract_and_apply_text_filters(query_lower, df):
         filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
     
     # 7. Form Factor
-    if re.search(r'\b(touch|touchscreen)\b', query_lower):
+    if re.search(r'\b(touch|touchscreen|tattile|táctil|tactile|berührungsbildschirm)\b', query_lower):
         if 'Touchscreen' in filtered_df.columns:
             filtered_df = filtered_df[filtered_df['Touchscreen'].astype(bool) == True]
-    if re.search(r'\b(convertible|2 in 1|2-in-1|convertibile)\b', query_lower):
+    if re.search(r'\b(convertible|2 in 1|2-in-1|convertibile|pieghevole|giratorio|pliable|faltbar)\b', query_lower):
         if 'Convertible' in filtered_df.columns:
             filtered_df = filtered_df[filtered_df['Convertible'].astype(bool) == True]
 
     # 8. Max Budget Extraction
-    budget_match = re.search(r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di)\s*€?\s*(\d+)\b', query_lower)
+    budget_match = re.search(r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b', query_lower)
     if budget_match:
         max_price = float(budget_match.group(1))
         price_col = pd.to_numeric(filtered_df.get('Price', 0), errors='coerce').fillna(0)
@@ -227,8 +379,17 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if df is None or df.empty:
         return pd.DataFrame()
 
-    # 0. Try to expand query via HF Serverless API if token is present
-    expanded_query = expand_query_via_hf_api(query)
+    # 0. Try to expand query via HF Serverless API if enabled and token is present
+    if USE_HF_INFERENCE_API:
+        expanded_query = expand_query_via_hf_api(query)
+    else:
+        # Perform local multilingual dictionary-based query expansion
+        local_tags = translate_and_expand_multilingual(query.lower())
+        if local_tags:
+            expanded_query = f"{query} {' '.join(local_tags)}"
+            print(f"DEBUG: Locally expanded multilingual query: '{query}' -> '{expanded_query}'")
+        else:
+            expanded_query = query
 
     # 1. Encode query and calculate cosine similarity
     query_embedding = embedding_model.encode(expanded_query, convert_to_numpy=True)
@@ -260,58 +421,74 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if not extracted_df.empty:
         df = extracted_df
 
-    # Define expanded keywords for intent detection (optimized for English & Italian, including popular games/software)
+    # Define expanded keywords for intent detection (optimized for EN, IT, ES, FR, DE, including popular games/software)
     gaming_keywords = [
         'gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante',
         'fortnite', 'minecraft', 'gta', 'fifa', 'cod', 'call of duty', 'cyberpunk', 'league of legends', 
         'lol', 'csgo', 'cs2', 'valorant', 'roblox', 'sims', 'warzone', 'hogwarts legacy', 'diablo',
-        'ludico', 'giochi', 'console'
+        'ludico', 'giochi', 'console',
+        'jugar', 'juego', 'juegos', 'videojuegos', 
+        'jouer', 'jeu', 'jeux', 'jeux vidéo', 
+        'spielen', 'spiel', 'spiele', 'videospiele'
     ]
     workstation_keywords = [
         'workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione', 
         'autocad', 'revit', 'solidworks', 'catia', 'architettura', 'architect', 'modellazione 3d',
-        'engineering', 'ingegneria', 'simulazione', 'ansys', 'matlab'
+        'engineering', 'ingegneria', 'simulazione', 'ansys', 'matlab',
+        'diseño', 'arquitectura', 'conception', 'architektur', 'zeichnung'
     ]
     creative_keywords = [
         'rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 
         'programmare', 'sviluppare', 'blender', 'premiere', 'after effects', 'montaggio video', 
         'video editing', 'fotoritocco', 'illustrator', 'indesign', 'lightroom', 'vegas', 'davinci', 
-        'fl studio', 'ableton', 'music production', 'audio editing', 'disegnare', 'tavoletta grafica'
+        'fl studio', 'ableton', 'music production', 'audio editing', 'disegnare', 'tavoletta grafica',
+        'creación', 'edición', 'créatif', 'montage', 'bearbeitung'
     ]
     study_keywords = [
         'study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
         'scuola', 'università', 'studente', 'scolastico', 'compiti', 'liceo', 'dad', 'didattica', 
-        'lezioni', 'appunti', 'slide', 'classroom'
+        'lezioni', 'appunti', 'slide', 'classroom',
+        'estudiar', 'estudiante', 'escuela', 'universidad', 
+        'école', 'université', 'étudier', 'étudiant', 
+        'studieren', 'student', 'schule'
     ]
     portability_keywords = [
         'light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile',
-        'leggerissimo', 'portabilità', 'treno', 'aereo', 'zaino', 'ultrabook'
+        'leggerissimo', 'portabilità', 'treno', 'aereo', 'zaino', 'ultrabook',
+        'ligero', 'delgado', 'léger', 'mince', 'leicht', 'dünn'
     ]
     media_keywords = [
         'watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
-        'serie tv', 'multimedia', 'multimediale', 'schermo', 'display', 'cinema'
+        'serie tv', 'multimedia', 'multimediale', 'schermo', 'display', 'cinema',
+        'regarder', 'voir', 'sehen', 'cinema', 'streamen'
     ]
     budget_keywords = [
         'cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico', 'risparmio',
-        'sconto', 'prezzo basso', 'economici', 'offertissima'
+        'sconto', 'prezzo basso', 'economici', 'offertissima',
+        'barato', 'ahorro', 'bon marché', 'billig', 'preiswert', 'sparen'
     ]
     office_keywords = [
         'office', 'business', 'lavoro', 'ufficio', 'azienda', 'aziendale', 'smart working', 
-        'excel', 'word', 'powerpoint', 'documenti', 'lavorare'
+        'excel', 'word', 'powerpoint', 'documenti', 'lavorare',
+        'oficina', 'trabajo', 'bureau', 'travail', 'büro', 'arbeit'
     ]
     professional_keywords = [
         'professional', 'professionista', 'developer', 'programmatore', 'sviluppatore', 'codice',
-        'coding', 'sysadmin', 'devops', 'vscode', 'visual studio', 'pycharm', 'intellij', 'docker', 'git'
+        'coding', 'sysadmin', 'devops', 'vscode', 'visual studio', 'pycharm', 'intellij', 'docker', 'git',
+        'desarrollador', 'programador', 'développeur', 'codeur', 'entwickler', 'programmierer'
     ]
     everyday_keywords = [
-        'everyday', 'giornaliero', 'casa', 'standard', 'base', 'quotidiano', 'semplice', 'home'
+        'everyday', 'giornaliero', 'casa', 'standard', 'base', 'quotidiano', 'semplice', 'home',
+        'casa', 'standard', 'standardmässig', 'maison', 'quoditien', 'täglich'
     ]
     battery_keywords = [
-        'battery', 'batteria', 'long lasting', 'durata', 'autonomia', 'caricatore', 'autonomy'
+        'battery', 'batteria', 'long lasting', 'durata', 'autonomia', 'caricatore', 'autonomy',
+        'batería', 'autonomía', 'batterie', 'autonomie', 'akku', 'akkulaufzeit'
     ]
     power_keywords = [
         'fast', 'powerful', 'veloce', 'potente', 'prestazioni', 'performance', 'velocità', 
-        'potenza', 'reattivo', 'reattività', 'scheggia', 'speed'
+        'potenza', 'reattivo', 'reattività', 'scheggia', 'speed',
+        'rápido', 'puissant', 'rapide', 'schnell', 'leistung'
     ]
 
     # Detect user search intents
