@@ -1,7 +1,8 @@
+import { useState, useRef, useEffect } from 'react';
 import type { Laptop } from '../types/Laptop';
 import { useLanguage } from '../context/LanguageContext';
 import { useLaptopComparison } from '../hooks/useLaptopComparison';
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, parseStorageToGb } from '../utils/formatters';
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, getGpuPerformance, parseStorageToGb } from '../utils/formatters';
 
 interface Props {
     comparisonList: Laptop[];
@@ -15,7 +16,72 @@ export default function ComparisonModal({
     handleToggleCompare
 }: Props) {
     const { t } = useLanguage();
-    const { bestPriceIdx, bestScoreIdx, bestRamIdx, bestStorageIdx } = useLaptopComparison(comparisonList);
+    const { bestPriceIdx, bestScoreIdx, bestRamIdx, bestStorageIdx, bestGpuIdx, bestWeightIdx, bestResolutionIdx } = useLaptopComparison(comparisonList);
+    const [showOnlyDiffs, setShowOnlyDiffs] = useState(false);
+    const [showAllSpecs, setShowAllSpecs] = useState(false);
+    const modalBodyRef = useRef<HTMLDivElement>(null);
+    const expandButtonRef = useRef<HTMLButtonElement>(null);
+    const scrollAnimRef = useRef<number | null>(null);
+    const isFirstRender = useRef(true);
+
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+
+        if (modalBodyRef.current) {
+            const container = modalBodyRef.current;
+            
+            const performScroll = () => {
+                // Cancel any running animation
+                if (scrollAnimRef.current !== null) {
+                    cancelAnimationFrame(scrollAnimRef.current);
+                }
+
+                const targetScrollTop = container.scrollHeight - container.clientHeight;
+                if (targetScrollTop > container.scrollTop) {
+                    const start = container.scrollTop;
+                    const change = targetScrollTop - start;
+                    const duration = 450; // ms
+                    const startTime = performance.now();
+
+                    const animate = (currentTime: number) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease in-out quadratic formula
+                        const ease = progress < 0.5 
+                            ? 2 * progress * progress 
+                            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                        
+                        container.scrollTop = start + change * ease;
+
+                        if (progress < 1) {
+                            scrollAnimRef.current = requestAnimationFrame(animate);
+                        } else {
+                            scrollAnimRef.current = null;
+                        }
+                    };
+
+                    scrollAnimRef.current = requestAnimationFrame(animate);
+                }
+            };
+
+            // Staggered timeouts to ensure rendering/layout calculation is complete
+            const timer1 = setTimeout(performScroll, 50);
+            const timer2 = setTimeout(performScroll, 150);
+            const timer3 = setTimeout(performScroll, 300);
+
+            return () => {
+                clearTimeout(timer1);
+                clearTimeout(timer2);
+                clearTimeout(timer3);
+                if (scrollAnimRef.current !== null) {
+                    cancelAnimationFrame(scrollAnimRef.current);
+                }
+            };
+        }
+    }, [showAllSpecs, showOnlyDiffs]);
 
     const laptopBadges = [
                         { text: 'text-[#cba6f7]', bg: 'bg-[#cba6f7]/10', border: 'border-[#cba6f7]/30' },
@@ -28,6 +94,7 @@ export default function ComparisonModal({
                         getValue: (item: Laptop) => string;
                         isBest?: (idx: number) => boolean;
                         highlight?: boolean;
+                        isSecondary?: boolean;
                         renderCustom?: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => React.ReactNode;
                     }[] = [
                         { 
@@ -112,7 +179,7 @@ export default function ComparisonModal({
                                                 style={{ width: `${perf.score}%` }}
                                             />
                                         </div>
-                                        <div className="text-[10px] text-[#a6adc8]/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
+                                        <div className="hidden md:block text-[10px] text-[#a6adc8]/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
                                             {t(perf.descKey)}
                                         </div>
                                     </div>
@@ -156,7 +223,37 @@ export default function ComparisonModal({
                         },
                         { 
                             label: t('gpu'), 
-                            getValue: (item: Laptop) => formatGPUName(item.GPU, t('gpuIntegrated')) 
+                            getValue: (item: Laptop) => formatGPUName(item.GPU, t('gpuIntegrated')),
+                            isBest: (idx: number) => idx === bestGpuIdx,
+                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
+                                const perf = getGpuPerformance(item.GPU);
+                                const formattedName = formatGPUName(item.GPU, t('gpuIntegrated'));
+                                return (
+                                    <div className="flex flex-col w-full text-left gap-1">
+                                        <div className={`text-xs sm:text-sm font-bold leading-tight ${isBest ? 'text-[#a6e3a1]' : 'text-[#cdd6f4]'}`}>
+                                            {formattedName}
+                                            {isBest && <span className="ml-1 text-xs" title="Best GPU">🏆</span>}
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${perf.bgClass} ${perf.borderClass} text-transparent bg-clip-text bg-gradient-to-r ${perf.color}`}>
+                                                {t(perf.labelKey)}
+                                            </span>
+                                            <span className="text-[9px] text-[#a6adc8] font-medium leading-none">
+                                                {Math.round(perf.score)}% Power
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-[#313244]/60 rounded-full h-1.5 overflow-hidden border border-[#313244]/20">
+                                            <div 
+                                                className={`h-full rounded-full bg-gradient-to-r ${perf.color} transition-all duration-500`}
+                                                style={{ width: `${perf.score}%` }}
+                                            />
+                                        </div>
+                                        <div className="hidden md:block text-[10px] text-[#a6adc8]/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
+                                            {t(perf.descKey)}
+                                        </div>
+                                    </div>
+                                );
+                            }
                         },
                         { 
                             label: t('storage'), 
@@ -196,27 +293,37 @@ export default function ComparisonModal({
                         },
                         { 
                             label: t('screen'), 
-                            getValue: (item: Laptop) => item.ScreenSize ? `${parseFloat(item.ScreenSize)}"` : t('notAvailable') 
+                            getValue: (item: Laptop) => item.ScreenSize ? `${parseFloat(item.ScreenSize)}"` : t('notAvailable'),
+                            isSecondary: true
                         },
                         { 
                             label: t('resolution'), 
-                            getValue: (item: Laptop) => item.Resolution || t('notAvailable') 
+                            getValue: (item: Laptop) => item.Resolution || t('notAvailable'),
+                            isBest: (idx: number) => idx === bestResolutionIdx,
+                            highlight: true,
+                            isSecondary: true
                         },
                         { 
                             label: t('os'), 
-                            getValue: (item: Laptop) => formatOSName(item.OS) 
+                            getValue: (item: Laptop) => formatOSName(item.OS),
+                            isSecondary: true
                         },
                         { 
                             label: t('weight'), 
-                            getValue: (item: Laptop) => item.ItemWeightKg ? `${parseFloat(item.ItemWeightKg).toFixed(2)} kg` : t('notAvailable') 
+                            getValue: (item: Laptop) => item.ItemWeightKg ? `${parseFloat(item.ItemWeightKg).toFixed(2)} kg` : t('notAvailable'),
+                            isBest: (idx: number) => idx === bestWeightIdx,
+                            highlight: true,
+                            isSecondary: true
                         },
                         { 
                             label: t('touchscreen'), 
-                            getValue: (item: Laptop) => item.Touchscreen ? t('yes') : t('no') 
+                            getValue: (item: Laptop) => item.Touchscreen ? t('yes') : t('no'),
+                            isSecondary: true
                         },
                         { 
                             label: t('convertible'), 
-                            getValue: (item: Laptop) => item.Convertible ? t('yes') : t('no') 
+                            getValue: (item: Laptop) => item.Convertible ? t('yes') : t('no'),
+                            isSecondary: true
                         },
                     ];
 
@@ -239,7 +346,29 @@ export default function ComparisonModal({
                                 </div>
 
                                 {/* Modal Body (Scrollable) */}
-                                <div className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent">
+                                <div ref={modalBodyRef} className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent">
+                                    {/* Controls bar (Only if comparing multiple laptops) */}
+                                    {comparisonList.length > 1 && (
+                                        <div className="flex items-center justify-between mb-4 bg-[#313244]/15 border border-[#313244]/30 rounded-xl p-3">
+                                            <div className="text-xs sm:text-sm text-[#a6adc8]">
+                                                {t('comparingCount')?.replace('{count}', String(comparisonList.length)) || `Confronto tra ${comparisonList.length} laptop`}
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowOnlyDiffs(prev => !prev)}
+                                                className="flex items-center space-x-2 cursor-pointer select-none focus:outline-none bg-transparent border-none"
+                                            >
+                                                <span className="text-xs sm:text-sm font-bold text-[#cdd6f4]">
+                                                    {t('showOnlyDiffs') || 'Mostra solo differenze'}
+                                                </span>
+                                                <div className="relative">
+                                                    <div className={`w-9 h-5 rounded-full transition-colors duration-200 ${showOnlyDiffs ? 'bg-[#cba6f7]' : 'bg-[#45475a]'}`} />
+                                                    <div className={`absolute left-0.5 top-0.5 bg-[#1e1e2e] w-4 h-4 rounded-full transition-transform duration-200 ${showOnlyDiffs ? 'transform translate-x-4' : ''}`} />
+                                                </div>
+                                            </button>
+                                        </div>
+                                    )}
+
                                     {/* Desktop View Table */}
                                     <div className="hidden md:block overflow-x-auto scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent pb-4">
                                         <table className="w-full text-left border-collapse min-w-[600px]">
@@ -253,7 +382,7 @@ export default function ComparisonModal({
                                                                 className="absolute top-2 right-2 text-[#a6adc8] hover:text-[#f38ba8] transition-colors"
                                                                 title={t('close')}
                                                             >
-                                                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                                                                 </svg>
                                                             </button>
@@ -272,11 +401,24 @@ export default function ComparisonModal({
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {specRows.map((row, rIdx) => {
-                                                    const isDifferent = comparisonList.length > 1 && (() => {
-                                                        const firstVal = row.getValue(comparisonList[0]);
-                                                        return comparisonList.some(item => row.getValue(item) !== firstVal);
-                                                    })();
+                                                {specRows
+                                                    .filter(row => {
+                                                        if (showOnlyDiffs) {
+                                                            if (row.label === t('budget') || row.label === t('affinityScore')) return true;
+                                                            const firstVal = row.getValue(comparisonList[0]);
+                                                            const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
+                                                            if (!isDiff) return false;
+                                                        }
+                                                        if (!showAllSpecs && row.isSecondary) {
+                                                            return false;
+                                                        }
+                                                        return true;
+                                                    })
+                                                    .map((row, rIdx) => {
+                                                        const isDifferent = comparisonList.length > 1 && (() => {
+                                                            const firstVal = row.getValue(comparisonList[0]);
+                                                            return comparisonList.some(item => row.getValue(item) !== firstVal);
+                                                        })();
 
                                                     return (
                                                         <tr key={rIdx} className={`border-b border-[#313244]/50 ${rIdx % 2 === 0 ? 'bg-[#313244]/15' : 'bg-transparent'}`}>
@@ -288,38 +430,50 @@ export default function ComparisonModal({
                                                                     </span>
                                                                 )}
                                                             </td>
-                                                            {comparisonList.map((item, idx) => {
-                                                                const isBest = row.isBest ? row.isBest(idx) : false;
-                                                                
-                                                                if (row.renderCustom) {
+                                                            {!isDifferent ? (
+                                                                <td colSpan={comparisonList.length} className="p-3 text-center text-xs sm:text-sm border-l border-[#313244]/50 text-[#cdd6f4]">
+                                                                    {row.renderCustom ? (
+                                                                        <div className="flex items-center justify-center w-full">
+                                                                            {row.renderCustom(comparisonList[0], 0, false, false)}
+                                                                        </div>
+                                                                    ) : (
+                                                                        <span>{row.getValue(comparisonList[0])}</span>
+                                                                    )}
+                                                                </td>
+                                                            ) : (
+                                                                comparisonList.map((item, idx) => {
+                                                                    const isBest = row.isBest ? row.isBest(idx) : false;
+                                                                    
+                                                                    if (row.renderCustom) {
+                                                                        return (
+                                                                            <td key={idx} className="p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px]">
+                                                                                <div className="flex items-center justify-start w-full">
+                                                                                    {row.renderCustom(item, idx, isBest, isDifferent)}
+                                                                                </div>
+                                                                            </td>
+                                                                        );
+                                                                    }
+
+                                                                    let cellColorClass = 'text-[#a6adc8]';
+                                                                    if (row.highlight) {
+                                                                        cellColorClass = 'text-[#f9e2af] font-bold';
+                                                                    }
+                                                                    if (isBest) {
+                                                                        cellColorClass = 'text-[#a6e3a1] font-extrabold bg-[#a6e3a1]/5';
+                                                                    }
+
                                                                     return (
-                                                                        <td key={idx} className="p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px]">
-                                                                            <div className="flex items-center justify-start w-full">
-                                                                                {row.renderCustom(item, idx, isBest, isDifferent)}
+                                                                        <td key={idx} className={`p-3 text-center text-xs sm:text-sm border-l border-[#313244]/50 ${cellColorClass}`}>
+                                                                            <div className="flex items-center justify-center gap-1">
+                                                                                <span>{row.getValue(item)}</span>
+                                                                                {isBest && (
+                                                                                    <span className="text-xs" title="Migliore / Best">🏆</span>
+                                                                                )}
                                                                             </div>
                                                                         </td>
                                                                     );
-                                                                }
-
-                                                                let cellColorClass = 'text-[#a6adc8]';
-                                                                if (row.highlight) {
-                                                                    cellColorClass = 'text-[#f9e2af] font-bold';
-                                                                }
-                                                                if (isBest) {
-                                                                    cellColorClass = 'text-[#a6e3a1] font-extrabold bg-[#a6e3a1]/5';
-                                                                }
-
-                                                                return (
-                                                                    <td key={idx} className={`p-3 text-center text-xs sm:text-sm border-l border-[#313244]/50 ${cellColorClass}`}>
-                                                                        <div className="flex items-center justify-center gap-1">
-                                                                            <span>{row.getValue(item)}</span>
-                                                                            {isBest && (
-                                                                                <span className="text-xs" title="Migliore / Best">🏆</span>
-                                                                            )}
-                                                                        </div>
-                                                                    </td>
-                                                                );
-                                                            })}
+                                                                })
+                                                            )}
                                                         </tr>
                                                     );
                                                 })}
@@ -400,11 +554,22 @@ export default function ComparisonModal({
 
                                         {/* Spec List */}
                                         <div className="bg-[#313244]/10 border border-[#313244]/30 rounded-2xl divide-y divide-[#313244]/20 overflow-hidden">
-                                            {specRows.map((row, rIdx) => {
-                                                const isDifferent = comparisonList.length > 1 && (() => {
+                                            {specRows
+                                                .filter(row => {
+                                                    if (showOnlyDiffs) {
+                                                        if (row.label === t('budget') || row.label === t('affinityScore')) return true;
+                                                        const firstVal = row.getValue(comparisonList[0]);
+                                                        const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
+                                                        if (!isDiff) return false;
+                                                    }
+                                                    if (!showAllSpecs && row.isSecondary) {
+                                                        return false;
+                                                    }
+                                                    return true;
+                                                })
+                                                .map((row, rIdx) => {
                                                     const firstVal = row.getValue(comparisonList[0]);
-                                                    return comparisonList.some(item => row.getValue(item) !== firstVal);
-                                                })();
+                                                    const isDifferent = comparisonList.length > 1 && comparisonList.some(item => row.getValue(item) !== firstVal);
 
                                                 return (
                                                     <div key={rIdx} className="p-3">
@@ -414,44 +579,71 @@ export default function ComparisonModal({
                                                                 <span className="text-[9px] bg-[#f9e2af]/10 text-[#f9e2af] border border-[#f9e2af]/30 px-1.5 rounded font-medium uppercase tracking-normal">Diff</span>
                                                             )}
                                                         </h3>
-                                                        <div className={`grid gap-2 ${comparisonList.length === 3 ? 'grid-cols-3' : comparisonList.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                                                            {comparisonList.map((item, idx) => {
-                                                                const isBest = row.isBest ? row.isBest(idx) : false;
-                                                                let cellColorClass = 'text-[#a6adc8]';
-                                                                if (row.highlight) {
-                                                                    cellColorClass = 'text-[#f9e2af] font-bold';
-                                                                }
-                                                                if (isBest) {
-                                                                    cellColorClass = 'text-[#a6e3a1] font-extrabold';
-                                                                }
+                                                        {!isDifferent ? (
+                                                            <div className="bg-[#1e1e2e]/45 p-3 rounded-lg border border-[#313244]/30 w-full text-center">
+                                                                {row.renderCustom ? (
+                                                                    row.renderCustom(comparisonList[0], 0, false, false)
+                                                                ) : (
+                                                                    <span className="text-xs font-semibold text-[#cdd6f4]">{row.getValue(comparisonList[0])}</span>
+                                                                )}
+                                                            </div>
+                                                        ) : (
+                                                            <div className={`grid gap-2 ${comparisonList.length === 3 ? 'grid-cols-3' : comparisonList.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                                                                {comparisonList.map((item, idx) => {
+                                                                    const isBest = row.isBest ? row.isBest(idx) : false;
+                                                                    let cellColorClass = 'text-[#a6adc8]';
+                                                                    if (row.highlight) {
+                                                                        cellColorClass = 'text-[#f9e2af] font-bold';
+                                                                    }
+                                                                    if (isBest) {
+                                                                        cellColorClass = 'text-[#a6e3a1] font-extrabold';
+                                                                    }
 
-                                                                const badge = laptopBadges[idx % laptopBadges.length];
+                                                                    const badge = laptopBadges[idx % laptopBadges.length];
 
-                                                                return (
-                                                                    <div 
-                                                                        key={idx} 
-                                                                        className={`flex flex-col bg-[#1e1e2e]/45 p-2 rounded-lg border ${isBest ? 'border-[#a6e3a1]/40 bg-[#a6e3a1]/5' : 'border-[#313244]/30'} min-w-0`}
-                                                                    >
-                                                                        <span className={`font-bold text-[9px] mb-0.5 flex items-center gap-1 ${badge.text}`}>
-                                                                            <span className={`w-1.5 h-1.5 rounded-full ${badge.text.replace('text-', 'bg-')}`} />
-                                                                            #{idx + 1}
-                                                                        </span>
-                                                                        {row.renderCustom ? (
-                                                                            row.renderCustom(item, idx, isBest, isDifferent)
-                                                                        ) : (
-                                                                            <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
-                                                                                <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
-                                                                                {isBest && <span className="text-xs shrink-0">🏆</span>}
-                                                                            </div>
-                                                                        )}
-                                                                    </div>
-                                                                );
-                                                            })}
-                                                        </div>
+                                                                    return (
+                                                                        <div 
+                                                                            key={idx} 
+                                                                            className={`flex flex-col bg-[#1e1e2e]/45 p-2 rounded-lg border ${isBest ? 'border-[#a6e3a1]/40 bg-[#a6e3a1]/5' : 'border-[#313244]/30'} min-w-0`}
+                                                                        >
+                                                                            <span className={`font-bold text-[9px] mb-0.5 flex items-center gap-1 ${badge.text}`}>
+                                                                                <span className={`w-1.5 h-1.5 rounded-full ${badge.text.replace('text-', 'bg-')}`} />
+                                                                                #{idx + 1}
+                                                                            </span>
+                                                                            {row.renderCustom ? (
+                                                                                row.renderCustom(item, idx, isBest, isDifferent)
+                                                                            ) : (
+                                                                                <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
+                                                                                    <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
+                                                                                    {isBest && <span className="text-xs shrink-0">🏆</span>}
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
+                                                                    );
+                                                                })}
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 );
                                             })}
                                         </div>
+                                    </div>
+
+                                    {/* Expand/Collapse Button (for both desktop and mobile layouts) */}
+                                    <div className="flex justify-center mt-6">
+                                        <button
+                                            ref={expandButtonRef}
+                                            type="button"
+                                            onClick={() => setShowAllSpecs(prev => !prev)}
+                                            className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#313244] border border-[#45475a] text-[#cba6f7] hover:bg-[#313244]/80 hover:border-[#cba6f7]/45 transition-all duration-300 shadow-sm flex items-center space-x-1.5"
+                                        >
+                                            <span>{showAllSpecs ? '↑' : '↓'}</span>
+                                            <span>
+                                                {showAllSpecs 
+                                                    ? (t('showLessSpecs') || 'Mostra meno specifiche') 
+                                                    : (t('showAllSpecs') || 'Mostra tutte le specifiche')}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
                             </div>

@@ -21,7 +21,7 @@ import type { Laptop } from './types/Laptop';
 
 
 function MainApp() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [selectedCategories, setSelectedCategories] = useState({
         primary: null as string | null,
         secondary: null as string | null
@@ -54,9 +54,27 @@ function MainApp() {
     useEffect(() => {
         const textarea = textareaRef.current;
         if (textarea) {
-            textarea.style.height = 'auto';
-            const nextHeight = Math.min(textarea.scrollHeight, 200);
-            textarea.style.height = `${nextHeight}px`;
+            if (!semanticQuery) {
+                textarea.style.height = '40px';
+                textarea.style.overflowY = 'hidden';
+            } else {
+                textarea.style.height = 'auto';
+                const scrollHeight = textarea.scrollHeight;
+                let nextHeight = scrollHeight;
+                if (scrollHeight <= 44) {
+                    nextHeight = 40;
+                } else {
+                    nextHeight = Math.min(scrollHeight + 4, 180);
+                }
+                textarea.style.height = `${nextHeight}px`;
+
+                if (scrollHeight > 180) {
+                    textarea.style.overflowY = 'auto';
+                    textarea.scrollTop = textarea.scrollHeight;
+                } else {
+                    textarea.style.overflowY = 'hidden';
+                }
+            }
         }
     }, [semanticQuery]);
 
@@ -80,13 +98,13 @@ function MainApp() {
 
     const handleToggleCompare = (laptop: Laptop) => {
         const isSameLaptop = (a: Laptop, b: Laptop) => {
-            return a.Product_code === b.Product_code && 
-                   a.Title === b.Title && 
-                   a.RAM === b.RAM && 
-                   a.Storage === b.Storage && 
-                   a.CPU === b.CPU && 
-                   a.GPU === b.GPU &&
-                   a.Price === b.Price;
+            return a.Product_code === b.Product_code &&
+                a.Title === b.Title &&
+                a.RAM === b.RAM &&
+                a.Storage === b.Storage &&
+                a.CPU === b.CPU &&
+                a.GPU === b.GPU &&
+                a.Price === b.Price;
         };
 
         const isSmallDevice = window.innerWidth < 768;
@@ -163,7 +181,7 @@ function MainApp() {
     // Auto-trigger search if filters change after the initial search
     useEffect(() => {
         if (!hasSearched) return;
-        
+
         const timer = setTimeout(() => {
             const btn = document.getElementById('find-laptop-button');
             if (btn) {
@@ -194,13 +212,13 @@ function MainApp() {
         { value: "2tb", label: '2 TB' } // Add translation key if needed
     ];
     const processorOptions = [{ value: 'i3', label: 'Intel Core i3' },
-    { value: 'i5', label: 'Intel Core i5' },
-    { value: 'i7', label: 'Intel Core i7' },
-    { value: 'i9', label: 'Intel Core i9' },
-    { value: 'ryzen3', label: 'AMD Ryzen 3' },
-    { value: 'ryzen5', label: 'AMD Ryzen 5' },
-    { value: 'ryzen7', label: 'AMD Ryzen 7' },
-    { value: 'ryzen9', label: 'AMD Ryzen 9' }
+        { value: 'i5', label: 'Intel Core i5' },
+        { value: 'i7', label: 'Intel Core i7' },
+        { value: 'i9', label: 'Intel Core i9' },
+        { value: 'ryzen3', label: 'AMD Ryzen 3' },
+        { value: 'ryzen5', label: 'AMD Ryzen 5' },
+        { value: 'ryzen7', label: 'AMD Ryzen 7' },
+        { value: 'ryzen9', label: 'AMD Ryzen 9' }
     ];
     const storeOptions = [
         { value: 'google', label: 'Google' },
@@ -291,37 +309,34 @@ function MainApp() {
                                         </div>
                                     ) : (
                                         <div className="w-full max-w-2xl mx-auto mb-12 px-4 transition-all duration-300">
-                                            <div className="relative flex items-center">
-                                                <button
-                                                    onClick={triggerSearch}
-                                                    type="button"
-                                                    className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center pl-4 text-[#89b4fa] hover:text-[#cba6f7] transition-colors focus:outline-none"
-                                                    title={t('findLaptop') || 'Search'}
-                                                    disabled={loading}
-                                                >
+                                            <div className="grid grid-cols-[auto_1fr_auto] items-end bg-gradient-to-b from-[#313244]/80 to-[#1e1e2e]/90 border border-[#45475a]/60 focus-within:border-[#cba6f7]/80 rounded-[28px] px-4 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] focus-within:shadow-[0_0_25px_rgba(203,166,247,0.15)] transition-all duration-300 backdrop-blur-md">
+                                                {/* Decorative Left AI Sparkle Icon */}
+                                                <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] animate-pulse mb-1" title="AI Search">
                                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.813 15.904L9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.096L15 15l-5.187.904zM18 7.5L17 11l-1-3.5L12.5 7l3.5-1 1-3.5 1 3.5 3.5 1-3.5 1z"></path>
                                                     </svg>
-                                                </button>
+                                                </div>
                                                 <textarea
                                                     ref={textareaRef}
                                                     rows={1}
-                                                    className="w-full pl-11 pr-24 py-3 bg-[#313244] border border-[#45475a] text-[#cdd6f4] rounded-[24px] focus:outline-none focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] transition-all placeholder-[#a6adc8] shadow-inner text-base resize-none overflow-hidden"
-                                                    placeholder={t('searchPlaceholder') || "Descrivi il computer ideale (es. 'laptop da gaming per ufficio', 'portatile economico da viaggio')..."}
+                                                    className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 shadow-none text-[#cdd6f4] placeholder-[#a6adc8]/70 text-base resize-none overflow-hidden py-2 px-3 leading-normal min-h-[40px] max-h-[180px] break-words"
+                                                    placeholder={((t('searchPlaceholder') || "Descrivi il computer ideale").split(" (")[0] + "...")}
                                                     value={semanticQuery}
                                                     onChange={(e) => setSemanticQuery(e.target.value)}
                                                     onKeyDown={(e) => {
                                                         if (e.key === 'Enter' && !e.shiftKey) {
                                                             e.preventDefault();
-                                                            triggerSearch();
+                                                            if (semanticQuery.trim() && !loading) {
+                                                                triggerSearch();
+                                                            }
                                                         }
                                                     }}
                                                 />
-                                                <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-3 space-x-1">
+                                                <div className="flex-shrink-0 flex items-center space-x-1.5 mb-0.5">
                                                     {semanticQuery && (
-                                                        <button 
+                                                        <button
                                                             onClick={() => setSemanticQuery('')}
-                                                            className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#45475a]/30 transition-all focus:outline-none"
+                                                            className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#45475a]/30 transition-all duration-300 focus:outline-none hover:rotate-90"
                                                             type="button"
                                                         >
                                                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -329,48 +344,72 @@ function MainApp() {
                                                             </svg>
                                                         </button>
                                                     )}
-                                                    <button 
+                                                    <button
                                                         onClick={triggerSearch}
-                                                        className={`p-1.5 rounded-full transition-all duration-200 focus:outline-none ${
-                                                            semanticQuery.trim() 
-                                                                ? 'text-[#cba6f7] hover:bg-[#45475a] hover:scale-105' 
-                                                                : 'text-[#585b70] cursor-not-allowed'
+                                                        className={`p-2 rounded-full transition-all duration-300 focus:outline-none ${
+                                                            semanticQuery.trim()
+                                                                ? 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] hover:scale-110 shadow-lg hover:shadow-[#cba6f7]/20'
+                                                                : 'text-[#585b70] bg-[#1e1e2e]/40 cursor-not-allowed'
                                                         }`}
                                                         disabled={!semanticQuery.trim() || loading}
                                                         type="button"
                                                         title={t('findLaptop') || 'Search'}
                                                     >
-                                                        <svg className="w-5 h-5 text-current" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <svg className="w-4 h-4 transform -rotate-45 text-current" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
                                                         </svg>
                                                     </button>
                                                 </div>
                                             </div>
-                                            <p className="text-center text-xs text-[#a6adc8] mt-2 mb-4">
+                                            <p className="text-center text-sm md:text-xs text-[#a6adc8] mt-2.5 mb-4">
                                                 {t('searchHint') || "💡 Scrivi liberamente le tue esigenze. L'algoritmo semantico AI ti mostrerà i prodotti perfetti."}
                                             </p>
-                                            <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
-                                                <span className="text-xs text-[#a6adc8] mr-1">{t('trySearching')}</span>
-                                                {INSPIRING_PROMPTS.map((prompt, idx) => {
-                                                    const displayText = t(prompt.textKey);
-                                                    const { language } = useLanguage();
-                                                    const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
-                                                    return (
-                                                        <button
-                                                            key={idx}
-                                                            type="button"
-                                                            onClick={() => setSemanticQuery(queryText)}
-                                                            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244] border border-[#45475a] text-[#cdd6f4] hover:bg-[#45475a] hover:border-[#cba6f7] hover:text-[#cba6f7] transition-all duration-200 flex items-center space-x-1 shadow-sm"
-                                                        >
-                                                            <span>{prompt.emoji}</span>
-                                                            <span>{displayText}</span>
-                                                        </button>
-                                                    );
-                                                })}
+                                            <div className="flex flex-col items-center justify-center mt-4 w-full">
+                                                <span className="text-sm md:text-xs text-[#a6adc8] mb-2.5 font-medium">{t('trySearching')}</span>
+                                                <div className="w-full overflow-hidden relative py-1">
+                                                    {/* Left & Right fading gradient masks to make it look premium */}
+                                                    <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                                                    <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                                                    
+                                                    <div className="flex items-center space-x-3.5 animate-scroll-right whitespace-nowrap">
+                                                        {/* First copy of prompts */}
+                                                        {INSPIRING_PROMPTS.map((prompt, idx) => {
+                                                            const displayText = t(prompt.textKey);
+                                                            const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
+                                                            return (
+                                                                <button
+                                                                    key={`c1-${idx}`}
+                                                                    type="button"
+                                                                    onClick={() => setSemanticQuery(queryText)}
+                                                                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm shrink-0"
+                                                                >
+                                                                    <span>{prompt.emoji}</span>
+                                                                    <span>{displayText}</span>
+                                                                </button>
+                                                            );
+                                                        })}
+                                                        {/* Second copy of prompts for seamless loop */}
+                                                        {INSPIRING_PROMPTS.map((prompt, idx) => {
+                                                            const displayText = t(prompt.textKey);
+                                                            const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
+                                                            return (
+                                                                <button
+                                                                    key={`c2-${idx}`}
+                                                                    type="button"
+                                                                    onClick={() => setSemanticQuery(queryText)}
+                                                                    className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#313244]/40 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244]/80 hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1 shadow-sm shrink-0"
+                                                                >
+                                                                    <span>{prompt.emoji}</span>
+                                                                    <span>{displayText}</span>
+                                                                </button>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     )}
- 
+
                                     {/* Filters Section */}
                                     <AdvancedFilters
                                         showFilters={showFilters}
@@ -424,7 +463,7 @@ function MainApp() {
                 </Routes>
                 <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} defaultTab={termsTab} />
                 <CookieConsent onOpenTab={handleOpenTermsTab} />
-                
+
                 {/* Floating Comparison Bar */}
                 <FloatingComparisonBar
                     comparisonList={comparisonList}
