@@ -31,6 +31,19 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Smooth scroll to results when they load
+  useEffect(() => {
+    if (!loading && laptops.length > 0) {
+      const timer = setTimeout(() => {
+        const element = document.getElementById('results-section');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150); // Small delay to let the DOM fully mount
+      return () => clearTimeout(timer);
+    }
+  }, [laptops.length, loading]);
+
   // Helper to clean and group brand names
   const normalizeBrand = (brand: string): string => {
     let b = brand.trim();
@@ -118,18 +131,24 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
   });
 
   return (
-    <div className="mt-8">
+    <div id="results-section" className="mt-8">
       {/* Results Header / Control Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1e1e2e]/60 backdrop-blur border border-[#313244] p-4 rounded-2xl mb-6 shadow-md relative z-30">
         
         {/* Results count label */}
         <div className="text-sm font-medium text-[#a6adc8]">
           {language === 'it' 
-            ? `Trovati ${filteredLaptops.length} portatili` 
-            : `Found ${filteredLaptops.length} laptops`}
+            ? `Ho trovato ${filteredLaptops.length} portatili` 
+            : language === 'es'
+            ? `He encontrado ${filteredLaptops.length} portátiles`
+            : language === 'fr'
+            ? `J'ai trouvé ${filteredLaptops.length} ordinateurs`
+            : language === 'de'
+            ? `Ich habe ${filteredLaptops.length} Laptops gefunden`
+            : `I found ${filteredLaptops.length} laptops`}
           {selectedBrands.length > 0 && (
             <span className="text-xs text-[#cba6f7] ml-2">
-              ({language === 'it' ? 'filtrati' : 'filtered'})
+              ({language === 'it' ? 'filtrati' : language === 'es' ? 'filtrados' : language === 'fr' ? 'filtrés' : language === 'de' ? 'gefiltert' : 'filtered'})
             </span>
           )}
         </div>
@@ -141,12 +160,12 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setShowBrandDropdown(prev => !prev)}
-              className="flex items-center space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none"
+              className="flex items-center space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer"
               type="button"
             >
               <SlidersHorizontal className="w-4 h-4 text-[#cba6f7]" />
               <span>
-                {language === 'it' ? 'Marca' : 'Brand'} 
+                {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'} 
                 {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
               </span>
               <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
@@ -156,21 +175,21 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
               <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-[#1e1e2e] border border-[#313244] rounded-2xl shadow-2xl z-50 p-3 max-h-72 overflow-y-auto">
                 <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#313244]">
                   <span className="text-xs font-bold text-[#cba6f7] uppercase tracking-wider">
-                    {language === 'it' ? 'Filtra Marche' : 'Filter Brands'}
+                    {language === 'it' ? 'Filtra per marca' : language === 'es' ? 'Filtrar por marca' : language === 'fr' ? 'Filtrer par marque' : language === 'de' ? 'Marken filtern' : 'Filter Brands'}
                   </span>
                   {selectedBrands.length > 0 && (
                     <button
                       onClick={handleClearBrands}
-                      className="text-[10px] font-bold text-[#f38ba8] hover:underline"
+                      className="text-[10px] font-bold text-[#f38ba8] hover:underline cursor-pointer"
                       type="button"
                     >
-                      {language === 'it' ? 'Azzera' : 'Clear'}
+                      {language === 'it' ? 'Azzera' : language === 'es' ? 'Borrar' : language === 'fr' ? 'Effacer' : language === 'de' ? 'Löschen' : 'Clear'}
                     </button>
                   )}
                 </div>
                 {availableBrands.length === 0 ? (
                   <div className="text-xs text-[#a6adc8] py-2 text-center">
-                    {language === 'it' ? 'Nessuna marca disponibile' : 'No brands available'}
+                    {language === 'it' ? 'Nessuna marca disponibile' : language === 'es' ? 'No hay marcas disponibles' : language === 'fr' ? 'Aucune marque disponible' : language === 'de' ? 'Keine Marken verfügbar' : 'No brands available'}
                   </div>
                 ) : (
                   <div className="space-y-1.5 py-1">
@@ -197,7 +216,15 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
           {/* Sort Selection */}
           <div className="flex items-center space-x-2">
             <span className="text-xs font-semibold text-[#a6adc8] hidden sm:inline">
-              {language === 'it' ? 'Ordina per:' : 'Sort by:'}
+              {language === 'it' 
+                ? 'Ordino per:' 
+                : language === 'es' 
+                ? 'Ordeno por:' 
+                : language === 'fr' 
+                ? 'Trier par :' 
+                : language === 'de' 
+                ? 'Sortieren nach:' 
+                : 'Sort by:'}
             </span>
             <div className="relative">
               <select
@@ -206,16 +233,48 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
                 className="appearance-none bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] text-[#cdd6f4] pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#cba6f7] transition-all cursor-pointer shadow-sm"
               >
                 <option value="score">
-                  {language === 'it' ? 'Punteggio Affinità' : 'Affinity Score'}
+                  {language === 'it' 
+                    ? 'Punteggio Affinità' 
+                    : language === 'es' 
+                    ? 'Puntuación de Afinidad' 
+                    : language === 'fr' 
+                    ? 'Score d\'Affinité' 
+                    : language === 'de' 
+                    ? 'Übereinstimmungs-Score' 
+                    : 'Affinity Score'}
                 </option>
                 <option value="priceAsc">
-                  {language === 'it' ? 'Prezzo: Crescente' : 'Price: Low to High'}
+                  {language === 'it' 
+                    ? 'Prezzo: Crescente' 
+                    : language === 'es' 
+                    ? 'Precio: Menor a Mayor' 
+                    : language === 'fr' 
+                    ? 'Prix : du - au +' 
+                    : language === 'de' 
+                    ? 'Preis: Niedrig bis Hoch' 
+                    : 'Price: Low to High'}
                 </option>
                 <option value="priceDesc">
-                  {language === 'it' ? 'Prezzo: Decrescente' : 'Price: High to Low'}
+                  {language === 'it' 
+                    ? 'Prezzo: Decrescente' 
+                    : language === 'es' 
+                    ? 'Precio: Mayor a Menor' 
+                    : language === 'fr' 
+                    ? 'Prix : du + au -' 
+                    : language === 'de' 
+                    ? 'Preis: Hoch bis Niedrig' 
+                    : 'Price: High to Low'}
                 </option>
                 <option value="year">
-                  {language === 'it' ? 'Anno: Più Recenti' : 'Year: Newest'}
+                  {language === 'it' 
+                    ? 'Anno: Più Recenti' 
+                    : language === 'es' 
+                    ? 'Año: Más Nuevos' 
+                    : language === 'fr' 
+                    ? 'Année : Plus Récents' 
+                    : language === 'de' 
+                    ? 'Jahr: Neueste' 
+                    : 'Year: Newest'}
                 </option>
               </select>
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#cba6f7]">
@@ -233,14 +292,28 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
           <p className="text-lg font-medium mb-2">
             {language === 'it' 
               ? 'Nessun computer corrisponde alle marche selezionate.' 
+              : language === 'es'
+              ? 'Ningún portátil coincide con las marcas seleccionadas.'
+              : language === 'fr'
+              ? 'Aucun ordinateur ne correspond aux marques sélectionnées.'
+              : language === 'de'
+              ? 'Kein Laptop entspricht den ausgewählten Marken.'
               : 'No laptops match the selected brands.'}
           </p>
           <button
             onClick={handleClearBrands}
-            className="text-sm text-[#cba6f7] hover:underline font-semibold"
+            className="text-sm text-[#cba6f7] hover:underline font-semibold cursor-pointer"
             type="button"
           >
-            {language === 'it' ? 'Azzera filtri marca' : 'Reset brand filters'}
+            {language === 'it' 
+              ? 'Azzera i miei filtri marca' 
+              : language === 'es' 
+              ? 'Restablecer mis filtros de marca' 
+              : language === 'fr' 
+              ? 'Réinitialiser mes filtres de marque' 
+              : language === 'de' 
+              ? 'Meine Markenfilter zurücksetzen' 
+              : 'Reset my brand filters'}
           </button>
         </div>
       ) : (

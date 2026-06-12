@@ -41,6 +41,8 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const [showStores, setShowStores] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
+    // State to delay showing the card until the image is loaded
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     /**
      * parseRamValue
@@ -89,6 +91,33 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     }, [sortedLaptopGroup, selectedIdx]);
 
     const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
+
+    // Wait until the image is loaded to prevent flashes and layout shifts
+    useEffect(() => {
+        let isCurrent = true;
+        if (!laptop.Images) {
+            setImageLoaded(true);
+            return;
+        }
+
+        const img = new Image();
+        img.src = laptop.Images;
+        if (img.complete) {
+            setImageLoaded(true);
+        } else {
+            setImageLoaded(false);
+            img.onload = () => {
+                if (isCurrent) setImageLoaded(true);
+            };
+            img.onerror = () => {
+                if (isCurrent) setImageLoaded(true);
+            };
+        }
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [laptop.Images]);
     const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
     const isSameLaptop = (a: Laptop, b: Laptop) => {
@@ -384,6 +413,8 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                         alt={laptop.Title}
                         className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-200 cursor-pointer"
                         loading="lazy"
+                        onLoad={() => setImageLoaded(true)}
+                        onError={() => setImageLoaded(true)}
                     />
                 </a>
             </div>
@@ -567,7 +598,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     // === MAIN ===
     return (
         <>
-            <Card className="relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-300">
+            <Card className={`relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
+                imageLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+            }`}>
                 <button
                     type="button"
                     onClick={(e) => {
