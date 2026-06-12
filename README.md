@@ -1,3 +1,13 @@
+---
+title: Find Your Laptop API
+emoji: 💻
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # FindYourLaptop 💻✨
 
 **FindYourLaptop** is an intelligent laptop recommendation system developed as a **Bachelor's Thesis project**. This application helps users discover the perfect laptop based on their specific needs and usage scenarios by leveraging **TCL (Typified Conceptual Logic)** for intelligent classification and a semantic search encoding component for semantic matching.
@@ -48,7 +58,7 @@ FindYourLaptop/
 │   ├── cocos/               # Generated COCOS files (.json)
 │   ├── LaptopDataCleanedCategory.parquet # Final clean laptop dataset
 │   └── laptop_embeddings.npy # Generated vector embeddings for semantic search
-└── Readme.md
+└── README.md
 ```
 
 ---

@@ -155,6 +155,13 @@ async function fetchLaptops(category1, category2, resetData = true, Filters = {}
                     return true;
                 });
             }
+            // Store
+            if (Filters.store) {
+                laptops = laptops.filter(laptop => {
+                    if (!laptop.Store) return false;
+                    return laptop.Store.toLowerCase().includes(Filters.store.toLowerCase());
+                });
+            }
         }
 
         if (laptops.length === 0) {
@@ -373,11 +380,13 @@ document.addEventListener("DOMContentLoaded", function () {
             const ScreenSizeDropdown = document.getElementById("ScreenSizeDropdown");
             const ramDropdown = document.getElementById("ramDropdown");
             const gpuDropdown = document.getElementById("gpuDropdown");
+            const storeDropdown = document.getElementById("storeDropdown");
             const extraFilters = {
                 os: osDropdown ? osDropdown.value.toLowerCase() : "",
                 ScreenSize: ScreenSizeDropdown ? ScreenSizeDropdown.value : "",
                 ram: ramDropdown ? ramDropdown.value : "",
-                gpuType: gpuDropdown ? gpuDropdown.value : ""
+                gpuType: gpuDropdown ? gpuDropdown.value : "",
+                store: storeDropdown ? storeDropdown.value : ""
             };
 
             // Recupera i laptop

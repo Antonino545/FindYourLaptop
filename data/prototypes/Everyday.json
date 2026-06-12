@@ -1,0 +1,96 @@
+{
+  "Everyday": {
+    "Storage": {
+      "256gb": 0.9,
+      "16gb": 0.63,
+      "500gb": 0.67,
+      "128gb": 0.79,
+      "512gb": 0.71,
+      "1tb": 0.79,
+      "64gb": 0.71,
+      "32gb": 0.71,
+      "2tb": 0.6,
+      "320gb": 0.61
+    },
+    "CPU": {
+      "pentium": 0.65,
+      "celeron": 0.81,
+      "i3": 0.7,
+      "r5": 0.64,
+      "i5": 0.9,
+      "amda6": 0.6,
+      "amd-a-series": 0.62,
+      "athlon": 0.61,
+      "r3": 0.62,
+      "amda9": 0.6
+    },
+    "GPU": {
+      "integrated": 0.9,
+      "geforce-gtx-1650": 0.6,
+      "amd-radeon-vega-8": 0.6,
+      "amd-radeon-graphics": 0.61,
+      "intel": 0.62,
+      "amd-radeon-r7": 0.6,
+      "amd-radeon-r5": 0.61,
+      "amd-radeon-vega-3": 0.6,
+      "amd-radeon": 0.6,
+      "amd-radeon-r4": 0.61,
+      "intel-iris-plus": 0.6,
+      "amd-radeon-r3": 0.6,
+      "geforce-gtx-1050": 0.6,
+      "amd": 0.6
+    },
+    "OS": {
+      "windows": 0.9,
+      "chrome-os": 0.6
+    },
+    "ItemWeight": {
+      "medium": 0.88,
+      "light": 0.9,
+      "heavy": 0.6
+    },
+    "Resolution": {
+      "1920": 0.7,
+      "x": 0.9,
+      "1080": 0.7,
+      "pixels": 0.87,
+      "1366": 0.75,
+      "768": 0.75,
+      "1366x768": 0.64,
+      "1920x1080": 0.62,
+      "1600": 0.6,
+      "900": 0.6
+    },
+    "RAM": {
+      "4": 0.6,
+      "8": 0.9
+    },
+    "Length": {
+      "standard": 0.9,
+      "compact": 0.6
+    },
+    "Width": {
+      "narrow": 0.9,
+      "medium": 0.6
+    },
+    "Height": {
+      "medium": 0.6,
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "14.0": 0.9,
+      "13.3": 0.61,
+      "15.6": 0.81,
+      "11.6": 0.6
+    },
+    "Touchscreen": {
+      "0": 0.9
+    },
+    "Convertible": {
+      "0": 0.9
+    }
+  }
+}

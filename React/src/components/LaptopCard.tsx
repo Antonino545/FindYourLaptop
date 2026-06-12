@@ -41,6 +41,8 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const [showStores, setShowStores] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
+    // State to delay showing the card until the image is loaded
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     /**
      * parseRamValue
@@ -89,6 +91,33 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     }, [sortedLaptopGroup, selectedIdx]);
 
     const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
+
+    // Wait until the image is loaded to prevent flashes and layout shifts
+    useEffect(() => {
+        let isCurrent = true;
+        if (!laptop.Images) {
+            setImageLoaded(true);
+            return;
+        }
+
+        const img = new Image();
+        img.src = laptop.Images;
+        if (img.complete) {
+            setImageLoaded(true);
+        } else {
+            setImageLoaded(false);
+            img.onload = () => {
+                if (isCurrent) setImageLoaded(true);
+            };
+            img.onerror = () => {
+                if (isCurrent) setImageLoaded(true);
+            };
+        }
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [laptop.Images]);
     const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
     const isSameLaptop = (a: Laptop, b: Laptop) => {
@@ -372,60 +401,20 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         },
     ].filter(store => store.price > 0);
 
-    const getBrandLogo = (brandName: string): string => {
-        let brand = brandName?.toLowerCase() || "";
-        // Clean common suffixes and spaces
-        brand = brand.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '').trim();
-        
-        // Match base brand name
-        if (brand.includes('apple')) brand = 'apple';
-        else if (brand.includes('asus')) brand = 'asus';
-        else if (brand.includes('acer')) brand = 'acer';
-        else if (brand.includes('hp') || brand.includes('hewlett')) brand = 'hp';
-        else if (brand.includes('lenovo')) brand = 'lenovo';
-        else if (brand.includes('msi')) brand = 'msi';
-        else if (brand.includes('dell')) brand = 'dell';
-        else if (brand.includes('samsung')) brand = 'samsung';
-        else if (brand.includes('lg')) brand = 'lg';
-        else if (brand.includes('microsoft')) brand = 'microsoft';
-        else if (brand.includes('razer')) brand = 'razer';
-        else if (brand.includes('gigabyte')) brand = 'gigabyte';
-
-        const logoMap: Record<string, string> = {
-            apple: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
-            asus: "https://upload.wikimedia.org/wikipedia/commons/d/de/Asus_Logo.svg",
-            acer: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Acer_Logo.svg",
-            hp: "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg",
-            lenovo: "https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg",
-            msi: "https://upload.wikimedia.org/wikipedia/commons/b/b8/MSI_Dragon_Logo.svg",
-            dell: "https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg",
-            samsung: "https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg",
-            lg: "https://upload.wikimedia.org/wikipedia/commons/b/bf/LG_logo_%282015%29.svg",
-            microsoft: "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
-            razer: "https://upload.wikimedia.org/wikipedia/commons/4/40/Razer_snake_logo.svg",
-            gigabyte: "https://upload.wikimedia.org/wikipedia/commons/0/05/Gigabyte_Technology_logo.svg"
-        };
-        return logoMap[brand] || "";
-    };
 
     // === RENDERS ===
     const renderLaptopImage = () => {
-        const brandLogo = getBrandLogo(laptop.Brand);
         return (
             <div className="relative flex justify-center items-center bg-white rounded-xl p-4 shadow-sm min-h-[144px]">
-                {brandLogo && (
-                    <img
-                        src={brandLogo}
-                        alt={`${laptop.Brand} logo`}
-                        className="absolute top-3 left-3 h-4 w-auto opacity-75 object-contain"
-                    />
-                )}
+
                 <a href={laptop.Affiliate_link || "#"} target="_blank" rel="noopener noreferrer">
                     <img
                         src={laptop.Images}
                         alt={laptop.Title}
                         className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-200 cursor-pointer"
                         loading="lazy"
+                        onLoad={() => setImageLoaded(true)}
+                        onError={() => setImageLoaded(true)}
                     />
                 </a>
             </div>
@@ -442,14 +431,31 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
                 </span>
                 {laptop.Affiliate_link ? (
-                    <Button
-                        onClick={() => setShowStores(true)}
-                        size="sm"
-                        className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
-                    >
-                        <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
-                        {t('buy')}
-                    </Button>
+                    laptop.Store && laptop.Store.toLowerCase() === "google" ? (
+                        <a
+                            href={laptop.Affiliate_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1"
+                        >
+                            <Button
+                                size="sm"
+                                className={`w-full flex items-center justify-center gap-2 ${primaryButtonClass}`}
+                            >
+                                <ExternalLink className="w-4 h-4 text-[#1e1e2e]" />
+                                {t('searchGoogle')}
+                            </Button>
+                        </a>
+                    ) : (
+                        <Button
+                            onClick={() => setShowStores(true)}
+                            size="sm"
+                            className={`flex-1 flex items-center justify-center gap-2 ${primaryButtonClass}`}
+                        >
+                            <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
+                            {t('buy')}
+                        </Button>
+                    )
                 ) : (
                     <Button className={`flex-1 ${disabledButtonClass}`} variant="secondary" disabled>
                         {t('notAvailable')}
@@ -592,7 +598,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     // === MAIN ===
     return (
         <>
-            <Card className="relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-300">
+            <Card className={`relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
+                imageLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+            }`}>
                 <button
                     type="button"
                     onClick={(e) => {
