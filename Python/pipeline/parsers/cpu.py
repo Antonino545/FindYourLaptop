@@ -79,6 +79,9 @@ def clean_cpu_single(raw: str) -> str | None:
         return None
     s = str(raw).strip().lower()
 
+    # Strip anything starting from an opening parenthesis (e.g. "R5 7430u (r7 000 Series" -> "R5 7430u")
+    s = re.sub(r'\s*\(.*$', '', s)
+
     # Handle Intel Core Ultra
     s = re.sub(r'(?:intel\s*)?core\s*ultra\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'IU\1-\2', s)
     # Handle normal Intel Core i3/i5/i7/i9

@@ -30,8 +30,12 @@ function MainApp() {
         storage: '',
         processor: '',
         graphics: '',
+        brand: '',
+        gpuType: '',
+        screenSize: '',
+        feature: '',
         store: '',
-        budget: { min: 0, max: 3000 }
+        budget: { min: 1, max: 3000 }
     });
     const [showFilters, setShowFilters] = useState(false);
     const [showTermsModal, setShowTermsModal] = useState(false);
@@ -191,6 +195,39 @@ function MainApp() {
         { value: 'euronics', label: 'Euronics' },
         { value: 'acer', label: 'Acer IT' }
     ];
+
+    const brandOptions = [
+        { value: 'acer', label: 'Acer' },
+        { value: 'apple', label: 'Apple' },
+        { value: 'asus', label: 'ASUS' },
+        { value: 'dell', label: 'Dell' },
+        { value: 'gigabyte', label: 'Gigabyte' },
+        { value: 'hp', label: 'HP' },
+        { value: 'lenovo', label: 'Lenovo' },
+        { value: 'lg', label: 'LG' },
+        { value: 'microsoft', label: 'Microsoft' },
+        { value: 'msi', label: 'MSI' },
+        { value: 'razer', label: 'Razer' },
+        { value: 'samsung', label: 'Samsung' }
+    ];
+
+    const gpuTypeOptions = [
+        { value: 'dedicated', label: 'gpuTypeDedicated' },
+        { value: 'integrated', label: 'gpuTypeIntegrated' }
+    ];
+
+    const screenSizeOptions = [
+        { value: 'compact', label: 'screenSizeCompact' },
+        { value: 'medium', label: 'screenSizeMedium' },
+        { value: 'large', label: 'screenSizeLarge' },
+        { value: 'huge', label: 'screenSizeHuge' }
+    ];
+
+    const featureOptions = [
+        { value: 'touchscreen', label: 'featureTouchscreen' },
+        { value: 'convertible', label: 'featureConvertible' },
+        { value: 'lightweight', label: 'featureLightweight' }
+    ];
     return (
         <>
             <BrowserRouter>
@@ -329,6 +366,10 @@ function MainApp() {
                                         ramOptions={ramOptions}
                                         storageOptions={storageOptions}
                                         processorOptions={processorOptions}
+                                        brandOptions={brandOptions}
+                                        gpuTypeOptions={gpuTypeOptions}
+                                        screenSizeOptions={screenSizeOptions}
+                                        featureOptions={featureOptions}
                                         storeOptions={storeOptions}
                                     />
                                     {/* Budget Section */}

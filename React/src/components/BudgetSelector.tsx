@@ -10,7 +10,7 @@ export interface BudgetSelectorProps {
 }
 
 const getPresetLabel = (min: number, max: number, lang: string) => {
-    if (min === 0 && max === 600) {
+    if (min === 1 && max === 600) {
         switch (lang) {
             case 'it': return 'Economico (< 600€)';
             case 'es': return 'Económico (< 600€)';
@@ -63,8 +63,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinNumberChange = (valStr: string) => {
-        const val = parseInt(valStr) || 0;
-        const boundedVal = Math.max(0, Math.min(val, filters.budget.max));
+        const val = parseInt(valStr) || 1;
+        const boundedVal = Math.max(1, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
@@ -75,8 +75,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     };
 
     const handleMinSliderChange = (valStr: string) => {
-        const val = parseInt(valStr) || 0;
-        const boundedVal = Math.min(val, filters.budget.max);
+        const val = parseInt(valStr) || 1;
+        const boundedVal = Math.max(1, Math.min(val, filters.budget.max));
         handleBudgetChange('min', boundedVal.toString());
     };
 
