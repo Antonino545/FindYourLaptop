@@ -43,6 +43,7 @@ jobs:
           # Clean git history to prevent pushing missing LFS history
           rm -rf .git
           git init
+          git checkout -b main
           git lfs install
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
