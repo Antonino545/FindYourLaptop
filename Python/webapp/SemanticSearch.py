@@ -61,6 +61,118 @@ def apply_cocos_rigid_filters(df, category_name, base_dir):
         print(f"Error applying dynamic COCOS filters for {category_name}: {e}")
         return df
 
+def extract_and_apply_text_filters(query_lower, df):
+    filtered_df = df.copy()
+
+    # 1. Brands
+    brands = ['hp', 'lenovo', 'dell', 'asus', 'acer', 'apple', 'msi', 'razer', 'samsung', 'lg', 'microsoft', 'huawei', 'honor', 'chuwi', 'teclast']
+    
+    # Common misspellings map
+    brand_misspellings = {
+        'lenvo': 'lenovo', 'lanovo': 'lenovo', 'lonovo': 'lenovo',
+        'assus': 'asus', 'accer': 'acer',
+        'aple': 'apple', 'appel': 'apple',
+        'macbok': 'apple', 'mackbook': 'apple', 'mcbook': 'apple',
+        'microsof': 'microsoft', 'microsft': 'microsoft',
+        'samsun': 'samsung', 'sumsung': 'samsung',
+        'huwei': 'huawei', 'hauwei': 'huawei',
+        'razor': 'razer'
+    }
+    
+    # Replace misspellings in the query string locally for brand detection
+    query_for_brands = query_lower
+    for typo, correct in brand_misspellings.items():
+        query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
+
+    found_brands = [b for b in brands if re.search(rf'\b{b}\b', query_for_brands)]
+    if re.search(r'\b(macbook|mac)\b', query_for_brands):
+        if 'apple' not in found_brands:
+            found_brands.append('apple')
+    
+    if found_brands:
+        brand_regex = '|'.join(found_brands)
+        filtered_df = filtered_df[filtered_df['Brand'].astype(str).str.lower().str.contains(brand_regex, na=False)]
+
+    # 2. OS
+    if re.search(r'\b(windows|win)\b', query_lower):
+        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
+    elif re.search(r'\b(mac|macos|apple)\b', query_lower):
+        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
+    elif re.search(r'\b(chrome|chromebook)\b', query_lower):
+        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
+
+    # 3. RAM
+    ram_match = re.search(r'\b(\d+)\s*gb\s*ram\b|\bram\s*(\d+)\s*gb\b|\b(\d+)\s*giga\b', query_lower)
+    if not ram_match:
+        generic_gb = re.findall(r'\b(\d+)\s*gb\b', query_lower)
+        for g in generic_gb:
+            val = int(g)
+            if val in [4, 8, 12, 16, 24, 32, 64]:
+                filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
+                break
+    else:
+        val = int(ram_match.group(1) or ram_match.group(2) or ram_match.group(3))
+        filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
+
+    # 4. Storage
+    tb_match = re.search(r'\b(\d+)\s*tb\b', query_lower)
+    if tb_match:
+        val = int(tb_match.group(1))
+        filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*tb\b|\b{val}tb\b', na=False)]
+    else:
+        generic_gb = re.findall(r'\b(\d+)\s*gb\b', query_lower)
+        for g in generic_gb:
+            val = int(g)
+            if val in [128, 256, 512]:
+                filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*gb\b|\b{val}gb\b', na=False)]
+                break
+
+    # 5. Screen Size
+    screen_match = re.search(r'\b(\d+(?:\.\d+)?)\s*(?:inch|pollici|")', query_lower)
+    if screen_match:
+        val = float(screen_match.group(1))
+        screen_numeric = pd.to_numeric(filtered_df.get('ScreenSize', 0), errors='coerce')
+        filtered_df = filtered_df[(screen_numeric >= val - 0.5) & (screen_numeric <= val + 0.5)]
+
+    # 6. CPU Family
+    if re.search(r'\b(i3)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
+    elif re.search(r'\b(i5)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
+    elif re.search(r'\b(i7)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
+    elif re.search(r'\b(i9)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
+    elif re.search(r'\b(ryzen\s*3|r3)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
+    elif re.search(r'\b(ryzen\s*5|r5)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
+    elif re.search(r'\b(ryzen\s*7|r7)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
+    elif re.search(r'\b(m1)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
+    elif re.search(r'\b(m2)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
+    elif re.search(r'\b(m3)\b', query_lower):
+        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
+    
+    # 7. Form Factor
+    if re.search(r'\b(touch|touchscreen)\b', query_lower):
+        if 'Touchscreen' in filtered_df.columns:
+            filtered_df = filtered_df[filtered_df['Touchscreen'].astype(bool) == True]
+    if re.search(r'\b(convertible|2 in 1|2-in-1|convertibile)\b', query_lower):
+        if 'Convertible' in filtered_df.columns:
+            filtered_df = filtered_df[filtered_df['Convertible'].astype(bool) == True]
+
+    # 8. Max Budget Extraction
+    budget_match = re.search(r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di)\s*€?\s*(\d+)\b', query_lower)
+    if budget_match:
+        max_price = float(budget_match.group(1))
+        price_col = pd.to_numeric(filtered_df.get('Price', 0), errors='coerce').fillna(0)
+        filtered_df = filtered_df[(price_col > 0) & (price_col <= max_price)]
+
+    return filtered_df
+
 def perform_semantic_search(query, client_filters, df, embedding_model, laptop_embeddings):
     """
     Performs AI semantic search using SentenceTransformer embeddings, combined with
@@ -85,8 +197,19 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     normalized = (clipped - SIM_MIN) / (SIM_MAX - SIM_MIN)
     df['Score'] = (SCORE_MIN + normalized * (SCORE_MAX - SCORE_MIN)).round(2)
 
+    # 2. Filter out laptops with unknown/zero prices globally
+    price_col = pd.to_numeric(df.get('Price', 0), errors='coerce').fillna(0)
+    df = df[price_col >= 1.0]
+
     # Prepare safe, normalized strings
     query_lower = query.lower()
+
+    # ==========================================
+    # Apply Explicit Text Filters (Hard constraints)
+    # ==========================================
+    extracted_df = extract_and_apply_text_filters(query_lower, df)
+    if not extracted_df.empty:
+        df = extracted_df
 
     # Define keywords for intent detection
     gaming_keywords = ['gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante']
@@ -101,6 +224,8 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     office_keywords = ['office', 'business', 'lavoro', 'ufficio', 'azienda']
     professional_keywords = ['professional', 'professionista', 'developer', 'programmatore']
     everyday_keywords = ['everyday', 'giornaliero', 'casa', 'standard', 'base']
+    battery_keywords = ['battery', 'batteria', 'long lasting', 'durata']
+    power_keywords = ['fast', 'powerful', 'veloce', 'potente', 'prestazioni', 'performance']
 
     # Detect user search intents
     is_gaming_query = any(k in query_lower for k in gaming_keywords)
@@ -113,6 +238,8 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     is_office_query = any(k in query_lower for k in office_keywords)
     is_professional_query = any(k in query_lower for k in professional_keywords)
     is_everyday_query = any(k in query_lower for k in everyday_keywords)
+    is_battery_query = any(k in query_lower for k in battery_keywords)
+    is_power_query = any(k in query_lower for k in power_keywords)
 
     # ==========================================
     # Strict Category Filtering (Ontology COCOS Respect)
@@ -215,8 +342,20 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         df.loc[(weight_numeric > 2.4) & ~is_chromebook, 'Score'] *= 0.90  # Changed to percentage penalty
 
     if is_budget_query:
-        df.loc[(price_numeric <= 550) & (ram_numeric >= 8.0), 'Score'] += 12.0
-        df.loc[price_numeric > 1200, 'Score'] *= 0.5
+        df.loc[(price_numeric > 0) & (price_numeric <= 550) & (ram_numeric >= 8.0), 'Score'] += 12.0
+        df.loc[(price_numeric > 1200) & (price_numeric > 0), 'Score'] *= 0.5
+        df.loc[price_numeric == 0, 'Score'] *= 0.8  # Penalize laptops with unknown price
+
+    if is_battery_query:
+        # Boost highly efficient CPUs
+        df.loc[cpu_str.str.contains(r'm1|m2|m3|m4|snapdragon|arm', na=False), 'Score'] += 15.0
+        df.loc[cpu_str.str.contains(r'u\b', na=False) & ~cpu_str.str.contains(r'h\b', na=False), 'Score'] += 10.0
+        df.loc[cpu_str.str.contains(r'h\b|hx\b', na=False), 'Score'] *= 0.85 # Penalize power hungry CPUs
+        
+    if is_power_query:
+        df.loc[(ram_numeric >= 16.0), 'Score'] += 10.0
+        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(pro|max)', na=False), 'Score'] += 10.0
+        df.loc[(ram_numeric < 8.0), 'Score'] *= 0.6
 
     if is_study_query:
         if is_gaming_query:

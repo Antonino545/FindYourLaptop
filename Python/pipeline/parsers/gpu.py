@@ -12,7 +12,8 @@ def extract_gpu_from_title(title, current_gpu_model):
         title = str(title)
     
     gpu_patterns = [
-        r"(GTX|RTX|MX|GT)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
+        r"(GTX|RTX|MX)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
+        r"(GT)\s*\d{3,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
         r"(Quadro\s*[A-Z]*\d{3,4})",
         r"(Radeon\s*(RX|Pro|Vega)\s*\d{3,4}(\s*M|Mobile|XT)?)",
     ]
@@ -47,15 +48,50 @@ def parse_gpu(raw_gpu, title: str = "") -> tuple[str, bool]:
     else:
         gpu_val = str(extracted).lower().strip()
 
-    # Apply standardization steps from cell 27 and 29 of notebook
-    gpu_val = gpu_val.replace('geforce-', '')
-    
-    # Define integrated patterns
-    integrated_patterns = r"(integrated|intel.*graphics|apple gpu|iris xe graphics|uhd|hd|qualcomm)"
-    if re.search(integrated_patterns, gpu_val, re.IGNORECASE):
-        gpu_val = 'integrated'
-        
+    # Pre-clean formatting: replace spaces with dashes, convert to lowercase
     gpu_val = gpu_val.replace(' ', '-')
+    gpu_val = re.sub(r'-+', '-', gpu_val).strip('-')
+
+    # Define lists of patterns/keywords that signify integrated or CPU leakage
+    cpu_keywords = [
+        r'celeron', r'pentium', r'atom', r'ryzen', r'core', r'i3', r'i5', r'i7', r'i9', r'n4000', r'n4020',
+        r'n4120', r'n5095', r'n5030', r'j3455', r'j4105', r'8250u', r'8265u', r'1135g7', r'1195g7', r'6300u',
+        r'8350u', r'8365u', r'8650u', r'8665', r'6600u', r'6820', r'7500', r'7600u', r'8565u', r'7200',
+        r'7300u', r'exynos', r'z8350', r'm3-8100y', r'dual-core', r'1005g1'
+    ]
+    
+    integrated_keywords = [
+        r'integrated', r'integreted', r'intergrated', r'ntegrated', r'graphics', r'graphic',
+        r'gma', r'hd', r'uhd', r'iris', r'xe', r'qm77', r'shared', r'uma', r'built-in', r'embedded',
+        r'apple', r'm1', r'm2', r'm3', r'arm', r'mali', r'mediatek', r'powervr', r'lollipop',
+        r'chrome', r'default_no_selection_value', r'unknown', r'no', r'other', r'posterior-de-2.0-mp',
+        r'ddr5', r'gddr5', r'hp-15', r'hp-pavilion', r'inspiron', r'lcd', r'led-ips', r'ips',
+        r'windows', r'google', r'^gt\d{2}\b'
+    ]
+
+    # Check if GPU is just "intel" or is general Intel integrated graphics
+    # If the gpu_val contains "intel" and does not contain "arc" (Intel Arc is dedicated)
+    if 'intel' in gpu_val and 'arc' not in gpu_val:
+        gpu_val = 'integrated'
+
+    # If the gpu_val is exactly "intel" (failsafe)
+    if gpu_val == 'intel':
+        gpu_val = 'integrated'
+
+    # Check CPU leaks
+    for kw in cpu_keywords:
+        if re.search(kw, gpu_val, re.IGNORECASE):
+            gpu_val = 'integrated'
+            break
+
+    # Check other integrated/non-GPU terms
+    for kw in integrated_keywords:
+        if re.search(kw, gpu_val, re.IGNORECASE):
+            gpu_val = 'integrated'
+            break
+
+    # Standardize dedicated GPU cleanups
+    gpu_val = gpu_val.replace('geforce-', '')
     gpu_val = gpu_val.replace('nvidia-', '')
     
     # Clean up prefix/suffix and normalize GPU names
@@ -83,7 +119,7 @@ def parse_gpu(raw_gpu, title: str = "") -> tuple[str, bool]:
     # Final dash clean up
     gpu_val = re.sub(r'-+', '-', gpu_val).strip('-')
     
-    if gpu_val in ('nan', 'none', ''):
+    if gpu_val in ('nan', 'none', '', 'intel'):
         gpu_val = 'integrated'
         
     dedicated_gpu = gpu_val != 'integrated'

@@ -7,7 +7,7 @@ export default ({ mode }: { mode: string }) => {
     const env = loadEnv(mode, process.cwd(), '')
 
     // fallback is important to avoid undefined proxy target
-    const apiUrl = env.VITE_API_URL || 'http://127.0.0.1:5000'
+    const apiUrl = env.VITE_API_URL || 'http://127.0.0.1:5001'
 
     return defineConfig({
         plugins: [react(), tailwindcss()],

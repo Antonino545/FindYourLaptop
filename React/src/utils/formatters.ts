@@ -95,9 +95,13 @@ export const formatGPUName = (gpu: string, fallbackIntegrated: string = "Integra
         }
         name = "NVIDIA " + name;
     } else if (name.includes("RADEON") || name.startsWith("RX") || name.startsWith("VEGA")) {
-        name = "AMD " + name;
+        if (!name.startsWith("AMD")) {
+            name = "AMD " + name;
+        }
     } else if (name.includes("ARC")) {
-        name = "Intel " + name;
+        if (!name.startsWith("INTEL")) {
+            name = "Intel " + name;
+        }
     }
 
     return name

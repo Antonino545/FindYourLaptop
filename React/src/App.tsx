@@ -7,7 +7,7 @@ import AdvancedFilters from './components/AdvancedFilters';
 import BudgetSelector from './components/BudgetSelector';
 import SearchButton from './components/SearchButton';
 import SelectedFiltersSummary from './components/SelectedFiltersSummary';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CategoryData } from './lib/CategoryData';
 import { INSPIRING_PROMPTS } from './lib/InspiringPrompts';
 import AlertContainer from './components/AlertContainer';
@@ -30,8 +30,12 @@ function MainApp() {
         storage: '',
         processor: '',
         graphics: '',
+        brand: '',
+        gpuType: '',
+        screenSize: '',
+        feature: '',
         store: '',
-        budget: { min: 0, max: 3000 }
+        budget: { min: 1, max: 3000 }
     });
     const [showFilters, setShowFilters] = useState(false);
     const [showTermsModal, setShowTermsModal] = useState(false);
@@ -40,7 +44,21 @@ function MainApp() {
     const [searchMode, setSearchMode] = useState<'classic' | 'semantic'>('semantic');
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
     const [showComparisonModal, setShowComparisonModal] = useState(false);
+    const [hasSearched, setHasSearched] = useState(false);
     const { setAlert, setLoading, setLaptops, loading } = useAppState();
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setShowComparisonModal(false);
+                setShowTermsModal(false);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
 
     const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
         setTermsTab(tab);
@@ -122,11 +140,26 @@ function MainApp() {
     };
 
     const triggerSearch = () => {
+        setHasSearched(true);
         const btn = document.getElementById('find-laptop-button');
         if (btn) {
             btn.click();
         }
     };
+
+    // Auto-trigger search if filters change after the initial search
+    useEffect(() => {
+        if (!hasSearched) return;
+        
+        const timer = setTimeout(() => {
+            const btn = document.getElementById('find-laptop-button');
+            if (btn) {
+                btn.click();
+            }
+        }, 500); // 500ms debounce for sliders
+
+        return () => clearTimeout(timer);
+    }, [filters]); // Only trigger when filters change, not when hasSearched changes
 
     const osOptions = [
         { value: 'windows', label: 'osWindows' },
@@ -161,6 +194,39 @@ function MainApp() {
         { value: 'amazon', label: 'Amazon' },
         { value: 'euronics', label: 'Euronics' },
         { value: 'acer', label: 'Acer IT' }
+    ];
+
+    const brandOptions = [
+        { value: 'acer', label: 'Acer' },
+        { value: 'apple', label: 'Apple' },
+        { value: 'asus', label: 'ASUS' },
+        { value: 'dell', label: 'Dell' },
+        { value: 'gigabyte', label: 'Gigabyte' },
+        { value: 'hp', label: 'HP' },
+        { value: 'lenovo', label: 'Lenovo' },
+        { value: 'lg', label: 'LG' },
+        { value: 'microsoft', label: 'Microsoft' },
+        { value: 'msi', label: 'MSI' },
+        { value: 'razer', label: 'Razer' },
+        { value: 'samsung', label: 'Samsung' }
+    ];
+
+    const gpuTypeOptions = [
+        { value: 'dedicated', label: 'gpuTypeDedicated' },
+        { value: 'integrated', label: 'gpuTypeIntegrated' }
+    ];
+
+    const screenSizeOptions = [
+        { value: 'compact', label: 'screenSizeCompact' },
+        { value: 'medium', label: 'screenSizeMedium' },
+        { value: 'large', label: 'screenSizeLarge' },
+        { value: 'huge', label: 'screenSizeHuge' }
+    ];
+
+    const featureOptions = [
+        { value: 'touchscreen', label: 'featureTouchscreen' },
+        { value: 'convertible', label: 'featureConvertible' },
+        { value: 'lightweight', label: 'featureLightweight' }
     ];
     return (
         <>
@@ -300,6 +366,10 @@ function MainApp() {
                                         ramOptions={ramOptions}
                                         storageOptions={storageOptions}
                                         processorOptions={processorOptions}
+                                        brandOptions={brandOptions}
+                                        gpuTypeOptions={gpuTypeOptions}
+                                        screenSizeOptions={screenSizeOptions}
+                                        featureOptions={featureOptions}
                                         storeOptions={storeOptions}
                                     />
                                     {/* Budget Section */}
@@ -320,6 +390,7 @@ function MainApp() {
                                             loading={loading}
                                             semanticQuery={semanticQuery}
                                             searchMode={searchMode}
+                                            onSearchStart={() => setHasSearched(true)}
                                         />
                                     </div>
                                     {/* Selected filters summary */}
