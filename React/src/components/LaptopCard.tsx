@@ -1,8 +1,8 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, getGpuPerformance } from '../utils/formatters';
 import {
     Cpu,
     HardDrive,
@@ -43,6 +43,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const [selectedIdx, setSelectedIdx] = useState(0);
     // State to delay showing the card until the image is loaded
     const [imageLoaded, setImageLoaded] = useState(false);
+    // State to track if the card has scrolled into view
+    const [isVisible, setIsVisible] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
 
     /**
      * parseRamValue
@@ -118,6 +121,30 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             isCurrent = false;
         };
     }, [laptop.Images]);
+
+    // Intersection observer to trigger entrance animation when user scrolls down
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.disconnect(); // keep visible once intersected
+                }
+            },
+            {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            }
+        );
+
+        if (cardRef.current) {
+            observer.observe(cardRef.current);
+        }
+
+        return () => {
+            observer.disconnect();
+        };
+    }, []);
     const score = (laptop && (laptop as Laptop).Score) ? (laptop as Laptop).Score : 0;
 
     const isSameLaptop = (a: Laptop, b: Laptop) => {
@@ -493,19 +520,41 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
             const IconComponent = spec.icon;
+            const isCpu = spec === cpuSpec;
+            const isGpu = spec === gpuSpec;
+
+            let ratingBadge = null;
+            if (isCpu) {
+                const perf = getCpuPerformance(laptop.CPU);
+                ratingBadge = (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#1e1e2e]/10 text-[#1e1e2e] border border-[#1e1e2e]/10 shrink-0">
+                        {t(perf.labelKey)} ({perf.score}%)
+                    </span>
+                );
+            } else if (isGpu) {
+                const perf = getGpuPerformance(laptop.GPU);
+                ratingBadge = (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#1e1e2e]/10 text-[#1e1e2e] border border-[#1e1e2e]/10 shrink-0">
+                        {t(perf.labelKey)} ({perf.score}%)
+                    </span>
+                );
+            }
+
             return (
                 <div
                     key={key}
-                    className={`${spec.bgColor} rounded-lg p-3 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
+                    className={`${spec.bgColor} rounded-xl p-2.5 backdrop-blur-sm ${wide ? "col-span-2" : ""}`}
                 >
-                    <div className="flex items-center gap-2 mb-1">
-                        <div className="p-1">
-                            <IconComponent className={`w-4 h-4 ${spec.iconColor}`} />
+                    <div className="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                            <IconComponent className={`w-3.5 h-3.5 ${spec.iconColor} shrink-0`} />
+                            <span className="font-bold text-[10px] text-[#1e1e2e]/80 uppercase tracking-wider truncate">
+                                {spec.label}
+                            </span>
                         </div>
-                        <span className="font-semibold text-xs text-[#4c4f69]">
-                            {spec.label}</span>
+                        {ratingBadge}
                     </div>
-                    <div className={`text-sm font-medium ml-6 text-[#4c4f69] ${typeof spec.value === 'string' ? 'truncate' : ''}`}>
+                    <div className="text-xs sm:text-sm font-extrabold ml-5 text-[#1e1e2e] whitespace-normal break-words leading-tight">
                         {spec.value || "N/D"}
                     </div>
                 </div>
@@ -598,9 +647,12 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     // === MAIN ===
     return (
         <>
-            <Card className={`relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
-                imageLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
-            }`}>
+            <Card 
+                ref={cardRef}
+                className={`relative h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
+                    (imageLoaded && isVisible) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
+                }`}
+            >
                 <button
                     type="button"
                     onClick={(e) => {

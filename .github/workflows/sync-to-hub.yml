@@ -7,44 +7,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           lfs: true
 
       - name: Keep only required files for Hugging Face Space
         run: |
+          # Remove frontend
+          rm -rf React
+          
+          # Remove data pipeline and unused data folders
+          rm -rf Python/pipeline
+          rm -rf data/raw || true
+          rm -rf data/intermediate || true
+          
+          # Remove unused logical engines (not needed by classifier)
+          rm -rf Python/src/onto || true
+          rm -rf Python/src/prototype || true
+          
+          # Remove unused scripts, tests, and logs
+          rm -rf Python/test || true
+          rm -rf data/prototypes || true
+          rm -f Python/download_laptop_spec.py || true
+          rm -f Python/try.ipynb || true
+          rm -f Python/test_laptop.xml || true
+          rm -f Python/file.xml || true
+          rm -f Python/src/cocos/LaptopCheckConsistency.py || true
+          rm -f Python/src/cocos/CocosGenerator.py || true
+
+      - name: Push to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          # Clean git history to prevent pushing missing LFS history
+          rm -rf .git
+          git init
+          git checkout -b main
+          git lfs install
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
           
-          # Remove frontend
-          git rm -rf React/
+          # Commit the remaining files
+          git add .
+          git commit -m "Deploy latest version to Hugging Face"
           
-          # Remove data pipeline and unused data folders
-          git rm -rf Python/pipeline/
-          git rm -rf data/raw/ || true
-          git rm -rf data/intermediate/ || true
-          
-          # Remove unused logical engines (not needed by classifier)
-          git rm -rf Python/src/onto/ || true
-          git rm -rf Python/src/prototype/ || true
-          
-          # Remove unused scripts, tests, and logs
-          git rm -rf Python/test/ || true
-          git rm -rf data/prototypes/ || true
-          git rm -f Python/download_laptop_spec.py || true
-          git rm -f Python/try.ipynb || true
-          git rm -f Python/test_laptop.xml || true
-          git rm -f Python/file.xml || true
-          gir rm -f Python/src/cocos/LaptopCheckConsistency.py || true
-          gir rm -f Python/src/cocos/CocosGenerator.py || true
-
-          git commit -m "Keep only required files for Hugging Face backend deployment"
-
-      - name: Push to Hugging Face
-        uses: huggingface/hub-sync@v0.1.0
-        with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: Antonino54/findyourlaptop
-          hf_token: ${{ secrets.HF_TOKEN }}
-          space_sdk: docker
+          # Force push to Hugging Face Space main branch
+          git push -f https://Antonino54:$HF_TOKEN@huggingface.co/spaces/Antonino54/findyourlaptop main

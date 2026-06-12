@@ -145,3 +145,205 @@ export const formatStorageName = (storage: string): string => {
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
 };
+
+export interface CpuPerformance {
+    score: number;
+    labelKey: string;
+    descKey: string;
+    color: string;
+    bgClass: string;
+    borderClass: string;
+}
+
+export const getCpuPerformance = (cpu: string): CpuPerformance => {
+    if (!cpu || cpu === "N/D" || cpu === "unknown") {
+        return {
+            score: 0,
+            labelKey: 'cpuBasicLabel',
+            descKey: 'cpuBasicDesc',
+            color: 'from-[#f9e2af] to-[#fab387]',
+            bgClass: 'bg-[#f9e2af]/10',
+            borderClass: 'border-[#f9e2af]/30'
+        };
+    }
+    
+    const s = cpu.toLowerCase().trim();
+
+    // 1. Extreme Power
+    if (
+        s.includes('i9') || 
+        s.includes('r9') || 
+        s.includes('xeon') || 
+        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')))
+    ) {
+        return {
+            score: 100,
+            labelKey: 'cpuExtremeLabel',
+            descKey: 'cpuExtremeDesc',
+            color: 'from-[#cba6f7] to-[#f5c2e7]',
+            bgClass: 'bg-[#cba6f7]/10',
+            borderClass: 'border-[#cba6f7]/30'
+        };
+    }
+
+    // 2. High Power
+    if (
+        s.includes('i7') || 
+        s.includes('r7') || 
+        s.includes('apple-m') || 
+        s.includes('snapdragon')
+    ) {
+        return {
+            score: 75,
+            labelKey: 'cpuHighLabel',
+            descKey: 'cpuHighDesc',
+            color: 'from-[#89b4fa] to-[#b4befe]',
+            bgClass: 'bg-[#89b4fa]/10',
+            borderClass: 'border-[#89b4fa]/30'
+        };
+    }
+
+    // 3. Standard Power
+    if (
+        s.includes('i5') || 
+        s.includes('r5')
+    ) {
+        return {
+            score: 50,
+            labelKey: 'cpuStandardLabel',
+            descKey: 'cpuStandardDesc',
+            color: 'from-[#a6e3a1] to-[#94e2d5]',
+            bgClass: 'bg-[#a6e3a1]/10',
+            borderClass: 'border-[#a6e3a1]/30'
+        };
+    }
+
+    // 4. Basic Use
+    return {
+        score: 25,
+        labelKey: 'cpuBasicLabel',
+        descKey: 'cpuBasicDesc',
+        color: 'from-[#f9e2af] to-[#fab387]',
+        bgClass: 'bg-[#f9e2af]/10',
+        borderClass: 'border-[#f9e2af]/30'
+    };
+};
+
+export interface GpuPerformance {
+    score: number;
+    labelKey: string;
+    descKey: string;
+    color: string;
+    bgClass: string;
+    borderClass: string;
+}
+
+export const getGpuPerformance = (gpu: string): GpuPerformance => {
+    if (!gpu || gpu === "N/D" || gpu === "unknown") {
+        return {
+            score: 0,
+            labelKey: 'gpuBasicLabel',
+            descKey: 'gpuBasicDesc',
+            color: 'from-[#f9e2af] to-[#fab387]',
+            bgClass: 'bg-[#f9e2af]/10',
+            borderClass: 'border-[#f9e2af]/30'
+        };
+    }
+    
+    const s = gpu.toLowerCase().trim();
+
+    // 1. Extreme Graphics
+    if (
+        s.includes('4090') || 
+        s.includes('4080') || 
+        s.includes('3080') ||
+        s.includes('7900') ||
+        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')))
+    ) {
+        return {
+            score: 100,
+            labelKey: 'gpuExtremeLabel',
+            descKey: 'gpuExtremeDesc',
+            color: 'from-[#cba6f7] to-[#f5c2e7]',
+            bgClass: 'bg-[#cba6f7]/10',
+            borderClass: 'border-[#cba6f7]/30'
+        };
+    }
+
+    // 2. High Graphics
+    if (
+        s.includes('rtx') || 
+        s.includes('4070') || 
+        s.includes('4060') || 
+        s.includes('4050') || 
+        s.includes('3070') || 
+        s.includes('3060') || 
+        s.includes('3050') || 
+        s.includes('7600') || 
+        s.includes('6600') ||
+        (s.includes('apple-m') && s.includes('pro'))
+    ) {
+        return {
+            score: 75,
+            labelKey: 'gpuHighLabel',
+            descKey: 'gpuHighDesc',
+            color: 'from-[#89b4fa] to-[#b4befe]',
+            bgClass: 'bg-[#89b4fa]/10',
+            borderClass: 'border-[#89b4fa]/30'
+        };
+    }
+
+    // 3. Standard Graphics
+    if (
+        s.includes('gtx') || 
+        s.includes('1660') || 
+        s.includes('1650') || 
+        s.includes('mx') || 
+        s.includes('arc') ||
+        s.includes('apple-m')
+    ) {
+        return {
+            score: 50,
+            labelKey: 'gpuStandardLabel',
+            descKey: 'gpuStandardDesc',
+            color: 'from-[#a6e3a1] to-[#94e2d5]',
+            bgClass: 'bg-[#a6e3a1]/10',
+            borderClass: 'border-[#a6e3a1]/30'
+        };
+    }
+
+    // 4. Basic Graphics
+    return {
+        score: 25,
+        labelKey: 'gpuBasicLabel',
+        descKey: 'gpuBasicDesc',
+        color: 'from-[#f9e2af] to-[#fab387]',
+        bgClass: 'bg-[#f9e2af]/10',
+        borderClass: 'border-[#f9e2af]/30'
+    };
+};
+
+export const parseStorageToGb = (storageStr: string): number => {
+    if (!storageStr || storageStr === "N/D") return 0;
+    const s = storageStr.toLowerCase().trim();
+    let totalGb = 0;
+    const matches = s.matchAll(/(\d+(?:\.\d+)?)\s*(gb|tb)/g);
+    for (const match of matches) {
+        const num = parseFloat(match[1]);
+        const unit = match[2];
+        if (unit === 'tb') {
+            totalGb += num * 1024;
+        } else {
+            totalGb += num;
+        }
+    }
+    if (totalGb > 0) return totalGb;
+    
+    const numMatch = s.match(/(\d+)/);
+    if (numMatch) {
+        const val = parseFloat(numMatch[1]);
+        if (s.includes('tb')) return val * 1024;
+        return val;
+    }
+    return 0;
+};
