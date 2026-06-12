@@ -26,10 +26,11 @@ from webapp.SemanticSearch import perform_semantic_search
 app = Flask(__name__)
 ALLOWED_ORIGINS = [
     "https://findyourlaptop.onrender.com",
+    "https://findyourlaptop-test.onrender.com"
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4173",
-    "http://127.0.0.1:4173"
+    "http://127.0.0.1:4173",
 ]
 CORS(app, resources={r"/*": {"origins": ALLOWED_ORIGINS}})
 
