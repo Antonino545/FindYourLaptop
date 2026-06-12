@@ -121,7 +121,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             } finally {
                 if (setLoading) setLoading(false);
             }
-        }
+        }}
 
     return (
         <div className="text-center">
