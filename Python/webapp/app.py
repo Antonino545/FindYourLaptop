@@ -13,7 +13,8 @@ except Exception as e:
 
 from dotenv import load_dotenv
 from flask import Flask, render_template, redirect, request, jsonify
-from flask_cors import CORS, cross_origin
+from flask_cors import CORS
+from werkzeug.utils import secure_filename
 import numpy as np
 import pandas as pd
 
@@ -24,7 +25,14 @@ from pipeline.parsers.cpu import expand_cpu_for_display as expand_cpu
 from pipeline.parsers.gpu import format_gpu_for_display as expand_gpu
 
 app = Flask(__name__)
-CORS(app) # Enable CORS for all routes
+ALLOWED_ORIGINS = [
+    "https://findyourlaptop.onrender.com",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:41733",
+    "http://127.0.0.1:4173"
+]
+CORS(app, resources={r"/*": {"origins": ALLOWED_ORIGINS}})
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
@@ -91,21 +99,28 @@ def index():
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
 def ClassifiedLaptop(name):
+    if request.method == 'OPTIONS':
+        return '', 200
+        
     if laptop_df is None:
         return 'Nodata', 503
 
+    safe_name = secure_filename(name)
+    if not safe_name:
+        return jsonify({"error": "Invalid category name"}), 400
+
     base_dir = os.path.dirname(os.path.abspath(__file__))
     # Try combined category first (in data/cocos)
-    CocosPath = os.path.join(base_dir, f'../../data/cocos/{name}.json')
+    CocosPath = os.path.join(base_dir, f'../../data/cocos/{safe_name}.json')
     # Fallback to single category (in data/prototypes) if combined not found
     if not os.path.exists(CocosPath):
-        CocosPath = os.path.join(base_dir, f'../../data/prototypes/{name}.json')
+        CocosPath = os.path.join(base_dir, f'../../data/prototypes/{safe_name}.json')
 
     if not os.path.exists(CocosPath):
         return 'Nodata'
 
     try:
-        result = classifier.classify_single(CocosPath, name, laptop_df)
+        result = classifier.classify_single(CocosPath, safe_name, laptop_df)
         df = result.df
         if df is None or df.empty:
             return 'Nodata'
@@ -113,13 +128,15 @@ def ClassifiedLaptop(name):
         df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return df.to_json(orient='records')
     except Exception as e:
-        print(e)
-        return "Error: " + str(e), 500
+        print(f"Error classifying laptop: {e}")
+        return jsonify({"error": "An internal error occurred during classification."}), 500
 
 
 @app.route('/SemanticSearch', methods=['POST', 'OPTIONS'])
-@cross_origin()
 def SemanticSearch():
+    if request.method == 'OPTIONS':
+        return '', 200
+
     # Check if embeddings are available
     if embedding_model is None or laptop_embeddings is None or laptop_df is None:
         return jsonify({"error": "Semantic search engine is currently unavailable or indexing embeddings."}), 503
@@ -127,11 +144,23 @@ def SemanticSearch():
     try:
         # Get request params
         req_data = request.get_json() or {}
-        query = req_data.get('query', '').strip()
-        client_filters = req_data.get('filters', {})
         
+        # Input validation for query
+        query_raw = req_data.get('query', '')
+        if not isinstance(query_raw, str):
+            return jsonify({"error": "Invalid query format."}), 400
+            
+        query = query_raw.strip()
+        if len(query) > 500: # Limit query length to prevent DoS
+            return jsonify({"error": "Query too long. Max 500 characters."}), 400
+            
         if not query:
             return jsonify([])
+
+        # Input validation for filters
+        client_filters = req_data.get('filters', {})
+        if not isinstance(client_filters, dict):
+            client_filters = {}
 
         # Perform semantic search with custom hybrid scorer
         top_df = perform_semantic_search(
@@ -145,9 +174,10 @@ def SemanticSearch():
 
     except Exception as e:
         print(f"Error in SemanticSearch: {e}")
-        return "Error: " + str(e), 500
+        return jsonify({"error": "An internal error occurred during semantic search."}), 500
 
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5001))
-    app.run(debug=True, port=port)
+    is_debug = os.environ.get("FLASK_ENV") == "development" or os.environ.get("DEBUG") == "1"
+    app.run(debug=is_debug, port=port)
