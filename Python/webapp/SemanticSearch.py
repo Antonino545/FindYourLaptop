@@ -469,7 +469,9 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         'lezioni', 'appunti', 'slide', 'classroom',
         'estudiar', 'estudiante', 'escuela', 'universidad', 
         'école', 'université', 'étudier', 'étudiant', 
-        'studieren', 'student', 'schule'
+        'studieren', 'student', 'schule', 'schüler',
+        'superiori', 'medie', 'elementari', 'secundaria', 'bachillerato', 'primaria',
+        'lycée', 'collège', 'primaire', 'gymnasium', 'lycéen', 'collégien'
     ]
     portability_keywords = [
         'light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile',
