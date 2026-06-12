@@ -16,6 +16,10 @@ interface SearchButtonProps {
         storage: string;
         processor: string;
         graphics: string;
+        brand: string;
+        gpuType: string;
+        screenSize: string;
+        feature: string;
         store: string;
         budget: { min: number; max: number };
     };
@@ -65,7 +69,8 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             if (setLaptops) setLaptops([]);
             
             try {
-                const laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                let laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
                 if (laptops.length === 0) {
                     setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');

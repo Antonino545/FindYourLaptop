@@ -23,6 +23,21 @@ export const filterDisplayMaps = {
     integrated: 'gpuIntegrated',
     dedicated: 'gpuDedicated',
   },
+  gpuType: {
+    dedicated: 'gpuTypeDedicated',
+    integrated: 'gpuTypeIntegrated',
+  },
+  screenSize: {
+    compact: 'screenSizeCompact',
+    medium: 'screenSizeMedium',
+    large: 'screenSizeLarge',
+    huge: 'screenSizeHuge',
+  },
+  feature: {
+    touchscreen: 'featureTouchscreen',
+    convertible: 'featureConvertible',
+    lightweight: 'featureLightweight',
+  },
 } as const;
 
 export function getDisplayValue(filterKey: string, value: string, t: (key: string) => string): string {

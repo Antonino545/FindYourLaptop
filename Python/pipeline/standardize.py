@@ -237,11 +237,59 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
         if pd.isnull(val):
             return None
         s = str(val).strip()
-        s = re.sub(r'(?i)\s*(?:pixels|pixel|mp)\b', '', s)
-        s = re.sub(r'\s*x\s*', ' x ', s)
-        return s.strip() if s else None
+        # Find width and height separated by x, *, X, or ×
+        m = re.search(r'(\d{3,5})\s*[\*xX×]\s*(\d{3,5})', s)
+        if m:
+            return f"{m.group(1)}x{m.group(2)}"
+        return None
 
     df["Resolution"] = df["Resolution"].apply(_clean_res)
+
+    # ---- Normalize Brands ---------------------------------------------------
+    print("[Standardize] Normalizing brand names ...")
+    def _clean_brand(val):
+        if pd.isnull(val):
+            return "Unknown"
+        b = str(val).strip().lower()
+        if b.startswith("lenovo"):
+            return "Lenovo"
+        if b.startswith("asus"):
+            return "ASUS"
+        if b.startswith("dell"):
+            return "Dell"
+        if b.startswith("hp"):
+            return "HP"
+        if b.startswith("acer"):
+            return "Acer"
+        if b.startswith("samsung"):
+            return "Samsung"
+        if b.startswith("apple") or b == "macbook":
+            return "Apple"
+        if b.startswith("gigabyte"):
+            return "GIGABYTE"
+        if b.startswith("alienware"):
+            return "Alienware"
+        if b.startswith("toshiba"):
+            return "Toshiba"
+        if b.startswith("msi"):
+            return "MSI"
+        if b.startswith("razer"):
+            return "Razer"
+        if b.startswith("lg"):
+            return "LG"
+        if b.startswith("microsoft"):
+            return "Microsoft"
+        if b.startswith("huawei"):
+            return "Huawei"
+        if b.startswith("dynabook"):
+            return "Dynabook"
+        if b.startswith("jumper"):
+            return "Jumper"
+        if b.startswith("gateway"):
+            return "Gateway"
+        return str(val).strip()
+
+    df["Brand"] = df["Brand"].apply(_clean_brand)
 
     # ---- Booleans -----------------------------------------------------------
     def _to_bool(val) -> bool:

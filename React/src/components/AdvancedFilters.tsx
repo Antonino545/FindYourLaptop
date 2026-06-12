@@ -11,6 +11,11 @@ export interface AdvancedFiltersProps {
         ram: string;
         storage: string;
         processor: string;
+        graphics: string;
+        brand: string;
+        gpuType: string;
+        screenSize: string;
+        feature: string;
         store: string;
         budget: { min: number; max: number };
     };
@@ -19,6 +24,10 @@ export interface AdvancedFiltersProps {
     ramOptions: { value: number; label: string }[];
     storageOptions: { value: string; label: string }[];
     processorOptions: { value: string; label: string }[];
+    brandOptions: { value: string; label: string }[];
+    gpuTypeOptions: { value: string; label: string }[];
+    screenSizeOptions: { value: string; label: string }[];
+    featureOptions: { value: string; label: string }[];
     storeOptions: { value: string; label: string }[];
 }
 
@@ -31,11 +40,24 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
     ramOptions,
     storageOptions,
     processorOptions,
+    brandOptions,
+    gpuTypeOptions,
+    screenSizeOptions,
+    featureOptions,
     storeOptions
 }) => {
     const { t } = useLanguage();
     
-    const hasActiveFilters = filters.os !== '' || filters.ram !== '' || filters.storage !== '' || filters.processor !== '' || filters.store !== '';
+    const hasActiveFilters = 
+        filters.os !== '' || 
+        filters.ram !== '' || 
+        filters.storage !== '' || 
+        filters.processor !== '' || 
+        filters.brand !== '' ||
+        filters.gpuType !== '' ||
+        filters.screenSize !== '' ||
+        filters.feature !== '' ||
+        filters.store !== '';
     
     const handleResetFilters = (e: React.MouseEvent) => {
         e.stopPropagation(); // Prevent toggling the panel expansion
@@ -43,6 +65,10 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
         handleFilterChange('ram', '');
         handleFilterChange('storage', '');
         handleFilterChange('processor', '');
+        handleFilterChange('brand', '');
+        handleFilterChange('gpuType', '');
+        handleFilterChange('screenSize', '');
+        handleFilterChange('feature', '');
         handleFilterChange('store', '');
     };
 
@@ -79,7 +105,7 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                 </div>
                 
                 <div className={`transition-all duration-500 ease-in-out overflow-hidden ${showFilters ? 'max-h-[40rem] opacity-100 mt-5' : 'max-h-0 opacity-0'}`}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
                         
                         {/* Sistema Operativo */}
                         <div>
@@ -101,6 +127,26 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                             </select>
                         </div>
                         
+                        {/* Processore */}
+                        <div>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Cpu className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('processor')}
+                            </label>
+                            <select
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
+                                value={filters.processor}
+                                onChange={(e) => handleFilterChange('processor', e.target.value)}
+                            >
+                                <option value="">{t('processorAll')}</option>
+                                {processorOptions.map(processor => (
+                                    <option key={processor.label} value={processor.value} className="bg-[#1e1e2e]">
+                                        {processor.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
                         {/* RAM */}
                         <div>
                             <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
@@ -141,21 +187,81 @@ const AdvancedFilters: FC<AdvancedFiltersProps> = ({
                             </select>
                         </div>
                         
-                        {/* Processore */}
+                        {/* Marca */}
                         <div>
                             <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
-                                <Cpu className="w-4 h-4 mr-2 text-[#cba6f7]" />
-                                {t('processor')}
+                                <Building className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('brandLabel')}
                             </label>
                             <select
                                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
-                                value={filters.processor}
-                                onChange={(e) => handleFilterChange('processor', e.target.value)}
+                                value={filters.brand}
+                                onChange={(e) => handleFilterChange('brand', e.target.value)}
                             >
-                                <option value="">{t('processorAll')}</option>
-                                {processorOptions.map(processor => (
-                                    <option key={processor.label} value={processor.value} className="bg-[#1e1e2e]">
-                                        {processor.label}
+                                <option value="">{t('brandAll')}</option>
+                                {brandOptions.map(brand => (
+                                    <option key={brand.value} value={brand.value} className="bg-[#1e1e2e]">
+                                        {brand.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Tipo GPU */}
+                        <div>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Cpu className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('gpuTypeLabel')}
+                            </label>
+                            <select
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
+                                value={filters.gpuType}
+                                onChange={(e) => handleFilterChange('gpuType', e.target.value)}
+                            >
+                                <option value="">{t('gpuTypeAll')}</option>
+                                {gpuTypeOptions.map(option => (
+                                    <option key={option.value} value={option.value} className="bg-[#1e1e2e]">
+                                        {t(option.label)}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Dimensione Schermo */}
+                        <div>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Smartphone className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('screenSizeLabel')}
+                            </label>
+                            <select
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
+                                value={filters.screenSize}
+                                onChange={(e) => handleFilterChange('screenSize', e.target.value)}
+                            >
+                                <option value="">{t('screenSizeAll')}</option>
+                                {screenSizeOptions.map(option => (
+                                    <option key={option.value} value={option.value} className="bg-[#1e1e2e]">
+                                        {t(option.label)}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Caratteristiche speciali */}
+                        <div>
+                            <label className="flex text-[#a6adc8] text-xs font-semibold uppercase tracking-wider mb-2 items-center select-none">
+                                <Filter className="w-4 h-4 mr-2 text-[#cba6f7]" />
+                                {t('specialFeaturesLabel')}
+                            </label>
+                            <select
+                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#313244] border border-[#45475a] hover:border-[#cba6f7]/60 focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] text-[#cdd6f4] transition-all focus:outline-none cursor-pointer text-sm font-semibold shadow-inner"
+                                value={filters.feature}
+                                onChange={(e) => handleFilterChange('feature', e.target.value)}
+                            >
+                                <option value="">{t('specialFeaturesAll')}</option>
+                                {featureOptions.map(option => (
+                                    <option key={option.value} value={option.value} className="bg-[#1e1e2e]">
+                                        {t(option.label)}
                                     </option>
                                 ))}
                             </select>

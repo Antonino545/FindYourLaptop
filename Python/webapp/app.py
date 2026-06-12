@@ -20,6 +20,8 @@ import pandas as pd
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.SemanticSearch import perform_semantic_search
+from pipeline.parsers.cpu import expand_cpu_for_display as expand_cpu
+from pipeline.parsers.gpu import format_gpu_for_display as expand_gpu
 
 app = Flask(__name__)
 CORS(app) # Enable CORS for all routes
@@ -147,4 +149,5 @@ def SemanticSearch():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(debug=True, port=port)
