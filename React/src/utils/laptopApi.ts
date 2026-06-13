@@ -98,7 +98,15 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     console.log(filters);
     return laptops.filter(laptop => {
         if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
-        if (filters.processor && !laptop.CPU.toLowerCase().includes(filters.processor.toLowerCase())) return false;
+        
+        if (filters.processor) {
+            let cpuFilter = filters.processor.toLowerCase();
+            if (cpuFilter.startsWith('ryzen')) {
+                cpuFilter = cpuFilter.replace('ryzen', 'r');
+            }
+            if (!laptop.CPU.toLowerCase().includes(cpuFilter)) return false;
+        }
+
         if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
         if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
         if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
@@ -131,6 +139,22 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
             }
         }
 
-        return !(filters.graphics && laptop.GPU !== filters.graphics);
+        if (filters.graphics) {
+            const gpuLower = laptop.GPU.toLowerCase();
+            const filterLower = filters.graphics.toLowerCase();
+            if (filterLower === 'nvidia') {
+                if (!gpuLower.includes('nvidia') && !gpuLower.includes('rtx') && !gpuLower.includes('gtx') && !gpuLower.includes('geforce') && !gpuLower.includes('quadro')) {
+                    return false;
+                }
+            } else if (filterLower === 'amd') {
+                if (!gpuLower.includes('amd') && !gpuLower.includes('radeon') && !gpuLower.includes('rx')) {
+                    return false;
+                }
+            } else {
+                if (!gpuLower.includes(filterLower)) return false;
+            }
+        }
+
+        return true;
     });
 }

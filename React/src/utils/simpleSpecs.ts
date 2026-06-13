@@ -222,22 +222,22 @@ export function getSimpleModeLabels(lang: string): { simple: string; tech: strin
 
   return {
     simple: isIt
-      ? 'Spiegazione Semplice'
+      ? 'Panoramica'
       : isEs
-      ? 'Explicación Sencilla'
+      ? 'Resumen'
       : isFr
-      ? 'Explications Simples'
+      ? 'Aperçu'
       : isDe
-      ? 'Einfache Erklärung'
-      : 'Simplified View',
+      ? 'Übersicht'
+      : 'Overview',
     tech: isIt
-      ? 'Specifiche Tecniche'
+      ? 'Specifiche complete'
       : isEs
-      ? 'Especificaciones Técnicas'
+      ? 'Especificaciones completas'
       : isFr
-      ? 'Spécifications Techniques'
+      ? 'Spécifications complètes'
       : isDe
-      ? 'Technische Details'
-      : 'Technical Specs'
+      ? 'Alle Details'
+      : 'Full specs'
   };
 }
