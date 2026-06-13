@@ -65,6 +65,14 @@ NEGATIONS = _load_reference_list("negations.json")
 CONJUNCTIONS = _load_reference_list("conjunctions.json")
 PREFERENCES = _load_reference_list("preferences.json")
 
+OS_PATTERNS = _load_reference_dict("os_patterns.json")
+SPEC_PATTERNS = _load_reference_dict("spec_patterns.json")
+CPU_FAMILY_PATTERNS = _load_reference_list("cpu_family_patterns.json")
+FORM_FACTORS = _load_reference_dict("form_factors.json")
+GPU_NEGATIONS = _load_reference_dict("gpu_negations.json")
+BUDGET_PATTERNS = _load_reference_dict("budget_patterns.json")
+SCORING_HEURISTICS = _load_reference_dict("scoring_heuristics.json")
+
 # ==========================================
 # Global Search Intent Keywords
 # ==========================================
@@ -123,30 +131,39 @@ def apply_data_quality_penalties(df, cpu_str, ram_numeric, storage_str, year_num
     """
     Applies data quality and specification penalties to the Score column.
     """
+    dq = SCORING_HEURISTICS.get("data_quality", {})
+    important_specs = dq.get("important_specs", ['CPU', 'GPU', 'RAM', 'Storage'])
+    unknown_values = dq.get("unknown_values", ['unknown', 'nan', 'n/a', 'none', ''])
+    tiny_storage_regex = dq.get("tiny_storage_regex", r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b')
+    low_ram_limit = dq.get("low_ram_limit", 4.0)
+    age_penalty_base_years = dq.get("age_penalty_base_years", 2)
+    age_penalty_multiplier = dq.get("age_penalty_multiplier", 0.05)
+    age_penalty_cap = dq.get("age_penalty_cap", 0.25)
+
     # A. Penalize 15% for EVERY missing important specification
     unknown_count = pd.Series(0, index=df.index)
-    for col in ['CPU', 'GPU', 'RAM', 'Storage']:
+    for col in important_specs:
         if col in df.columns:
             col_str = df[col].astype(str).str.lower()
-            is_unknown = col_str.isin(['unknown', 'nan', 'n/a', 'none', '']) | df[col].isna()
+            is_unknown = col_str.isin(unknown_values) | df[col].isna()
             unknown_count += is_unknown.astype(int)
 
     df['Score'] *= (0.85 ** unknown_count)
 
     # B. Percentage Malus for extremely small storage (16GB, 32GB, 64GB)
-    is_tiny_storage = storage_str.str.contains(r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b', na=False)
+    is_tiny_storage = storage_str.str.contains(tiny_storage_regex, na=False)
     df.loc[is_tiny_storage & ~is_chromebook, 'Score'] *= 0.75  # -25% penalty
     df.loc[is_tiny_storage & is_chromebook, 'Score'] *= 0.90  # -10% penalty
 
     # C. Percentage Malus for extremely low RAM (<= 4GB)
-    is_low_ram = ram_numeric <= 4.0
+    is_low_ram = ram_numeric <= low_ram_limit
     df.loc[is_low_ram & ~is_chromebook, 'Score'] *= 0.70  # -30% penalty
     df.loc[is_low_ram & is_chromebook, 'Score'] *= 0.90  # -10% penalty
 
     # D. Progressive Percentage Malus for Device Age
     device_age = current_year - year_numeric
-    # 0% penalty for laptops <= 2 years old. -5% per year after. Capped at -25% (0.25).
-    age_penalty_pct = np.clip((device_age - 2) * 0.05, 0.0, 0.25)
+    # 0% penalty for laptops <= base years old. multiplier per year after. Capped at cap.
+    age_penalty_pct = np.clip((device_age - age_penalty_base_years) * age_penalty_multiplier, 0.0, age_penalty_cap)
     df['Score'] *= (1.0 - age_penalty_pct)
     
     return df
@@ -159,120 +176,222 @@ def apply_hybrid_scoring_heuristics(
     """
     Applies hybrid intent-based scoring adjustments, generational hardware penalties, and modern boosts.
     """
+    sh = SCORING_HEURISTICS
+    
     # --- Gaming Intent ---
     if intents['gaming']:
+        g = sh.get("gaming", {})
         no_ded_gpu = ~dedicated_gpu
         df.loc[no_ded_gpu, 'Score'] *= 0.5
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12', na=False), 'Score'] *= 0.4
+        
+        low_cpu_pattern = g.get("low_end_cpu_regex", r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12')
+        df.loc[cpu_str.str.contains(low_cpu_pattern, na=False), 'Score'] *= 0.4
 
-        is_low_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
-            ~gpu_str.str.contains(r'780m|680m', na=False))
+        low_gpu_pattern = g.get("low_end_gpu_regex", r'intel|uhd|iris|integrated|amd graphics|radeon graphics')
+        low_gpu_except = g.get("low_end_gpu_exception_regex", r'780m|680m')
+        
+        is_low_gpu = gpu_str.str.contains(low_gpu_pattern, na=False) & (
+            ~gpu_str.str.contains(low_gpu_except, na=False))
         df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
 
     # --- Creative & Workstation Intent ---
     if intents['creative'] or intents['workstation']:
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
+        cw = sh.get("creative_workstation", {})
+        low_cpu_pattern = cw.get("low_end_cpu_regex", r'celeron|pentium|atom|a4|a6|a8')
+        df.loc[cpu_str.str.contains(low_cpu_pattern, na=False), 'Score'] *= 0.5
         df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
         # Boost good hardware for creative/workstation intent
         df.loc[dedicated_gpu, 'Score'] += 10.0
         df.loc[(ram_numeric >= 16.0), 'Score'] += 8.0
         df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
-        df.loc[cpu_str.str.contains(r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra', na=False), 'Score'] += 5.0
+        
+        boost_cpu_pattern = cw.get("boost_cpu_regex", r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra')
+        df.loc[cpu_str.str.contains(boost_cpu_pattern, na=False), 'Score'] += 5.0
 
     # --- Portability Intent ---
     if intents['portability']:
-        df.loc[(weight_numeric > 0.1) & (weight_numeric <= 1.5), 'Score'] *= 1.15
-        df.loc[weight_numeric > 2.3, 'Score'] *= 0.75
+        port = sh.get("portability", {})
+        boost_lim = port.get("weight_boost_limit", 1.5)
+        boost_coeff = port.get("weight_boost_coeff", 1.15)
+        penalty_lim = port.get("weight_penalty_limit", 2.3)
+        penalty_coeff = port.get("weight_penalty_coeff", 0.75)
+        
+        df.loc[(weight_numeric > 0.1) & (weight_numeric <= boost_lim), 'Score'] *= boost_coeff
+        df.loc[weight_numeric > penalty_lim, 'Score'] *= penalty_coeff
 
     # --- Media Intent ---
     if intents['media']:
-        df.loc[is_chromebook, 'Score'] += 15.0
-        df.loc[(price_numeric > 100) & (price_numeric <= 600) & ~is_chromebook, 'Score'] += 5.0
-        df.loc[(weight_numeric > 2.4) & ~is_chromebook, 'Score'] *= 0.90
+        med = sh.get("media", {})
+        chromebook_b = med.get("chromebook_boost", 15.0)
+        non_chromebook_b = med.get("non_chromebook_boost", 5.0)
+        penalty_lim = med.get("weight_penalty_limit", 2.4)
+        penalty_coeff = med.get("weight_penalty_coeff", 0.90)
+        
+        df.loc[is_chromebook, 'Score'] += chromebook_b
+        df.loc[(price_numeric > 100) & (price_numeric <= 600) & ~is_chromebook, 'Score'] += non_chromebook_b
+        df.loc[(weight_numeric > penalty_lim) & ~is_chromebook, 'Score'] *= penalty_coeff
 
     # --- Budget Intent ---
     if intents['budget']:
-        df.loc[(price_numeric > 0) & (price_numeric <= 550) & (ram_numeric >= 8.0), 'Score'] += 12.0
-        df.loc[(price_numeric > 1200) & (price_numeric > 0), 'Score'] *= 0.5
-        df.loc[price_numeric == 0, 'Score'] *= 0.8  # Penalize laptops with unknown price
+        bud = sh.get("budget", {})
+        max_price_lim = bud.get("max_price_limit", 550)
+        min_ram_lim = bud.get("min_ram_limit", 8.0)
+        boost_val = bud.get("boost_value", 12.0)
+        high_price_lim = bud.get("high_price_limit", 1200)
+        high_price_p = bud.get("high_price_penalty", 0.5)
+        unknown_price_p = bud.get("unknown_price_penalty", 0.8)
+        
+        df.loc[(price_numeric > 0) & (price_numeric <= max_price_lim) & (ram_numeric >= min_ram_lim), 'Score'] += boost_val
+        df.loc[(price_numeric > high_price_lim) & (price_numeric > 0), 'Score'] *= high_price_p
+        df.loc[price_numeric == 0, 'Score'] *= unknown_price_p  # Penalize laptops with unknown price
 
     # --- Battery Intent ---
     if intents['battery']:
+        bat = sh.get("battery", {})
+        eff_regex = bat.get("efficient_cpu_boost_regex", r'm1|m2|m3|m4|snapdragon|arm')
+        eff_boost = bat.get("efficient_cpu_boost_value", 15.0)
+        u_regex = bat.get("u_cpu_boost_regex", r'u\b')
+        u_exclude = bat.get("u_cpu_boost_exclude_regex", r'h\b')
+        u_boost = bat.get("u_cpu_boost_value", 10.0)
+        hungry_regex = bat.get("power_hungry_cpu_regex", r'h\b|hx\b')
+        hungry_penalty = bat.get("power_hungry_cpu_penalty", 0.85)
+        
         # Boost highly efficient CPUs
-        df.loc[cpu_str.str.contains(r'm1|m2|m3|m4|snapdragon|arm', na=False), 'Score'] += 15.0
-        df.loc[cpu_str.str.contains(r'u\b', na=False) & ~cpu_str.str.contains(r'h\b', na=False), 'Score'] += 10.0
-        df.loc[cpu_str.str.contains(r'h\b|hx\b', na=False), 'Score'] *= 0.85 # Penalize power hungry CPUs
+        df.loc[cpu_str.str.contains(eff_regex, na=False), 'Score'] += eff_boost
+        df.loc[cpu_str.str.contains(u_regex, na=False) & ~cpu_str.str.contains(u_exclude, na=False), 'Score'] += u_boost
+        df.loc[cpu_str.str.contains(hungry_regex, na=False), 'Score'] *= hungry_penalty # Penalize power hungry CPUs
 
     # --- Power / Performance Intent ---
     if intents['power']:
-        # Crush low-end CPUs (Celeron, Pentium, Atom, etc.)
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo', na=False), 'Score'] *= 0.3
+        pw = sh.get("power", {})
+        low_cpu_regex = pw.get("low_end_cpu_regex", r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo')
+        low_cpu_penalty = pw.get("low_end_cpu_penalty", 0.3)
+        low_gpu_regex = pw.get("low_end_gpu_regex", r'intel|uhd|iris|integrated|amd graphics|radeon graphics')
+        low_gpu_except = pw.get("low_end_gpu_exception_regex", r'780m|680m|arc')
+        low_gpu_penalty = pw.get("low_end_gpu_penalty", 0.5)
+        very_low_ram_lim = pw.get("very_low_ram_limit", 4.0)
+        very_low_ram_p = pw.get("very_low_ram_penalty", 0.4)
+        low_ram_lim = pw.get("low_ram_limit", 8.0)
+        low_ram_p = pw.get("low_ram_penalty", 0.6)
+        dedicated_gpu_boost = pw.get("dedicated_gpu_boost", 8.0)
+        ram_boost_16 = pw.get("ram_boost_16", 10.0)
+        ram_boost_32 = pw.get("ram_boost_32", 5.0)
+        high_cpu_regex = pw.get("high_end_cpu_regex", r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)')
+        high_cpu_boost = pw.get("high_end_cpu_boost", 10.0)
+        
+        # Crush low-end CPUs
+        df.loc[cpu_str.str.contains(low_cpu_regex, na=False), 'Score'] *= low_cpu_penalty
         # Penalize integrated GPUs when user wants power
-        is_integrated_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
-            ~gpu_str.str.contains(r'780m|680m|arc', na=False))
-        df.loc[is_integrated_gpu & ~dedicated_gpu, 'Score'] *= 0.5
+        is_integrated_gpu = gpu_str.str.contains(low_gpu_regex, na=False) & (
+            ~gpu_str.str.contains(low_gpu_except, na=False))
+        df.loc[is_integrated_gpu & ~dedicated_gpu, 'Score'] *= low_gpu_penalty
         # Aggressively penalize very low RAM
-        df.loc[(ram_numeric <= 4.0), 'Score'] *= 0.4
-        df.loc[(ram_numeric < 8.0) & (ram_numeric > 4.0), 'Score'] *= 0.6
+        df.loc[(ram_numeric <= very_low_ram_lim), 'Score'] *= very_low_ram_p
+        df.loc[(ram_numeric < low_ram_lim) & (ram_numeric > very_low_ram_lim), 'Score'] *= low_ram_p
 
         # Bonuses for high-end hardware
-        df.loc[dedicated_gpu, 'Score'] += 8.0
-        df.loc[(ram_numeric >= 16.0), 'Score'] += 10.0
-        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
-        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)', na=False), 'Score'] += 10.0
+        df.loc[dedicated_gpu, 'Score'] += dedicated_gpu_boost
+        df.loc[(ram_numeric >= 16.0), 'Score'] += ram_boost_16
+        df.loc[(ram_numeric >= 32.0), 'Score'] += ram_boost_32
+        df.loc[cpu_str.str.contains(high_cpu_regex, na=False), 'Score'] += high_cpu_boost
 
     # --- Study / Student Intent ---
     if intents['study']:
+        st = sh.get("study", {})
         if intents['gaming']:
-            high_ram = ram_numeric >= 16
-            modern_cpu = cpu_str.str.contains(
-                r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False)
-            very_portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.2)
-            portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.5)
-            heavy = dedicated_gpu & (weight_numeric > 2.5)
+            st_g = st.get("gaming_mode", {})
+            ram_limit = st_g.get("ram_limit", 16)
+            modern_cpu_regex = st_g.get("modern_cpu_regex", r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}')
+            very_portable_weight_max = st_g.get("very_portable_weight_max", 2.2)
+            very_portable_boost = st_g.get("very_portable_boost", 20.0)
+            portable_weight_max = st_g.get("portable_weight_max", 2.5)
+            portable_boost = st_g.get("portable_boost", 15.0)
+            heavy_boost = st_g.get("heavy_boost", 10.0)
+            dedicated_modern_boost = st_g.get("dedicated_modern_boost", 5.0)
+            no_dedicated_penalty = st_g.get("no_dedicated_penalty", 0.6)
+            
+            high_ram = ram_numeric >= ram_limit
+            modern_cpu = cpu_str.str.contains(modern_cpu_regex, na=False)
+            very_portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= very_portable_weight_max)
+            portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= portable_weight_max)
+            heavy = dedicated_gpu & (weight_numeric > portable_weight_max)
 
-            df.loc[very_portable, 'Score'] += 20.0
-            df.loc[portable & ~very_portable, 'Score'] += 15.0
-            df.loc[heavy, 'Score'] += 10.0
-            df.loc[dedicated_gpu & modern_cpu & high_ram, 'Score'] += 5.0
-            df.loc[~dedicated_gpu, 'Score'] *= 0.6
+            df.loc[very_portable, 'Score'] += very_portable_boost
+            df.loc[portable & ~very_portable, 'Score'] += portable_boost
+            df.loc[heavy, 'Score'] += heavy_boost
+            df.loc[dedicated_gpu & modern_cpu & high_ram, 'Score'] += dedicated_modern_boost
+            df.loc[~dedicated_gpu, 'Score'] *= no_dedicated_penalty
         else:
-            good_specs = (ram_numeric >= 8)
-            df.loc[(weight_numeric > 0.5) & (weight_numeric <= 1.8) & good_specs, 'Score'] += 5.0
-            df.loc[(ram_numeric >= 16), 'Score'] += 5.0
-            df.loc[(price_numeric > 100) & (price_numeric <= 800) & (ram_numeric >= 8), 'Score'] += 5.0
+            st_n = st.get("normal_mode", {})
+            good_specs_ram = st_n.get("good_specs_ram", 8)
+            lightweight_weight_max = st_n.get("lightweight_weight_max", 1.8)
+            lightweight_boost = st_n.get("lightweight_boost", 5.0)
+            high_ram_limit = st_n.get("high_ram_limit", 16)
+            high_ram_boost = st_n.get("high_ram_boost", 5.0)
+            budget_price_min = st_n.get("budget_price_min", 100)
+            budget_price_max = st_n.get("budget_price_max", 800)
+            budget_boost = st_n.get("budget_boost", 5.0)
+            
+            good_specs = (ram_numeric >= good_specs_ram)
+            df.loc[(weight_numeric > 0.5) & (weight_numeric <= lightweight_weight_max) & good_specs, 'Score'] += lightweight_boost
+            df.loc[(ram_numeric >= high_ram_limit), 'Score'] += high_ram_boost
+            df.loc[(price_numeric > budget_price_min) & (price_numeric <= budget_price_max) & (ram_numeric >= good_specs_ram), 'Score'] += budget_boost
 
     # --- General Hardware Generation Penalties ---
-    df.loc[cpu_str.str.contains(r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b', na=False), 'Score'] *= 0.80  # -20%
-    df.loc[cpu_str.str.contains(r'i[3579]-[67]\d{3}', na=False), 'Score'] *= 0.85  # -15%
-    df.loc[cpu_str.str.contains(r'i[3579]-[89]\d{3}', na=False), 'Score'] *= 0.90  # -10%
-    df.loc[cpu_str.str.contains(r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}',
-                                na=False), 'Score'] *= 0.90  # -10%
+    gp = sh.get("generational_penalties", {})
+    cpu_gen1_regex = gp.get("cpu_gen_penalty_1_regex", r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b')
+    cpu_gen1_val = gp.get("cpu_gen_penalty_1_val", 0.80)
+    cpu_gen2_regex = gp.get("cpu_gen_penalty_2_regex", r'i[3579]-[67]\d{3}')
+    cpu_gen2_val = gp.get("cpu_gen_penalty_2_val", 0.85)
+    cpu_gen3_regex = gp.get("cpu_gen_penalty_3_regex", r'i[3579]-[89]\d{3}')
+    cpu_gen3_val = gp.get("cpu_gen_penalty_3_val", 0.90)
+    ryzen_gen_regex = gp.get("ryzen_gen_penalty_regex", r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}')
+    ryzen_gen_val = gp.get("ryzen_gen_penalty_val", 0.90)
+    
+    gpu_gen1_regex = gp.get("gpu_gen_penalty_1_regex", r'gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7')
+    gpu_gen1_val = gp.get("gpu_gen_penalty_1_val", 0.80)
+    gpu_gen2_regex = gp.get("gpu_gen_penalty_2_regex", r'gtx-10')
+    gpu_gen2_val = gp.get("gpu_gen_penalty_2_val", 0.85)
+    gpu_gen3_regex = gp.get("gpu_gen_penalty_3_regex", r'gtx-16')
+    gpu_gen3_val = gp.get("gpu_gen_penalty_3_val", 0.90)
+    gpu_gen4_regex = gp.get("gpu_gen_penalty_4_regex", r'rtx-20')
+    gpu_gen4_val = gp.get("gpu_gen_penalty_4_val", 0.95)
 
-    df.loc[gpu_str.str.contains('gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7',
-                                na=False), 'Score'] *= 0.80  # -20%
-    df.loc[gpu_str.str.contains('gtx-10', na=False), 'Score'] *= 0.85  # -15%
-    df.loc[gpu_str.str.contains('gtx-16', na=False), 'Score'] *= 0.90  # -10%
-    df.loc[gpu_str.str.contains('rtx-20', na=False), 'Score'] *= 0.95  # -5%
+    df.loc[cpu_str.str.contains(cpu_gen1_regex, na=False), 'Score'] *= cpu_gen1_val
+    df.loc[cpu_str.str.contains(cpu_gen2_regex, na=False), 'Score'] *= cpu_gen2_val
+    df.loc[cpu_str.str.contains(cpu_gen3_regex, na=False), 'Score'] *= cpu_gen3_val
+    df.loc[cpu_str.str.contains(ryzen_gen_regex, na=False), 'Score'] *= ryzen_gen_val
+
+    df.loc[gpu_str.str.contains(gpu_gen1_regex, na=False), 'Score'] *= gpu_gen1_val
+    df.loc[gpu_str.str.contains(gpu_gen2_regex, na=False), 'Score'] *= gpu_gen2_val
+    df.loc[gpu_str.str.contains(gpu_gen3_regex, na=False), 'Score'] *= gpu_gen3_val
+    df.loc[gpu_str.str.contains(gpu_gen4_regex, na=False), 'Score'] *= gpu_gen4_val
 
     # --- Modern Hardware Boosts ---
-    df.loc[cpu_str.str.contains(r'i[3579]-1[234]\d{3}|ultra', na=False), 'Score'] += 5.0
-    df.loc[cpu_str.str.contains(r'ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False), 'Score'] += 5.0
-    df.loc[cpu_str.str.contains(r'm2|m3|m4', na=False) & df['Brand'].astype(str).str.contains('Apple', case=False,
-                                                                                              na=False), 'Score'] += 5.0
-    df.loc[gpu_str.str.contains('rtx-40|rtx 40', na=False), 'Score'] += 8.0
+    mb = sh.get("modern_boosts", {})
+    m_intel_cpu_regex = mb.get("modern_intel_cpu_regex", r'i[3579]-1[234]\d{3}|ultra')
+    m_intel_cpu_boost = mb.get("modern_intel_cpu_boost", 5.0)
+    m_amd_cpu_regex = mb.get("modern_amd_cpu_regex", r'ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}')
+    m_amd_cpu_boost = mb.get("modern_amd_cpu_boost", 5.0)
+    m_apple_cpu_regex = mb.get("modern_apple_cpu_regex", r'm2|m3|m4')
+    m_apple_cpu_boost = mb.get("modern_apple_cpu_boost", 5.0)
+    m_gpu_regex = mb.get("modern_gpu_regex", r'rtx-40|rtx 40')
+    m_gpu_boost = mb.get("modern_gpu_boost", 8.0)
+
+    df.loc[cpu_str.str.contains(m_intel_cpu_regex, na=False), 'Score'] += m_intel_cpu_boost
+    df.loc[cpu_str.str.contains(m_amd_cpu_regex, na=False), 'Score'] += m_amd_cpu_boost
+    df.loc[cpu_str.str.contains(m_apple_cpu_regex, na=False) & df['Brand'].astype(str).str.contains('Apple', case=False, na=False), 'Score'] += m_apple_cpu_boost
+    df.loc[gpu_str.str.contains(m_gpu_regex, na=False), 'Score'] += m_gpu_boost
 
     # --- Soft Brand Preference Boost ---
     preferred_brands = extract_preferred_brands(query_lower)
     if preferred_brands:
         brand_col = df['Brand'].astype(str).str.lower()
+        pref_boost = sh.get("preferred_brand_boost", 15.0)
         for b in preferred_brands:
-            df.loc[brand_col.str.contains(b, na=False), 'Score'] += 15.0
+            df.loc[brand_col.str.contains(b, na=False), 'Score'] += pref_boost
 
     return df
-
-
-MULTILINGUAL_MAP = _load_multilingual_map()
 
 
 def translate_and_expand_multilingual(query_lower):
@@ -486,29 +605,29 @@ def extract_and_apply_text_filters(query_lower, df):
             filtered_df = filtered_df[~filtered_df['Brand'].astype(str).str.lower().str.contains(b, na=False)]
 
     # 2. OS
-    if re.search(r'\b(windows|win)\b', query_lower):
-        if is_negated('windows', query_lower) or is_negated('win', query_lower):
-            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
-    if re.search(r'\b(mac|macos|apple)\b', query_lower):
-        if is_negated('mac', query_lower) or is_negated('macos', query_lower) or is_negated('apple', query_lower):
-            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
-    if re.search(r'\b(chrome|chromebook)\b', query_lower):
-        if is_negated('chrome', query_lower) or is_negated('chromebook', query_lower):
-            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
+    for os_name, config in OS_PATTERNS.items():
+        keywords = config["keywords"]
+        db_filter = config["db_filter"]
+        pattern = r'\b(' + '|'.join(re.escape(k) for k in keywords) + r')\b'
+        if re.search(pattern, query_lower):
+            # check if negated
+            negated = any(is_negated(k, query_lower) for k in keywords)
+            if negated:
+                filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains(db_filter, na=False)]
+            else:
+                filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains(db_filter, na=False)]
 
     # 3. RAM
-    ram_match = re.search(r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b', query_lower)
+    ram_cfg = SPEC_PATTERNS.get("ram", {})
+    ram_regex = ram_cfg.get("ram_regex", r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b')
+    ram_match = re.search(ram_regex, query_lower)
     if not ram_match:
-        generic_gb = re.findall(r'\b(\d+)\s*(?:gb|go)\b', query_lower)
+        gen_gb_regex = ram_cfg.get("generic_gb_regex", r'\b(\d+)\s*(?:gb|go)\b')
+        generic_gb = re.findall(gen_gb_regex, query_lower)
+        valid_sizes = ram_cfg.get("valid_sizes", [4, 8, 12, 16, 24, 32, 64])
         for g in generic_gb:
             val = int(g)
-            if val in [4, 8, 12, 16, 24, 32, 64]:
+            if val in valid_sizes:
                 filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
                 break
     else:
@@ -516,92 +635,62 @@ def extract_and_apply_text_filters(query_lower, df):
         filtered_df = filtered_df[pd.to_numeric(filtered_df.get('RAM', 0), errors='coerce') == val]
 
     # 4. Storage
-    tb_match = re.search(r'\b(\d+)\s*(?:tb|to|tera)\b', query_lower)
+    storage_cfg = SPEC_PATTERNS.get("storage", {})
+    tb_regex = storage_cfg.get("tb_regex", r'\b(\d+)\s*(?:tb|to|tera)\b')
+    tb_match = re.search(tb_regex, query_lower)
     if tb_match:
         val = int(tb_match.group(1))
         filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:tb|to)\b|\b{val}(?:tb|to)\b', na=False)]
     else:
-        generic_gb = re.findall(r'\b(\d+)\s*(?:gb|go)\b', query_lower)
+        gen_gb_regex = storage_cfg.get("generic_gb_regex", r'\b(\d+)\s*(?:gb|go)\b')
+        generic_gb = re.findall(gen_gb_regex, query_lower)
+        valid_sizes = storage_cfg.get("valid_sizes", [128, 256, 512])
         for g in generic_gb:
             val = int(g)
-            if val in [128, 256, 512]:
+            if val in valid_sizes:
                 filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:gb|go)\b|\b{val}(?:gb|go)\b', na=False)]
                 break
 
     # 5. Screen Size
-    screen_match = re.search(r'\b(\d+(?:\.\d+)?)\s*(?:inch|pollici|pouces|pulgadas|zoll|")', query_lower)
+    screen_cfg = SPEC_PATTERNS.get("screen_size", {})
+    screen_regex = screen_cfg.get("regex", r'\b(\d+(?:\.\d+)?)\s*(?:inch|pollici|pouces|pulgadas|zoll|")')
+    screen_match = re.search(screen_regex, query_lower)
     if screen_match:
         val = float(screen_match.group(1))
         screen_numeric = pd.to_numeric(filtered_df.get('ScreenSize', 0), errors='coerce')
         filtered_df = filtered_df[(screen_numeric >= val - 0.5) & (screen_numeric <= val + 0.5)]
 
     # 6. CPU Family
-    if re.search(r'\b(i3)\b', query_lower):
-        if is_negated('i3', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
-    elif re.search(r'\b(i5)\b', query_lower):
-        if is_negated('i5', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
-    elif re.search(r'\b(i7)\b', query_lower):
-        if is_negated('i7', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
-    elif re.search(r'\b(i9)\b', query_lower):
-        if is_negated('i9', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
-    elif re.search(r'\b(ryzen\s*3|r3)\b', query_lower):
-        if is_negated('ryzen', query_lower) or is_negated('r3', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
-    elif re.search(r'\b(ryzen\s*5|r5)\b', query_lower):
-        if is_negated('ryzen', query_lower) or is_negated('r5', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
-    elif re.search(r'\b(ryzen\s*7|r7)\b', query_lower):
-        if is_negated('ryzen', query_lower) or is_negated('r7', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
-    elif re.search(r'\b(m1)\b', query_lower):
-        if is_negated('m1', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
-    elif re.search(r'\b(m2)\b', query_lower):
-        if is_negated('m2', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
-    elif re.search(r'\b(m3)\b', query_lower):
-        if is_negated('m3', query_lower):
-            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
-        else:
-            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
-    
+    for cpu_cfg in CPU_FAMILY_PATTERNS:
+        q_pattern = cpu_cfg["query_pattern"]
+        db_pattern = cpu_cfg["db_pattern"]
+        neg_triggers = cpu_cfg["negation_triggers"]
+        
+        if re.search(q_pattern, query_lower):
+            # Check if any of the negation triggers are negated
+            negated = any(is_negated(t, query_lower) for t in neg_triggers)
+            if negated:
+                filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern, na=False)]
+            else:
+                filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern, na=False)]
+            break
+
     # 7. Form Factor
-    if re.search(r'\b(touch|touchscreen|tattile|táctil|tactile|berührungsbildschirm)\b', query_lower):
-        if 'Touchscreen' in filtered_df.columns:
-            filtered_df = filtered_df[filtered_df['Touchscreen'].astype(bool) == True]
-    if re.search(r'\b(convertible|2 in 1|2-in-1|convertibile|pieghevole|giratorio|pliable|faltbar)\b', query_lower):
-        if 'Convertible' in filtered_df.columns:
-            filtered_df = filtered_df[filtered_df['Convertible'].astype(bool) == True]
+    for col, pattern in FORM_FACTORS.items():
+        if re.search(pattern, query_lower):
+            if col in filtered_df.columns:
+                filtered_df = filtered_df[filtered_df[col].astype(bool) == True]
 
     # 7b. GPU Type / Dedicated GPU Negation
-    if re.search(r'\b(dedicated\s*gpu|scheda\s*video\s*dedicata|gpu\s*dedicata|dedicated\s*graphics|tarjeta\s*gráfica\s*dedicada|carte\s*graphique\s*dédiée|dedizierte\s*grafikkarte)\b', query_lower):
-        if is_negated('gpu', query_lower) or is_negated('scheda', query_lower) or is_negated('tarjeta', query_lower) or is_negated('carte', query_lower) or is_negated('grafikkarte', query_lower):
+    search_pattern = GPU_NEGATIONS.get("search_pattern", r'\b(dedicated\s*gpu|scheda\s*video\s*dedicata|gpu\s*dedicata|dedicated\s*graphics|tarjeta\s*gráfica\s*dedicada|carte\s*graphique\s*dédiée|dedizierte\s*grafikkarte)\b')
+    if re.search(search_pattern, query_lower):
+        neg_triggers = GPU_NEGATIONS.get("negation_trigger_words", ["gpu", "scheda", "tarjeta", "carte", "grafikkarte"])
+        if any(is_negated(t, query_lower) for t in neg_triggers):
             filtered_df = filtered_df[filtered_df['DedicatedGPU'].astype(bool) == False]
 
     # 8. Max Budget Extraction
-    budget_match = re.search(r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b', query_lower)
+    budget_regex = BUDGET_PATTERNS.get("budget_regex", r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b')
+    budget_match = re.search(budget_regex, query_lower)
     if budget_match:
         max_price = float(budget_match.group(1))
         price_col = pd.to_numeric(filtered_df.get('Price', 0), errors='coerce').fillna(0)
@@ -667,11 +756,14 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     # ==========================================
     # Dynamically apply rigid properties from COCOS files (no hardcoded specs)
     base_dir = os.path.dirname(os.path.abspath(__file__))
+    sh = SCORING_HEURISTICS
     if intents['gaming']:
         df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
     if intents['workstation']:
+        cw = sh.get("creative_workstation", {})
+        ws_keywords = cw.get("explicit_workstation_keywords", ['workstation', 'work-station', 'calcolo pesante'])
         # Only apply restrictive Workstation COCOS for explicit "workstation" keyword
-        explicit_workstation = any(k in query_lower for k in ['workstation', 'work-station', 'calcolo pesante'])
+        explicit_workstation = any(k in query_lower for k in ws_keywords)
         if explicit_workstation:
             df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
         else:
@@ -683,9 +775,12 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         df = apply_cocos_rigid_filters(df, 'Education', base_dir)
     if intents['portability']:
         df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
+        port = sh.get("portability", {})
+        screen_lim = port.get("travel_screen_limit", 14.5)
+        weight_lim = port.get("travel_weight_limit", 1.5)
         weight_temp = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
         screen_temp = pd.to_numeric(df.get('ScreenSize', 0.0), errors='coerce').fillna(0.0)
-        df = df[(screen_temp <= 14.5) & (weight_temp <= 1.5)]
+        df = df[(screen_temp <= screen_lim) & (weight_temp <= weight_lim)]
     if intents['office']:
         df = apply_cocos_rigid_filters(df, 'Office', base_dir)
     if intents['professional']:
@@ -762,10 +857,10 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         gpu_val = client_filters.get('graphics')
         if gpu_val:
             gpu_val_lower = str(gpu_val).lower().strip()
-            if gpu_val_lower == 'nvidia':
-                df = df[df['GPU'].astype(str).str.contains(r'nvidia|rtx|gtx|geforce|quadro', case=False, na=False, regex=True)]
-            elif gpu_val_lower == 'amd':
-                df = df[df['GPU'].astype(str).str.contains(r'amd|radeon|rx', case=False, na=False, regex=True)]
+            gpu_filters = sh.get("gpu_filters", {})
+            if gpu_val_lower in gpu_filters:
+                gpu_regex = gpu_filters[gpu_val_lower]
+                df = df[df['GPU'].astype(str).str.contains(gpu_regex, case=False, na=False, regex=True)]
             else:
                 df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
 

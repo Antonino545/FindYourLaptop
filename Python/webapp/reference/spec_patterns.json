@@ -1,0 +1,15 @@
+{
+  "ram": {
+    "ram_regex": "\\b(\\d+)\\s*(?:gb\\s*ram|go\\s*ram|ram|giga|go)\\b|\\b(?:ram|m\u00e9moire|memoria|arbeitsspeicher)\\s*(\\d+)\\s*(?:gb|go)\\b",
+    "generic_gb_regex": "\\b(\\d+)\\s*(?:gb|go)\\b",
+    "valid_sizes": [4, 8, 12, 16, 24, 32, 64]
+  },
+  "storage": {
+    "tb_regex": "\\b(\\d+)\\s*(?:tb|to|tera)\\b",
+    "generic_gb_regex": "\\b(\\d+)\\s*(?:gb|go)\\b",
+    "valid_sizes": [128, 256, 512]
+  },
+  "screen_size": {
+    "regex": "\\b(\\d+(?:\\.\\d+)?)\\s*(?:inch|pollici|pouces|pulgadas|zoll|\")"
+  }
+}

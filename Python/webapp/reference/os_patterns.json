@@ -1,0 +1,14 @@
+{
+  "windows": {
+    "keywords": ["windows", "win"],
+    "db_filter": "windows"
+  },
+  "mac": {
+    "keywords": ["mac", "macos", "apple"],
+    "db_filter": "mac"
+  },
+  "chrome": {
+    "keywords": ["chrome", "chromebook"],
+    "db_filter": "chrome"
+  }
+}
