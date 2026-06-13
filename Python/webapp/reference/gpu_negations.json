@@ -1,0 +1,4 @@
+{
+  "search_pattern": "\\b(dedicated\\s*gpu|scheda\\s*video\\s*dedicata|gpu\\s*dedicata|dedicated\\s*graphics|tarjeta\\s*gr\u00e1fica\\s*dedicada|carte\\s*graphique\\s*d\u00e9di\u00e9e|dedizierte\\s*grafikkarte)\\b",
+  "negation_trigger_words": ["gpu", "scheda", "tarjeta", "carte", "grafikkarte"]
+}

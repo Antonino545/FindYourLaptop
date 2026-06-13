@@ -1,0 +1,4 @@
+{
+  "Touchscreen": "\\b(touch|touchscreen|tattile|t\u00e1ctil|tactile|ber\u00fchrungsbildschirm)\\b",
+  "Convertible": "\\b(convertible|2 in 1|2-in-1|convertibile|pieghevole|giratorio|pliable|faltbar)\\b"
+}
