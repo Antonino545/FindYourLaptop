@@ -193,10 +193,12 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     // Keyboard navigation (Enter key) listener
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (document.activeElement?.tagName === 'TEXTAREA') {
-                return;
-            }
             if (e.key === 'Enter') {
+                if (document.activeElement?.tagName === 'TEXTAREA') {
+                    if (e.shiftKey) {
+                        return; // Let user insert newline with Shift + Enter
+                    }
+                }
                 e.preventDefault();
                 if (isProgressiveVisible && (liveCount === null || liveCount > 0)) {
                     triggerSearch();
@@ -233,6 +235,174 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             }
         }
     }, [semanticQuery]);
+
+    // Auto-sync search query to advanced filters dynamically (multilingual: EN, IT, ES, FR, DE)
+    useEffect(() => {
+        if (searchMode !== 'semantic') return;
+        
+        const q = semanticQuery.toLowerCase();
+
+        // Helper to check if a word is negated in the search query within a 25-character window.
+        // It checks for negations (not, non, no, etc.) and ignores them if separated by positive conjunctions (but, like, etc.).
+        const isNegatedJS = (word: string, text: string) => {
+            const negations = [
+                'no', 'non', 'not', 'without', 'except', 'excluding',
+                'senza', 'tranne', 'escluso', 'esclusi',
+                'sin', 'excepto', 'excluyendo',
+                'sans', 'pas', 'excepté',
+                'ohne', 'nicht', 'ausser', 'kein', 'keine'
+            ];
+            const wordEscaped = word.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            const match = new RegExp(`\\b${wordEscaped}\\b`, 'i').exec(text);
+            if (match) {
+                const startIdx = match.index;
+                const prefix = text.substring(Math.max(0, startIdx - 25), startIdx);
+                const negMatch = new RegExp(`\\b(${negations.join('|')})\\b`, 'i').exec(prefix);
+                if (negMatch) {
+                    const negEndIdx = negMatch.index + negMatch[0].length;
+                    const intermediate = prefix.substring(negEndIdx);
+                    const positiveConjunctions = [
+                        'but', 'ma', 'mais', 'sino', 'pero', 'sondern', 'aber',
+                        'like', 'come', 'como', 'comme', 'wie', 'instead', 'invece',
+                        'prefer', 'prefere', 'preferisco', 'preferirei', 'preferibile', 'preferibilmente',
+                        'prefiero', 'preferido', 'preferible', 'preferiblemente',
+                        'préfère', 'préféré', 'preferablement',
+                        'bevorzuge', 'bevorzugt', 'lieber', 'favorit', 'favourite', 'favorite',
+                        'piace'
+                    ];
+                    const hasConjunction = new RegExp(`\\b(${positiveConjunctions.join('|')})\\b`, 'i').test(intermediate);
+                    if (hasConjunction) {
+                        return false;
+                    }
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        // Helper to check if a word is associated with a soft preference (e.g. prefer, preferisco, prefiero, favori, etc.)
+        const isPreferredJS = (word: string, text: string) => {
+            const preferences = [
+                'prefer', 'prefere', 'preferisco', 'preferirei', 'preferibile', 'preferibilmente',
+                'prefiero', 'preferido', 'preferible', 'preferiblemente',
+                'préfère', 'préféré', 'preferablement',
+                'bevorzuge', 'bevorzugt', 'lieber', 'favorit', 'favourite', 'favorite',
+                'like most', 'piace di più', 'più piace'
+            ];
+            const wordEscaped = word.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            const match = new RegExp(`\\b${wordEscaped}\\b`, 'i').exec(text);
+            if (match) {
+                const startIdx = match.index;
+                const prefix = text.substring(Math.max(0, startIdx - 25), startIdx);
+                return new RegExp(`\\b(${preferences.join('|')})\\b`, 'i').test(prefix);
+            }
+            return false;
+        };
+        
+        // 1. OS Detection
+        let detectedOs = '';
+        if (/\b(windows|win)\b/i.test(q)) {
+            if (!isNegatedJS('windows', q) && !isNegatedJS('win', q)) {
+                detectedOs = 'windows';
+            }
+        } else if (/\b(mac|macos|apple|osx)\b/i.test(q)) {
+            if (!isNegatedJS('mac', q) && !isNegatedJS('macos', q) && !isNegatedJS('apple', q) && !isNegatedJS('osx', q)) {
+                detectedOs = 'Mac-os';
+            }
+        } else if (/\b(chrome|chromebook|chromeos)\b/i.test(q)) {
+            if (!isNegatedJS('chrome', q) && !isNegatedJS('chromebook', q) && !isNegatedJS('chromeos', q)) {
+                detectedOs = 'Chrome-os';
+            }
+        }
+        if (filters.os !== detectedOs) {
+            handleFilterChange('os', detectedOs);
+        }
+
+        // 2. RAM Detection
+        const ramMatch = q.match(/\b(4|8|16|32|64)\s*(?:gb\s*ram|go\s*ram|ram|giga|go|gb)\b/i) || q.match(/\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(4|8|16|32|64)\b/i);
+        let detectedRam = '';
+        if (ramMatch) {
+            const val = ramMatch[1];
+            if (!isNegatedJS(val, q)) {
+                detectedRam = val;
+            }
+        }
+        if (filters.ram !== detectedRam) {
+            handleFilterChange('ram', detectedRam);
+        }
+
+        // 3. Storage Detection
+        let detectedStorage = '';
+        const tbMatch = q.match(/\b(1|2)\s*(?:tb|to|tera|terabyte)\b/i);
+        if (tbMatch) {
+            const val = tbMatch[1];
+            if (!isNegatedJS(val, q) && !isNegatedJS('tb', q) && !isNegatedJS('to', q) && !isNegatedJS('tera', q)) {
+                detectedStorage = `${val}tb`;
+            }
+        } else {
+            const storageGbMatch = q.match(/\b(128|256|512)\s*(?:gb|go|ssd|hd|giga|storage|disco|disk)\b/i);
+            if (storageGbMatch) {
+                const val = storageGbMatch[1];
+                if (!isNegatedJS(val, q) && !isNegatedJS('gb', q) && !isNegatedJS('go', q) && !isNegatedJS('ssd', q)) {
+                    detectedStorage = `${val}gb`;
+                }
+            }
+        }
+        if (filters.storage !== detectedStorage) {
+            handleFilterChange('storage', detectedStorage);
+        }
+
+        // 4. Processor Family Detection
+        let detectedProcessor = '';
+        if (/\b(i3|core\s*i3)\b/i.test(q) && !isNegatedJS('i3', q)) detectedProcessor = 'i3';
+        else if (/\b(i5|core\s*i5)\b/i.test(q) && !isNegatedJS('i5', q)) detectedProcessor = 'i5';
+        else if (/\b(i7|core\s*i7)\b/i.test(q) && !isNegatedJS('i7', q)) detectedProcessor = 'i7';
+        else if (/\b(i9|core\s*i9)\b/i.test(q) && !isNegatedJS('i9', q)) detectedProcessor = 'i9';
+        else if (/\b(ryzen\s*3|r3)\b/i.test(q) && !isNegatedJS('ryzen3', q) && !isNegatedJS('r3', q)) detectedProcessor = 'ryzen3';
+        else if (/\b(ryzen\s*5|r5)\b/i.test(q) && !isNegatedJS('ryzen5', q) && !isNegatedJS('r5', q)) detectedProcessor = 'ryzen5';
+        else if (/\b(ryzen\s*7|r7)\b/i.test(q) && !isNegatedJS('ryzen7', q) && !isNegatedJS('r7', q)) detectedProcessor = 'ryzen7';
+        else if (/\b(ryzen\s*9|r9)\b/i.test(q) && !isNegatedJS('ryzen9', q) && !isNegatedJS('r9', q)) detectedProcessor = 'ryzen9';
+
+        if (filters.processor !== detectedProcessor) {
+            handleFilterChange('processor', detectedProcessor);
+        }
+
+        // 5. Brand Detection
+        const brands = ['acer', 'apple', 'asus', 'dell', 'gigabyte', 'hp', 'lenovo', 'lg', 'microsoft', 'msi', 'razer', 'samsung'];
+        let detectedBrand = '';
+        for (const b of brands) {
+            if (new RegExp(`\\b${b}\\b`, 'i').test(q)) {
+                if (!isNegatedJS(b, q) && !isPreferredJS(b, q)) {
+                    detectedBrand = b;
+                    break;
+                }
+            }
+        }
+        if (/\b(macbook|mac)\b/i.test(q)) {
+            if (!isNegatedJS('macbook', q) && !isNegatedJS('mac', q) && !isPreferredJS('macbook', q) && !isPreferredJS('mac', q)) {
+                detectedBrand = 'apple';
+            }
+        }
+        if (filters.brand !== detectedBrand) {
+            handleFilterChange('brand', detectedBrand);
+        }
+
+        // 6. GPU Type
+        let detectedGpuType = '';
+        if (/\b(dedicata|dedicated|nvidia|rtx|gtx|radeon\s*rx|dédiée|dediziert)\b/i.test(q)) {
+            if (!isNegatedJS('dedicated', q) && !isNegatedJS('dedicata', q) && !isNegatedJS('nvidia', q) && !isNegatedJS('rtx', q)) {
+                detectedGpuType = 'dedicated';
+            }
+        } else if (/\b(integrata|integrated|iris|uhd|intel\s*graphics|intégrée|integriert)\b/i.test(q)) {
+            if (!isNegatedJS('integrated', q) && !isNegatedJS('integrata', q) && !isNegatedJS('iris', q) && !isNegatedJS('uhd', q)) {
+                detectedGpuType = 'integrated';
+            }
+        }
+        if (filters.gpuType !== detectedGpuType) {
+            handleFilterChange('gpuType', detectedGpuType);
+        }
+
+    }, [semanticQuery, searchMode]);
 
     // Scroll advanced filters into view when expanded
     useEffect(() => {
