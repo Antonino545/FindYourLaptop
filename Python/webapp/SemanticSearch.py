@@ -13,16 +13,17 @@ USE_HF_INFERENCE_API = False
 _QUERY_EMBEDDING_CACHE = {}
 _MAX_CACHE_SIZE = 128
 
+
 def get_cached_query_embedding(query, embedding_model):
     if query in _QUERY_EMBEDDING_CACHE:
         return _QUERY_EMBEDDING_CACHE[query]
-    
+
     # Maintain cache size
     if len(_QUERY_EMBEDDING_CACHE) >= _MAX_CACHE_SIZE:
         # Evict oldest entry (FIFO)
         oldest_key = next(iter(_QUERY_EMBEDDING_CACHE))
         _QUERY_EMBEDDING_CACHE.pop(oldest_key)
-        
+
     embedding = embedding_model.encode(query, convert_to_numpy=True)
     _QUERY_EMBEDDING_CACHE[query] = embedding
     return embedding
@@ -37,10 +38,12 @@ def _load_multilingual_map():
                 return json.load(f)
         except Exception as e:
             print(f"DEBUG: Failed to load multilingual_keywords.json: {e}")
-            
+
     return {}
 
+
 MULTILINGUAL_MAP = _load_multilingual_map()
+
 
 # ==========================================
 # Global Reference Loaders
@@ -56,8 +59,10 @@ def _load_reference_list(filename, default_val=None):
             print(f"DEBUG: Failed to load {filename}: {e}")
     return default_val if default_val is not None else []
 
+
 def _load_reference_dict(filename):
     return _load_reference_list(filename, default_val={})
+
 
 BRANDS = _load_reference_list("brands.json")
 BRAND_MISSPELLINGS = _load_reference_dict("brand_misspellings.json")
@@ -72,6 +77,7 @@ FORM_FACTORS = _load_reference_dict("form_factors.json")
 GPU_NEGATIONS = _load_reference_dict("gpu_negations.json")
 BUDGET_PATTERNS = _load_reference_dict("budget_patterns.json")
 SCORING_HEURISTICS = _load_reference_dict("scoring_heuristics.json")
+
 
 # ==========================================
 # Global Search Intent Keywords
@@ -95,7 +101,43 @@ def _load_intent_keywords():
                     print(f"DEBUG: Failed to load {filename}: {e}")
     return keywords
 
+
 INTENT_KEYWORDS = _load_intent_keywords()
+
+# ==========================================
+# AI/CS study composite intent keywords
+# (multilingual: EN, IT, ES, FR, DE)
+# ==========================================
+_AI_STUDY_PATTERNS = [
+    r'machine\s*learning', r'deep\s*learning', r'neural\s*network',
+    r'ai\s*train', r'train.*model', r'artificial\s*intel',
+    r'data\s*science', r'computer\s*science', r'computer\s*sicence',  # typo-tolerant
+    r'informatica', r'intelligenza\s*artificiale', r'inteligenza\s*artiiciale',  # IT + typos
+    r'inteligencia\s*artificial',  # ES
+    r'intelligence\s*artificielle', r'apprentissage\s*automatique',  # FR
+    r'künstliche\s*intelligenz', r'maschinelles\s*lernen',  # DE
+    r'pytorch', r'tensorflow', r'keras', r'cuda', r'gpu\s*train',
+]
+
+# ==========================================
+# Touchscreen / convertible intent patterns
+# (multilingual: EN, IT, ES, FR, DE)
+# ==========================================
+_TOUCHSCREEN_PATTERNS = [
+    r'\btouch\s*screen\b', r'\btouchscreen\b', r'\btouch\b',
+    r'\bstylus\b', r'\bstilo\b', r'\bpenna\b',
+    r'\b2[\s\-]?in[\s\-]?1\b', r'\btwo[\s\-]?in[\s\-]?one\b',
+    r'\bconvertible\b', r'\bconvertibile\b',
+    r'\btavoletta\s*grafica\b', r'\btavoletta\b',
+    r'\bipad\s*like\b', r'\bcome\s*un\s*ipad\b',
+    r'\bflip\b', r'\b360\b',
+    r'\btáctil\b', r'\bpantalla\s*tactil\b',
+    r'\btactile\b', r'\bécran\s*tactile\b',
+    r'\bberührungsbildschirm\b', r'\bzeichnen\b',
+    r'\bdisegnare\b', r'\bdibujar\b', r'\bdessiner\b',
+    r'\bdigital\s*art\b', r'\barte\s*digitale\b',
+    r'\billustraz', r'\billustrat',
+]
 
 
 # ==========================================
@@ -106,10 +148,16 @@ def detect_search_intents(query_lower):
     """
     Detects user search intents based on predefined keyword mappings loaded from JSON files.
     Returns a dictionary of boolean intent flags.
+
+    FIX v2:
+    - Added 'touchscreen' intent flag (multilingual patterns).
+    - Added composite AI/CS study intent: when study + AI keywords co-occur,
+      also activates 'power' and 'workstation' so GPU/RAM boosts fire.
     """
     intents = {
         'gaming': any(k in query_lower for k in INTENT_KEYWORDS.get('gaming', [])),
-        'workstation': any(k in query_lower for k in INTENT_KEYWORDS.get('workstation', [])) or 'workstation' in query_lower,
+        'workstation': any(
+            k in query_lower for k in INTENT_KEYWORDS.get('workstation', [])) or 'workstation' in query_lower,
         'creative': any(k in query_lower for k in INTENT_KEYWORDS.get('creative', [])),
         'study': any(k in query_lower for k in INTENT_KEYWORDS.get('study', [])),
         'portability': any(k in query_lower for k in INTENT_KEYWORDS.get('portability', [])),
@@ -119,11 +167,29 @@ def detect_search_intents(query_lower):
         'professional': any(k in query_lower for k in INTENT_KEYWORDS.get('professional', [])),
         'everyday': any(k in query_lower for k in INTENT_KEYWORDS.get('everyday', [])),
         'battery': any(k in query_lower for k in INTENT_KEYWORDS.get('battery', [])),
-        'power': any(k in query_lower for k in INTENT_KEYWORDS.get('power', []))
+        'power': any(k in query_lower for k in INTENT_KEYWORDS.get('power', [])),
+        'touchscreen': False,  # populated below
     }
+
+    # --- Touchscreen / convertible intent (multilingual) ---
+    intents['touchscreen'] = any(re.search(p, query_lower) for p in _TOUCHSCREEN_PATTERNS)
+
+    # --- Composite AI/CS study intent ---
+    # When a study query also implies AI/ML training, escalate to power+workstation
+    # so that dedicated GPU and high RAM requirements are enforced.
+    is_ai_study = intents['study'] and any(re.search(p, query_lower) for p in _AI_STUDY_PATTERNS)
+    # Also catch direct AI queries that don't have explicit "student" wording
+    is_direct_ai = any(re.search(p, query_lower) for p in _AI_STUDY_PATTERNS)
+    if is_ai_study or (is_direct_ai and not intents['gaming']):
+        intents['power'] = True
+        # Only escalate to workstation if not already gaming (gaming handles GPU differently)
+        if not intents['gaming']:
+            intents['workstation'] = True
+
     # Resolve precedence rules (Creative is suppressed if Workstation is active)
     if intents['workstation']:
         intents['creative'] = False
+
     return intents
 
 
@@ -165,31 +231,31 @@ def apply_data_quality_penalties(df, cpu_str, ram_numeric, storage_str, year_num
     # 0% penalty for laptops <= base years old. multiplier per year after. Capped at cap.
     age_penalty_pct = np.clip((device_age - age_penalty_base_years) * age_penalty_multiplier, 0.0, age_penalty_cap)
     df['Score'] *= (1.0 - age_penalty_pct)
-    
+
     return df
 
 
 def apply_hybrid_scoring_heuristics(
-    df, query_lower, cpu_str, gpu_str, ram_numeric, weight_numeric, price_numeric, dedicated_gpu,
-    is_chromebook, intents
+        df, query_lower, cpu_str, gpu_str, ram_numeric, weight_numeric, price_numeric, dedicated_gpu,
+        is_chromebook, intents
 ):
     """
     Applies hybrid intent-based scoring adjustments, generational hardware penalties, and modern boosts.
     """
     sh = SCORING_HEURISTICS
-    
+
     # --- Gaming Intent ---
     if intents['gaming']:
         g = sh.get("gaming", {})
         no_ded_gpu = ~dedicated_gpu
         df.loc[no_ded_gpu, 'Score'] *= 0.5
-        
+
         low_cpu_pattern = g.get("low_end_cpu_regex", r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12')
         df.loc[cpu_str.str.contains(low_cpu_pattern, na=False), 'Score'] *= 0.4
 
         low_gpu_pattern = g.get("low_end_gpu_regex", r'intel|uhd|iris|integrated|amd graphics|radeon graphics')
         low_gpu_except = g.get("low_end_gpu_exception_regex", r'780m|680m')
-        
+
         is_low_gpu = gpu_str.str.contains(low_gpu_pattern, na=False) & (
             ~gpu_str.str.contains(low_gpu_except, na=False))
         df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
@@ -204,7 +270,7 @@ def apply_hybrid_scoring_heuristics(
         df.loc[dedicated_gpu, 'Score'] += 10.0
         df.loc[(ram_numeric >= 16.0), 'Score'] += 8.0
         df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
-        
+
         boost_cpu_pattern = cw.get("boost_cpu_regex", r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra')
         df.loc[cpu_str.str.contains(boost_cpu_pattern, na=False), 'Score'] += 5.0
 
@@ -215,7 +281,7 @@ def apply_hybrid_scoring_heuristics(
         boost_coeff = port.get("weight_boost_coeff", 1.15)
         penalty_lim = port.get("weight_penalty_limit", 2.3)
         penalty_coeff = port.get("weight_penalty_coeff", 0.75)
-        
+
         df.loc[(weight_numeric > 0.1) & (weight_numeric <= boost_lim), 'Score'] *= boost_coeff
         df.loc[weight_numeric > penalty_lim, 'Score'] *= penalty_coeff
 
@@ -226,7 +292,7 @@ def apply_hybrid_scoring_heuristics(
         non_chromebook_b = med.get("non_chromebook_boost", 5.0)
         penalty_lim = med.get("weight_penalty_limit", 2.4)
         penalty_coeff = med.get("weight_penalty_coeff", 0.90)
-        
+
         df.loc[is_chromebook, 'Score'] += chromebook_b
         df.loc[(price_numeric > 100) & (price_numeric <= 600) & ~is_chromebook, 'Score'] += non_chromebook_b
         df.loc[(weight_numeric > penalty_lim) & ~is_chromebook, 'Score'] *= penalty_coeff
@@ -240,8 +306,9 @@ def apply_hybrid_scoring_heuristics(
         high_price_lim = bud.get("high_price_limit", 1200)
         high_price_p = bud.get("high_price_penalty", 0.5)
         unknown_price_p = bud.get("unknown_price_penalty", 0.8)
-        
-        df.loc[(price_numeric > 0) & (price_numeric <= max_price_lim) & (ram_numeric >= min_ram_lim), 'Score'] += boost_val
+
+        df.loc[
+            (price_numeric > 0) & (price_numeric <= max_price_lim) & (ram_numeric >= min_ram_lim), 'Score'] += boost_val
         df.loc[(price_numeric > high_price_lim) & (price_numeric > 0), 'Score'] *= high_price_p
         df.loc[price_numeric == 0, 'Score'] *= unknown_price_p  # Penalize laptops with unknown price
 
@@ -255,16 +322,17 @@ def apply_hybrid_scoring_heuristics(
         u_boost = bat.get("u_cpu_boost_value", 10.0)
         hungry_regex = bat.get("power_hungry_cpu_regex", r'h\b|hx\b')
         hungry_penalty = bat.get("power_hungry_cpu_penalty", 0.85)
-        
+
         # Boost highly efficient CPUs
         df.loc[cpu_str.str.contains(eff_regex, na=False), 'Score'] += eff_boost
         df.loc[cpu_str.str.contains(u_regex, na=False) & ~cpu_str.str.contains(u_exclude, na=False), 'Score'] += u_boost
-        df.loc[cpu_str.str.contains(hungry_regex, na=False), 'Score'] *= hungry_penalty # Penalize power hungry CPUs
+        df.loc[cpu_str.str.contains(hungry_regex, na=False), 'Score'] *= hungry_penalty  # Penalize power hungry CPUs
 
     # --- Power / Performance Intent ---
     if intents['power']:
         pw = sh.get("power", {})
-        low_cpu_regex = pw.get("low_end_cpu_regex", r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo')
+        low_cpu_regex = pw.get("low_end_cpu_regex",
+                               r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo')
         low_cpu_penalty = pw.get("low_end_cpu_penalty", 0.3)
         low_gpu_regex = pw.get("low_end_gpu_regex", r'intel|uhd|iris|integrated|amd graphics|radeon graphics')
         low_gpu_except = pw.get("low_end_gpu_exception_regex", r'780m|680m|arc')
@@ -278,7 +346,7 @@ def apply_hybrid_scoring_heuristics(
         ram_boost_32 = pw.get("ram_boost_32", 5.0)
         high_cpu_regex = pw.get("high_end_cpu_regex", r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)')
         high_cpu_boost = pw.get("high_end_cpu_boost", 10.0)
-        
+
         # Crush low-end CPUs
         df.loc[cpu_str.str.contains(low_cpu_regex, na=False), 'Score'] *= low_cpu_penalty
         # Penalize integrated GPUs when user wants power
@@ -301,7 +369,8 @@ def apply_hybrid_scoring_heuristics(
         if intents['gaming']:
             st_g = st.get("gaming_mode", {})
             ram_limit = st_g.get("ram_limit", 16)
-            modern_cpu_regex = st_g.get("modern_cpu_regex", r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}')
+            modern_cpu_regex = st_g.get("modern_cpu_regex",
+                                        r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}')
             very_portable_weight_max = st_g.get("very_portable_weight_max", 2.2)
             very_portable_boost = st_g.get("very_portable_boost", 20.0)
             portable_weight_max = st_g.get("portable_weight_max", 2.5)
@@ -309,7 +378,7 @@ def apply_hybrid_scoring_heuristics(
             heavy_boost = st_g.get("heavy_boost", 10.0)
             dedicated_modern_boost = st_g.get("dedicated_modern_boost", 5.0)
             no_dedicated_penalty = st_g.get("no_dedicated_penalty", 0.6)
-            
+
             high_ram = ram_numeric >= ram_limit
             modern_cpu = cpu_str.str.contains(modern_cpu_regex, na=False)
             very_portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= very_portable_weight_max)
@@ -331,11 +400,23 @@ def apply_hybrid_scoring_heuristics(
             budget_price_min = st_n.get("budget_price_min", 100)
             budget_price_max = st_n.get("budget_price_max", 800)
             budget_boost = st_n.get("budget_boost", 5.0)
-            
+
             good_specs = (ram_numeric >= good_specs_ram)
-            df.loc[(weight_numeric > 0.5) & (weight_numeric <= lightweight_weight_max) & good_specs, 'Score'] += lightweight_boost
+            df.loc[(weight_numeric > 0.5) & (
+                        weight_numeric <= lightweight_weight_max) & good_specs, 'Score'] += lightweight_boost
             df.loc[(ram_numeric >= high_ram_limit), 'Score'] += high_ram_boost
-            df.loc[(price_numeric > budget_price_min) & (price_numeric <= budget_price_max) & (ram_numeric >= good_specs_ram), 'Score'] += budget_boost
+            df.loc[(price_numeric > budget_price_min) & (price_numeric <= budget_price_max) & (
+                        ram_numeric >= good_specs_ram), 'Score'] += budget_boost
+
+    # --- Touchscreen / Convertible Intent (scoring boost) ---
+    if intents['touchscreen']:
+        if 'Touchscreen' in df.columns:
+            ts_col = df['Touchscreen'].astype(bool)
+            df.loc[ts_col, 'Score'] += 20.0  # Strong boost for touchscreen laptops
+            df.loc[~ts_col, 'Score'] *= 0.55  # Heavy penalty for non-touchscreen
+        if 'Is2in1' in df.columns:
+            ff_col = df['Is2in1'].astype(bool)
+            df.loc[ff_col, 'Score'] += 10.0  # Additional boost for true 2-in-1
 
     # --- General Hardware Generation Penalties ---
     gp = sh.get("generational_penalties", {})
@@ -345,9 +426,10 @@ def apply_hybrid_scoring_heuristics(
     cpu_gen2_val = gp.get("cpu_gen_penalty_2_val", 0.85)
     cpu_gen3_regex = gp.get("cpu_gen_penalty_3_regex", r'i[3579]-[89]\d{3}')
     cpu_gen3_val = gp.get("cpu_gen_penalty_3_val", 0.90)
-    ryzen_gen_regex = gp.get("ryzen_gen_penalty_regex", r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}')
+    ryzen_gen_regex = gp.get("ryzen_gen_penalty_regex",
+                             r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}')
     ryzen_gen_val = gp.get("ryzen_gen_penalty_val", 0.90)
-    
+
     gpu_gen1_regex = gp.get("gpu_gen_penalty_1_regex", r'gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7')
     gpu_gen1_val = gp.get("gpu_gen_penalty_1_val", 0.80)
     gpu_gen2_regex = gp.get("gpu_gen_penalty_2_regex", r'gtx-10')
@@ -380,7 +462,8 @@ def apply_hybrid_scoring_heuristics(
 
     df.loc[cpu_str.str.contains(m_intel_cpu_regex, na=False), 'Score'] += m_intel_cpu_boost
     df.loc[cpu_str.str.contains(m_amd_cpu_regex, na=False), 'Score'] += m_amd_cpu_boost
-    df.loc[cpu_str.str.contains(m_apple_cpu_regex, na=False) & df['Brand'].astype(str).str.contains('Apple', case=False, na=False), 'Score'] += m_apple_cpu_boost
+    df.loc[cpu_str.str.contains(m_apple_cpu_regex, na=False) & df['Brand'].astype(str).str.contains('Apple', case=False,
+                                                                                                    na=False), 'Score'] += m_apple_cpu_boost
     df.loc[gpu_str.str.contains(m_gpu_regex, na=False), 'Score'] += m_gpu_boost
 
     # --- Soft Brand Preference Boost ---
@@ -400,7 +483,6 @@ def translate_and_expand_multilingual(query_lower):
         if any(re.search(rf'\b{t}\b', query_lower) for t in translations):
             expansions.append(eng_word)
     return expansions
-
 
 
 def expand_query_via_hf_api(query):
@@ -424,7 +506,7 @@ def expand_query_via_hf_api(query):
     model_id = "Qwen/Qwen2.5-7B-Instruct"
     api_url = f"https://api-inference.huggingface.co/models/{model_id}"
     headers = {"Authorization": f"Bearer {hf_token}"}
-    
+
     prompt = (
         f"Task: Translate the user's laptop search query to English if it is in another language, "
         f"and expand it with key search keywords, technical specs, and synonyms. "
@@ -432,7 +514,7 @@ def expand_query_via_hf_api(query):
         f"User Query: {query}\n"
         f"Expanded Query:"
     )
-    
+
     payload = {
         "inputs": prompt,
         "parameters": {
@@ -441,7 +523,7 @@ def expand_query_via_hf_api(query):
             "return_full_text": False
         }
     }
-    
+
     try:
         import requests
         response = requests.post(api_url, headers=headers, json=payload, timeout=2.5)
@@ -454,11 +536,13 @@ def expand_query_via_hf_api(query):
                     print(f"DEBUG: Expanded query via HF API: '{query}' -> '{expanded}'")
                     return expanded
         else:
-            print(f"DEBUG: HF API returned status {response.status_code} (e.g. 404/429). Falling back to original query.")
+            print(
+                f"DEBUG: HF API returned status {response.status_code} (e.g. 404/429). Falling back to original query.")
     except Exception as e:
         print(f"HF Inference API Error: {e}")
-        
+
     return query
+
 
 def apply_cocos_rigid_filters(df, category_name, base_dir):
     """
@@ -473,21 +557,21 @@ def apply_cocos_rigid_filters(df, category_name, base_dir):
     try:
         with open(prototype_path, 'r', encoding='utf-8') as f:
             raw_data = json.load(f)
-        
+
         category_key = list(raw_data.keys())[0]
         concept_data = raw_data[category_key]
-        
+
         filtered_df = df.copy()
-        
+
         for col_name, attributes in concept_data.items():
             if col_name not in filtered_df.columns:
                 continue
-                
+
             for attr, val in attributes.items():
                 if float(val) >= 1.0:  # Rigid property
                     is_negative = attr.startswith('-')
                     clean_attr = attr.lstrip('-').strip()
-                    
+
                     if col_name in ['RAM', 'ScreenSize']:
                         try:
                             attr_val = float(clean_attr)
@@ -508,24 +592,47 @@ def apply_cocos_rigid_filters(df, category_name, base_dir):
                     else:
                         col_str = filtered_df[col_name].astype(str)
                         if is_negative:
-                            filtered_df = filtered_df[~col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+                            filtered_df = filtered_df[
+                                ~col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
                         else:
-                            filtered_df = filtered_df[col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
-                            
+                            filtered_df = filtered_df[
+                                col_str.str.contains(clean_attr, case=False, na=False, regex=False)]
+
         return filtered_df
     except Exception as e:
         print(f"Error applying dynamic COCOS filters for {category_name}: {e}")
         return df
 
+
+def apply_cocos_rigid_filters_safe(df, category_name, base_dir):
+    """
+    FIX v2: Safe wrapper around apply_cocos_rigid_filters.
+    If the COCOS filter empties the dataframe entirely, we fall back to the
+    original df rather than returning 0 results. This prevents the most common
+    failure mode where strict prototype constraints wipe the entire result set
+    (especially for uncommon/multilingual queries or niche COCOS categories).
+    """
+    result = apply_cocos_rigid_filters(df, category_name, base_dir)
+    if result.empty:
+        print(f"DEBUG: COCOS filter '{category_name}' emptied df — skipping to preserve results.")
+        return df
+    return result
+
+
 def is_negated(word, query_lower):
     """
-    Checks if a word/regex matches a negation pattern in the query within a preceding 25-character window.
+    Checks if a word/regex matches a negation pattern in the query within a preceding window.
     Supports English, Italian, Spanish, French, and German.
     Ignores the negation if separated by positive conjunctions (e.g. "but", "ma", "mais").
+
+    FIX v2: Widened the prefix window from 25 to 40 characters to correctly catch
+    longer negation constructions like "assolutamente vietati i MacBook" or
+    "I absolutely do not want any Apple".
     """
     for match in re.finditer(rf'\b{re.escape(word)}\b', query_lower):
         start_idx = match.start()
-        prefix = query_lower[max(0, start_idx - 25):start_idx]
+        # FIX: widened from 25 → 40 chars to catch longer negation phrases
+        prefix = query_lower[max(0, start_idx - 40):start_idx]
         for neg in NEGATIONS:
             neg_match = re.search(neg, prefix)
             if neg_match:
@@ -536,6 +643,7 @@ def is_negated(word, query_lower):
                     continue
                 return True
     return False
+
 
 def is_preferred(word, query_lower):
     """
@@ -549,6 +657,7 @@ def is_preferred(word, query_lower):
             if re.search(pref, prefix):
                 return True
     return False
+
 
 def extract_preferred_brands(query_lower):
     """
@@ -565,6 +674,7 @@ def extract_preferred_brands(query_lower):
                 preferred.append('apple')
     return preferred
 
+
 def extract_and_apply_text_filters(query_lower, df):
     filtered_df = df.copy()
 
@@ -575,7 +685,7 @@ def extract_and_apply_text_filters(query_lower, df):
 
     positive_brands = []
     negative_brands = []
-    
+
     for b in BRANDS:
         if re.search(rf'\b{b}\b', query_for_brands):
             if is_negated(b, query_for_brands):
@@ -585,7 +695,7 @@ def extract_and_apply_text_filters(query_lower, df):
                 pass
             else:
                 positive_brands.append(b)
-                
+
     if re.search(r'\b(macbook|mac)\b', query_for_brands):
         if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
             if 'apple' not in negative_brands:
@@ -596,7 +706,7 @@ def extract_and_apply_text_filters(query_lower, df):
         else:
             if 'apple' not in positive_brands and 'apple' not in negative_brands:
                 positive_brands.append('apple')
-                
+
     if positive_brands:
         brand_regex = '|'.join(positive_brands)
         filtered_df = filtered_df[filtered_df['Brand'].astype(str).str.lower().str.contains(brand_regex, na=False)]
@@ -619,7 +729,8 @@ def extract_and_apply_text_filters(query_lower, df):
 
     # 3. RAM
     ram_cfg = SPEC_PATTERNS.get("ram", {})
-    ram_regex = ram_cfg.get("ram_regex", r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b')
+    ram_regex = ram_cfg.get("ram_regex",
+                            r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b')
     ram_match = re.search(ram_regex, query_lower)
     if not ram_match:
         gen_gb_regex = ram_cfg.get("generic_gb_regex", r'\b(\d+)\s*(?:gb|go)\b')
@@ -640,7 +751,8 @@ def extract_and_apply_text_filters(query_lower, df):
     tb_match = re.search(tb_regex, query_lower)
     if tb_match:
         val = int(tb_match.group(1))
-        filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:tb|to)\b|\b{val}(?:tb|to)\b', na=False)]
+        filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(
+            rf'\b{val}\s*(?:tb|to)\b|\b{val}(?:tb|to)\b', na=False)]
     else:
         gen_gb_regex = storage_cfg.get("generic_gb_regex", r'\b(\d+)\s*(?:gb|go)\b')
         generic_gb = re.findall(gen_gb_regex, query_lower)
@@ -648,7 +760,9 @@ def extract_and_apply_text_filters(query_lower, df):
         for g in generic_gb:
             val = int(g)
             if val in valid_sizes:
-                filtered_df = filtered_df[filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(rf'\b{val}\s*(?:gb|go)\b|\b{val}(?:gb|go)\b', na=False)]
+                filtered_df = filtered_df[
+                    filtered_df.get('Storage', pd.Series(dtype=str)).astype(str).str.lower().str.contains(
+                        rf'\b{val}\s*(?:gb|go)\b|\b{val}(?:gb|go)\b', na=False)]
                 break
 
     # 5. Screen Size
@@ -665,14 +779,18 @@ def extract_and_apply_text_filters(query_lower, df):
         q_pattern = cpu_cfg["query_pattern"]
         db_pattern = cpu_cfg["db_pattern"]
         neg_triggers = cpu_cfg["negation_triggers"]
-        
+
         if re.search(q_pattern, query_lower):
             # Check if any of the negation triggers are negated
             negated = any(is_negated(t, query_lower) for t in neg_triggers)
             if negated:
-                filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern, na=False)]
+                filtered_df = filtered_df[
+                    ~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern,
+                                                                                                       na=False)]
             else:
-                filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern, na=False)]
+                filtered_df = filtered_df[
+                    filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(db_pattern,
+                                                                                                      na=False)]
             break
 
     # 7. Form Factor
@@ -682,14 +800,16 @@ def extract_and_apply_text_filters(query_lower, df):
                 filtered_df = filtered_df[filtered_df[col].astype(bool) == True]
 
     # 7b. GPU Type / Dedicated GPU Negation
-    search_pattern = GPU_NEGATIONS.get("search_pattern", r'\b(dedicated\s*gpu|scheda\s*video\s*dedicata|gpu\s*dedicata|dedicated\s*graphics|tarjeta\s*gráfica\s*dedicada|carte\s*graphique\s*dédiée|dedizierte\s*grafikkarte)\b')
+    search_pattern = GPU_NEGATIONS.get("search_pattern",
+                                       r'\b(dedicated\s*gpu|scheda\s*video\s*dedicata|gpu\s*dedicata|dedicated\s*graphics|tarjeta\s*gráfica\s*dedicada|carte\s*graphique\s*dédiée|dedizierte\s*grafikkarte)\b')
     if re.search(search_pattern, query_lower):
         neg_triggers = GPU_NEGATIONS.get("negation_trigger_words", ["gpu", "scheda", "tarjeta", "carte", "grafikkarte"])
         if any(is_negated(t, query_lower) for t in neg_triggers):
             filtered_df = filtered_df[filtered_df['DedicatedGPU'].astype(bool) == False]
 
     # 8. Max Budget Extraction
-    budget_regex = BUDGET_PATTERNS.get("budget_regex", r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b')
+    budget_regex = BUDGET_PATTERNS.get("budget_regex",
+                                       r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b')
     budget_match = re.search(budget_regex, query_lower)
     if budget_match:
         max_price = float(budget_match.group(1))
@@ -697,6 +817,7 @@ def extract_and_apply_text_filters(query_lower, df):
         filtered_df = filtered_df[(price_col > 0) & (price_col <= max_price)]
 
     return filtered_df
+
 
 def perform_semantic_search(query, client_filters, df, embedding_model, laptop_embeddings):
     """
@@ -748,45 +869,106 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if not extracted_df.empty:
         df = extracted_df
 
+    # FIX v2: Re-enforce OS/brand negations explicitly after text filters.
+    # The text filter runs on the pre-intent df and can occasionally miss negated OS
+    # phrases due to tokenization edge cases. This guard re-applies OS exclusions
+    # directly on the post-filter df so Chromebook/Apple never slip through when
+    # the user explicitly excluded them.
+    for os_name, config in OS_PATTERNS.items():
+        keywords = config["keywords"]
+        db_filter = config["db_filter"]
+        pattern = r'\b(' + '|'.join(re.escape(k) for k in keywords) + r')\b'
+        if re.search(pattern, query_lower):
+            if any(is_negated(k, query_lower) for k in keywords):
+                df = df[~df['OS'].astype(str).str.lower().str.contains(db_filter, na=False)]
+
+    # Also re-enforce brand negations (covers "no Mac", "niente apple", etc.)
+    query_for_brands = query_lower
+    for typo, correct in BRAND_MISSPELLINGS.items():
+        query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
+
+    for b in BRANDS:
+        if re.search(rf'\b{b}\b', query_for_brands) and is_negated(b, query_for_brands):
+            df = df[~df['Brand'].astype(str).str.lower().str.contains(b, na=False)]
+    # Handle mac/macbook alias → apple negation
+    if re.search(r'\b(macbook|mac)\b', query_for_brands):
+        if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
+            df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
+
     # Detect user search intents
     intents = detect_search_intents(query_lower)
 
     # ==========================================
     # Strict Category Filtering (Ontology COCOS Respect)
+    # FIX v2: All COCOS calls now use apply_cocos_rigid_filters_safe() which
+    # falls back to the original df if the filter would return 0 results.
     # ==========================================
-    # Dynamically apply rigid properties from COCOS files (no hardcoded specs)
     base_dir = os.path.dirname(os.path.abspath(__file__))
     sh = SCORING_HEURISTICS
+
     if intents['gaming']:
-        df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Gaming', base_dir)
+
     if intents['workstation']:
         cw = sh.get("creative_workstation", {})
         ws_keywords = cw.get("explicit_workstation_keywords", ['workstation', 'work-station', 'calcolo pesante'])
-        # Only apply restrictive Workstation COCOS for explicit "workstation" keyword
         explicit_workstation = any(k in query_lower for k in ws_keywords)
         if explicit_workstation:
-            df = apply_cocos_rigid_filters(df, 'Workstation', base_dir)
+            df = apply_cocos_rigid_filters_safe(df, 'Workstation', base_dir)
         else:
             # Software-triggered (autocad, revit, etc.) — use Creative filters which are less restrictive
-            df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
+            df = apply_cocos_rigid_filters_safe(df, 'Creative', base_dir)
+
     if intents['creative']:
-        df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Creative', base_dir)
+
     if intents['study']:
-        df = apply_cocos_rigid_filters(df, 'Education', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Education', base_dir)
+
     if intents['portability']:
-        df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Travel', base_dir)
         port = sh.get("portability", {})
         screen_lim = port.get("travel_screen_limit", 14.5)
         weight_lim = port.get("travel_weight_limit", 1.5)
         weight_temp = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
         screen_temp = pd.to_numeric(df.get('ScreenSize', 0.0), errors='coerce').fillna(0.0)
-        df = df[(screen_temp <= screen_lim) & (weight_temp <= weight_lim)]
+
+        # FIX v2: Graduated fallback for the portability hard filter.
+        # First try strict (screen <= limit AND weight <= limit).
+        # If that empties the df, relax to weight-only with a slightly looser cap.
+        # This prevents "0 results" for valid travel queries while still preferring
+        # truly lightweight machines.
+        strict = df[(screen_temp <= screen_lim) & (weight_temp <= weight_lim)]
+        if not strict.empty:
+            df = strict
+        else:
+            relaxed_weight = port.get("travel_weight_limit_relaxed", 1.8)
+            relaxed = df[weight_temp <= relaxed_weight]
+            if not relaxed.empty:
+                df = relaxed
+            else:
+                # Last resort: keep all but apply a heavy scoring penalty for heavy laptops
+                print(f"DEBUG: Portability filter fully relaxed — applying penalty-only mode.")
+
     if intents['office']:
-        df = apply_cocos_rigid_filters(df, 'Office', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Office', base_dir)
+
     if intents['professional']:
-        df = apply_cocos_rigid_filters(df, 'Professional', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Professional', base_dir)
+
     if intents['everyday']:
-        df = apply_cocos_rigid_filters(df, 'Everyday', base_dir)
+        df = apply_cocos_rigid_filters_safe(df, 'Everyday', base_dir)
+
+    # FIX v2: Touchscreen / convertible hard filter.
+    # Applied after COCOS so it works on already-filtered results.
+    # Only enforced if the Touchscreen column exists in the dataset.
+    if intents['touchscreen'] and 'Touchscreen' in df.columns:
+        ts_filtered = df[df['Touchscreen'].astype(bool) == True]
+        if not ts_filtered.empty:
+            df = ts_filtered
+            print(f"DEBUG: Touchscreen hard filter applied — {len(df)} results remain.")
+        else:
+            print(f"DEBUG: Touchscreen hard filter would empty df — skipping (scoring penalty applied instead).")
 
     # Prepare helper series after filtering to ensure index alignment
     cpu_str = df['CPU'].astype(str).str.lower() if 'CPU' in df.columns else pd.Series("", index=df.index)
