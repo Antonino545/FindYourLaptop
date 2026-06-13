@@ -30,7 +30,7 @@ def get_cached_query_embedding(query, embedding_model):
 
 def _load_multilingual_map():
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    json_path = os.path.join(base_dir, "multilingual_keywords.json")
+    json_path = os.path.join(base_dir, "reference", "multilingual_keywords.json")
     if os.path.exists(json_path):
         try:
             with open(json_path, 'r', encoding='utf-8') as f:
@@ -38,119 +38,239 @@ def _load_multilingual_map():
         except Exception as e:
             print(f"DEBUG: Failed to load multilingual_keywords.json: {e}")
             
-    # Fallback to local hardcoded map if file is missing/unreadable
-    return {
-        # Light / Portable
-        'lightweight': [
-            'leggero', 'leggerissimo', 'sottile', 'portabilità', 'viaggiare', 'viaggio',
-            'ligero', 'delgado', 'portabilidad', 'viajar', 'viaje',
-            'léger', 'mince', 'portabilité', 'voyager', 'voyage',
-            'leicht', 'dünn', 'tragbar', 'reisen', 'reise'
-        ],
-        # Cheap / Budget
-        'cheap': [
-            'economico', 'economici', 'risparmio', 'sconto', 'prezzo basso',
-            'barato', 'económico', 'ahorro', 'descuento', 'precio bajo',
-            'pas cher', 'bon marché', 'remise', 'prix bas', 'économique',
-            'günstig', 'billig', 'preiswert', 'sparen', 'niedriger preis'
-        ],
-        # Powerful / Fast
-        'powerful': [
-            'potente', 'veloce', 'scheggia', 'prestazioni', 'velocità', 'potenza',
-            'rápido', 'rendimiento', 'velocidad', 'potencia',
-            'puissant', 'rapide', 'performance', 'vitesse', 'puissance',
-            'leistungsstark', 'schnell', 'leistung', 'geschwindigkeit', 'power'
-        ],
-        # Battery / Long life
-        'battery': [
-            'autonomia', 'batteria', 'dura tanto',
-            'autonomía', 'batería', 'larga durata', 'lunga durata',
-            'longue durée', 'autonomie', 'durée',
-            'akkulaufzeit', 'langlebig'
-        ],
-        # Silent / Fanless
-        'fanless': [
-            'silenzioso', 'senza ventole',
-            'silencioso', 'sin ventilador',
-            'silencieux', 'sans ventilateur',
-            'leise', 'lüfterlos'
-        ],
-        # Office / Work
-        'office': [
-            'ufficio', 'lavoro', 'aziendale', 'smart working',
-            'oficina', 'trabajo', 'empresarial', 'teletrabajo',
-            'bureau', 'travail', 'entreprise', 'télétravail',
-            'büro', 'arbeit', 'geschäftlich', 'homeoffice'
-        ],
-        # Dedicated GPU
-        'dedicated gpu': [
-            'scheda video dedicata', 'scheda grafica dedicata', 'gpu dedicata', 'gpu rtx', 'gpu nvidia', 'grafica dedicata',
-            'tarjeta gráfica dedicada', 'tarjeta de video dedicada', 'gpu dedicata',
-            'carte graphique dédiée', 'gpu dédié',
-            'dedizierte grafikkarte', 'dedizierte gpu'
-        ],
-        # GPU / Graphics
-        'gpu': [
-            'scheda video', 'scheda grafica',
-            'tarjeta gráfica', 'tarjeta de video',
-            'carte graphique',
-            'grafikkarte'
-        ],
-        # Storage / SSD
-        'ssd': [
-            'disco rigido', 'disco fisso', 'archiviazione', 'spazio archiviazione', 'unità ssd', 'memoria interna',
-            'disco duro', 'almacenamiento', 'espacio almacenamiento', 'unidad ssd',
-            'disque dur', 'stockage', 'espace stockage', 'disque ssd',
-            'festplatte', 'speicherplatz', 'ssd-laufwerk'
-        ],
-        # Touchscreen
-        'touchscreen': [
-            'schermo tattile', 'schermo touch',
-            'pantalla táctil', 'pantalla touch',
-            'écran tactile',
-            'touchscreen-bildschirm', 'berührungsbildschirm'
-        ],
-        # Convertible / 2-in-1
-        'convertible': [
-            'pieghevole', 'girevole',
-            'giratorio',
-            'pliable',
-            'faltbar'
-        ],
-        # CPU / Processor
-        'cpu': [
-            'processore',
-            'procesador',
-            'processeur',
-            'prozessor'
-        ],
-        # RAM / Memory
-        'ram': [
-            'memoria ram', 'giga ram',
-            'arbeitsspeicher'
-        ],
-        # Gaming
-        'gaming': [
-            'giocare', 'giochi', 'videogiochi', 'ludico', 'videogioco', 'gioco',
-            'jugar', 'juegos', 'videojuegos', 'videojuego', 'juego',
-            'jouer', 'jeux', 'jeux vidéo', 'jeu',
-            'spielen', 'spiele', 'videospiele', 'spiel'
-        ],
-        # Creative
-        'creative': [
-            'montaggio video', 'fotoritocco', 'editing video', 'disegnare', 'modellazione', 'progettazione',
-            'edición de video', 'edición de fotos', 'diseño gráfico', 'modelado', 'diseñar',
-            'montage vidéo', 'retouche photo', 'conception graphique', 'modélisation', 'dessiner',
-            'videobearbeitung', 'fotobearbeitung', 'grafikdesign', 'modellierung', 'zeichnen'
-        ],
-        # Student / University
-        'student': [
-            'università', 'studiare', 'studente', 'scuola', 'liceo', 'didattica', 'appunti',
-            'universidad', 'estudiar', 'estudiante', 'escuela',
-            'université', 'étudier', 'étudiant', 'école',
-            'universität', 'studieren', 'student', 'schule'
-        ]
+    return {}
+
+MULTILINGUAL_MAP = _load_multilingual_map()
+
+# ==========================================
+# Global Reference Loaders
+# ==========================================
+def _load_reference_list(filename, default_val=None):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    json_path = os.path.join(base_dir, "reference", filename)
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception as e:
+            print(f"DEBUG: Failed to load {filename}: {e}")
+    return default_val if default_val is not None else []
+
+def _load_reference_dict(filename):
+    return _load_reference_list(filename, default_val={})
+
+BRANDS = _load_reference_list("brands.json")
+BRAND_MISSPELLINGS = _load_reference_dict("brand_misspellings.json")
+NEGATIONS = _load_reference_list("negations.json")
+CONJUNCTIONS = _load_reference_list("conjunctions.json")
+PREFERENCES = _load_reference_list("preferences.json")
+
+# ==========================================
+# Global Search Intent Keywords
+# ==========================================
+def _load_intent_keywords():
+    """
+    Dynamically loads all search intent keyword lists from JSON files inside
+    the reference/keywords directory.
+    """
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    keywords_dir = os.path.join(base_dir, "reference", "keywords")
+    keywords = {}
+    if os.path.exists(keywords_dir):
+        for filename in os.listdir(keywords_dir):
+            if filename.endswith(".json"):
+                category = filename[:-5]  # Remove '.json'
+                try:
+                    with open(os.path.join(keywords_dir, filename), 'r', encoding='utf-8') as f:
+                        keywords[category] = json.load(f)
+                except Exception as e:
+                    print(f"DEBUG: Failed to load {filename}: {e}")
+    return keywords
+
+INTENT_KEYWORDS = _load_intent_keywords()
+
+
+# ==========================================
+# Refactored Helper Functions
+# ==========================================
+
+def detect_search_intents(query_lower):
+    """
+    Detects user search intents based on predefined keyword mappings loaded from JSON files.
+    Returns a dictionary of boolean intent flags.
+    """
+    intents = {
+        'gaming': any(k in query_lower for k in INTENT_KEYWORDS.get('gaming', [])),
+        'workstation': any(k in query_lower for k in INTENT_KEYWORDS.get('workstation', [])) or 'workstation' in query_lower,
+        'creative': any(k in query_lower for k in INTENT_KEYWORDS.get('creative', [])),
+        'study': any(k in query_lower for k in INTENT_KEYWORDS.get('study', [])),
+        'portability': any(k in query_lower for k in INTENT_KEYWORDS.get('portability', [])),
+        'media': any(k in query_lower for k in INTENT_KEYWORDS.get('media', [])),
+        'budget': any(k in query_lower for k in INTENT_KEYWORDS.get('budget', [])),
+        'office': any(k in query_lower for k in INTENT_KEYWORDS.get('office', [])),
+        'professional': any(k in query_lower for k in INTENT_KEYWORDS.get('professional', [])),
+        'everyday': any(k in query_lower for k in INTENT_KEYWORDS.get('everyday', [])),
+        'battery': any(k in query_lower for k in INTENT_KEYWORDS.get('battery', [])),
+        'power': any(k in query_lower for k in INTENT_KEYWORDS.get('power', []))
     }
+    # Resolve precedence rules (Creative is suppressed if Workstation is active)
+    if intents['workstation']:
+        intents['creative'] = False
+    return intents
+
+
+def apply_data_quality_penalties(df, cpu_str, ram_numeric, storage_str, year_numeric, current_year, is_chromebook):
+    """
+    Applies data quality and specification penalties to the Score column.
+    """
+    # A. Penalize 15% for EVERY missing important specification
+    unknown_count = pd.Series(0, index=df.index)
+    for col in ['CPU', 'GPU', 'RAM', 'Storage']:
+        if col in df.columns:
+            col_str = df[col].astype(str).str.lower()
+            is_unknown = col_str.isin(['unknown', 'nan', 'n/a', 'none', '']) | df[col].isna()
+            unknown_count += is_unknown.astype(int)
+
+    df['Score'] *= (0.85 ** unknown_count)
+
+    # B. Percentage Malus for extremely small storage (16GB, 32GB, 64GB)
+    is_tiny_storage = storage_str.str.contains(r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b', na=False)
+    df.loc[is_tiny_storage & ~is_chromebook, 'Score'] *= 0.75  # -25% penalty
+    df.loc[is_tiny_storage & is_chromebook, 'Score'] *= 0.90  # -10% penalty
+
+    # C. Percentage Malus for extremely low RAM (<= 4GB)
+    is_low_ram = ram_numeric <= 4.0
+    df.loc[is_low_ram & ~is_chromebook, 'Score'] *= 0.70  # -30% penalty
+    df.loc[is_low_ram & is_chromebook, 'Score'] *= 0.90  # -10% penalty
+
+    # D. Progressive Percentage Malus for Device Age
+    device_age = current_year - year_numeric
+    # 0% penalty for laptops <= 2 years old. -5% per year after. Capped at -25% (0.25).
+    age_penalty_pct = np.clip((device_age - 2) * 0.05, 0.0, 0.25)
+    df['Score'] *= (1.0 - age_penalty_pct)
+    
+    return df
+
+
+def apply_hybrid_scoring_heuristics(
+    df, query_lower, cpu_str, gpu_str, ram_numeric, weight_numeric, price_numeric, dedicated_gpu,
+    is_chromebook, intents
+):
+    """
+    Applies hybrid intent-based scoring adjustments, generational hardware penalties, and modern boosts.
+    """
+    # --- Gaming Intent ---
+    if intents['gaming']:
+        no_ded_gpu = ~dedicated_gpu
+        df.loc[no_ded_gpu, 'Score'] *= 0.5
+        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12', na=False), 'Score'] *= 0.4
+
+        is_low_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
+            ~gpu_str.str.contains(r'780m|680m', na=False))
+        df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
+
+    # --- Creative & Workstation Intent ---
+    if intents['creative'] or intents['workstation']:
+        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
+        df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
+        # Boost good hardware for creative/workstation intent
+        df.loc[dedicated_gpu, 'Score'] += 10.0
+        df.loc[(ram_numeric >= 16.0), 'Score'] += 8.0
+        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
+        df.loc[cpu_str.str.contains(r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra', na=False), 'Score'] += 5.0
+
+    # --- Portability Intent ---
+    if intents['portability']:
+        df.loc[(weight_numeric > 0.1) & (weight_numeric <= 1.5), 'Score'] *= 1.15
+        df.loc[weight_numeric > 2.3, 'Score'] *= 0.75
+
+    # --- Media Intent ---
+    if intents['media']:
+        df.loc[is_chromebook, 'Score'] += 15.0
+        df.loc[(price_numeric > 100) & (price_numeric <= 600) & ~is_chromebook, 'Score'] += 5.0
+        df.loc[(weight_numeric > 2.4) & ~is_chromebook, 'Score'] *= 0.90
+
+    # --- Budget Intent ---
+    if intents['budget']:
+        df.loc[(price_numeric > 0) & (price_numeric <= 550) & (ram_numeric >= 8.0), 'Score'] += 12.0
+        df.loc[(price_numeric > 1200) & (price_numeric > 0), 'Score'] *= 0.5
+        df.loc[price_numeric == 0, 'Score'] *= 0.8  # Penalize laptops with unknown price
+
+    # --- Battery Intent ---
+    if intents['battery']:
+        # Boost highly efficient CPUs
+        df.loc[cpu_str.str.contains(r'm1|m2|m3|m4|snapdragon|arm', na=False), 'Score'] += 15.0
+        df.loc[cpu_str.str.contains(r'u\b', na=False) & ~cpu_str.str.contains(r'h\b', na=False), 'Score'] += 10.0
+        df.loc[cpu_str.str.contains(r'h\b|hx\b', na=False), 'Score'] *= 0.85 # Penalize power hungry CPUs
+
+    # --- Power / Performance Intent ---
+    if intents['power']:
+        # Crush low-end CPUs (Celeron, Pentium, Atom, etc.)
+        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo', na=False), 'Score'] *= 0.3
+        # Penalize integrated GPUs when user wants power
+        is_integrated_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
+            ~gpu_str.str.contains(r'780m|680m|arc', na=False))
+        df.loc[is_integrated_gpu & ~dedicated_gpu, 'Score'] *= 0.5
+        # Aggressively penalize very low RAM
+        df.loc[(ram_numeric <= 4.0), 'Score'] *= 0.4
+        df.loc[(ram_numeric < 8.0) & (ram_numeric > 4.0), 'Score'] *= 0.6
+
+        # Bonuses for high-end hardware
+        df.loc[dedicated_gpu, 'Score'] += 8.0
+        df.loc[(ram_numeric >= 16.0), 'Score'] += 10.0
+        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
+        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)', na=False), 'Score'] += 10.0
+
+    # --- Study / Student Intent ---
+    if intents['study']:
+        if intents['gaming']:
+            high_ram = ram_numeric >= 16
+            modern_cpu = cpu_str.str.contains(
+                r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False)
+            very_portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.2)
+            portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.5)
+            heavy = dedicated_gpu & (weight_numeric > 2.5)
+
+            df.loc[very_portable, 'Score'] += 20.0
+            df.loc[portable & ~very_portable, 'Score'] += 15.0
+            df.loc[heavy, 'Score'] += 10.0
+            df.loc[dedicated_gpu & modern_cpu & high_ram, 'Score'] += 5.0
+            df.loc[~dedicated_gpu, 'Score'] *= 0.6
+        else:
+            good_specs = (ram_numeric >= 8)
+            df.loc[(weight_numeric > 0.5) & (weight_numeric <= 1.8) & good_specs, 'Score'] += 5.0
+            df.loc[(ram_numeric >= 16), 'Score'] += 5.0
+            df.loc[(price_numeric > 100) & (price_numeric <= 800) & (ram_numeric >= 8), 'Score'] += 5.0
+
+    # --- General Hardware Generation Penalties ---
+    df.loc[cpu_str.str.contains(r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b', na=False), 'Score'] *= 0.80  # -20%
+    df.loc[cpu_str.str.contains(r'i[3579]-[67]\d{3}', na=False), 'Score'] *= 0.85  # -15%
+    df.loc[cpu_str.str.contains(r'i[3579]-[89]\d{3}', na=False), 'Score'] *= 0.90  # -10%
+    df.loc[cpu_str.str.contains(r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}',
+                                na=False), 'Score'] *= 0.90  # -10%
+
+    df.loc[gpu_str.str.contains('gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7',
+                                na=False), 'Score'] *= 0.80  # -20%
+    df.loc[gpu_str.str.contains('gtx-10', na=False), 'Score'] *= 0.85  # -15%
+    df.loc[gpu_str.str.contains('gtx-16', na=False), 'Score'] *= 0.90  # -10%
+    df.loc[gpu_str.str.contains('rtx-20', na=False), 'Score'] *= 0.95  # -5%
+
+    # --- Modern Hardware Boosts ---
+    df.loc[cpu_str.str.contains(r'i[3579]-1[234]\d{3}|ultra', na=False), 'Score'] += 5.0
+    df.loc[cpu_str.str.contains(r'ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False), 'Score'] += 5.0
+    df.loc[cpu_str.str.contains(r'm2|m3|m4', na=False) & df['Brand'].astype(str).str.contains('Apple', case=False,
+                                                                                              na=False), 'Score'] += 5.0
+    df.loc[gpu_str.str.contains('rtx-40|rtx 40', na=False), 'Score'] += 8.0
+
+    # --- Soft Brand Preference Boost ---
+    preferred_brands = extract_preferred_brands(query_lower)
+    if preferred_brands:
+        brand_col = df['Brand'].astype(str).str.lower()
+        for b in preferred_brands:
+            df.loc[brand_col.str.contains(b, na=False), 'Score'] += 15.0
+
+    return df
+
 
 MULTILINGUAL_MAP = _load_multilingual_map()
 
@@ -284,34 +404,16 @@ def is_negated(word, query_lower):
     Supports English, Italian, Spanish, French, and German.
     Ignores the negation if separated by positive conjunctions (e.g. "but", "ma", "mais").
     """
-    negations = [
-        r'\bno\b', r'\bnon\b', r'\bnot\b', r'\bwithout\b', r'\bexcept\b', r'\bexcluding\b',
-        r'\bsenzer\b', r'\bsenza\b', r'\btranne\b', r'\bescluso\b', r'\besclusi\b',
-        r'\bsin\b', r'\bexcepto\b', r'\bexcluyendo\b',
-        r'\bsans\b', r'\bpas\b', r'\bexcepté\b',
-        r'\bohne\b', r'\bnicht\b', r'\bausser\b', r'\bkein\b', r'\bkeine\b'
-    ]
-    
-    conjunctions = [
-        r'\bbut\b', r'\bma\b', r'\bmais\b', r'\bsino\b', r'\bpero\b', r'\bsondern\b', r'\baber\b',
-        r'\blike\b', r'\bcome\b', r'\bcomo\b', r'\bcomme\b', r'\bwie\b', r'\binstead\b', r'\binvece\b',
-        r'\bprefer', r'\bprefere\b', r'\bpreferisco\b', r'\bpreferirei\b', r'\bpreferibile\b', r'\bpreferibilmente\b',
-        r'\bprefiero\b', r'\bpreferido\b', r'\bpreferible\b', r'\bpreferiblemente\b',
-        r'\bpréfère\b', r'\bpréféré\b', r'\bpreferablement\b',
-        r'\bbevorzuge\b', r'\bbevorzugt\b', r'\blieber\b', r'\bfavorit\b', r'\bfavourite\b', r'\bfavorite\b',
-        r'\bpiace\b'
-    ]
-    
     for match in re.finditer(rf'\b{re.escape(word)}\b', query_lower):
         start_idx = match.start()
         prefix = query_lower[max(0, start_idx - 25):start_idx]
-        for neg in negations:
+        for neg in NEGATIONS:
             neg_match = re.search(neg, prefix)
             if neg_match:
                 # Check for positive conjunctions between negation and the word
                 neg_end = neg_match.end()
                 intermediate = prefix[neg_end:]
-                if any(re.search(conj, intermediate) for conj in conjunctions):
+                if any(re.search(conj, intermediate) for conj in CONJUNCTIONS):
                     continue
                 return True
     return False
@@ -321,18 +423,10 @@ def is_preferred(word, query_lower):
     Checks if a word/regex is associated with a soft preference in the query.
     Supports English, Italian, Spanish, French, and German.
     """
-    preferences = [
-        r'\bprefer', r'\bprefere\b', r'\bpreferisco\b', r'\bpreferirei\b', r'\bpreferibile\b', r'\bpreferibilmente\b',
-        r'\bprefiero\b', r'\bpreferido\b', r'\bpreferible\b', r'\bpreferiblemente\b',
-        r'\bpréfère\b', r'\bprefere\b', r'\bpréféré\b', r'\bpreferablement\b',
-        r'\bbevorzuge\b', r'\bbevorzugt\b', r'\blieber\b', r'\bfavorit\b', r'\bfavourite\b', r'\bfavorite\b',
-        r'\blike\s+most\b', r'\bpiace\s+di\s+più\b', r'\bpiù\s+piace\b'
-    ]
-    
     for match in re.finditer(rf'\b{re.escape(word)}\b', query_lower):
         start_idx = match.start()
         prefix = query_lower[max(0, start_idx - 25):start_idx]
-        for pref in preferences:
+        for pref in PREFERENCES:
             if re.search(pref, prefix):
                 return True
     return False
@@ -341,9 +435,8 @@ def extract_preferred_brands(query_lower):
     """
     Extracts brand names that the user expressed a soft preference for.
     """
-    brands = ['hp', 'lenovo', 'dell', 'asus', 'acer', 'apple', 'msi', 'razer', 'samsung', 'lg', 'microsoft', 'huawei', 'honor', 'chuwi', 'teclast']
     preferred = []
-    for b in brands:
+    for b in BRANDS:
         if re.search(rf'\b{b}\b', query_lower):
             if is_preferred(b, query_lower):
                 preferred.append(b)
@@ -357,27 +450,14 @@ def extract_and_apply_text_filters(query_lower, df):
     filtered_df = df.copy()
 
     # 1. Brands
-    brands = ['hp', 'lenovo', 'dell', 'asus', 'acer', 'apple', 'msi', 'razer', 'samsung', 'lg', 'microsoft', 'huawei', 'honor', 'chuwi', 'teclast']
-    
-    brand_misspellings = {
-        'lenvo': 'lenovo', 'lanovo': 'lenovo', 'lonovo': 'lenovo',
-        'assus': 'asus', 'accer': 'acer',
-        'aple': 'apple', 'appel': 'apple',
-        'macbok': 'apple', 'mackbook': 'apple', 'mcbook': 'apple',
-        'microsof': 'microsoft', 'microsft': 'microsoft',
-        'samsun': 'samsung', 'sumsung': 'samsung',
-        'huwei': 'huawei', 'hauwei': 'huawei',
-        'razor': 'razer'
-    }
-    
     query_for_brands = query_lower
-    for typo, correct in brand_misspellings.items():
+    for typo, correct in BRAND_MISSPELLINGS.items():
         query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
 
     positive_brands = []
     negative_brands = []
     
-    for b in brands:
+    for b in BRANDS:
         if re.search(rf'\b{b}\b', query_for_brands):
             if is_negated(b, query_for_brands):
                 negative_brands.append(b)
@@ -579,100 +659,17 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     if not extracted_df.empty:
         df = extracted_df
 
-    # Define expanded keywords for intent detection (optimized for EN, IT, ES, FR, DE, including popular games/software)
-    gaming_keywords = [
-        'gaming', 'gamer', 'games', 'play', 'videogame', 'gioco', 'giocare', 'grafica pesante',
-        'fortnite', 'minecraft', 'gta', 'fifa', 'cod', 'call of duty', 'cyberpunk', 'league of legends', 
-        'lol', 'csgo', 'cs2', 'valorant', 'roblox', 'sims', 'warzone', 'hogwarts legacy', 'diablo',
-        'ludico', 'giochi', 'console',
-        'jugar', 'juego', 'juegos', 'videojuegos', 
-        'jouer', 'jeu', 'jeux', 'jeux vidéo', 
-        'spielen', 'spiel', 'spiele', 'videospiele'
-    ]
-    workstation_keywords = [
-        'workstation', 'work-station', 'calcolo pesante', 'rendering 3d', 'cad', 'progettazione', 
-        'autocad', 'revit', 'solidworks', 'catia', 'architettura', 'architect', 'modellazione 3d',
-        'engineering', 'ingegneria', 'simulazione', 'ansys', 'matlab',
-        'diseño', 'arquitectura', 'conception', 'architektur', 'zeichnung'
-    ]
-    creative_keywords = [
-        'rendering', 'editing', 'photoshop', '3d', 'design', 'creativo', 'sviluppo', 'programming', 
-        'programmare', 'sviluppare', 'blender', 'premiere', 'after effects', 'montaggio video', 
-        'video editing', 'fotoritocco', 'illustrator', 'indesign', 'lightroom', 'vegas', 'davinci', 
-        'fl studio', 'ableton', 'music production', 'audio editing', 'disegnare', 'tavoletta grafica',
-        'creación', 'edición', 'créatif', 'montage', 'bearbeitung'
-    ]
-    study_keywords = [
-        'study', 'studying', 'school', 'university', 'student', 'college', 'education', 'studiare',
-        'scuola', 'università', 'studente', 'scolastico', 'compiti', 'liceo', 'dad', 'didattica', 
-        'lezioni', 'appunti', 'slide', 'classroom',
-        'estudiar', 'estudiante', 'escuela', 'universidad', 
-        'école', 'université', 'étudier', 'étudiant', 
-        'studieren', 'student', 'schule', 'schüler',
-        'superiori', 'medie', 'elementari', 'secundaria', 'bachillerato', 'primaria',
-        'lycée', 'collège', 'primaire', 'gymnasium', 'lycéen', 'collégien'
-    ]
-    portability_keywords = [
-        'light', 'lightweight', 'portable', 'travel', 'thin', 'viaggio', 'leggero', 'sottile',
-        'leggerissimo', 'portabilità', 'treno', 'aereo', 'zaino', 'ultrabook',
-        'ligero', 'delgado', 'léger', 'mince', 'leicht', 'dünn'
-    ]
-    media_keywords = [
-        'watch', 'watching', 'movie', 'netflix', 'streaming', 'youtube', 'video', 'guardare', 'film',
-        'serie tv', 'multimedia', 'multimediale', 'schermo', 'display', 'cinema',
-        'regarder', 'voir', 'sehen', 'cinema', 'streamen'
-    ]
-    budget_keywords = [
-        'cheap', 'budget', 'affordable', 'value', 'low cost', 'economic', 'economico', 'risparmio',
-        'sconto', 'prezzo basso', 'economici', 'offertissima',
-        'barato', 'ahorro', 'bon marché', 'billig', 'preiswert', 'sparen'
-    ]
-    office_keywords = [
-        'office', 'business', 'lavoro', 'ufficio', 'azienda', 'aziendale', 'smart working', 
-        'excel', 'word', 'powerpoint', 'documenti', 'lavorare',
-        'oficina', 'trabajo', 'bureau', 'travail', 'büro', 'arbeit'
-    ]
-    professional_keywords = [
-        'professional', 'professionista', 'developer', 'programmatore', 'sviluppatore', 'codice',
-        'coding', 'sysadmin', 'devops', 'vscode', 'visual studio', 'pycharm', 'intellij', 'docker', 'git',
-        'desarrollador', 'programador', 'développeur', 'codeur', 'entwickler', 'programmierer'
-    ]
-    everyday_keywords = [
-        'everyday', 'giornaliero', 'casa', 'standard', 'base', 'quotidiano', 'semplice', 'home',
-        'casa', 'standard', 'standardmässig', 'maison', 'quoditien', 'täglich'
-    ]
-    battery_keywords = [
-        'battery', 'batteria', 'long lasting', 'durata', 'autonomia', 'caricatore', 'autonomy',
-        'batería', 'autonomía', 'batterie', 'autonomie', 'akku', 'akkulaufzeit'
-    ]
-    power_keywords = [
-        'fast', 'powerful', 'veloce', 'potente', 'prestazioni', 'performance', 'velocità', 
-        'potenza', 'reattivo', 'reattività', 'scheggia', 'speed',
-        'rápido', 'puissant', 'rapide', 'schnell', 'leistung'
-    ]
-
     # Detect user search intents
-    is_gaming_query = any(k in query_lower for k in gaming_keywords)
-    is_workstation_query = any(k in query_lower for k in workstation_keywords) or 'workstation' in query_lower
-    is_creative_query = any(k in query_lower for k in creative_keywords) and not is_workstation_query
-    is_study_query = any(k in query_lower for k in study_keywords)
-    is_portability_query = any(k in query_lower for k in portability_keywords)
-    is_media_query = any(k in query_lower for k in media_keywords)
-    is_budget_query = any(k in query_lower for k in budget_keywords)
-    is_office_query = any(k in query_lower for k in office_keywords)
-    is_professional_query = any(k in query_lower for k in professional_keywords)
-    is_everyday_query = any(k in query_lower for k in everyday_keywords)
-    is_battery_query = any(k in query_lower for k in battery_keywords)
-    is_power_query = any(k in query_lower for k in power_keywords)
+    intents = detect_search_intents(query_lower)
 
     # ==========================================
     # Strict Category Filtering (Ontology COCOS Respect)
     # ==========================================
     # Dynamically apply rigid properties from COCOS files (no hardcoded specs)
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    if is_gaming_query:
+    if intents['gaming']:
         df = apply_cocos_rigid_filters(df, 'Gaming', base_dir)
-    if is_workstation_query:
+    if intents['workstation']:
         # Only apply restrictive Workstation COCOS for explicit "workstation" keyword
         explicit_workstation = any(k in query_lower for k in ['workstation', 'work-station', 'calcolo pesante'])
         if explicit_workstation:
@@ -680,20 +677,20 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
         else:
             # Software-triggered (autocad, revit, etc.) — use Creative filters which are less restrictive
             df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
-    if is_creative_query:
+    if intents['creative']:
         df = apply_cocos_rigid_filters(df, 'Creative', base_dir)
-    if is_study_query:
+    if intents['study']:
         df = apply_cocos_rigid_filters(df, 'Education', base_dir)
-    if is_portability_query:
+    if intents['portability']:
         df = apply_cocos_rigid_filters(df, 'Travel', base_dir)
         weight_temp = pd.to_numeric(df.get('ItemWeightKg', 2.0), errors='coerce').fillna(2.0)
         screen_temp = pd.to_numeric(df.get('ScreenSize', 0.0), errors='coerce').fillna(0.0)
         df = df[(screen_temp <= 14.5) & (weight_temp <= 1.5)]
-    if is_office_query:
+    if intents['office']:
         df = apply_cocos_rigid_filters(df, 'Office', base_dir)
-    if is_professional_query:
+    if intents['professional']:
         df = apply_cocos_rigid_filters(df, 'Professional', base_dir)
-    if is_everyday_query:
+    if intents['everyday']:
         df = apply_cocos_rigid_filters(df, 'Everyday', base_dir)
 
     # Prepare helper series after filtering to ensure index alignment
@@ -714,143 +711,16 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     # ==========================================
     # 2. DATA QUALITY PERCENTAGE PENALTIES
     # ==========================================
-
-    # A. Penalize 15% for EVERY missing important specification
-    unknown_count = pd.Series(0, index=df.index)
-    for col in ['CPU', 'GPU', 'RAM', 'Storage']:
-        if col in df.columns:
-            col_str = df[col].astype(str).str.lower()
-            is_unknown = col_str.isin(['unknown', 'nan', 'n/a', 'none', '']) | df[col].isna()
-            unknown_count += is_unknown.astype(int)
-
-    df['Score'] *= (0.85 ** unknown_count)
-
-    # Reusable ChromeOS flag
     is_chromebook = os_str.str.contains('chrome', na=False) | model_str.str.contains('chromebook', na=False)
-
-    # B. Percentage Malus for extremely small storage (16GB, 32GB, 64GB)
-    is_tiny_storage = storage_str.str.contains(r'\b(?:16|32|64)\s*gb\b|\b(?:16|32|64)gb\b', na=False)
-    df.loc[is_tiny_storage & ~is_chromebook, 'Score'] *= 0.75  # -25% penalty
-    df.loc[is_tiny_storage & is_chromebook, 'Score'] *= 0.90  # -10% penalty
-
-    # C. Percentage Malus for extremely low RAM (<= 4GB)
-    is_low_ram = ram_numeric <= 4.0
-    df.loc[is_low_ram & ~is_chromebook, 'Score'] *= 0.70  # -30% penalty
-    df.loc[is_low_ram & is_chromebook, 'Score'] *= 0.90  # -10% penalty
-
-    # D. Progressive Percentage Malus for Device Age
-    device_age = current_year - year_numeric
-    # 0% penalty for laptops <= 2 years old. -5% per year after. Capped at -25% (0.25).
-    age_penalty_pct = np.clip((device_age - 2) * 0.05, 0.0, 0.25)
-    df['Score'] *= (1.0 - age_penalty_pct)
+    df = apply_data_quality_penalties(df, cpu_str, ram_numeric, storage_str, year_numeric, current_year, is_chromebook)
 
     # ==========================================
     # 3. Hybrid Intent Scoring Heuristics
     # ==========================================
-
-    # --- EXECUTE HEURISTIC ADJUSTMENTS ---
-    if is_gaming_query:
-        no_ded_gpu = ~dedicated_gpu
-        df.loc[no_ded_gpu, 'Score'] *= 0.5
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12', na=False), 'Score'] *= 0.4
-
-        is_low_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
-            ~gpu_str.str.contains(r'780m|680m', na=False))
-        df.loc[is_low_gpu & no_ded_gpu, 'Score'] *= 0.5
-
-    if is_creative_query or is_workstation_query:
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|a4|a6|a8', na=False), 'Score'] *= 0.5
-        df.loc[ram_numeric < 8.0, 'Score'] *= 0.7
-        # Boost good hardware for creative/workstation intent
-        df.loc[dedicated_gpu, 'Score'] += 10.0
-        df.loc[(ram_numeric >= 16.0), 'Score'] += 8.0
-        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
-        df.loc[cpu_str.str.contains(r'i7|i9|r7|r9|m[1234]\s*(?:pro|max)|ultra', na=False), 'Score'] += 5.0
-
-    if is_portability_query:
-        df.loc[(weight_numeric > 0.1) & (weight_numeric <= 1.5), 'Score'] *= 1.15
-        df.loc[weight_numeric > 2.3, 'Score'] *= 0.75
-
-    if is_media_query:
-        df.loc[is_chromebook, 'Score'] += 15.0
-        df.loc[(price_numeric > 100) & (price_numeric <= 600) & ~is_chromebook, 'Score'] += 5.0
-        df.loc[(weight_numeric > 2.4) & ~is_chromebook, 'Score'] *= 0.90  # Changed to percentage penalty
-
-    if is_budget_query:
-        df.loc[(price_numeric > 0) & (price_numeric <= 550) & (ram_numeric >= 8.0), 'Score'] += 12.0
-        df.loc[(price_numeric > 1200) & (price_numeric > 0), 'Score'] *= 0.5
-        df.loc[price_numeric == 0, 'Score'] *= 0.8  # Penalize laptops with unknown price
-
-    if is_battery_query:
-        # Boost highly efficient CPUs
-        df.loc[cpu_str.str.contains(r'm1|m2|m3|m4|snapdragon|arm', na=False), 'Score'] += 15.0
-        df.loc[cpu_str.str.contains(r'u\b', na=False) & ~cpu_str.str.contains(r'h\b', na=False), 'Score'] += 10.0
-        df.loc[cpu_str.str.contains(r'h\b|hx\b', na=False), 'Score'] *= 0.85 # Penalize power hungry CPUs
-        
-    if is_power_query:
-        # --- Strong penalties for low-end hardware ---
-        # Crush low-end CPUs (Celeron, Pentium, Atom, etc.) — these are the opposite of "high performance"
-        df.loc[cpu_str.str.contains(r'celeron|pentium|atom|athlon|a4|a6|a8|a10|a12|mediatek|intel-core-2-duo', na=False), 'Score'] *= 0.3
-        # Penalize integrated GPUs when user wants power
-        is_integrated_gpu = gpu_str.str.contains(r'intel|uhd|iris|integrated|amd graphics|radeon graphics', na=False) & (
-            ~gpu_str.str.contains(r'780m|680m|arc', na=False))
-        df.loc[is_integrated_gpu & ~dedicated_gpu, 'Score'] *= 0.5
-        # Aggressively penalize very low RAM
-        df.loc[(ram_numeric <= 4.0), 'Score'] *= 0.4
-        df.loc[(ram_numeric < 8.0) & (ram_numeric > 4.0), 'Score'] *= 0.6
-
-        # --- Bonuses for high-end hardware ---
-        df.loc[dedicated_gpu, 'Score'] += 8.0
-        df.loc[(ram_numeric >= 16.0), 'Score'] += 10.0
-        df.loc[(ram_numeric >= 32.0), 'Score'] += 5.0
-        df.loc[cpu_str.str.contains(r'h\b|hx\b|hs\b|m[1234]\s*(?:pro|max)', na=False), 'Score'] += 10.0
-
-    if is_study_query:
-        if is_gaming_query:
-            high_ram = ram_numeric >= 16
-            modern_cpu = cpu_str.str.contains(
-                r'i[3579]-1[234]\d{3}|ultra|ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False)
-            very_portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.2)
-            portable = dedicated_gpu & (weight_numeric > 0.5) & (weight_numeric <= 2.5)
-            heavy = dedicated_gpu & (weight_numeric > 2.5)
-
-            df.loc[very_portable, 'Score'] += 20.0
-            df.loc[portable & ~very_portable, 'Score'] += 15.0
-            df.loc[heavy, 'Score'] += 10.0
-            df.loc[dedicated_gpu & modern_cpu & high_ram, 'Score'] += 5.0
-            df.loc[~dedicated_gpu, 'Score'] *= 0.6
-        else:
-            good_specs = (ram_numeric >= 8)
-            df.loc[(weight_numeric > 0.5) & (weight_numeric <= 1.8) & good_specs, 'Score'] += 5.0
-            df.loc[(ram_numeric >= 16), 'Score'] += 5.0
-            df.loc[(price_numeric > 100) & (price_numeric <= 800) & (ram_numeric >= 8), 'Score'] += 5.0
-
-    # --- GENERAL HARDWARE GENERATION PENALTIES (Now Percentages) / BOOSTS ---
-    df.loc[cpu_str.str.contains(r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b', na=False), 'Score'] *= 0.80  # -20%
-    df.loc[cpu_str.str.contains(r'i[3579]-[67]\d{3}', na=False), 'Score'] *= 0.85  # -15%
-    df.loc[cpu_str.str.contains(r'i[3579]-[89]\d{3}', na=False), 'Score'] *= 0.90  # -10%
-    df.loc[cpu_str.str.contains(r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}',
-                                na=False), 'Score'] *= 0.90  # -10%
-
-    df.loc[gpu_str.str.contains('gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7',
-                                na=False), 'Score'] *= 0.80  # -20%
-    df.loc[gpu_str.str.contains('gtx-10', na=False), 'Score'] *= 0.85  # -15%
-    df.loc[gpu_str.str.contains('gtx-16', na=False), 'Score'] *= 0.90  # -10%
-    df.loc[gpu_str.str.contains('rtx-20', na=False), 'Score'] *= 0.95  # -5%
-
-    # Modern Boosts (Kept as flat additions to reward them)
-    df.loc[cpu_str.str.contains(r'i[3579]-1[234]\d{3}|ultra', na=False), 'Score'] += 5.0
-    df.loc[cpu_str.str.contains(r'ryzen\s*[3579]\s*[789]\d{3}|r[3579]-[789]\d{3}', na=False), 'Score'] += 5.0
-    df.loc[cpu_str.str.contains(r'm2|m3|m4', na=False) & df['Brand'].astype(str).str.contains('Apple', case=False,
-                                                                                              na=False), 'Score'] += 5.0
-    df.loc[gpu_str.str.contains('rtx-40|rtx 40', na=False), 'Score'] += 8.0
-
-    # Apply soft brand preference boost
-    preferred_brands = extract_preferred_brands(query_lower)
-    if preferred_brands:
-        brand_col = df['Brand'].astype(str).str.lower()
-        for b in preferred_brands:
-            df.loc[brand_col.str.contains(b, na=False), 'Score'] += 15.0
+    df = apply_hybrid_scoring_heuristics(
+        df, query_lower, cpu_str, gpu_str, ram_numeric, weight_numeric, price_numeric, dedicated_gpu,
+        is_chromebook, intents
+    )
 
     # Clip final values strictly to 0-100 range
     df['Score'] = df['Score'].clip(0.0, 100.0).round(2)

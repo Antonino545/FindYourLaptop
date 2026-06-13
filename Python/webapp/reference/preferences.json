@@ -1,0 +1,7 @@
+[
+  "\\bprefer", "\\bprefere\\b", "\\bpreferisco\\b", "\\bpreferirei\\b", "\\bpreferibile\\b", "\\bpreferibilmente\\b",
+  "\\bprefiero\\b", "\\bpreferido\\b", "\\bpreferible\\b", "\\bpreferiblemente\\b",
+  "\\bpréfère\\b", "\\bprefere\\b", "\\bpréféré\\b", "\\bpreferablement\\b",
+  "\\bbevorzuge\\b", "\\bbevorzugt\\b", "\\blieber\\b", "\\bfavorit\\b", "\\bfavourite\\b", "\\bfavorite\\b",
+  "\\blike\\s+most\\b", "\\bpiace\\s+di\\s+più\\b", "\\bpiù\\s+piace\\b"
+]
