@@ -278,13 +278,87 @@ def apply_cocos_rigid_filters(df, category_name, base_dir):
         print(f"Error applying dynamic COCOS filters for {category_name}: {e}")
         return df
 
+def is_negated(word, query_lower):
+    """
+    Checks if a word/regex matches a negation pattern in the query within a preceding 25-character window.
+    Supports English, Italian, Spanish, French, and German.
+    Ignores the negation if separated by positive conjunctions (e.g. "but", "ma", "mais").
+    """
+    negations = [
+        r'\bno\b', r'\bnon\b', r'\bnot\b', r'\bwithout\b', r'\bexcept\b', r'\bexcluding\b',
+        r'\bsenzer\b', r'\bsenza\b', r'\btranne\b', r'\bescluso\b', r'\besclusi\b',
+        r'\bsin\b', r'\bexcepto\b', r'\bexcluyendo\b',
+        r'\bsans\b', r'\bpas\b', r'\bexcepté\b',
+        r'\bohne\b', r'\bnicht\b', r'\bausser\b', r'\bkein\b', r'\bkeine\b'
+    ]
+    
+    conjunctions = [
+        r'\bbut\b', r'\bma\b', r'\bmais\b', r'\bsino\b', r'\bpero\b', r'\bsondern\b', r'\baber\b',
+        r'\blike\b', r'\bcome\b', r'\bcomo\b', r'\bcomme\b', r'\bwie\b', r'\binstead\b', r'\binvece\b',
+        r'\bprefer', r'\bprefere\b', r'\bpreferisco\b', r'\bpreferirei\b', r'\bpreferibile\b', r'\bpreferibilmente\b',
+        r'\bprefiero\b', r'\bpreferido\b', r'\bpreferible\b', r'\bpreferiblemente\b',
+        r'\bpréfère\b', r'\bpréféré\b', r'\bpreferablement\b',
+        r'\bbevorzuge\b', r'\bbevorzugt\b', r'\blieber\b', r'\bfavorit\b', r'\bfavourite\b', r'\bfavorite\b',
+        r'\bpiace\b'
+    ]
+    
+    for match in re.finditer(rf'\b{re.escape(word)}\b', query_lower):
+        start_idx = match.start()
+        prefix = query_lower[max(0, start_idx - 25):start_idx]
+        for neg in negations:
+            neg_match = re.search(neg, prefix)
+            if neg_match:
+                # Check for positive conjunctions between negation and the word
+                neg_end = neg_match.end()
+                intermediate = prefix[neg_end:]
+                if any(re.search(conj, intermediate) for conj in conjunctions):
+                    continue
+                return True
+    return False
+
+def is_preferred(word, query_lower):
+    """
+    Checks if a word/regex is associated with a soft preference in the query.
+    Supports English, Italian, Spanish, French, and German.
+    """
+    preferences = [
+        r'\bprefer', r'\bprefere\b', r'\bpreferisco\b', r'\bpreferirei\b', r'\bpreferibile\b', r'\bpreferibilmente\b',
+        r'\bprefiero\b', r'\bpreferido\b', r'\bpreferible\b', r'\bpreferiblemente\b',
+        r'\bpréfère\b', r'\bprefere\b', r'\bpréféré\b', r'\bpreferablement\b',
+        r'\bbevorzuge\b', r'\bbevorzugt\b', r'\blieber\b', r'\bfavorit\b', r'\bfavourite\b', r'\bfavorite\b',
+        r'\blike\s+most\b', r'\bpiace\s+di\s+più\b', r'\bpiù\s+piace\b'
+    ]
+    
+    for match in re.finditer(rf'\b{re.escape(word)}\b', query_lower):
+        start_idx = match.start()
+        prefix = query_lower[max(0, start_idx - 25):start_idx]
+        for pref in preferences:
+            if re.search(pref, prefix):
+                return True
+    return False
+
+def extract_preferred_brands(query_lower):
+    """
+    Extracts brand names that the user expressed a soft preference for.
+    """
+    brands = ['hp', 'lenovo', 'dell', 'asus', 'acer', 'apple', 'msi', 'razer', 'samsung', 'lg', 'microsoft', 'huawei', 'honor', 'chuwi', 'teclast']
+    preferred = []
+    for b in brands:
+        if re.search(rf'\b{b}\b', query_lower):
+            if is_preferred(b, query_lower):
+                preferred.append(b)
+    if re.search(r'\b(macbook|mac)\b', query_lower):
+        if is_preferred('macbook', query_lower) or is_preferred('mac', query_lower):
+            if 'apple' not in preferred:
+                preferred.append('apple')
+    return preferred
+
 def extract_and_apply_text_filters(query_lower, df):
     filtered_df = df.copy()
 
     # 1. Brands
     brands = ['hp', 'lenovo', 'dell', 'asus', 'acer', 'apple', 'msi', 'razer', 'samsung', 'lg', 'microsoft', 'huawei', 'honor', 'chuwi', 'teclast']
     
-    # Common misspellings map
     brand_misspellings = {
         'lenvo': 'lenovo', 'lanovo': 'lenovo', 'lonovo': 'lenovo',
         'assus': 'asus', 'accer': 'acer',
@@ -296,27 +370,57 @@ def extract_and_apply_text_filters(query_lower, df):
         'razor': 'razer'
     }
     
-    # Replace misspellings in the query string locally for brand detection
     query_for_brands = query_lower
     for typo, correct in brand_misspellings.items():
         query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
 
-    found_brands = [b for b in brands if re.search(rf'\b{b}\b', query_for_brands)]
-    if re.search(r'\b(macbook|mac)\b', query_for_brands):
-        if 'apple' not in found_brands:
-            found_brands.append('apple')
+    positive_brands = []
+    negative_brands = []
     
-    if found_brands:
-        brand_regex = '|'.join(found_brands)
+    for b in brands:
+        if re.search(rf'\b{b}\b', query_for_brands):
+            if is_negated(b, query_for_brands):
+                negative_brands.append(b)
+            elif is_preferred(b, query_for_brands):
+                # Soft preference - skip adding to positive hard filters
+                pass
+            else:
+                positive_brands.append(b)
+                
+    if re.search(r'\b(macbook|mac)\b', query_for_brands):
+        if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
+            if 'apple' not in negative_brands:
+                negative_brands.append('apple')
+        elif is_preferred('macbook', query_for_brands) or is_preferred('mac', query_for_brands):
+            # Soft preference - skip adding to positive hard filters
+            pass
+        else:
+            if 'apple' not in positive_brands and 'apple' not in negative_brands:
+                positive_brands.append('apple')
+                
+    if positive_brands:
+        brand_regex = '|'.join(positive_brands)
         filtered_df = filtered_df[filtered_df['Brand'].astype(str).str.lower().str.contains(brand_regex, na=False)]
+    if negative_brands:
+        for b in negative_brands:
+            filtered_df = filtered_df[~filtered_df['Brand'].astype(str).str.lower().str.contains(b, na=False)]
 
     # 2. OS
     if re.search(r'\b(windows|win)\b', query_lower):
-        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
-    elif re.search(r'\b(mac|macos|apple)\b', query_lower):
-        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
-    elif re.search(r'\b(chrome|chromebook)\b', query_lower):
-        filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
+        if is_negated('windows', query_lower) or is_negated('win', query_lower):
+            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('windows', na=False)]
+    if re.search(r'\b(mac|macos|apple)\b', query_lower):
+        if is_negated('mac', query_lower) or is_negated('macos', query_lower) or is_negated('apple', query_lower):
+            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
+    if re.search(r'\b(chrome|chromebook)\b', query_lower):
+        if is_negated('chrome', query_lower) or is_negated('chromebook', query_lower):
+            filtered_df = filtered_df[~filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
 
     # 3. RAM
     ram_match = re.search(r'\b(\d+)\s*(?:gb\s*ram|go\s*ram|ram|giga|go)\b|\b(?:ram|mémoire|memoria|arbeitsspeicher)\s*(\d+)\s*(?:gb|go)\b', query_lower)
@@ -353,25 +457,55 @@ def extract_and_apply_text_filters(query_lower, df):
 
     # 6. CPU Family
     if re.search(r'\b(i3)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
+        if is_negated('i3', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi3\b', na=False)]
     elif re.search(r'\b(i5)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
+        if is_negated('i5', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi5\b', na=False)]
     elif re.search(r'\b(i7)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
+        if is_negated('i7', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi7\b', na=False)]
     elif re.search(r'\b(i9)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
+        if is_negated('i9', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bi9\b', na=False)]
     elif re.search(r'\b(ryzen\s*3|r3)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
+        if is_negated('ryzen', query_lower) or is_negated('r3', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*3|\br3\b', na=False)]
     elif re.search(r'\b(ryzen\s*5|r5)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
+        if is_negated('ryzen', query_lower) or is_negated('r5', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*5|\br5\b', na=False)]
     elif re.search(r'\b(ryzen\s*7|r7)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
+        if is_negated('ryzen', query_lower) or is_negated('r7', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'ryzen\s*7|\br7\b', na=False)]
     elif re.search(r'\b(m1)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
+        if is_negated('m1', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm1\b', na=False)]
     elif re.search(r'\b(m2)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
+        if is_negated('m2', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm2\b', na=False)]
     elif re.search(r'\b(m3)\b', query_lower):
-        filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
+        if is_negated('m3', query_lower):
+            filtered_df = filtered_df[~filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
+        else:
+            filtered_df = filtered_df[filtered_df.get('CPU', pd.Series(dtype=str)).astype(str).str.lower().str.contains(r'\bm3\b', na=False)]
     
     # 7. Form Factor
     if re.search(r'\b(touch|touchscreen|tattile|táctil|tactile|berührungsbildschirm)\b', query_lower):
@@ -380,6 +514,11 @@ def extract_and_apply_text_filters(query_lower, df):
     if re.search(r'\b(convertible|2 in 1|2-in-1|convertibile|pieghevole|giratorio|pliable|faltbar)\b', query_lower):
         if 'Convertible' in filtered_df.columns:
             filtered_df = filtered_df[filtered_df['Convertible'].astype(bool) == True]
+
+    # 7b. GPU Type / Dedicated GPU Negation
+    if re.search(r'\b(dedicated\s*gpu|scheda\s*video\s*dedicata|gpu\s*dedicata|dedicated\s*graphics|tarjeta\s*gráfica\s*dedicada|carte\s*graphique\s*dédiée|dedizierte\s*grafikkarte)\b', query_lower):
+        if is_negated('gpu', query_lower) or is_negated('scheda', query_lower) or is_negated('tarjeta', query_lower) or is_negated('carte', query_lower) or is_negated('grafikkarte', query_lower):
+            filtered_df = filtered_df[filtered_df['DedicatedGPU'].astype(bool) == False]
 
     # 8. Max Budget Extraction
     budget_match = re.search(r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b', query_lower)
@@ -705,6 +844,13 @@ def perform_semantic_search(query, client_filters, df, embedding_model, laptop_e
     df.loc[cpu_str.str.contains(r'm2|m3|m4', na=False) & df['Brand'].astype(str).str.contains('Apple', case=False,
                                                                                               na=False), 'Score'] += 5.0
     df.loc[gpu_str.str.contains('rtx-40|rtx 40', na=False), 'Score'] += 8.0
+
+    # Apply soft brand preference boost
+    preferred_brands = extract_preferred_brands(query_lower)
+    if preferred_brands:
+        brand_col = df['Brand'].astype(str).str.lower()
+        for b in preferred_brands:
+            df.loc[brand_col.str.contains(b, na=False), 'Score'] += 15.0
 
     # Clip final values strictly to 0-100 range
     df['Score'] = df['Score'].clip(0.0, 100.0).round(2)

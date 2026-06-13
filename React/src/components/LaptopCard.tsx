@@ -58,7 +58,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const [imageLoaded, setImageLoaded] = useState(false);
     // State to track if the card has scrolled into view
     const [isVisible, setIsVisible] = useState(false);
-    const [isExpandedTitle, setIsExpandedTitle] = useState(false);
+
     const cardRef = useRef<HTMLDivElement>(null);
 
     /**
@@ -105,7 +105,6 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         if (selectedIdx >= sortedLaptopGroup.length) {
             setSelectedIdx(0);
         }
-        setIsExpandedTitle(false);
     }, [sortedLaptopGroup, selectedIdx]);
 
     const laptop = sortedLaptopGroup[selectedIdx] || sortedLaptopGroup[0] || ({} as Laptop);
@@ -468,24 +467,11 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     };
 
     const renderTitle = () => {
-        const isLongTitle = laptop.Title && laptop.Title.length > 50;
         return (
             <div className="flex flex-col justify-between min-h-[64px]">
-                <h3 className={`text-base font-bold text-[#cdd6f4] leading-snug transition-all duration-300 ${isExpandedTitle ? '' : 'line-clamp-2'}`}>
+                <h3 className="text-base font-bold text-[#cdd6f4] leading-snug">
                     {laptop.Title}
                 </h3>
-                {isLongTitle && (
-                    <button
-                        type="button"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            setIsExpandedTitle(!isExpandedTitle);
-                        }}
-                        className="text-[11px] font-semibold text-[#cba6f7] hover:underline self-start cursor-pointer transition-colors mt-0.5"
-                    >
-                        {isExpandedTitle ? t('hideFullTitle') : t('showFullTitle')}
-                    </button>
-                )}
             </div>
         );
     };

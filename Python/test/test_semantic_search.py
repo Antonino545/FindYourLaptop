@@ -647,6 +647,180 @@ def run_tests():
         print(f"❌ FAILED: Mr. Robot query crashed with: {e}")
         failures += 1
 
+    # ------------------------------------------------
+    # TEST 28: Brand Negation (Italian / Multi-negation)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 28: Brand Negation (Not Asus, Not Acer)")
+    print("--------------------------------------------------")
+    query = "laptop da gaming ma non Asus e non Acer"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: Brand negation query returned 0 results.")
+            failures += 1
+        else:
+            bad_brands = res[res['Brand'].str.lower().str.contains('asus|acer', na=False)]
+            if not bad_brands.empty:
+                print(f"❌ FAILED: Found negated brands in results: {bad_brands['Brand'].unique()}")
+                failures += 1
+            else:
+                print(f"✅ PASSED: Brand negation query returned {len(res)} results. ASUS and Acer successfully excluded.")
+    except Exception as e:
+        print(f"❌ FAILED: Brand negation query crashed with: {e}")
+        failures += 1
+
+    # ------------------------------------------------
+    # TEST 29: OS Negation + Specific RAM (German)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 29: OS Negation + Spec (No Windows, 16GB RAM)")
+    print("--------------------------------------------------")
+    query = "Programmier-Laptop ohne Windows mit 16gb RAM"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: OS negation query returned 0 results.")
+            failures += 1
+        else:
+            windows_laptops = res[res['OS'].str.lower().str.contains('windows', na=False)]
+            wrong_ram = res[pd.to_numeric(res['RAM'], errors='coerce') != 16]
+            if not windows_laptops.empty:
+                print(f"❌ FAILED: Found Windows OS in results despite negation: {windows_laptops[['Brand', 'Title', 'OS']].head()}")
+                failures += 1
+            elif not wrong_ram.empty:
+                print(f"❌ FAILED: Found RAM sizes other than 16GB: {wrong_ram['RAM'].unique()}")
+                failures += 1
+            else:
+                print(f"✅ PASSED: OS negation & spec constraint query returned {len(res)} results successfully.")
+    except Exception as e:
+        print(f"❌ FAILED: OS negation query crashed with: {e}")
+        failures += 1
+
+    # ------------------------------------------------
+    # TEST 30: Highly Specific Spec Combo (English)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 30: Highly Specific Spec Combo (Dell, Ryzen 7, 16GB, 512GB)")
+    print("--------------------------------------------------")
+    query = "dell laptop ryzen 7 with 16gb ram and 512gb ssd"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: Specific spec combo query returned 0 results.")
+            failures += 1
+        else:
+            wrong_brand = res[~res['Brand'].str.lower().str.contains('dell', na=False)]
+            wrong_cpu = res[~res['CPU'].str.lower().str.contains('r7|ryzen\\s*7', na=False)]
+            wrong_ram = res[pd.to_numeric(res['RAM'], errors='coerce') != 16]
+            wrong_storage = res[~res['Storage'].str.lower().str.contains('512', na=False)]
+            
+            if not wrong_brand.empty or not wrong_cpu.empty or not wrong_ram.empty or not wrong_storage.empty:
+                print(f"❌ FAILED: Found non-matching specs in results:")
+                if not wrong_brand.empty: print(f" - Wrong Brands: {wrong_brand['Brand'].unique()}")
+                if not wrong_cpu.empty: print(f" - Wrong CPUs: {wrong_cpu['CPU'].unique()}")
+                if not wrong_ram.empty: print(f" - Wrong RAMs: {wrong_ram['RAM'].unique()}")
+                if not wrong_storage.empty: print(f" - Wrong Storages: {wrong_storage['Storage'].unique()}")
+                failures += 1
+            else:
+                print(f"✅ PASSED: Specific spec combo query returned {len(res)} results matching all parameters.")
+    except Exception as e:
+        print(f"❌ FAILED: Specific spec combo query crashed with: {e}")
+        failures += 1
+
+    # ------------------------------------------------
+    # TEST 31: Multi-negation Portability (Spanish / French)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 31: Travel Query + Multi-negation (Not Apple, Not Chromebook)")
+    print("--------------------------------------------------")
+    query = "ordinateur portable léger pour voyager mais pas apple et sans chromebook"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: Multi-negation travel query returned 0 results.")
+            failures += 1
+        else:
+            bad_brands = res[res['Brand'].str.lower().str.contains('apple', na=False)]
+            bad_os = res[res['OS'].str.lower().str.contains('chrome', na=False)]
+            heavy_laptops = res[pd.to_numeric(res['ItemWeightKg'], errors='coerce') > 1.5]
+            
+            if not bad_brands.empty or not bad_os.empty or not heavy_laptops.empty:
+                print(f"❌ FAILED: Violated constraints:")
+                if not bad_brands.empty: print(f" - Found Apple brands: {bad_brands[['Brand', 'Title']]}")
+                if not bad_os.empty: print(f" - Found Chrome OS: {bad_os[['Brand', 'Title', 'OS']]}")
+                if not heavy_laptops.empty: print(f" - Found heavy laptops (>1.5kg): {heavy_laptops[['Brand', 'Title', 'ItemWeightKg']].head()}")
+                failures += 1
+            else:
+                print(f"✅ PASSED: Multi-negation travel query returned {len(res)} results conforming to all exclusions and weight specs.")
+    except Exception as e:
+        print(f"❌ FAILED: Multi-negation travel query crashed with: {e}")
+        failures += 1
+
+    # ------------------------------------------------
+    # TEST 32: GPU Negation (Italian / French)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 32: GPU Negation (Without dedicated GPU)")
+    print("--------------------------------------------------")
+    query = "computer potente per ufficio ma senza scheda video dedicata"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: GPU negation query returned 0 results.")
+            failures += 1
+        else:
+            dedicated_laptops = res[res['DedicatedGPU'].astype(bool) == True]
+            if not dedicated_laptops.empty:
+                print(f"❌ FAILED: Found dedicated GPUs in results despite negation: {dedicated_laptops[['Brand', 'Title', 'GPU']].head()}")
+                failures += 1
+            else:
+                print(f"✅ PASSED: GPU negation query returned {len(res)} results. All have integrated graphics.")
+    except Exception as e:
+        print(f"❌ FAILED: GPU negation query crashed with: {e}")
+        failures += 1
+
+    # ------------------------------------------------
+    # TEST 33: Brand Preference Boost (Windows, not Acer, prefer Lenovo)
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print("🔍 Test 33: Soft Brand Preference Boost + Negation + OS")
+    print("--------------------------------------------------")
+    query = "i want a laptop windows but not acer i prefer lenovo"
+    try:
+        res = perform_semantic_search(query, {}, df, model, embeddings)
+        if res.empty:
+            print("❌ FAILED: Preference query returned 0 results.")
+            failures += 1
+        else:
+            bad_brands = res[res['Brand'].str.lower().str.contains('acer', na=False)]
+            bad_os = res[~res['OS'].str.lower().str.contains('windows', na=False)]
+            
+            # Check if Lenovo laptops are present
+            lenovo_laptops = res[res['Brand'].str.lower().str.contains('lenovo', na=False)]
+            
+            if not bad_brands.empty:
+                print(f"❌ FAILED: Found negated brand (Acer) in results: {bad_brands['Brand'].unique()}")
+                failures += 1
+            elif not bad_os.empty:
+                print(f"❌ FAILED: Found non-Windows OS in results: {bad_os['OS'].unique()}")
+                failures += 1
+            elif lenovo_laptops.empty:
+                print("❌ FAILED: No Lenovo laptops found in the results.")
+                failures += 1
+            else:
+                top_results = res.head(5)
+                top_brands = top_results['Brand'].str.lower().tolist()
+                
+                if 'lenovo' not in top_brands:
+                    print(f"❌ FAILED: Preferred brand Lenovo not in top 5 results: {top_brands}")
+                    failures += 1
+                else:
+                    print(f"✅ PASSED: Preference query returned {len(res)} results. Acer/macOS excluded. Lenovo is in top 5: {top_brands}")
+    except Exception as e:
+        print(f"❌ FAILED: Preference query crashed with: {e}")
+        failures += 1
+
     print("\n==================================================")
     if failures == 0:
         print("🎉 ALL TESTS PASSED SUCCESSFULLY WITH ZERO FAILURES!")
