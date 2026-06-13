@@ -58,11 +58,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
         if (onSearchStart) onSearchStart();
         console.log(searchMode)
         if (searchMode === 'semantic') {
-            const hasSemanticQuery = semanticQuery && semanticQuery.trim().length > 0;
-            if (!hasSemanticQuery) {
-                setAlert(t('enterSemanticQuery') || 'Per favore, inserisci una descrizione per la ricerca semantica.');
-                return;
-            }
+            const queryToSearch = semanticQuery && semanticQuery.trim().length > 0 ? semanticQuery : "laptop";
             
             setAlert('');
             if (setLoading) setLoading(true);
@@ -70,7 +66,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             if (setLaptops) setLaptops([]);
             
             try {
-                let laptops = await fetchLaptopsSemantic(semanticQuery, filters);
+                let laptops = await fetchLaptopsSemantic(queryToSearch, filters);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
                 if (laptops.length === 0) {
