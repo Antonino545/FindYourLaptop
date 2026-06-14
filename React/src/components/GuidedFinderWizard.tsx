@@ -227,7 +227,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             } else {
                 textarea.style.height = 'auto';
                 const scrollHeight = textarea.scrollHeight;
-                let nextHeight = scrollHeight;
+                let nextHeight: number;
                 if (scrollHeight <= 44) {
                     nextHeight = 40;
                 } else {
@@ -279,10 +279,8 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                         'piace'
                     ];
                     const hasConjunction = new RegExp(`\\b(${positiveConjunctions.join('|')})\\b`, 'i').test(intermediate);
-                    if (hasConjunction) {
-                        return false;
-                    }
-                    return true;
+                    return !hasConjunction;
+
                 }
             }
             return false;
@@ -341,7 +339,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
         // 3. Storage Detection
         let detectedStorage = '';
-        const tbMatch = q.match(/\b(1|2)\s*(?:tb|to|tera|terabyte)\b/i);
+        const tbMatch = q.match(/\b([12])\s*(?:tb|to|tera|terabyte)\b/i);
         if (tbMatch) {
             const val = tbMatch[1];
             if (!isNegatedJS(val, q) && !isNegatedJS('tb', q) && !isNegatedJS('to', q) && !isNegatedJS('tera', q)) {
@@ -749,7 +747,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                             handleCategorySelect={handleCategorySelect}
                         />
                     )}
-
                     {/* Muted Advanced Search Bypass link */}
                     <div className="text-center mt-2">
                         <button
@@ -762,12 +759,115 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     </div>
                 </div>
 
-                {/* Section 2 — Budget (progressive) */}
-                <div 
+                {/* Section 1.5 — Smart Recommendations (Highly Visible) */}
+                <div
                     className={`transition-all duration-300 ease-out transform ${
-                        isBudgetVisible 
-                            ? 'opacity-100 translate-y-0 max-h-[300px]' 
-                            : 'opacity-0 translate-y-2 max-h-0 overflow-hidden pointer-events-none'
+                        isBudgetVisible && recInfo.type
+                            ? 'opacity-100 translate-y-0 max-h-[500px] mt-6'
+                            : 'opacity-0 translate-y-2 max-h-0 overflow-hidden pointer-events-none mt-0'
+                    }`}
+                >
+                    {isBudgetVisible && recInfo.type && (
+                        <div className={`p-4 md:p-5 rounded-2xl border flex flex-col justify-between gap-4 transition-all duration-300 shadow-lg ${
+                            isRecommendationApplied()
+                                ? 'bg-[#a6e3a1]/10 border-[#a6e3a1] text-[#a6e3a1] shadow-[#a6e3a1]/5'
+                                : 'bg-[#cba6f7]/15 border-[#cba6f7]/50 text-[#cba6f7] shadow-[#cba6f7]/10'
+                        }`}>
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+                                <div className="flex items-start gap-3">
+                                    <div className={`p-2 rounded-xl shrink-0 mt-0.5 ${
+                                        isRecommendationApplied() ? 'bg-[#a6e3a1]/20' : 'bg-[#cba6f7]/20'
+                                    }`}>
+                                        <Zap className="w-5 h-5" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-extrabold text-sm sm:text-base text-white flex items-center gap-2">
+                                            {t('wizard_smart_rec_title')} {recInfo.title}
+                                        </h4>
+                                        <p className="text-xs sm:text-sm text-[#bac2de] mt-1 leading-relaxed max-w-xl">
+                                            {recInfo.desc}
+                                        </p>
+
+                                        <div className="flex flex-wrap gap-3 mt-3">
+                                            {/* CPU Choice toggle */}
+                                            <div className="flex items-center gap-1.5 bg-[#1e1e2e]/80 p-1 px-1.5 rounded-lg border border-[#313244]">
+                                                <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">CPU:</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSmartRecCpu('intel')}
+                                                    className={`px-2.5 py-1 rounded text-xs font-extrabold border-0 cursor-pointer transition-all ${
+                                                        smartRecCpu === 'intel'
+                                                            ? 'bg-[#89b4fa] text-[#1e1e2e]'
+                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                    }`}
+                                                >
+                                                    Intel
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSmartRecCpu('amd')}
+                                                    className={`px-2.5 py-1 rounded text-xs font-extrabold border-0 cursor-pointer transition-all ${
+                                                        smartRecCpu === 'amd'
+                                                            ? 'bg-[#f9e2af] text-[#1e1e2e]'
+                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                    }`}
+                                                >
+                                                    AMD
+                                                </button>
+                                            </div>
+
+                                            {/* GPU Choice toggle */}
+                                            <div className="flex items-center gap-1.5 bg-[#1e1e2e]/80 p-1 px-1.5 rounded-lg border border-[#313244]">
+                                                <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">GPU:</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSmartRecGpu('nvidia')}
+                                                    className={`px-2.5 py-1 rounded text-xs font-extrabold border-0 cursor-pointer transition-all ${
+                                                        smartRecGpu === 'nvidia'
+                                                            ? 'bg-[#a6e3a1] text-[#1e1e2e]'
+                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                    }`}
+                                                >
+                                                    NVIDIA
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSmartRecGpu('amd')}
+                                                    className={`px-2.5 py-1 rounded text-xs font-extrabold border-0 cursor-pointer transition-all ${
+                                                        smartRecGpu === 'amd'
+                                                            ? 'bg-[#fab387] text-[#1e1e2e]'
+                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
+                                                    }`}
+                                                >
+                                                    AMD
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={applySmartRecommendations}
+                                    disabled={isRecommendationApplied()}
+                                    className={`px-5 py-2.5 rounded-xl text-sm font-extrabold shrink-0 transition-all duration-200 cursor-pointer border-0 w-full sm:w-auto text-center mt-2 sm:mt-0 ${
+                                        isRecommendationApplied()
+                                            ? 'bg-[#a6e3a1]/20 text-[#a6e3a1] cursor-default'
+                                            : 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] hover:scale-105 active:scale-95 shadow-md shadow-[#cba6f7]/20'
+                                    }`}
+                                >
+                                    {isRecommendationApplied() ? '✓ Applica' : t('wizard_smart_rec_apply')}
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Section 2 — Budget (progressive) */}
+                <div
+                    className={`transition-all duration-300 ease-out transform ${
+                        isBudgetVisible
+                            ? 'opacity-100 translate-y-0 max-h-[300px] mt-6'
+                            : 'opacity-0 translate-y-2 max-h-0 overflow-hidden pointer-events-none mt-0'
                     }`}
                 >
                     {isBudgetVisible && (
@@ -810,100 +910,8 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
                             {showAdvancedSpecs && (
                                 <div className="mt-3.5 p-3.5 sm:p-5 bg-[#1e1e2e]/25 border border-[#313244]/60 rounded-2xl animate-slide-in">
-                                    {/* Smart Recommendations Alert Block */}
-                                    {recInfo.type && (
-                                        <div className={`mb-3 md:mb-6 p-3 md:p-4 rounded-2xl border flex flex-col justify-between gap-3.5 transition-all duration-300 ${
-                                            isRecommendationApplied()
-                                                ? 'bg-[#a6e3a1]/10 border-[#a6e3a1] text-[#a6e3a1]'
-                                                : 'bg-[#cba6f7]/10 border-[#cba6f7] text-[#cba6f7]'
-                                        }`}>
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full">
-                                                <div className="flex items-start gap-2.5">
-                                                    <div className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
-                                                        isRecommendationApplied() ? 'bg-[#a6e3a1]/10' : 'bg-[#cba6f7]/10'
-                                                    }`}>
-                                                        <Zap className="w-4 h-4" />
-                                                    </div>
-                                                    <div>
-                                                        <h4 className="font-extrabold text-xs sm:text-sm text-white">
-                                                            {t('wizard_smart_rec_title')} {recInfo.title}
-                                                        </h4>
-                                                        <p className="text-[10px] sm:text-xs text-[#bac2de] mt-0.5 leading-normal max-w-xl">
-                                                            {recInfo.desc}
-                                                        </p>
-                                                        
-                                                        <div className="flex flex-wrap gap-2.5 mt-2.5">
-                                                            {/* CPU Choice toggle */}
-                                                            <div className="flex items-center gap-1 bg-[#1e1e2e]/60 p-0.5 px-1 rounded-lg border border-[#313244]/65">
-                                                                <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">CPU:</span>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSmartRecCpu('intel')}
-                                                                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
-                                                                        smartRecCpu === 'intel'
-                                                                            ? 'bg-[#89b4fa] text-[#1e1e2e]'
-                                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    Intel
-                                                                </button>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSmartRecCpu('amd')}
-                                                                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
-                                                                        smartRecCpu === 'amd'
-                                                                            ? 'bg-[#f9e2af] text-[#1e1e2e]'
-                                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    AMD
-                                                                </button>
-                                                            </div>
 
-                                                            {/* GPU Choice toggle */}
-                                                            <div className="flex items-center gap-1 bg-[#1e1e2e]/60 p-0.5 px-1 rounded-lg border border-[#313244]/65">
-                                                                <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#a6adc8] px-1 select-none">GPU:</span>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSmartRecGpu('nvidia')}
-                                                                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
-                                                                        smartRecGpu === 'nvidia'
-                                                                            ? 'bg-[#a6e3a1] text-[#1e1e2e]'
-                                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    NVIDIA
-                                                                </button>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSmartRecGpu('amd')}
-                                                                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold border-0 cursor-pointer transition-all ${
-                                                                        smartRecGpu === 'amd'
-                                                                            ? 'bg-[#fab387] text-[#1e1e2e]'
-                                                                            : 'bg-transparent text-[#cdd6f4] hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    AMD
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <button
-                                                    type="button"
-                                                    onClick={applySmartRecommendations}
-                                                    disabled={isRecommendationApplied()}
-                                                    className={`px-4 py-2 rounded-xl text-xs font-extrabold shrink-0 transition-all duration-200 cursor-pointer border-0 w-full sm:w-auto text-center ${
-                                                        isRecommendationApplied()
-                                                            ? 'bg-[#a6e3a1]/20 text-[#a6e3a1] cursor-default'
-                                                            : 'bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] text-[#1e1e2e] hover:scale-105 active:scale-95 shadow-md shadow-[#cba6f7]/10'
-                                                    }`}
-                                                >
-                                                    {isRecommendationApplied() ? '✓ Applica' : t('wizard_smart_rec_apply')}
-                                                </button>
-                                            </div>
-                                        </div>
-                                    )}
+
 
                                     {/* Row-Based Option Selectors */}
                                     <div className="space-y-3.5 md:space-y-5 bg-[#1e1e2e]/30 border border-[#313244]/85 p-3.5 md:p-6 rounded-2xl max-h-[220px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
