@@ -343,7 +343,10 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     dropped_count = initial_len - len(df)
     print(
         f"[Standardize] Dropped {dropped_count:,} records for having more than {MAX_UNKNOWN_THRESHOLD} missing/unknown values.")
-
+    # make that all the apple-m series have that GPU is m1-pro or m1-max or m1-ultra
+    apple_mask = df['CPU'].str.contains('apple-m', case=False, na=False)
+    # 2. Assegnazione
+    df.loc[apple_mask, 'GPU'] = df.loc[apple_mask, 'CPU']
     # ---- Write Parquet ------------------------------------------------------
     df = _clean_for_parquet(df)
     parquet_path.parent.mkdir(parents=True, exist_ok=True)
@@ -352,6 +355,7 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     print(f"[Standardize] Writing {len(df):,} rows ({n_unique:,} unique products) to {parquet_path} ...")
     df.to_parquet(parquet_path, index=False)
     print("[Standardize] Done.")
+
     return len(df)
 
 
