@@ -276,15 +276,15 @@ def _extract_os_ingest(row) -> str:
     return "Unknown"
 
 
-def ingest(csv_path: str | Path, db_path: str | Path) -> int:
+def ingest(parquet_path: str | Path, db_path: str | Path) -> int:
     """
     Load technical specifications, merge with optional affiliate links, and write to SQLite.
     """
-    csv_path = Path(csv_path)
+    parquet_path = Path(parquet_path)
     db_path = Path(db_path)
 
-    print(f"[WithoutStore] Loading specifications from {csv_path} ...")
-    df_specs = pd.read_csv(csv_path, low_memory=False)
+    print(f"[WithoutStore] Loading specifications from {parquet_path} ...")
+    df_specs = pd.read_parquet(parquet_path)
     print(f"[WithoutStore] Loaded {len(df_specs):,} specifications.")
 
     # 1. Standardize specs primary key column to match DB
@@ -373,7 +373,7 @@ def ingest(csv_path: str | Path, db_path: str | Path) -> int:
         df_specs["Specs_Images"] = None
 
     # 8. Check for affiliate links sheet (affiliate_links.csv)
-    affiliate_path = csv_path.parent / "affiliate_links.csv"
+    affiliate_path = parquet_path.parent / "affiliate_links.csv"
     df_offers = None
     if affiliate_path.exists():
         print(f"[WithoutStore] Affiliate sheet found at {affiliate_path}. Merging...")
