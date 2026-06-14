@@ -122,7 +122,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
             </div>
 
             <div className="space-y-2">
-                <div className="flex flex-wrap gap-2 justify-between pt-1">
+                {/* Updated Container: Grid on mobile, Flex on larger screens */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:justify-between pt-1">
                     {budgetPresets.map(preset => {
                         const isActive = filters.budget.max === preset.max;
                         const label = chipLabels[preset.key][language] || chipLabels[preset.key]['en'];
@@ -134,7 +135,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                                     handleBudgetChange('min', '1');
                                     handleBudgetChange('max', preset.max.toString());
                                 }}
-                                className={`flex-1 min-w-[70px] sm:flex-none text-center px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
+                                // Updated Button: Take full grid cell width on mobile, auto width on larger screens
+                                className={`w-full sm:w-auto text-center px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
                                     isActive
                                         ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] font-bold shadow-md shadow-[#cba6f7]/25'
                                         : 'bg-[#313244]/40 border-[#45475a]/50 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/85'

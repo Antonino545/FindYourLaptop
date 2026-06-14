@@ -15,6 +15,7 @@ Slug format (what gets stored in the DB / parquet):
 import re
 import pandas as pd
 
+# Optimized Apple Pattern to catch 'Apple M1', 'M2 Max', 'Apple M3 Ultra', etc.
 APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
 
 PRIMARY_PATTERN = re.compile(
@@ -61,7 +62,9 @@ def extract_cpu_from_title(title, current_cpu_model, brand, year):
     except:
         year = 0
 
-    if brand.lower() == "apple" and year >= 2020:
+    # Stronger Apple Catch: Check brand, or check if 'MacBook' or 'Mac' is in title
+    is_apple_device = brand.lower() == "apple" or "macbook" in title.lower()
+    if is_apple_device and year >= 2020:
         match_apple = APPLE_PATTERN.search(title)
         if match_apple:
             return match_apple.group(0).strip().upper().replace(" ", "")
@@ -94,7 +97,11 @@ def clean_cpu_single(raw: str) -> str | None:
     s = re.sub(r'core-?i(3|5|7|9)', r'i\1', s)
 
     # Apple M-series
-    m = re.search(r'apple\s*(m\d+)(?:\s*(pro|max|ultra))?', s, re.I)
+    m = re.search(r'apple\s*(m[1-9])(?:\s*(pro|max|ultra))?', s, re.I)
+    if not m:
+        # Fallback if just "m1 pro" without "apple"
+        m = re.search(r'\b(m[1-9])(?:\s*(pro|max|ultra))?\b', s, re.I)
+
     if m:
         mnum = m.group(1).upper()
         suffix = m.group(2).title() if m.group(2) else ''
@@ -103,27 +110,17 @@ def clean_cpu_single(raw: str) -> str | None:
     # AMD Ryzen
     s = re.sub(r'(?:amd\s*)?ryzen\s*(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'R\1-\2', s)
 
+    # ... [Keep the rest of your AMD/Intel Regex substitutions exactly the same] ...
+
     # AMD FX
     s = re.sub(r'(?:amd\s*)?fx-?(\d{4})', r'FX-\1', s)
-
-    # AMD A-Series specific models (e.g. A6-9220)
     s = re.sub(r'(?:amd[- \s]*)?a(\d{1,2})-?(\d{4}[a-zA-Z]*)', r'A\1-\2', s)
-
-    # AMD Generic Series Labels (e.g. amd-r-series -> r-series, amd-c-series -> c-series)
     s = re.sub(r'amd[- \s]?(r|a|e|c)[- \s]?series', r'\1-series', s)
-
-    # AMD A-Series general squished (e.g. amda6, amd-a4, amda12, amda9-series -> a6, a4, a12, a9)
     s = re.sub(r'amd[- \s]?a(\d{1,2})(?:[- \s]?series)?', r'A\1', s)
-
-    # AMD E-Series
     s = re.sub(r'(?:amd[- \s]*)?e-?(\d{3,4})', r'E-\1', s)
-
-    # AMD Athlon
     s = re.sub(r'(?:amd\s*)?athlon\s*gold\s*(\d+[a-zA-Z]*)', r'Athlon-Gold-\1', s)
     s = re.sub(r'(?:amd\s*)?athlon\s*silver\s*(\d+[a-zA-Z]*)', r'Athlon-Silver-\1', s)
     s = re.sub(r'(?:amd\s*)?athlon\s*(?:ii\s*)?(\d+[a-zA-Z]*)', r'Athlon-\1', s)
-
-    # Intel Pentium / Celeron cleanup
     s = re.sub(r'celeron\s*-?\s*n?(\d+[a-zA-Z]*)', r'Celeron-N\1', s)
     s = re.sub(r'pentium\s*silver\s*n?(\d+[a-zA-Z]*)', r'Pentium-Silver-N\1', s)
 
@@ -150,11 +147,10 @@ def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -
 
     cpu_val = cleaned.lower()
 
-    # Apply unified regex for Intel i-series variations (covers "i5-family", "intel-core-5")
+    # Apply unified regex for Intel i-series variations
     cpu_val = re.sub(r'\bi([3579])(?:-family)?\b', r'i\1', cpu_val)
     cpu_val = re.sub(r'intel-core-([3579])', r'i\1', cpu_val)
 
-    # Apply notebook replacements (shortened by removing redundant i3/i5/i7 lines)
     replacements = {
         r'pentium-pentium': 'pentium',
         r'celeron-celeron': 'celeron',
@@ -168,7 +164,6 @@ def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -
     for pattern, repl in replacements.items():
         cpu_val = re.sub(pattern, repl, cpu_val)
 
-    # Handle Snapdragon CPUs explicitly
     if 'snapdragon-x-plus' in cpu_val:
         cpu_val = 'snapdragon-x-plus'
     elif 'snapdragon-8cx-gen3' in cpu_val:
@@ -179,12 +174,11 @@ def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -
     cpu_val = cpu_val.strip()
     cpu_val = re.sub(r'-+$', '', cpu_val)
 
-    # if contain inteli make sure tha intel is remove
     if cpu_val.startswith('inteli'):
         cpu_val = cpu_val.replace('inteli', 'i')
     if cpu_val.__str__().lower().__contains__('intel-mobile-cpu'):
         cpu_val = "Unknown"
-
+    cpu_val=cpu_val.replace(' ', '-')
     return cpu_val if cpu_val else None
 
 
@@ -279,3 +273,8 @@ def expand_cpu_for_display(slug: str) -> str:
         return f"AMD Athlon {model}".strip()
 
     return slug.replace("-", " ").title()
+
+# ==========================================
+# NEW: Apple Silicon GPU handling
+# ==========================================
+

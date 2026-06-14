@@ -178,7 +178,7 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
         s.includes('i9') || 
         s.includes('r9') || 
         s.includes('xeon') || 
-        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')))
+        (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')|| s.includes('pro')))
     ) {
         return {
             score: 100,
