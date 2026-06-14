@@ -22,7 +22,8 @@ export interface Laptop {
   Product_code: string;
   Affiliate_link: string;
   Convertible: boolean;
+  MatchReasons?: string[];
+  Tradeoffs?: string[];
 }
-
 
 

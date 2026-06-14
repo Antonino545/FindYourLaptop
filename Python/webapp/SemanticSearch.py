@@ -240,7 +240,62 @@ _TAG_KEYWORDS = {
         'batteria', 'autonomia', 'battery life', 'long battery',
         'lunga autonomia', 'tutto il giorno', 'all day', 'durata',
     ],
+    'touchscreen': [
+        'touchscreen', 'touch screen', 'touch', '2 in 1', '2-in-1',
+        'convertible', 'convertibile', 'stylus', 'penna', 'tablet mode',
+    ],
 }
+
+_UI_TAG_TO_INTENTS = {
+    'gaming': ['gaming'],
+    'dev cad': ['workstation'],
+    'dev & cad': ['workstation'],
+    'development': ['workstation'],
+    'coding': ['workstation'],
+    'design editing': ['creative'],
+    'design & editing': ['creative'],
+    'creative': ['creative'],
+    'office business': ['office'],
+    'office & business': ['office'],
+    'business': ['office', 'professional'],
+    'travel battery': ['portability', 'battery'],
+    'travel & battery': ['portability', 'battery'],
+    'battery life': ['battery', 'portability'],
+    'budget friendly': ['budget'],
+    'high performance': ['power'],
+    'study': ['study'],
+    'student': ['study'],
+    'university': ['study'],
+    'media entertainment': ['media', 'everyday'],
+    'media & entertainment': ['media', 'everyday'],
+    'touch 2 in 1': ['touchscreen'],
+    'touch & 2 in 1': ['touchscreen'],
+    'professional': ['professional'],
+    'everyday': ['everyday'],
+}
+
+
+def normalize_ui_tag(tag):
+    tag = str(tag).lower()
+    tag = re.sub(r'[^\w\s&-]', ' ', tag)
+    tag = tag.replace('-', ' ')
+    tag = re.sub(r'\s+', ' ', tag).strip()
+    return tag
+
+
+def apply_ui_tag_intents(intents, tags):
+    for raw_tag in tags or []:
+        normalized = normalize_ui_tag(raw_tag)
+        for tag_key, intent_names in _UI_TAG_TO_INTENTS.items():
+            if tag_key in normalized:
+                for intent_name in intent_names:
+                    if intent_name in intents:
+                        intents[intent_name] = True
+
+    if intents.get('workstation'):
+        intents['creative'] = False
+
+    return intents
 
 
 def detect_search_intents(query_lower):
@@ -434,6 +489,108 @@ def apply_hybrid_scoring_heuristics(
             df.loc[brand_col.str.contains(b, na=False), 'Score'] += 15.0
 
     return df
+
+
+def build_match_explanations(row, intents, query_lower):
+    reasons = []
+    tradeoffs = []
+
+    def add_reason(text):
+        if text not in reasons and len(reasons) < 4:
+            reasons.append(text)
+
+    def add_tradeoff(text):
+        if text not in tradeoffs and len(tradeoffs) < 2:
+            tradeoffs.append(text)
+
+    ram = pd.to_numeric(pd.Series([row.get('RAM', 0)]), errors='coerce').fillna(0).iloc[0]
+    price = pd.to_numeric(pd.Series([row.get('Price', 0)]), errors='coerce').fillna(0).iloc[0]
+    weight = pd.to_numeric(pd.Series([row.get('ItemWeightKg', 0)]), errors='coerce').fillna(0).iloc[0]
+    screen = pd.to_numeric(pd.Series([row.get('ScreenSize', 0)]), errors='coerce').fillna(0).iloc[0]
+    cpu = str(row.get('CPU', '')).lower()
+    gpu = str(row.get('GPU', '')).lower()
+    os_value = str(row.get('OS', '')).lower()
+    brand = str(row.get('Brand', '')).strip()
+    dedicated = bool(row.get('DedicatedGPU', False))
+    touchscreen = bool(row.get('Touchscreen', False))
+    convertible = bool(row.get('Convertible', False))
+
+    budget_match = re.search(
+        r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|menos de|máximo|presupuesto|presupuesto de|moins de|maximum|budget de|sous|unter|weniger als|maximal|budget von)\s*(?:€|\$)?\s*(\d+)\b',
+        query_lower
+    )
+    if budget_match and price > 0:
+        max_price = float(budget_match.group(1))
+        if price <= max_price:
+            add_reason(f"Within your stated budget (€{int(price)} / €{int(max_price)})")
+
+    if intents.get('gaming'):
+        if dedicated:
+            add_reason("Dedicated GPU for gaming workloads")
+        else:
+            add_tradeoff("Integrated graphics can limit gaming performance")
+        if ram >= 16:
+            add_reason("16GB+ RAM for smoother games and multitasking")
+
+    if intents.get('workstation') or intents.get('creative') or intents.get('power'):
+        if ram >= 16:
+            add_reason("Enough RAM for heavier creative or development work")
+        else:
+            add_tradeoff("RAM may feel tight for heavy multitasking")
+        if dedicated:
+            add_reason("Dedicated graphics help with rendering and GPU tasks")
+        elif intents.get('power') or intents.get('creative'):
+            add_tradeoff("No dedicated GPU for demanding visual workloads")
+        if re.search(r'i7|i9|r7|r9|ultra|m[1234]', cpu):
+            add_reason("Performance-class processor")
+
+    if intents.get('study') or intents.get('office') or intents.get('everyday'):
+        if ram >= 8:
+            add_reason("Good baseline RAM for daily productivity")
+        if price > 0 and price <= 900:
+            add_reason("Reasonable price for school or office use")
+
+    if intents.get('portability') or intents.get('battery'):
+        if 0 < weight <= 1.5:
+            add_reason("Light enough to carry often")
+        elif weight > 1.8:
+            add_tradeoff("Heavier than ideal for daily travel")
+        if screen and screen <= 14.5:
+            add_reason("Compact screen size for portability")
+        if re.search(r'm1|m2|m3|m4|snapdragon|u\b', cpu):
+            add_reason("Efficient processor family for battery life")
+        if re.search(r'hx\b|h\b|i9|ryzen\s*9|r9', cpu):
+            add_tradeoff("High-power CPU may reduce battery life")
+
+    if intents.get('touchscreen'):
+        if touchscreen or convertible:
+            add_reason("Matches the touchscreen or 2-in-1 request")
+        else:
+            add_tradeoff("Does not appear to be touchscreen")
+
+    if brand and brand.lower() in query_lower:
+        add_reason(f"Matches requested brand: {brand}")
+
+    if 'windows' in query_lower and 'windows' in os_value:
+        add_reason("Matches the requested Windows preference")
+    elif re.search(r'\b(mac|macbook|macos)\b', query_lower) and ('mac' in os_value or brand.lower() == 'apple'):
+        add_reason("Matches the requested Apple/macOS preference")
+
+    if not reasons:
+        score = float(row.get('Score', 0) or 0)
+        if score >= 75:
+            add_reason("Strong semantic match for your description")
+        elif score >= 50:
+            add_reason("Decent semantic match for your description")
+        if ram >= 8:
+            add_reason("Balanced baseline specs")
+        if price > 0:
+            add_reason("Available with a listed price")
+
+    return pd.Series({
+        'MatchReasons': reasons,
+        'Tradeoffs': tradeoffs
+    })
 
 
 def translate_and_expand_multilingual(query_lower):
@@ -675,13 +832,93 @@ def extract_and_apply_text_filters(query_lower, df):
     return filtered_df
 
 
-def perform_semantic_search(query, client_filters,tags, df, embedding_model, laptop_embeddings):
+def perform_semantic_search(query, client_filters, tags, df, embedding_model, laptop_embeddings):
     if df is None or df.empty:
         return pd.DataFrame()
 
-    local_tags = translate_and_expand_multilingual(query.lower())
+    df = df.copy()
+    query_lower = query.lower()
+
+    # ==========================================================
+    # 1. PRE-FILTERING PHASE (EXPLICIT UI CLIENT FILTERS)
+    # ==========================================================
+
+    # Create a temporary array index tracker to keep the NumPy embeddings matrix
+    # perfectly synchronized with the filtered pandas DataFrame rows.
+    df['__orig_position'] = np.arange(len(df))
+
+    # Base price cleanup rule
+    price_col = pd.to_numeric(df.get('Price', 0), errors='coerce').fillna(0)
+    df = df[price_col >= 1.0]
+
+    # YOUR EXACT BLOCK PLACED AT THE START:
+    if client_filters:
+        budget = client_filters.get('budget')
+        if budget:
+            min_price = float(budget.get('min', 0))
+            max_price = float(budget.get('max', 100000))
+            df = df[(df['Price'] >= min_price) & (df['Price'] <= max_price)]
+
+        os_val = client_filters.get('os')
+        if os_val:
+            df = df[df['OS'].astype(str).str.contains(os_val, case=False, na=False)]
+
+        ram_val = client_filters.get('ram')
+        if ram_val:
+            try:
+                df = df[df['RAM'].astype(float) == float(ram_val)]
+            except Exception:
+                pass
+
+        storage_val = client_filters.get('storage')
+        if storage_val:
+            df = df[df['Storage'].astype(str).str.contains(storage_val, case=False, na=False)]
+
+        cpu_val = client_filters.get('processor')
+        if cpu_val:
+            cpu_val_str = str(cpu_val).lower().strip().replace('ryzen', 'r') if str(cpu_val).lower().strip().startswith(
+                'ryzen') else str(cpu_val).lower().strip()
+            df = df[df['CPU'].astype(str).str.contains(cpu_val_str, case=False, na=False)]
+
+        gpu_val = client_filters.get('graphics')
+        if gpu_val:
+            gpu_val_lower = str(gpu_val).lower().strip()
+            gpu_filters = SCORING_HEURISTICS.get("gpu_filters", {})
+            if gpu_val_lower in gpu_filters:
+                df = df[
+                    df['GPU'].astype(str).str.contains(gpu_filters[gpu_val_lower], case=False, na=False, regex=True)]
+            else:
+                df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
+
+        store_val = client_filters.get('store')
+        if store_val:
+            df = df[df['Store'].astype(str).str.contains(store_val, case=False, na=False)]
+
+    if df.empty:
+        return pd.DataFrame()
+
+    # Synchronize the NumPy embedding matrix to match the newly filtered DataFrame
+    remaining_positions = df['__orig_position'].values
+    laptop_embeddings = laptop_embeddings[remaining_positions]
+
+    # Drop the temporary column so it doesn't pollute final outputs
+    df.drop(columns=['__orig_position'], inplace=True)
+
+    # ==========================================================
+    # 2. SEMANTIC SEARCH & HEURISTIC WORKLOADS (Now much faster!)
+    # ==========================================================
+    local_tags = translate_and_expand_multilingual(query_lower)
+    ui_tags = [normalize_ui_tag(tag) for tag in tags if isinstance(tag, str)]
+
+    ui_tag_terms = []
+    for tag in ui_tags:
+        normalized_tag = tag.replace('&', ' ')
+        ui_tag_terms.extend(normalized_tag.split())
+
     if local_tags:
-        expanded_query = f"{query} {' '.join(local_tags)}"
+        expanded_query = f"{query} {' '.join(local_tags)} {' '.join(ui_tag_terms)}"
+    elif ui_tag_terms:
+        expanded_query = f"{query} {' '.join(ui_tag_terms)}"
     else:
         expanded_query = query
 
@@ -725,7 +962,7 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
         if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
             df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
 
-    intents = detect_search_intents(query_lower)
+    intents = apply_ui_tag_intents(detect_search_intents(query_lower), ui_tags)
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
     sh = SCORING_HEURISTICS
@@ -742,8 +979,13 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
     #  Design & Editing    creative        Creative
     #  Office & Business   office          Office
     #  Travel & Battery    portability     Travel
-    #  Budget Friendly     budget          (score-only, no rigid cocos)
-    #  High Performance    power           (score-only, no rigid cocos)
+    #  Study               study           Education
+    #  Media               media           Everyday
+    #  Professional        professional    Professional
+    #  Everyday            everyday        Everyday
+    #  Battery             battery         Travel
+    #  Budget Friendly     budget          Everyday (soft/safe)
+    #  High Performance    power           Workstation (soft/safe)
     # ------------------------------------------------------------------
 
     # TAG: Gaming → cocos "Gaming"
@@ -795,6 +1037,10 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
     if intents['office']:
         df = apply_cocos_rigid_filters_safe(df, 'Office', base_dir)
 
+    # TAG: Media & Entertainment → cocos "Everyday"
+    if intents['media']:
+        df = apply_cocos_rigid_filters_safe(df, 'Everyday', base_dir)
+
     # Internal: professional → cocos "Professional"
     if intents['professional']:
         df = apply_cocos_rigid_filters_safe(df, 'Professional', base_dir)
@@ -803,11 +1049,17 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
     if intents['everyday']:
         df = apply_cocos_rigid_filters_safe(df, 'Everyday', base_dir)
 
-    # TAG: Budget Friendly — no rigid cocos filter; handled fully by scoring heuristics
-    # (apply_hybrid_scoring_heuristics already boosts affordable + penalises expensive)
+    # TAG: Battery Life → cocos "Travel"
+    if intents['battery'] and not intents['portability']:
+        df = apply_cocos_rigid_filters_safe(df, 'Travel', base_dir)
 
-    # TAG: High Performance — no rigid cocos filter; handled fully by scoring heuristics
-    # (power intent already penalises weak CPUs/GPUs and boosts high-end specs)
+    # TAG: Budget Friendly → cocos "Everyday" as a safe broad baseline, then scoring handles price.
+    if intents['budget'] and not any([intents['gaming'], intents['workstation'], intents['creative'], intents['professional']]):
+        df = apply_cocos_rigid_filters_safe(df, 'Everyday', base_dir)
+
+    # TAG: High Performance → Workstation if the user did not already imply a stronger domain.
+    if intents['power'] and not any([intents['gaming'], intents['workstation'], intents['creative'], intents['professional']]):
+        df = apply_cocos_rigid_filters_safe(df, 'Workstation', base_dir)
 
     if intents['touchscreen'] and 'Touchscreen' in df.columns:
         ts_filtered = df[safe_bool(df['Touchscreen'])]
@@ -837,47 +1089,6 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
 
     df['Score'] = df['Score'].clip(0.0, 100.0).round(2)
 
-    if client_filters:
-        budget = client_filters.get('budget')
-        if budget:
-            min_price = float(budget.get('min', 0))
-            max_price = float(budget.get('max', 100000))
-            df = df[(df['Price'] >= min_price) & (df['Price'] <= max_price)]
-
-        os_val = client_filters.get('os')
-        if os_val:
-            df = df[df['OS'].astype(str).str.contains(os_val, case=False, na=False)]
-
-        ram_val = client_filters.get('ram')
-        if ram_val:
-            try:
-                df = df[df['RAM'].astype(float) == float(ram_val)]
-            except Exception:
-                pass
-
-        storage_val = client_filters.get('storage')
-        if storage_val:
-            df = df[df['Storage'].astype(str).str.contains(storage_val, case=False, na=False)]
-
-        cpu_val = client_filters.get('processor')
-        if cpu_val:
-            cpu_val_str = str(cpu_val).lower().strip().replace('ryzen', 'r') if str(cpu_val).lower().strip().startswith(
-                'ryzen') else str(cpu_val).lower().strip()
-            df = df[df['CPU'].astype(str).str.contains(cpu_val_str, case=False, na=False)]
-
-        gpu_val = client_filters.get('graphics')
-        if gpu_val:
-            gpu_val_lower = str(gpu_val).lower().strip()
-            gpu_filters = SCORING_HEURISTICS.get("gpu_filters", {})
-            if gpu_val_lower in gpu_filters:
-                df = df[
-                    df['GPU'].astype(str).str.contains(gpu_filters[gpu_val_lower], case=False, na=False, regex=True)]
-            else:
-                df = df[df['GPU'].astype(str).str.contains(gpu_val, case=False, na=False)]
-
-        store_val = client_filters.get('store')
-        if store_val:
-            df = df[df['Store'].astype(str).str.contains(store_val, case=False, na=False)]
 
     # ---------------------------------------------------------
     # EXPLICIT BRAND INCLUSION (Fixing English_4: Mac Lock-In)
@@ -931,5 +1142,8 @@ def perform_semantic_search(query, client_filters,tags, df, embedding_model, lap
     df['Price_is_zero'] = (df['Price'] == 0.0).astype(int)
     df.sort_values(by=['Score', 'Price_is_zero', 'Price', 'Year'], ascending=[False, True, True, False], inplace=True)
     df.drop(columns=['Price_is_zero'], inplace=True, errors='ignore')
+
+    explanations = df.apply(lambda row: build_match_explanations(row, intents, query_lower), axis=1)
+    df = pd.concat([df, explanations], axis=1)
 
     return df.copy()
