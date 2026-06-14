@@ -17,7 +17,9 @@ import {
     RotateCcw,
     ShoppingCart,
     ExternalLink,
-    X
+    X,
+    CheckCircle2,
+    AlertTriangle
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
@@ -515,6 +517,71 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         </div>
     );
 
+    const renderMatchExplanation = () => {
+        const reasons = Array.isArray(laptop.MatchReasons) ? laptop.MatchReasons.filter(Boolean).slice(0, 3) : [];
+        const tradeoffs = Array.isArray(laptop.Tradeoffs) ? laptop.Tradeoffs.filter(Boolean).slice(0, 2) : [];
+
+        if (reasons.length === 0 && tradeoffs.length === 0) {
+            return null;
+        }
+
+        const title = language === 'it'
+            ? 'Perché è adatto'
+            : language === 'es'
+            ? 'Por qué encaja'
+            : language === 'fr'
+            ? 'Pourquoi il convient'
+            : language === 'de'
+            ? 'Warum es passt'
+            : 'Why it matches';
+
+        const tradeoffTitle = language === 'it'
+            ? 'Da valutare'
+            : language === 'es'
+            ? 'A considerar'
+            : language === 'fr'
+            ? 'À vérifier'
+            : language === 'de'
+            ? 'Zu beachten'
+            : 'Tradeoffs';
+
+        return (
+            <div className="rounded-2xl bg-[#11111b]/35 border border-[#313244]/55 p-3.5 space-y-2">
+                {reasons.length > 0 && (
+                    <div>
+                        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#a6e3a1] font-extrabold mb-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>{title}</span>
+                        </div>
+                        <div className="space-y-1">
+                            {reasons.map((reason, index) => (
+                                <p key={`reason-${index}`} className="text-xs text-[#cdd6f4] leading-relaxed">
+                                    {reason}
+                                </p>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {tradeoffs.length > 0 && (
+                    <div className={reasons.length > 0 ? 'border-t border-[#313244]/45 pt-2' : ''}>
+                        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#f9e2af] font-extrabold mb-1.5">
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                            <span>{tradeoffTitle}</span>
+                        </div>
+                        <div className="space-y-1">
+                            {tradeoffs.map((tradeoff, index) => (
+                                <p key={`tradeoff-${index}`} className="text-xs text-[#bac2de] leading-relaxed">
+                                    {tradeoff}
+                                </p>
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </div>
+        );
+    };
+
     const renderSpecsGrid = () => {
         const availableSpecs = specs.filter(spec => isSpecAvailable(laptop[spec.key]));
         const cpuSpec = availableSpecs.find(spec => spec.key === 'CPU');
@@ -749,6 +816,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
 
                     {renderTitle()}
                     {renderPriceAndActionRow()}
+                    {renderMatchExplanation()}
 
                     {/* Specifications Mode Toggle */}
                     <div className="flex justify-center p-0.5 rounded-xl bg-[#11111b]/55 border border-[#313244]/50 select-none mt-2">
