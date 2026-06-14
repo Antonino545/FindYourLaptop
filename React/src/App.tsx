@@ -285,12 +285,6 @@ function MainApp() {
                                         />
                                     </div>
 
-                                    {/* Loading Spinner */}
-                                    {loading && (
-                                        <div className="w-full flex justify-center my-8">
-                                            <LoadingSpinner />
-                                        </div>
-                                    )}
 
 
                                     {/* Selected filters summary */}
@@ -299,6 +293,13 @@ function MainApp() {
                                         categories={CategoryData.categories}
                                         filters={filters}
                                     />
+                                    {/* Loading Spinner */}
+                                    {loading && (
+                                        <div className="w-full flex justify-center my-8">
+                                            <LoadingSpinner />
+                                        </div>
+                                    )}
+
                                     {/* Results Section */}
                                     <LaptopResults comparisonList={comparisonList} onToggleCompare={handleToggleCompare} />
                                     <Footer onShowTab={handleOpenTermsTab} />
