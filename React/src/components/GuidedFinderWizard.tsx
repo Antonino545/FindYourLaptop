@@ -124,7 +124,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         : selectedCategories.primary !== null;
 
     const isProgressiveVisible = isIntentValid || showAdvancedSpecs;
-
     // Rotating placeholders logic (every 3 seconds)
     useEffect(() => {
         if (searchMode === 'semantic') {
@@ -147,11 +146,20 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             setIsCounting(true);
             try {
                 let laptops: any[] = [];
+                // Update this section inside the fetchLiveCount useEffect
+                // Inside fetchLiveCount in GuidedFinderWizard.tsx
                 if (searchMode === 'semantic') {
+                    // 1. Get the tags
+                    const tags = getDetectedTags(semanticQuery);
+                    // 2. Extract clean labels
+                    const tagLabels = tags.map(tag => tag.label.replace(/[🎮💻🎨📁🔋🏷️🚀]/g, '').trim());
+
+                    // 3. Pass tags as a third argument
                     const finalQuery = semanticQuery.trim() || "laptop";
-                    laptops = await fetchLaptopsSemantic(finalQuery, filters);
+                    laptops = await fetchLaptopsSemantic(finalQuery, filters, tagLabels);
+
                     laptops = filterLaptopsByAdvanced(laptops, filters);
-                } else {
+                }else {
                     if (selectedCategories.primary) {
                         laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
                         laptops = filterLaptopsByBudget(laptops, filters.budget);

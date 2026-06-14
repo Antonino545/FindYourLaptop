@@ -2,129 +2,113 @@
 pipeline/parsers/gpu.py
 ------------------------
 Extract and normalize GPU model from raw fields and titles.
+Properly distinguishes between Dedicated and Integrated GPUs while
+preserving the specific model name for integrated graphics (e.g., Vega 8).
 """
 
 import re
 import pandas as pd
 
-def extract_gpu_from_title(title, current_gpu_model):
-    if not isinstance(title, str):
-        title = str(title)
-    
-    gpu_patterns = [
-        r"(GTX|RTX|MX)\s*\d{2,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
-        r"(GT)\s*\d{3,4}(\s*Ti|\s*Super|\s*Mobile)?[A-Z]?(\s*\((\d+)\s*GB\))?",
-        r"(Quadro\s*[A-Z]*\d{3,4})",
-        r"(Radeon\s*(RX|Pro|Vega)\s*\d{3,4}(\s*M|Mobile|XT)?)",
-    ]
+# Patterns that indicate a true Dedicated GPU
+# (Acronyms are strictly clean here because we pre-normalize the string)
+DEDICATED_PATTERNS = [
+    # Nvidia RTX, GTX, MX series
+    r"\b((?:RTX|GTX|MX)\s*-?\s*[A-Z]?\d{2,4}\s*(?:Ti|Super|Mobile|Ada)?)\b",
+    # Older Nvidia GT series
+    r"\b(GT\s*-?\s*\d{3,4}\s*(?:Ti|Super|Mobile)?)\b",
+    # Nvidia Quadro
+    r"\b(Quadro\s*(?:RTX)?\s*[A-Z]?\d{3,4})\b",
+    # AMD Radeon RX & Pro Dedicated Mobile
+    r"\b((?:AMD\s*)?Radeon\s*(?:RX|Pro)\s*\d{3,4}\s*(?:M|S|XT)?)\b",
+    # Intel Arc Dedicated
+    r"\b((?:Intel\s*)?Arc\s*[A-Z]\d{3}\s*M?)\b"
+]
 
-    full_pattern = "|".join(gpu_patterns)
-    match = re.search(full_pattern, title, flags=re.IGNORECASE)
+# Patterns that indicate an Integrated GPU.
+INTEGRATED_PATTERNS = [
+    # AMD Vega Series
+    r"\b((?:AMD\s*)?Radeon\s*(?:RX\s*)?Vega\s*\d+)\b",
+    # AMD R-Series
+    r"\b((?:AMD\s*)?Radeon\s*R[34579])\b",
+    # AMD Modern Integrated
+    r"\b((?:AMD\s*)?Radeon\s*\d{3}M)\b",
+    # AMD Generic
+    r"\b(AMD\s*Radeon\s*Graphics)\b",
+    r"\b(AMD\s*Radeon)\b",
+    r"\b(Radeon\s*Graphics)\b",
+    # Intel Integrated
+    r"\b((?:Intel\s*)?Iris\s*Xe(?:\s*Graphics)?)\b",
+    r"\b((?:Intel\s*)?UHD\s*(?:Graphics)?(?:\s*\d{3,4})?)\b",
+    r"\b((?:Intel\s*)?HD\s*(?:Graphics)?(?:\s*\d{3,4})?)\b",
+    r"\b(Intel\s*Graphics)\b",
+    # Apple
+    r"\b(Apple\s*M[1-9]\s*(?:Pro|Max|Ultra)?\s*(?:GPU|Graphics)?)\b"
+]
 
-    if match:
-        gpu_model = match.group(0).strip().upper()
-        gpu_model = re.sub(r'[()]', '', gpu_model)
-        gpu_model = re.sub(r'\s+', '-', gpu_model)
-        gpu_model = re.sub(r'(GTX|RTX)(?!-)', r'\1-', gpu_model)
-        gpu_model = re.sub(r'TI(?!-)|-TI', '-TI', gpu_model)
-        gpu_model = gpu_model.lower()
-        if gpu_model.__contains__("rtx") or gpu_model.__contains__("gtx") or gpu_model.__contains__(
-                "mx") or gpu_model.__contains__("gt") or gpu_model.__contains__("quadro") or gpu_model.__contains__(
-            "geforce"):
-            return "NVIDIA-" + gpu_model
-        return gpu_model
 
-    return current_gpu_model
+def _clean_slug(text: str) -> str:
+    """Standardizes spacing and casing for the database slug."""
+    s = text.upper().strip()
+
+    # Replace any spaces with dashes
+    s = re.sub(r'\s+', '-', s)
+
+    # Ensure families have a dash (GTX1650 -> GTX-1650)
+    s = re.sub(r'(GTX|RTX|MX|GT|RX)(?!-)', r'\1-', s)
+
+    # Fix Ti suffix spacing (GTX-1650TI -> GTX-1650-TI)
+    s = re.sub(r'TI(?!-)|-TI$', '-TI', s)
+
+    # Clean up any accidental double dashes
+    s = re.sub(r'-+', '-', s)
+    # fix gt-x-1650 -> GTX-1650
+    s = re.sub(r'GT[-\s]*X', 'GTX', s)
+    s = re.sub(r'RT[-\s]*X', 'GTX', s)
+
+
+    return s.lower()
 
 
 def parse_gpu(raw_gpu, title: str = "") -> tuple[str, bool]:
     """
     Extract the GPU model slug and return (gpu_slug, dedicated_gpu_bool).
     """
-    extracted = extract_gpu_from_title(title, raw_gpu)
-    
-    if pd.isnull(extracted) or str(extracted).lower() in ('nan', 'none', ''):
-        gpu_val = 'integrated'
-    else:
-        gpu_val = str(extracted).lower().strip()
+    if pd.isna(raw_gpu): raw_gpu = ""
+    if pd.isna(title): title = ""
 
-    # Pre-clean formatting: replace spaces with dashes, convert to lowercase
-    gpu_val = gpu_val.replace(' ', '-')
-    gpu_val = re.sub(r'-+', '-', gpu_val).strip('-')
+    search_text = f"{str(raw_gpu)} {str(title)}"
 
-    # Define lists of patterns/keywords that signify integrated or CPU leakage
-    cpu_keywords = [
-        r'celeron', r'pentium', r'atom', r'ryzen', r'core', r'i3', r'i5', r'i7', r'i9', r'n4000', r'n4020',
-        r'n4120', r'n5095', r'n5030', r'j3455', r'j4105', r'8250u', r'8265u', r'1135g7', r'1195g7', r'6300u',
-        r'8350u', r'8365u', r'8650u', r'8665', r'6600u', r'6820', r'7500', r'7600u', r'8565u', r'7200',
-        r'7300u', r'exynos', r'z8350', r'm3-8100y', r'dual-core', r'1005g1'
-    ]
-    
-    integrated_keywords = [
-        r'integrated', r'integreted', r'intergrated', r'ntegrated', r'graphics', r'graphic',
-        r'gma', r'hd', r'uhd', r'iris', r'xe', r'qm77', r'shared', r'uma', r'built-in', r'embedded',
-        r'apple', r'm1', r'm2', r'm3', r'arm', r'mali', r'mediatek', r'powervr', r'lollipop',
-        r'chrome', r'default_no_selection_value', r'unknown', r'no', r'other', r'posterior-de-2.0-mp',
-        r'ddr5', r'gddr5', r'hp-15', r'hp-pavilion', r'inspiron', r'lcd', r'led-ips', r'ips',
-        r'windows', r'google', r'^gt\d{2}\b'
-    ]
+    # 1. PRE-NORMALIZE FRACTURED ACRONYMS
+    # Aggressively stitch together messy typos before applying patterns.
+    # This turns "gt-x-1650" or "g t x" instantly into "GTX"
+    search_text = re.sub(r'(?i)r[-\s_]*t[-\s_]*x', 'RTX', search_text)
+    search_text = re.sub(r'(?i)g[-\s_]*t[-\s_]*x', 'GTX', search_text)
+    search_text = re.sub(r'(?i)\bm[-\s_]*x\b', 'MX', search_text)
+    search_text = re.sub(r'(?i)\br[-\s_]*x\b', 'RX', search_text)
+    search_text = re.sub(r'(?i)\bg[-\s_]*t\b', 'GT', search_text)
 
-    # Check if GPU is just "intel" or is general Intel integrated graphics
-    # If the gpu_val contains "intel" and does not contain "arc" (Intel Arc is dedicated)
-    if 'intel' in gpu_val and 'arc' not in gpu_val:
-        gpu_val = 'integrated'
+    # 2. Replace remaining dashes/underscores with spaces for smooth regex matching
+    search_text = search_text.replace('-', ' ').replace('_', ' ')
 
-    # If the gpu_val is exactly "intel" (failsafe)
-    if gpu_val == 'intel':
-        gpu_val = 'integrated'
+    # 3. Search for a Dedicated GPU
+    for pat in DEDICATED_PATTERNS:
+        match = re.search(pat, search_text, re.IGNORECASE)
+        if match:
+            return _clean_slug(match.group(1)), True
 
-    # Check CPU leaks
-    for kw in cpu_keywords:
-        if re.search(kw, gpu_val, re.IGNORECASE):
-            gpu_val = 'integrated'
-            break
+    # 4. Search for known Integrated GPUs to preserve their name
+    for pat in INTEGRATED_PATTERNS:
+        match = re.search(pat, search_text, re.IGNORECASE)
+        if match:
+            return _clean_slug(match.group(1)), False
 
-    # Check other integrated/non-GPU terms
-    for kw in integrated_keywords:
-        if re.search(kw, gpu_val, re.IGNORECASE):
-            gpu_val = 'integrated'
-            break
+    # 5. Catch exact standalone strings
+    raw_clean = str(raw_gpu).strip().lower()
+    if raw_clean in ('amd', 'intel', 'integrated'):
+        return raw_clean, False
 
-    # Standardize dedicated GPU cleanups
-    gpu_val = gpu_val.replace('geforce-', '')
-    gpu_val = gpu_val.replace('nvidia-', '')
-    
-    # Clean up prefix/suffix and normalize GPU names
-    while True:
-        prev = gpu_val
-        gpu_val = re.sub(r'^(?:nvidia|geforce|dedicated|the-latest|graphics|laptops|‎)[-\s]?', '', gpu_val, flags=re.IGNORECASE)
-        if gpu_val == prev:
-            break
-
-    # Normalize ti suffix spacing (e.g. 3050ti -> 3050-ti)
-    gpu_val = re.sub(r'(\d+)(ti)\b', r'\1-\2', gpu_val, flags=re.IGNORECASE)
-
-    while True:
-        prev = gpu_val
-        gpu_val = re.sub(r'(?:-graphics|-laptop-gpu|-laptop|-gpu|-with-.*|-max-q.*)$', '', gpu_val, flags=re.IGNORECASE)
-        if gpu_val == prev:
-            break
-
-    # If there are commas or messy text like boost/power
-    if ',' in gpu_val or 'boost' in gpu_val or 'clock' in gpu_val or 'power' in gpu_val or len(gpu_val) > 40:
-        m = re.search(r'(rtx|gtx|mx|radeon|rx|vega|arc|celeron|uhd|iris)[-\s]?\d{3,4}(?:[-\s]?ti)?', gpu_val, re.IGNORECASE)
-        if m:
-            gpu_val = m.group(0).lower().replace(' ', '-')
-            
-    # Final dash clean up
-    gpu_val = re.sub(r'-+', '-', gpu_val).strip('-')
-    
-    if gpu_val in ('nan', 'none', '', 'intel'):
-        gpu_val = 'integrated'
-        
-    dedicated_gpu = gpu_val != 'integrated'
-    
-    return gpu_val, dedicated_gpu
+    # 6. Fallback if nothing is found
+    return "integrated", False
 
 
 def format_gpu_for_display(gpu_slug: str, vram: str | None = None) -> str:
@@ -134,14 +118,31 @@ def format_gpu_for_display(gpu_slug: str, vram: str | None = None) -> str:
     if not gpu_slug or gpu_slug == "integrated":
         return "Integrated Graphics"
 
-    name = gpu_slug.replace("-", " ").upper()
-    # Re-add known brand prefixes
-    if name.startswith("RTX") or name.startswith("GTX") or name.startswith("MX") or name.startswith("QUADRO") or name.startswith("GT "):
+    # Start by replacing dashes and capitalizing words
+    name = gpu_slug.replace("-", " ").title()
+
+    # Fix specific casing that .title() messes up
+    replacements = {
+        "Amd": "AMD",
+        "Rtx": "RTX",
+        "Gtx": "GTX",
+        "Mx": "MX",
+        "Rx": "RX",
+        "Gt ": "GT ",
+        "Uhd": "UHD",
+        "Hd ": "HD ",
+        "Ti": "Ti"
+    }
+    for old, new in replacements.items():
+        name = name.replace(old, new)
+
+    # Re-add brands if they are missing
+    if name.startswith("RTX") or name.startswith("GTX") or name.startswith("MX") or name.startswith(
+            "Quadro") or name.startswith("GT "):
         name = "NVIDIA " + name
-    elif name.startswith("RADEON") or name.startswith("RX"):
-        name = "AMD " + name
-    elif name.startswith("ARC"):
-        name = "Intel " + name
+    elif name.startswith("RX ") or name.startswith("Radeon"):
+        if not name.startswith("AMD"):
+            name = "AMD " + name
 
     if vram:
         name = f"{name} {vram}"

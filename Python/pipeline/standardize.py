@@ -210,9 +210,9 @@ def _clean_for_parquet(df: pd.DataFrame) -> pd.DataFrame:
 def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     """
     Read raw records from laptops.db, apply all parsers, categorize,
-    apply final storage cleaning, and write exactly 26 columns to Parquet.
+    apply final storage cleaning, filter poor-quality records, and write to Parquet.
     """
-    db_path      = Path(db_path)
+    db_path = Path(db_path)
     parquet_path = Path(parquet_path)
 
     if not db_path.exists():
@@ -222,6 +222,8 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     print(f"[Standardize] Loading records from {db_path} ...")
     conn = sqlite3.connect(db_path)
     df = pd.read_sql_query("SELECT * FROM laptops", conn)
+    # remove old computer
+    df = df[df['Year'] >= 2019]
     conn.close()
     print(f"[Standardize] Loaded {len(df):,} records.")
 
@@ -233,6 +235,7 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
 
     # ---- Clean Resolution ---------------------------------------------------
     print("[Standardize] Cleaning screen resolution ...")
+
     def _clean_res(val):
         if pd.isnull(val):
             return None
@@ -247,46 +250,29 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
 
     # ---- Normalize Brands ---------------------------------------------------
     print("[Standardize] Normalizing brand names ...")
+
     def _clean_brand(val):
         if pd.isnull(val):
             return "Unknown"
         b = str(val).strip().lower()
-        if b.startswith("lenovo"):
-            return "Lenovo"
-        if b.startswith("asus"):
-            return "ASUS"
-        if b.startswith("dell"):
-            return "Dell"
-        if b.startswith("hp"):
-            return "HP"
-        if b.startswith("acer"):
-            return "Acer"
-        if b.startswith("samsung"):
-            return "Samsung"
-        if b.startswith("apple") or b == "macbook":
-            return "Apple"
-        if b.startswith("gigabyte"):
-            return "GIGABYTE"
-        if b.startswith("alienware"):
-            return "Alienware"
-        if b.startswith("toshiba"):
-            return "Toshiba"
-        if b.startswith("msi"):
-            return "MSI"
-        if b.startswith("razer"):
-            return "Razer"
-        if b.startswith("lg"):
-            return "LG"
-        if b.startswith("microsoft"):
-            return "Microsoft"
-        if b.startswith("huawei"):
-            return "Huawei"
-        if b.startswith("dynabook"):
-            return "Dynabook"
-        if b.startswith("jumper"):
-            return "Jumper"
-        if b.startswith("gateway"):
-            return "Gateway"
+        if b.startswith("lenovo"): return "Lenovo"
+        if b.startswith("asus"): return "ASUS"
+        if b.startswith("dell"): return "Dell"
+        if b.startswith("hp"): return "HP"
+        if b.startswith("acer"): return "Acer"
+        if b.startswith("samsung"): return "Samsung"
+        if b.startswith("apple") or b == "macbook": return "Apple"
+        if b.startswith("gigabyte"): return "GIGABYTE"
+        if b.startswith("alienware"): return "Alienware"
+        if b.startswith("toshiba"): return "Toshiba"
+        if b.startswith("msi"): return "MSI"
+        if b.startswith("razer"): return "Razer"
+        if b.startswith("lg"): return "LG"
+        if b.startswith("microsoft"): return "Microsoft"
+        if b.startswith("huawei"): return "Huawei"
+        if b.startswith("dynabook"): return "Dynabook"
+        if b.startswith("jumper"): return "Jumper"
+        if b.startswith("gateway"): return "Gateway"
         return str(val).strip()
 
     df["Brand"] = df["Brand"].apply(_clean_brand)
@@ -297,8 +283,8 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
             return val
         return str(val).lower().strip() in ("true", "1", "yes")
 
-    df["Touchscreen"]  = df["Touchscreen"].apply(_to_bool).astype(int)
-    df["Convertible"]  = df["Convertible"].apply(_to_bool).astype(int)
+    df["Touchscreen"] = df["Touchscreen"].apply(_to_bool).astype(int)
+    df["Convertible"] = df["Convertible"].apply(_to_bool).astype(int)
     df["DedicatedGPU"] = df["DedicatedGPU"].apply(_to_bool)
 
     # ---- Physical dimension columns -----------------------------------------
@@ -314,7 +300,7 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     print("[Standardize] Categorizing laptops ...")
     df = categorize(df)
 
-    # ---- Final storage RAM filter (standardize_dataset.py logic) ------------
+    # ---- Final storage RAM filter -------------------------------------------
     print("[Standardize] Running final storage clean pass ...")
     df['Storage'] = df.apply(lambda r: _clean_storage_val(r['Storage'], r['RAM']), axis=1)
 
@@ -325,14 +311,38 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
     df = df[df['CPU'] != 'unknown']
     df = df.dropna(subset=['CPU'])
 
-    # ---- Output exactly the 26 target columns in order ----------------------
+    # ---- Target Columns Selection -------------------------------------------
     target_cols = [
-        "Affiliate_link", "Title", "Images", "Price", "Brand", "CPU", "RAM", "Storage", 
-        "GPU", "DedicatedGPU", "OS", "Resolution", "ScreenSize", "Touchscreen", "Convertible", 
-        "Width", "Length", "Height", "ItemWeight", "BatteryLife", "Store", "Product_code", 
+        "Affiliate_link", "Title", "Images", "Price", "Brand", "CPU", "RAM", "Storage",
+        "GPU", "DedicatedGPU", "OS", "Resolution", "ScreenSize", "Touchscreen", "Convertible",
+        "Width", "Length", "Height", "ItemWeight", "BatteryLife", "Store", "Product_code",
         "Year", "LaptopMeasurements", "ItemWeightKg", "MultiCategories"
     ]
     df = df[target_cols]
+
+    # ---- Filter rows with excessive unknown/NaN data ------------------------
+    print("[Standardize] Filtering out records with too many unknown/NaN values ...")
+
+    # You can adjust this number. If a row has more than 5 unknown columns, it gets dropped.
+    MAX_UNKNOWN_THRESHOLD = 5
+
+    def is_missing_or_unknown(val) -> bool:
+        if pd.isna(val):
+            return True
+        if isinstance(val, str):
+            s = val.lower().strip()
+            # Catch common placeholder strings
+            if s in ('unknown', 'unknown-os', 'none', 'nan', ''):
+                return True
+        return False
+
+    # Apply the check across all elements and count the Trues per row
+    unknown_counts = df.map(is_missing_or_unknown).sum(axis=1)
+    initial_len = len(df)
+    df = df[unknown_counts <= MAX_UNKNOWN_THRESHOLD]
+    dropped_count = initial_len - len(df)
+    print(
+        f"[Standardize] Dropped {dropped_count:,} records for having more than {MAX_UNKNOWN_THRESHOLD} missing/unknown values.")
 
     # ---- Write Parquet ------------------------------------------------------
     df = _clean_for_parquet(df)
