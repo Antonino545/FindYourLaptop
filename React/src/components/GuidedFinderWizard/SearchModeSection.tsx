@@ -97,14 +97,14 @@ const SearchModeSection = ({
             {searchMode === 'semantic' ? (
                 <div className="space-y-4">
                     <div className="grid grid-cols-[auto_1fr_auto] items-end bg-[#1e1e2e]/60 border border-[#313244]/80 focus-within:border-[#cba6f7]/80 rounded-[20px] px-4 py-3 shadow-inner focus-within:shadow-[0_0_20px_rgba(203,166,247,0.08)] transition-all duration-300 backdrop-blur-md">
-                        <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] mb-1">
+                        <div className="shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] mb-1">
                             <Search className="w-5 h-5" />
                         </div>
                         <textarea
                             ref={textareaRef}
                             rows={1}
                             maxLength={500}
-                            className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words"
+                            className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
                             placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
                             value={semanticQuery}
                             onChange={(event) => setSemanticQuery(event.target.value)}
