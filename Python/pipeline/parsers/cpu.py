@@ -8,6 +8,8 @@ Slug format (what gets stored in the DB / parquet):
     r5-3500u        AMD Ryzen 5 3500U
     i7-12700h       Intel Core i7-12700H
     apple-m2-pro    Apple M2 Pro
+    a12             AMD A12
+    r-series        AMD R-Series
 """
 
 import re
@@ -20,6 +22,9 @@ PRIMARY_PATTERN = re.compile(
     r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
     r"i[3579][- ]?\d{4}[A-Z]?|"
     r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
+    r"AMD[- \s]*FX[- ]?\d{4}|"
+    r"AMD[- \s]*(?:Phenom|Sempron|Turion)\s*(?:II)?\s*[a-zA-Z0-9-]*|"
+    r"AMD[- \s]*E[- ]?\d{3,4}|"
     r"Celeron\s*\d{4}[A-Z]?|"
     r"Celeron\s*N\d{4}|"
     r"Intel\s*Core\s*m\d|"
@@ -27,12 +32,12 @@ PRIMARY_PATTERN = re.compile(
     r"Snapdragon\s*\d+(?:cx|Gen)?\s*\d?|"
     r"Exynos\s*\d+|"
     r"PowerPC\s*G4|"
-    r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?|"
-    r"AMD\s*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U|"
+    r"AMD[- \s]*Athlon\s*(?:Gold|Silver)\s*\d{3,4}U|"
     r"Intel\s*Core\s*H\s*Series|"
     r"Intel\s*Pentium\s*Silver\s*N\d{4}|"
-    r"AMD\s*A[4-9]-Series|"
-    r"AMD\s*A(?:10|12|13|14|8|9|6|4|2|1))",
+    r"AMD[- \s]?[RAEC][- \s]?Series|"  # Captures: AMD-R-Series, AMD-A-Series, amd-c-series
+    r"AMD[- \s]?A\d{1,2}(?:[- \s]?Series)?|"  # Captures: AMDA6, AMD-A12, amda9-series
+    r"A(?:10|12|13|14|8|9|6|4|2|1)[- ]?\d{3,4}[A-Z]?)",
     re.IGNORECASE
 )
 
@@ -79,7 +84,7 @@ def clean_cpu_single(raw: str) -> str | None:
         return None
     s = str(raw).strip().lower()
 
-    # Strip anything starting from an opening parenthesis (e.g. "R5 7430u (r7 000 Series" -> "R5 7430u")
+    # Strip anything starting from an opening parenthesis
     s = re.sub(r'\s*\(.*$', '', s)
 
     # Handle Intel Core Ultra
@@ -97,10 +102,26 @@ def clean_cpu_single(raw: str) -> str | None:
 
     # AMD Ryzen
     s = re.sub(r'(?:amd\s*)?ryzen\s*(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'R\1-\2', s)
+
+    # AMD FX
+    s = re.sub(r'(?:amd\s*)?fx-?(\d{4})', r'FX-\1', s)
+
+    # AMD A-Series specific models (e.g. A6-9220)
+    s = re.sub(r'(?:amd[- \s]*)?a(\d{1,2})-?(\d{4}[a-zA-Z]*)', r'A\1-\2', s)
+
+    # AMD Generic Series Labels (e.g. amd-r-series -> r-series, amd-c-series -> c-series)
+    s = re.sub(r'amd[- \s]?(r|a|e|c)[- \s]?series', r'\1-series', s)
+
+    # AMD A-Series general squished (e.g. amda6, amd-a4, amda12, amda9-series -> a6, a4, a12, a9)
+    s = re.sub(r'amd[- \s]?a(\d{1,2})(?:[- \s]?series)?', r'A\1', s)
+
+    # AMD E-Series
+    s = re.sub(r'(?:amd[- \s]*)?e-?(\d{3,4})', r'E-\1', s)
+
     # AMD Athlon
     s = re.sub(r'(?:amd\s*)?athlon\s*gold\s*(\d+[a-zA-Z]*)', r'Athlon-Gold-\1', s)
     s = re.sub(r'(?:amd\s*)?athlon\s*silver\s*(\d+[a-zA-Z]*)', r'Athlon-Silver-\1', s)
-    s = re.sub(r'(?:amd\s*)?athlon\s*(\d+[a-zA-Z]*)', r'Athlon-\1', s)
+    s = re.sub(r'(?:amd\s*)?athlon\s*(?:ii\s*)?(\d+[a-zA-Z]*)', r'Athlon-\1', s)
 
     # Intel Pentium / Celeron cleanup
     s = re.sub(r'celeron\s*-?\s*n?(\d+[a-zA-Z]*)', r'Celeron-N\1', s)
@@ -129,18 +150,19 @@ def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -
 
     cpu_val = cleaned.lower()
 
-    # Apply notebook replacements
+    # Apply unified regex for Intel i-series variations (covers "i5-family", "intel-core-5")
+    cpu_val = re.sub(r'\bi([3579])(?:-family)?\b', r'i\1', cpu_val)
+    cpu_val = re.sub(r'intel-core-([3579])', r'i\1', cpu_val)
+
+    # Apply notebook replacements (shortened by removing redundant i3/i5/i7 lines)
     replacements = {
         r'pentium-pentium': 'pentium',
         r'celeron-celeron': 'celeron',
-        r'intel-core-7': 'i7',
-        r'intel-core-5': 'i5',
-        r'intel-core-3': 'i3',
         r'intel-core-ultra-': 'iu',
         r'processore-': '',
         r'raptor-lake-': '',
         r'core-': '',
-        r':': ''
+        r':': '',
     }
 
     for pattern, repl in replacements.items():
@@ -156,6 +178,12 @@ def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -
 
     cpu_val = cpu_val.strip()
     cpu_val = re.sub(r'-+$', '', cpu_val)
+
+    # if contain inteli make sure tha intel is remove
+    if cpu_val.startswith('inteli'):
+        cpu_val = cpu_val.replace('inteli', 'i')
+    if cpu_val.__str__().lower().__contains__('intel-mobile-cpu'):
+        cpu_val = "Unknown"
 
     return cpu_val if cpu_val else None
 
@@ -194,6 +222,32 @@ def expand_cpu_for_display(slug: str) -> str:
     if m:
         return f"AMD Ryzen {m.group(1)}"
 
+    # AMD FX Series
+    m = re.match(r"^fx-?(\d+)$", s)
+    if m:
+        return f"AMD FX-{m.group(1)}"
+
+    # AMD E-Series specific model
+    m = re.match(r"^e-?(\d{3,4})$", s)
+    if m:
+        return f"AMD E-Series E-{m.group(1)}"
+
+    # AMD Generic Series (r-series, a-series, c-series, e-series)
+    m = re.match(r"^(r|a|c|e)-series$", s)
+    if m:
+        return f"AMD {m.group(1).upper()}-Series"
+
+    # AMD A-series generic base (a6, a12, a4)
+    m = re.match(r"^a(\d{1,2})$", s)
+    if m:
+        return f"AMD A{m.group(1)}"
+
+    # AMD A-series with 4 digit model (a6-9220)
+    m = re.match(r"^a(\d{1,2})-?(\w+)?$", s)
+    if m:
+        model = f"-{m.group(2).upper()}" if m.group(2) else ""
+        return f"AMD A{m.group(1)}{model}"
+
     # Apple M (apple-m2-pro, apple-m1)
     m = re.match(r"^apple-m(\d+)(?:-(pro|max|ultra))?$", s)
     if m:
@@ -223,11 +277,5 @@ def expand_cpu_for_display(slug: str) -> str:
     if m:
         model = m.group(1).upper() if m.group(1) else ""
         return f"AMD Athlon {model}".strip()
-
-    # AMD A-series
-    m = re.match(r"^a(\d{1,2})-?(\w+)?$", s)
-    if m:
-        model = f"-{m.group(2).upper()}" if m.group(2) else ""
-        return f"AMD A{m.group(1)}{model}"
 
     return slug.replace("-", " ").title()

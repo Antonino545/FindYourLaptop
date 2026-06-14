@@ -53,14 +53,15 @@ export async function fetchLaptops(
 
 export async function fetchLaptopsSemantic(
     query: string,
-    filters: any
+    filters: any,
+    tags: string[],
 ): Promise<Laptop[]> {
     const API_BASE_URL = import.meta.env.DEV ? '/SemanticSearch' : (import.meta.env.VITE_API_URL || '') + '/SemanticSearch';
     try {
         const response = await retryRequest(() =>
             axios.post(
                 API_BASE_URL,
-                { query, filters },
+                { query, filters ,tags},
                 {
                     timeout: 15000,
                     // Pass the token inside the headers configuration
