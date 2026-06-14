@@ -1,0 +1,52 @@
+[
+  {
+    "query_pattern": "\\bi3\\b",
+    "db_pattern": "\\bi3\\b",
+    "negation_triggers": ["i3"]
+  },
+  {
+    "query_pattern": "\\bi5\\b",
+    "db_pattern": "\\bi5\\b",
+    "negation_triggers": ["i5"]
+  },
+  {
+    "query_pattern": "\\bi7\\b",
+    "db_pattern": "\\bi7\\b",
+    "negation_triggers": ["i7"]
+  },
+  {
+    "query_pattern": "\\bi9\\b",
+    "db_pattern": "\\bi9\\b",
+    "negation_triggers": ["i9"]
+  },
+  {
+    "query_pattern": "\\b(ryzen\\s*3|r3)\\b",
+    "db_pattern": "ryzen\\s*3|\\br3\\b",
+    "negation_triggers": ["ryzen", "r3"]
+  },
+  {
+    "query_pattern": "\\b(ryzen\\s*5|r5)\\b",
+    "db_pattern": "ryzen\\s*5|\\br5\\b",
+    "negation_triggers": ["ryzen", "r5"]
+  },
+  {
+    "query_pattern": "\\b(ryzen\\s*7|r7)\\b",
+    "db_pattern": "ryzen\\s*7|\\br7\\b",
+    "negation_triggers": ["ryzen", "r7"]
+  },
+  {
+    "query_pattern": "\\bm1\\b",
+    "db_pattern": "\\bm1\\b",
+    "negation_triggers": ["m1"]
+  },
+  {
+    "query_pattern": "\\bm2\\b",
+    "db_pattern": "\\bm2\\b",
+    "negation_triggers": ["m2"]
+  },
+  {
+    "query_pattern": "\\bm3\\b",
+    "db_pattern": "\\bm3\\b",
+    "negation_triggers": ["m3"]
+  }
+]

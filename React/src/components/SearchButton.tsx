@@ -66,7 +66,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             if (setLaptops) setLaptops([]);
             
             try {
-                let laptops = await fetchLaptopsSemantic(queryToSearch, filters);
+                let laptops = await fetchLaptopsSemantic(queryToSearch, filters,[]); //!TODO FIX THIS NOT TAG
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
                 if (laptops.length === 0) {
