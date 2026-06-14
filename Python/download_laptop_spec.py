@@ -23,7 +23,7 @@ INDEX_FILE_PATH = os.path.join(BASE_DIR, "files.index.csv.gz")
 AWIN_CSV_PATH = os.path.join(BASE_DIR, "awin.csv")
 
 # Modificato il path di output per riflettere il formato .parquet
-OUTPUT_PARQUET_PATH = os.path.join("../data/raw", "laptops_specs_without_store.parquet")
+OUTPUT_PARQUET_PATH = os.path.join("../data/raw", "laptops_specs_multiple_stores.parquet")
 
 # ==========================================
 # PRE-COMPILE REGEX FOR SPEED
@@ -350,17 +350,12 @@ if __name__ == "__main__":
                         df_laptop["Year"] = item["Year"]
 
                         # Awin enrichment
-                        df_laptop["awin_mpn"] = awin_row.get("mpn")
-                        df_laptop["awin_product_name"] = awin_row.get("product_name")
+                        #df_laptop["awin_mpn"] = awin_row.get("mpn")
+                        #df_laptop["awin_product_name"] = awin_row.get("product_name")
                         df_laptop["awin_price"] = awin_row.get("search_price")
                         df_laptop["awin_currency"] = awin_row.get("currency")
-                        df_laptop["awin_merchant"] = awin_row.get("merchant_name")
-                        df_laptop["awin_merchant_id"] = awin_row.get("merchant_id")
                         df_laptop["awin_url"] = awin_row.get("merchant_deep_link")
-                        df_laptop["awin_deep_link"] = awaw_row = awin_row.get("aw_deep_link")
-                        df_laptop["awin_image_url"] = awin_row.get("aw_image_url")
                         df_laptop["awin_delivery_cost"] = awin_row.get("delivery_cost")
-
                         cols = ["xml_id"] + [c for c in df_laptop.columns if c != "xml_id"]
                         df_laptop = df_laptop[cols]
 
