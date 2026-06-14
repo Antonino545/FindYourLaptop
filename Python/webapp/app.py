@@ -156,10 +156,10 @@ def SemanticSearch():
         client_filters = req_data.get('filters', {})
         if not isinstance(client_filters, dict):
             client_filters = {}
-        tags=client_filters.get('tags', [])
+        tags = req_data.get('tags', [])
         if not isinstance(tags, list):
             tags = []
-        client_filters['tags'] = tags
+
         # Perform semantic search with custom hybrid scorer
         top_df = perform_semantic_search(
             query, client_filters,tags, laptop_df, embedding_model, laptop_embeddings
