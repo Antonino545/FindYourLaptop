@@ -1,45 +1,60 @@
 {
   "Education": {
+    "Storage": {
+      "512gb": 0.86,
+      "128gb": 0.6,
+      "1tb": 0.67,
+      "256gb": 0.9
+    },
     "CPU": {
-      "i7": 0.87,
-      "celeron": 0.69,
-      "i3": 0.71,
-      "pentium": 0.62,
+      "celeron": 0.72,
+      "i7": 0.76,
+      "i3": 0.73,
+      "pentium": 0.61,
       "athlon": 0.61,
       "r3": 0.62,
       "r5": 0.64,
       "i5": 0.9,
-      "amd-a-series": 0.6,
-      "amd-r-series": 0.61,
-      "r7": 0.6,
-      "iu7": 0.6
+      "r-series": 0.6
     },
     "GPU": {
-      "integrated": 0.9,
-      "amd-radeon-vega-8": 0.6,
-      "amd-radeon-vega-3": 0.6
+      "intel-uhd-graphics": 0.9,
+      "intel-uhd-graphics-620": 0.74,
+      "amd-radeon-graphics": 0.74,
+      "amd-radeon": 0.64,
+      "intel-uhd": 0.64,
+      "intel-uhd-graphics-600": 0.69,
+      "intel-iris-xe-graphics": 0.73,
+      "integrated": 0.84,
+      "intel-hd-graphics-620": 0.62,
+      "amd-radeon-vega-8": 0.62,
+      "intel-hd-graphics-500": 0.6,
+      "amd-radeon-vega-3": 0.61,
+      "intel-hd-graphics-520": 0.6,
+      "intel-iris-xe": 0.61,
+      "intel": 0.61,
+      "gtx-3060": 0.6
     },
     "OS": {
       "windows": 0.9
     },
     "ItemWeight": {
-      "medium": 0.9,
-      "light": 0.6
+      "light": 0.6,
+      "medium": 0.9
     },
     "Resolution": {
-      "1920x1080": 0.9,
-      "1366x768": 0.6
+      "1366x768": 0.6,
+      "1920x1080": 0.9
     },
     "RAM": {
       "16": 0.6,
       "8": 0.9
     },
     "Length": {
-      "compact": 0.9,
-      "standard": 0.6
+      "compact": 0.6,
+      "standard": 0.9
     },
     "Width": {
-      "medium": 0.6,
       "narrow": 0.9
     },
     "Height": {
@@ -58,12 +73,6 @@
     },
     "Convertible": {
       "0": 0.9
-    },
-    "Storage": {
-      "256gb": 0.9,
-      "512gb": 0.77,
-      "128gb": 0.6,
-      "1tb": 0.76
     }
   }
 }
