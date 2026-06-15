@@ -96,7 +96,6 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     store: string;
     budget: { min: number; max: number };
 }): Laptop[] {
-    console.log(filters);
     return laptops.filter(laptop => {
         if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
         
@@ -114,7 +113,7 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
         if (filters.brand && (!laptop.Brand || !laptop.Brand.toLowerCase().includes(filters.brand.toLowerCase()))) return false;
         
         if (filters.gpuType) {
-            const isDedicated = !!laptop.DedicatedGPU;
+            const isDedicated = laptop.DedicatedGPU;
             if (filters.gpuType === 'dedicated' && !isDedicated) return false;
             if (filters.gpuType === 'integrated' && isDedicated) return false;
         }
