@@ -53,13 +53,6 @@ export default ({ mode }: { mode: string }) => {
             },
         },
 
-        // --- VITEST CONFIGURATION ---
-        test: {
-            environment: 'jsdom',
-            globals: true,
-            setupFiles: ['./src/test/setup.ts'],
-        },
-
         // --- NEW CHUNK SPLITTING LOGIC ---
         build: {
             // Optional: slightly bump the warning limit just in case

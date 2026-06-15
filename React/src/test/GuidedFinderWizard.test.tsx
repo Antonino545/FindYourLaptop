@@ -56,6 +56,7 @@ const defaultProps = {
   gpuTypeOptions: [],
   screenSizeOptions: [],
   featureOptions: [],
+  storeOptions: [],
 }
 
 const renderWizard = (props = {}) =>
