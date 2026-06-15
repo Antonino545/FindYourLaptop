@@ -8,10 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "test": "NODE_NO_WARNINGS=1 vitest run",
+    "test:watch": "NODE_NO_WARNINGS=1 vitest",
+    "test:ui": "NODE_NO_WARNINGS=1 vitest --ui",
+    "test:coverage": "NODE_NO_WARNINGS=1 vitest run --coverage"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.9",
