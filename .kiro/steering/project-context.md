@@ -199,12 +199,7 @@ comparisonList: Laptop[]             // max 3 (desktop), max 2 (mobile)
 - **Auth**: optional `VITE_TOKEN_KEY_SERVER` env var for HF Spaces Bearer token; `VITE_API_URL` for production API base URL.
 - **Comparison identity**: two laptops are "same" if `Product_code + Title + RAM + Storage + CPU + GPU + Price` all match.
 
----
 
-## Known Issues / TODOs
-- **No frontend tests**: only `Python/test/test_semantic_search.py` exists on the backend side.
-
----
 
 ## Running Locally
 
