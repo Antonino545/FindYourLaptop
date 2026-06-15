@@ -14,14 +14,22 @@ from urllib3.util.retry import Retry
 
 # --- CONFIGURATION ---
 USERNAME = "antonino54"
-PASSWORD = "aBri@rMV1wV@0C"
+#import Env password
+#open env file and read password
+load_dotenv()
+
+PASSWORD = os.getenv("ICECAT_PASSWORD")
+
+if not PASSWORD:
+    raise ValueError("ICECAT_PASSWORD not found")
+
 LAPTOP_CATEGORY_ID = "151"
 
 # File paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_FILE_PATH = os.path.join(BASE_DIR, "files.index.csv.gz")
 AWIN_CSV_PATH = os.path.join(BASE_DIR, "awin.csv")
-
+#% curl -u "antonino54:aBri@rMV1wV@0C" -L https://data.icecat.biz/export/freexml/IT/files.index.csv.gz -o files.index.csv.gz
 # Modificato il path di output per riflettere il formato .parquet
 OUTPUT_PARQUET_PATH = os.path.join("../data/raw", "laptops_specs_multiple_stores.parquet")
 
@@ -215,9 +223,12 @@ if __name__ == "__main__":
     awin_df = pd.read_csv(AWIN_CSV_PATH)
     print(f"[+] Loaded {len(awin_df)} awin products.")
 
+
+
     # ------------------------------------------------------------------
     # STEP 1 — Read icecat index → build Icecat DataFrame
     # ------------------------------------------------------------------
+
     print("[1] Gathering laptop data from the index file...")
     if not os.path.exists(INDEX_FILE_PATH):
         print(f"[-] Error: '{INDEX_FILE_PATH}' not found.")
