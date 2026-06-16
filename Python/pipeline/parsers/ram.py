@@ -11,6 +11,7 @@ Public API
 """
 
 import re
+import pandas as pd
 
 # All sizes that a laptop can legitimately ship with (in GB).
 _VALID_RAM_SIZES: frozenset[int] = frozenset(
@@ -18,7 +19,27 @@ _VALID_RAM_SIZES: frozenset[int] = frozenset(
 )
 
 
+def parse_ram_vectorized(series: pd.Series) -> pd.Series:
+    """
+    Vectorized version of parse_ram.
+    """
+    s = series.astype(str).str.strip().str.lower()
+
+    # Extract value and unit
+    extracted = s.str.extract(r"(\d+(?:\.\d+)?)\s*(gb|mb|kb)?", expand=True)
+
+    values = pd.to_numeric(extracted[0], errors='coerce').fillna(0.0)
+    units = extracted[1].str.upper().fillna("GB")
+
+    multipliers = {"GB": 1.0, "MB": 1/1024, "KB": 1/(1024*1024)}
+    m_series = units.map(multipliers).fillna(1.0)
+    gb_values = (values * m_series).round().astype(int)
+
+    mask = gb_values.isin(_VALID_RAM_SIZES)
+    return gb_values.where(mask, 0)
+
 def parse_ram(raw_ram) -> int:
+
     """
     Convert a raw RAM string/number to an integer number of GB.
 

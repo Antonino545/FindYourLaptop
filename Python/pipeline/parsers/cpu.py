@@ -14,6 +14,7 @@ Slug format (what gets stored in the DB / parquet):
 
 import re
 import pandas as pd
+import pandas as pd
 
 # Optimized Apple Pattern to catch 'Apple M1', 'M2 Max', 'Apple M3 Ultra', etc.
 APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
@@ -45,7 +46,95 @@ PRIMARY_PATTERN = re.compile(
 FALLBACK_PATTERN = re.compile(r"Intel\s*Core\s*i[579]\b", re.IGNORECASE)
 
 
+import numpy as np
+
+def parse_cpu_vectorized(raw_cpu_series: pd.Series, title_series: pd.Series, brand_series: pd.Series, year_series: pd.Series) -> pd.Series:
+    """
+    Vectorized version of parse_cpu.
+    """
+    # 1. Extraction
+    v_extract = np.vectorize(extract_cpu_from_title, otypes=[str])
+    extracted = pd.Series(v_extract(title_series, raw_cpu_series, brand_series, year_series), index=title_series.index)
+
+    # 2. Cleaning (Fully Vectorized)
+    s = extracted.astype(str).str.strip().str.lower()
+    # Handle NaNs
+    s = s.mask(s.isin(['nan', 'none', '']), np.nan)
+
+    # s = re.sub(r'\s*\(.*$', '', s)
+    s = s.str.replace(r'\s*\(.*$', '', regex=True)
+    # Handle Intel Core Ultra
+    s = s.str.replace(r'(?:intel\s*)?core\s*ultra\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'IU\1-\2', regex=True)
+    # Handle normal Intel Core
+    s = s.str.replace(r'(?:intel\s*)?core\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'I\1-\2', regex=True)
+    s = s.str.replace(r'core-?i(3|5|7|9)', r'i\1', regex=True)
+
+    # Apple M-series
+    # The original code uses re.search and logic.
+    # Let's use a helper for the a bit complex Apple extraction if regex is hard
+    def clean_apple_m(val):
+        if pd.isna(val): return val
+        m = re.search(r'apple\s*(m[1-9])(?:\s*(pro|max|ultra))?', val, re.I)
+        if not m:
+            m = re.search(r'\b(m[1-9])(?:\s*(pro|max|ultra))?\b', val, re.I)
+        if m:
+            mnum = m.group(1).upper()
+            suffix = m.group(2).title() if m.group(2) else ''
+            return f"APPLE-{mnum}" + (f" {suffix}" if suffix else "")
+        return val
+
+    s = s.apply(clean_apple_m) # This is a scalar apply, but on a single series, it's faster than axis=1
+
+    # AMD Ryzen
+    s = s.str.replace(r'(?:amd\s*)?ryzen\s*(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'R\1-\2', regex=True)
+    s = s.str.replace(r'(?:amd\s*)?fx-?(\d{4})', r'FX-\1', regex=True)
+    s = s.str.replace(r'(?:amd[- \s]*)?a(\d{1,2})-?(\d{4}[a-zA-Z]*)', r'A\1-\2', regex=True)
+    s = s.str.replace(r'amd[- \s]?(r|a|e|c)[- \s]?series', r'\1-series', regex=True)
+    s = s.str.replace(r'amd[- \s]?a(\d{1,2})(?:[- \s]?series)?', r'A\1', regex=True)
+    s = s.str.replace(r'(?:amd[- \s]*)?e-?(\d{3,4})', r'E-\1', regex=True)
+    s = s.str.replace(r'(?:amd\s*)?athlon\s*gold\s*(\d+[a-zA-Z]*)', r'Athlon-Gold-\1', regex=True)
+    s = s.str.replace(r'(?:amd\s*)?athlon\s*silver\s*(\d+[a-zA-Z]*)', r'Athlon-Silver-\1', regex=True)
+    s = s.str.replace(r'(?:amd\s*)?athlon\s*(?:ii\s*)?(\d+[a-zA-Z]*)', r'Athlon-\1', regex=True)
+    s = s.str.replace(r'celeron\s*-?\s*n?(\d+[a-zA-Z]*)', r'Celeron-N\1', regex=True)
+    s = s.str.replace(r'pentium\s*silver\s*n?(\d+[a-zA-Z]*)', r'Pentium-Silver-N\1', regex=True)
+
+    s = s.str.replace(r'[\(\),;:\s]+$', '', regex=True)
+    s = s.str.replace(r'\s{2,}', ' ', regex=True).str.strip()
+    s = s.str.replace(r'-+$', '', regex=True)
+    s = s.str.replace(r'[-\s]+', '-', regex=True)
+    s = s.str.upper()
+    s = s.mask(s == 'NAN', np.nan)
+
+    # Final refinements
+    s = s.str.lower()
+    s = s.str.replace(r'\bi([3579])(?:-family)?\b', r'i\1', regex=True)
+    s = s.str.replace(r'intel-core-([3579])', r'i\1', regex=True)
+
+    replacements = {
+        r'pentium-pentium': 'pentium',
+        r'celeron-celeron': 'celeron',
+        r'intel-core-ultra-': 'iu',
+        r'processore-': '',
+        r'raptor-lake-': '',
+        r'core-': '',
+        r':': '',
+    }
+    for pattern, repl in replacements.items():
+        s = s.str.replace(pattern, repl, regex=True)
+
+    # Snapdragon
+    s = s.mask(s.str.contains('snapdragon-x-plus', na=False), 'snapdragon-x-plus')
+    s = s.mask(s.str.contains('snapdragon-8cx-gen3', na=False), 'snapdragon-8cx-gen3')
+    s = s.mask(s.str.contains('snapdragon-8cx-gen2', na=False), 'snapdragon-8cx-gen2')
+
+    s = s.str.strip().str.replace(r'-+$', '', regex=True)
+    s = s.str.replace('inteli', 'i', regex=False)
+    s = s.mask(s.str.contains('intel-mobile-cpu', na=False), 'Unknown')
+    s = s.str.replace(' ', '-', regex=False)
+
+    return s
 def score_cpu_candidate(candidate):
+
     digit_count = sum(1 for c in candidate if c.isdigit())
     bonus = 1 if ('-' in candidate or ' ' in candidate) else 0
     length_bonus = len(candidate) / 10
