@@ -20,7 +20,7 @@ import pandas as pd
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
-from webapp.SemanticSearch import perform_semantic_search
+from webapp.semantic_search import perform_semantic_search
 
 
 app = Flask(__name__)
@@ -160,10 +160,13 @@ def SemanticSearch():
         tags = req_data.get('tags', [])
         if not isinstance(tags, list):
             tags = []
+        lang = req_data.get('lang', 'en')
+        if not isinstance(lang, str) or lang not in ['en', 'it', 'es', 'fr', 'de']:
+            lang = 'en'
 
         # Perform semantic search with custom hybrid scorer
         top_df = perform_semantic_search(
-            query, client_filters,tags, laptop_df, embedding_model, laptop_embeddings
+            query, client_filters, tags, laptop_df, embedding_model, laptop_embeddings, lang=lang
         )
 
         if top_df.empty:

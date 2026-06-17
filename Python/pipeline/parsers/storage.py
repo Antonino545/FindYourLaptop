@@ -6,8 +6,19 @@ Parse and normalize laptop storage from product titles and raw fields.
 
 import re
 import pandas as pd
+import pandas as pd
+
+import numpy as np
+
+def parse_storage_vectorized(title_series: pd.Series, raw_storage_series: pd.Series, ram_gb_series: pd.Series) -> pd.Series:
+    """
+    Vectorized wrapper for parse_storage.
+    """
+    v_parse = np.vectorize(parse_storage)
+    return pd.Series(v_parse(title_series, raw_storage_series, ram_gb_series), index=title_series.index)
 
 def clean_storage_value(storage_str, ram_gb) -> str | None:
+
     if pd.isnull(storage_str) or not str(storage_str).strip():
         return None
         

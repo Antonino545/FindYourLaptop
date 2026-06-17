@@ -14,14 +14,24 @@ from urllib3.util.retry import Retry
 
 # --- CONFIGURATION ---
 USERNAME = "antonino54"
-PASSWORD = "aBri@rMV1wV@0C"
+#import Env password
+#open env file and read password
+load_dotenv()
+
+PASSWORD = os.getenv("ICECAT_PASSWORD")
+
+if not PASSWORD:
+    raise ValueError("ICECAT_PASSWORD not found")
+
 LAPTOP_CATEGORY_ID = "151"
 
 # File paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_FILE_PATH = os.path.join(BASE_DIR, "files.index.csv.gz")
-AWIN_CSV_PATH   = os.path.join(BASE_DIR, "awin.csv")
-OUTPUT_CSV_PATH = os.path.join("../data/raw", "laptops_specs_without_store.csv")
+AWIN_CSV_PATH = os.path.join(BASE_DIR, "awin.csv")
+#% curl -u "antonino54:aBri@rMV1wV@0C" -L https://data.icecat.biz/export/freexml/IT/files.index.csv.gz -o files.index.csv.gz
+# Modificato il path di output per riflettere il formato .parquet
+OUTPUT_PARQUET_PATH = os.path.join("../data/raw", "laptops_specs_multiple_stores.parquet")
 
 # ==========================================
 # PRE-COMPILE REGEX FOR SPEED
@@ -44,18 +54,22 @@ RAM_PATTERN = re.compile(r"(\d+\s*GB\s*DDR[34]?|\d+\s*GB)", re.IGNORECASE)
 
 DEDICATED_GPU_FLAGS = ["rtx", "gtx", "radeon rx", "geforce", "quadro", "a-series"]
 
+
 # -------------------------
 # CLEANING
 # -------------------------
 def clean(x):
     return str(x).upper().strip().replace(" ", "")
 
+
 def safe(x):
     return str(x) if pd.notna(x) else ""
+
 
 # Initialize global variables for the match function
 ice_index = pd.DataFrame()
 Icecat = pd.DataFrame()
+
 
 # -------------------------
 # MATCH FUNCTION
@@ -66,7 +80,6 @@ def find_match(awin_row):
     # 1. exact match
     if mpn in ice_index.index:
         match = ice_index.loc[mpn]
-        # Check if multiple rows match the same mpn, return the first one
         if isinstance(match, pd.DataFrame):
             return match.iloc[0]
         return match
@@ -88,8 +101,9 @@ def find_match(awin_row):
 
     return None
 
+
 # ==========================================
-# XML PARSING
+# XML PARSING (Italian optimized)
 # ==========================================
 def parse_icecat_xml_with_pandas(xml_content):
     try:
@@ -108,14 +122,15 @@ def parse_icecat_xml_with_pandas(xml_content):
 
     features = {
         "product_id": product.findtext("Product_ID") or product.attrib.get("Prod_id"),
-        "Title":      product.attrib.get("Title", "")
+        "Title": product.attrib.get("Title", "")
     }
 
+    # Estrazione delle features dal file XML
     for pf in product.findall(".//ProductFeature"):
         name_node = pf.find("Feature/Name")
         if name_node is not None:
             name = name_node.attrib.get("Value")
-            val  = pf.attrib.get("Value")
+            val = pf.attrib.get("Value")
             if name and val:
                 features[name] = val
 
@@ -132,42 +147,61 @@ def parse_icecat_xml_with_pandas(xml_content):
                 return m.group(0)
         return None
 
-    gpu       = get_match(GPU_PATTERNS, bullet_text_combined)
-    match_ram = RAM_PATTERN.search(bullet_text_combined)
-    ram       = match_ram.group(0) if match_ram else None
-    storage   = next((b for b in bullets if ("SSD" in b or "HDD" in b) and "GB" in b), None)
+    # Estrazione con RegEx
+    gpu = get_match(GPU_PATTERNS, bullet_text_combined) if 'GPU_PATTERNS' in globals() else None
 
-    family     = features.get("Processor family", "")
-    model      = features.get("Processor model", "")
-    generation = features.get("Processor generation", "")
+    # --- INTELLIGENT STORAGE EXTRACTION ---
+    capacita_totale = features.get("Capacità totale di archiviazione", "")
+    tipo_supporto = features.get("Supporto di memoria", "")
+    if capacita_totale and tipo_supporto:
+        storage = f"{capacita_totale} {tipo_supporto}"
+    elif capacita_totale or tipo_supporto:
+        storage = capacita_totale if capacita_totale else tipo_supporto
+    else:
+        # Fallback se non compila le tabelle tecniche
+        storage = next((b for b in bullets if ("SSD" in b or "HDD" in b) and "GB" in b), None)
+
+    # Dati Processore
+    family = features.get("Famiglia processore", "")
+    model = features.get("Modello del processore", "")
+    generation = features.get("Generazione del processore", "")
 
     structured_cpu = f"{family} {model}".strip()
     if generation and structured_cpu:
         structured_cpu += f" ({generation})"
-    cpu = structured_cpu if structured_cpu else get_match([CPU_PATTERN], bullet_text_combined)
 
-    is_dedicated  = "Yes" if any(flag in str(gpu).lower() for flag in DEDICATED_GPU_FLAGS) else "No"
-    is_convertible = "Yes" if "convertible" in str(features.get("Form factor", "")).lower() else "No"
+    cpu = structured_cpu if structured_cpu else (
+        get_match([CPU_PATTERN], bullet_text_combined) if 'CPU_PATTERN' in globals() else None)
 
+    is_dedicated = True if gpu and 'DEDICATED_GPU_FLAGS' in globals() and any(
+        flag in str(gpu).lower() for flag in DEDICATED_GPU_FLAGS) else False
+
+    is_convertible = True if "convertibile" in bullet_text_combined or "2-in-1" in bullet_text_combined else False
+    touchscreen = False if "N" in features.get("Touch screen", "N") or  "NO" in features.get("Touch screen", "NO") else True
+
+    # --- MAPPATURA DEL DATAFRAME ---
     final_row = {
-        "product_id":   features.get("product_id"),
-        "Title":        features.get("Title"),
-        "Images":       pic_500x500,
-        "Description":  bullet_text_combined,
-        "Storage":      storage,
-        "CPU":          cpu,
-        "GPU":          gpu,
-        "OS":           features.get("Operating system installed") or features.get("Operating system"),
-        "ItemWeight":   features.get("Weight"),
-        "Resolution":   features.get("Display resolution"),
-        "RAM":          ram,
-        "Length":       features.get("Depth"),
-        "Width":        features.get("Width"),
-        "Height":       features.get("Height"),
+        "product_id": features.get("product_id"),
+        "Title": features.get("Title"),
+        "Images": pic_500x500,
+        "Description": bullet_text_combined,
+        "Storage": storage,
+        "CPU": cpu,
+        "GPU": gpu,
+        "OS": features.get("Sistema operativo incluso") or features.get("Sistema operativo"),
+        "ItemWeight": features.get("Peso"),
+        "Resolution": features.get("Risoluzione del display"),
+        "RAM": features.get("Memoria Interna"),
+        "Length": features.get("Profondità"),
+        "Width": features.get("Larghezza"),
+        "Height": features.get("Altezza"),
         "DedicatedGPU": is_dedicated,
-        "ScreenSize":   features.get("Display diagonal"),
-        "Touchscreen":  features.get("Touchscreen"),
-        "Convertible":  is_convertible,
+        "ScreenSize": features.get("Dimensioni schermo") or features.get("Dimensioni diagonale schermo"),
+        "Touchscreen": touchscreen,
+        "Convertible": is_convertible,
+
+        # --- COLONNE BATTERIA IN ITALIANO ---
+        "BatteryCapacity": features.get("Capacità della batteria"),
     }
 
     return pd.DataFrame([final_row])
@@ -189,9 +223,12 @@ if __name__ == "__main__":
     awin_df = pd.read_csv(AWIN_CSV_PATH)
     print(f"[+] Loaded {len(awin_df)} awin products.")
 
+
+
     # ------------------------------------------------------------------
     # STEP 1 — Read icecat index → build Icecat DataFrame
     # ------------------------------------------------------------------
+
     print("[1] Gathering laptop data from the index file...")
     if not os.path.exists(INDEX_FILE_PATH):
         print(f"[-] Error: '{INDEX_FILE_PATH}' not found.")
@@ -205,24 +242,21 @@ if __name__ == "__main__":
                 parsed_date = datetime.strptime(row.get("Date_Added"), "%Y%m%d%H%M%S")
                 if parsed_date >= datetime(2023, 1, 1):
                     rows_index.append({
-                        # FIXED: mapping exact columns found in your notebook
-                        "m_prod_id":       row.get("m_prod_id"),
-                        "model_name":      row.get("prod_id"),
+                        "m_prod_id": row.get("m_prod_id"),
+                        "model_name": row.get("prod_id"),
                         "m_supplier_name": row.get("m_supplier_name", ""),
-                        "catid":           row.get("catid"),
-                        "ean_upc":         row.get("ean_upc", ""),
-                        "path":            row.get("path"),
-                        "Year":            parsed_date.year,
+                        "catid": row.get("catid"),
+                        "ean_upc": row.get("ean_upc", ""),
+                        "path": row.get("path"),
+                        "Year": parsed_date.year,
                     })
 
     Icecat = pd.DataFrame(rows_index)
     print(f"[+] Found {len(Icecat)} laptops in icecat index.")
 
-    # --- APPLYING EXACT TARGET FUNCTIONS ---
     Icecat["m_prod_id"] = Icecat["m_prod_id"].apply(clean)
     awin_df["mpn"] = awin_df["merchant_product_id"].apply(clean)
 
-    # Added drop=False so "m_prod_id" column remains accessible for ice["m_prod_id"] check
     ice_index = Icecat.set_index("m_prod_id", drop=False)
 
     # -------------------------
@@ -230,7 +264,7 @@ if __name__ == "__main__":
     # -------------------------
     print("[1b] Building awin merged dataset and matching against icecat...")
     rows = []
-    matched_queue = [] # Maintaining this so STEP 4 keeps working
+    matched_queue = []
 
     for _, a in awin_df.iterrows():
         ice = find_match(a)
@@ -241,7 +275,6 @@ if __name__ == "__main__":
             "price": a.get("search_price"),
             "merchant": a.get("merchant_name"),
             "awin_url": a.get("merchant_deep_link"),
-
             "matched": ice is not None,
             "icecat_mpn": ice["m_prod_id"] if ice is not None else None,
             "icecat_model": ice["model_name"] if ice is not None else None,
@@ -251,17 +284,13 @@ if __name__ == "__main__":
             "path": ice["path"] if ice is not None else None,
         })
 
-        # Add to matched_queue if matched so XML downloading continues
         if ice is not None:
             matched_queue.append({
                 "m_prod_id": ice["m_prod_id"],
-                "path":      ice["path"],
-                "Year":      ice["Year"],
-                "awin_row":  a,
+                "path": ice["path"],
+                "Year": ice["Year"],
+                "awin_row": a,
             })
-            print(f"    [MATCH] {a['mpn']} → {ice['model_name']}")
-        else:
-            print(f"    [NO MATCH] {a['mpn']}")
 
     merged_df = pd.DataFrame(rows)
     print(f"[+] {merged_df['matched'].sum()} / {len(awin_df)} awin products matched.")
@@ -271,21 +300,20 @@ if __name__ == "__main__":
         exit()
 
     # ------------------------------------------------------------------
-    # STEP 2 — Resume: skip already-downloaded XML files
+    # STEP 2 — Resume: check completed parquet files
     # ------------------------------------------------------------------
     processed_xml_ids = set()
-    file_exists = os.path.exists(OUTPUT_CSV_PATH)
+    file_exists = os.path.exists(OUTPUT_PARQUET_PATH)
 
     if file_exists:
-        print("[+] Existing dataset found. Indexing completed files to resume...")
+        print("[+] Existing Parquet dataset found. Indexing completed files to resume...")
         try:
-            existing_df = pd.read_csv(OUTPUT_CSV_PATH, usecols=["xml_id"])
+            # Legge solo la colonna xml_id per risparmiare memoria
+            existing_df = pd.read_parquet(OUTPUT_PARQUET_PATH, columns=["xml_id"])
             processed_xml_ids = set(existing_df["xml_id"].dropna().astype(str))
             print(f"[+] Skipping {len(processed_xml_ids)} already downloaded files.")
-        except ValueError:
-            print("[-] 'xml_id' column not found in existing CSV. It will be added.")
         except Exception as e:
-            print(f"[-] Could not read existing CSV for resume: {e}")
+            print(f"[-] Could not read existing Parquet for resume: {e}")
 
     # ------------------------------------------------------------------
     # STEP 3 — HTTP session (anti-ban)
@@ -303,20 +331,20 @@ if __name__ == "__main__":
     session.mount("https://", HTTPAdapter(max_retries=retries))
 
     # ------------------------------------------------------------------
-    # STEP 4 — Download XML & enrich (one per awin product)
+    # STEP 4 — Download XML & enrich
     # ------------------------------------------------------------------
-    print(f"[2] Processing and building '{OUTPUT_CSV_PATH}'...")
+    print(f"[2] Processing and downloading to memory queue...")
     processed_count = 0
+    new_rows_list = []  # Accumulatore dei nuovi dataframe in memoria
 
     for item in matched_queue:
         file_name = item["path"].split("/")[-1]
 
         if file_name in processed_xml_ids:
-            print(f"    [SKIP] {file_name} already in output.")
             continue
 
-        url      = f"https://data.icecat.biz/export/freexml/INT/{file_name}"
-        success  = False
+        url = f"https://data.icecat.biz/export/freexml/IT/{file_name}"
+        success = False
         attempts = 0
 
         while not success and attempts < 3:
@@ -330,34 +358,24 @@ if __name__ == "__main__":
                         awin_row = item["awin_row"]
 
                         df_laptop["xml_id"] = file_name
-                        df_laptop["Year"]   = item["Year"]
+                        df_laptop["Year"] = item["Year"]
 
                         # Awin enrichment
-                        df_laptop["awin_mpn"]           = awin_row.get("mpn")
-                        df_laptop["awin_product_name"]  = awin_row.get("product_name")
-                        df_laptop["awin_price"]         = awin_row.get("search_price")
-                        df_laptop["awin_currency"]      = awin_row.get("currency")
-                        df_laptop["awin_merchant"]      = awin_row.get("merchant_name")
-                        df_laptop["awin_merchant_id"]   = awin_row.get("merchant_id")
-                        df_laptop["awin_url"]           = awin_row.get("merchant_deep_link")
-                        df_laptop["awin_deep_link"]     = awin_row.get("aw_deep_link")
-                        df_laptop["awin_image_url"]     = awin_row.get("aw_image_url")
+                        #df_laptop["awin_mpn"] = awin_row.get("mpn")
+                        #df_laptop["awin_product_name"] = awin_row.get("product_name")
+                        df_laptop["awin_price"] = awin_row.get("search_price")
+                        df_laptop["awin_currency"] = awin_row.get("currency")
+                        df_laptop["awin_url"] = awin_row.get("merchant_deep_link")
                         df_laptop["awin_delivery_cost"] = awin_row.get("delivery_cost")
-
                         cols = ["xml_id"] + [c for c in df_laptop.columns if c != "xml_id"]
                         df_laptop = df_laptop[cols]
 
-                        df_laptop.to_csv(
-                            OUTPUT_CSV_PATH,
-                            mode="a",
-                            header=not file_exists,
-                            index=False,
-                        )
-                        file_exists = True
+                        # Accumula in memoria invece di salvare subito su disco
+                        new_rows_list.append(df_laptop)
                         processed_xml_ids.add(file_name)
 
                         print(
-                            f" -> [SAVED] {processed_count + 1} | {file_name}"
+                            f" -> [QUEUED] {processed_count + 1} | {file_name}"
                             f" | Awin: {awin_row.get('product_name', '?')[:50]}"
                         )
                         processed_count += 1
@@ -374,9 +392,7 @@ if __name__ == "__main__":
                 elif response.status_code == 404:
                     print(f" [-] 404 Not found: {file_name}")
                     success = True
-
                 else:
-                    print(f" [-] Unexpected status {response.status_code} for {file_name}")
                     success = True
 
             except requests.exceptions.RequestException as e:
@@ -384,4 +400,23 @@ if __name__ == "__main__":
                 print(f" [-] Network error on {file_name}: {e}. Retrying in 5s...")
                 time.sleep(5)
 
-    print(f"\n[+] Done! Saved {processed_count} new rows to '{OUTPUT_CSV_PATH}'.")
+    # ------------------------------------------------------------------
+    # STEP 5 — Batch Save to Parquet (Ultra fast)
+    # ------------------------------------------------------------------
+    if new_rows_list:
+        print("\n[3] Concatenating new records and saving to Parquet...")
+        df_new_batch = pd.concat(new_rows_list, ignore_index=True)
+
+        # Se esiste già un file, uniamo i vecchi dati ai nuovi per non perderli
+        if os.path.exists(OUTPUT_PARQUET_PATH):
+            df_old = pd.read_parquet(OUTPUT_PARQUET_PATH)
+            df_final = pd.concat([df_old, df_new_batch], ignore_index=True)
+        else:
+            df_final = df_new_batch
+
+        # Creazione cartella se non esiste e salvataggio finale
+        os.makedirs(os.path.dirname(OUTPUT_PARQUET_PATH), exist_ok=True)
+        df_final.to_parquet(OUTPUT_PARQUET_PATH, index=False, engine="pyarrow")
+        print(f"[+] Done! Saved {processed_count} new rows to '{OUTPUT_PARQUET_PATH}'.")
+    else:
+        print("\n[+] No new rows to save.")

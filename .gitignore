@@ -35,3 +35,35 @@ Python/notebooks/Euronics/__pycache__/
 
 # Intermediate data files
 data/intermediate/
+__pycache__
+# Python cache files
+Python/__pycache__/
+Python/pipeline/__pycache__/
+Python/webapp/__pycache__/
+Python/webapp/reference/__pycache__/
+Python/src/prototype/__pycache__/
+Python/src/cocos/__pycache__/
+Python/src/classifier/__pycache__/
+Python/src/onto/__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+React/dist/
+build/
+Python/files.index.csv

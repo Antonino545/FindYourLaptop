@@ -3,6 +3,7 @@ import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByBudget, filterLaptop
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
+import { getDetectedTags } from '../components/GuidedFinderWizard/semanticQuery';
 import LoadingSpinner from "./LoadingSpinner";
 
 interface SearchButtonProps {
@@ -66,7 +67,8 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             if (setLaptops) setLaptops([]);
             
             try {
-                let laptops = await fetchLaptopsSemantic(queryToSearch, filters,[]); //!TODO FIX THIS NOT TAG
+                const tags = getDetectedTags(queryToSearch).map(tag => tag.label);
+                let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
                 if (laptops.length === 0) {

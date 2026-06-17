@@ -17,11 +17,11 @@ import pandas as pd
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
 
-from pipeline.parsers.cpu import parse_cpu
-from pipeline.parsers.gpu import parse_gpu
-from pipeline.parsers.ram import parse_ram
-from pipeline.parsers.storage import parse_storage
-from pipeline.parsers.os_parser import parse_os
+from pipeline.parsers.cpu import parse_cpu, parse_cpu_vectorized
+from pipeline.parsers.gpu import parse_gpu, parse_gpu_vectorized
+from pipeline.parsers.ram import parse_ram, parse_ram_vectorized
+from pipeline.parsers.storage import parse_storage, parse_storage_vectorized
+from pipeline.parsers.os_parser import parse_os, parse_os_vectorized
 from pipeline.categorize import categorize
 
 
@@ -49,49 +49,7 @@ _WEIGHT_LABELS  = ["Light", "Medium", "Heavy", "Very-Heavy"]
 # Row-level standardization
 # ---------------------------------------------------------------------------
 
-def _standardize_row(row: pd.Series) -> dict:
-    """
-    Apply all parsers to a single laptop row.
-    """
-    # RAM
-    ram_gb = parse_ram(row.get("RAM"))
-
-    # CPU
-    cpu = parse_cpu(
-        row.get("CPU"), 
-        row.get("Title", ""), 
-        row.get("Brand", "Unknown"), 
-        row.get("Year", 0)
-    )
-
-    # Storage
-    storage = parse_storage(
-        title=row.get("Title", ""),
-        raw_storage=row.get("Storage"),
-        ram_gb=ram_gb,
-    )
-
-    # GPU
-    gpu_slug, dedicated_gpu = parse_gpu(
-        raw_gpu=row.get("GPU"),
-        title=row.get("Title", ""),
-    )
-
-    # OS
-    os_slug = parse_os(
-        row.get("OS"), 
-        row.get("Title", ""), 
-        row.get("Brand", "")
-    )
-
-    return {
-        "CPU":          cpu if cpu else "unknown",
-        "RAM":          ram_gb,
-        "Storage":      storage,
-        "GPU":          gpu_slug,
-        "DedicatedGPU": dedicated_gpu,
-        "OS":           os_slug if os_slug else "unknown-os",
-    }
+# Note: _standardize_row was replaced by vectorized parser calls in standardize()
 
 
 # ---------------------------------------------------------------------------
@@ -221,17 +179,47 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
 
     print(f"[Standardize] Loading records from {db_path} ...")
     conn = sqlite3.connect(db_path)
-    df = pd.read_sql_query("SELECT * FROM laptops", conn)
-    # remove old computer
-    df = df[df['Year'] >= 2019]
-    conn.close()
-    print(f"[Standardize] Loaded {len(df):,} records.")
+    # Vectorized pipeline can handle larger chunks, but we'll use 10k for safety
+    chunks = pd.read_sql_query("SELECT * FROM laptops", conn, chunksize=10000)
 
-    # ---- Apply all parsers (row-by-row) -------------------------------------
-    print("[Standardize] Applying parsers (CPU, RAM, Storage, GPU, OS) ...")
-    parsed = df.apply(_standardize_row, axis=1, result_type="expand")
-    for col in parsed.columns:
-        df[col] = parsed[col]
+    processed_chunks = []
+
+    for i, df in enumerate(chunks):
+        # remove old computer
+        df = df[df['Year'] >= 2019].copy()
+        if df.empty:
+            continue
+
+        # ---- Apply vectorized parsers -----------------------------------------
+        # RAM
+        df["RAM"] = parse_ram_vectorized(df["RAM"])
+
+        # CPU
+        df["CPU"] = parse_cpu_vectorized(df["CPU"], df["Title"], df["Brand"], df["Year"])
+
+        # Storage (using np.vectorize wrapper)
+        df["Storage"] = parse_storage_vectorized(df["Title"], df["Storage"], df["RAM"])
+
+        # GPU
+        gpu_slug, dedicated_gpu = parse_gpu_vectorized(df["GPU"], df["Title"])
+        df["GPU"] = gpu_slug
+        df["DedicatedGPU"] = dedicated_gpu
+
+        # OS
+        df["OS"] = parse_os_vectorized(df["OS"], df["Title"], df["Brand"])
+
+        processed_chunks.append(df)
+        if (i + 1) % 5 == 0:
+            print(f"[Standardize] Processed {(i+1)*10000:,} records...")
+
+    conn.close()
+
+    if not processed_chunks:
+        print("[Standardize] No records found matching criteria.")
+        return 0
+
+    df = pd.concat(processed_chunks)
+    print(f"[Standardize] Total records to process: {len(df):,}")
 
     # ---- Clean Resolution ---------------------------------------------------
     print("[Standardize] Cleaning screen resolution ...")
