@@ -14,7 +14,7 @@ import pandas as pd
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from sentence_transformers import SentenceTransformer
-from webapp.SemanticSearch import perform_semantic_search
+from webapp.semantic_search import perform_semantic_search
 
 # --- HELPER LISTS FOR DEEP VALIDATION ---
 LOW_END_CPUS = 'celeron|pentium|atom|mediatek|athlon'
@@ -49,7 +49,7 @@ def run_multilingual_test(test_name, queries_dict, validation_fn, df, model, emb
     is_first_query = True
 
     for label, q in queries_dict.items():
-        res = perform_semantic_search(q, {}, df, model, embeddings)
+        res = perform_semantic_search(q, {}, [], df, model, embeddings, exclude_amazon=False)
 
         if not assert_test(not res.empty, f"[{label}] Query returned 0 results: '{q}'"):
             continue
@@ -314,6 +314,32 @@ def run_tests():
         },
         validation_fn=validate_enterprise, df=df, model=model, embeddings=embeddings
     )
+
+    # ------------------------------------------------
+    # TEST 9: Amazon Exclusion Verification
+    # ------------------------------------------------
+    print("\n--------------------------------------------------")
+    print(f"🔍 Test: Amazon Exclusion Verification")
+    print(f"--------------------------------------------------")
+    test_query = "gaming laptop"
+
+    # 1. With exclude_amazon=True (default)
+    res_excl = perform_semantic_search(test_query, {}, [], df, model, embeddings, exclude_amazon=True)
+    if not res_excl.empty:
+        amazon_count = res_excl['Store'].astype(str).str.lower().str.contains('amazon', na=False).sum()
+        assert_test(amazon_count == 0, f"Found {amazon_count} Amazon laptops when exclude_amazon=True")
+        print(f"   ✅ Verified: 0 Amazon laptops returned with exclude_amazon=True (returned {len(res_excl)} total).")
+    else:
+        print("   ⚠️  Warning: No results for gaming laptop with exclude_amazon=True")
+
+    # 2. With exclude_amazon=False
+    res_incl = perform_semantic_search(test_query, {}, [], df, model, embeddings, exclude_amazon=False)
+    if not assert_test(not res_incl.empty, "Query returned 0 results with exclude_amazon=False"):
+        pass
+    else:
+        amazon_count = res_incl['Store'].astype(str).str.lower().str.contains('amazon', na=False).sum()
+        assert_test(amazon_count > 0, "No Amazon laptops returned when exclude_amazon=False")
+        print(f"   ✅ Verified: {amazon_count} Amazon laptops returned with exclude_amazon=False.")
 
     print("\n==================================================")
     if failures == 0:
