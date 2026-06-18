@@ -176,7 +176,9 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
     // 1. Extreme Power
     if (
         s.includes('i9') || 
-        s.includes('r9') || 
+        s.includes('r9') ||
+        s.includes('r8') ||
+        s.includes('iu9') ||
         s.includes('xeon') || 
         (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')|| s.includes('pro')))
     ) {
@@ -193,7 +195,8 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
     // 2. High Power
     if (
         s.includes('i7') || 
-        s.includes('r7') || 
+        s.includes('r7') ||
+        s.includes('iu7') ||
         s.includes('apple-m') || 
         s.includes('snapdragon')
     ) {

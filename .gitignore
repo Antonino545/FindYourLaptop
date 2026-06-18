@@ -37,14 +37,7 @@ Python/notebooks/Euronics/__pycache__/
 data/intermediate/
 __pycache__
 # Python cache files
-Python/__pycache__/
-Python/pipeline/__pycache__/
-Python/webapp/__pycache__/
-Python/webapp/reference/__pycache__/
-Python/src/prototype/__pycache__/
-Python/src/cocos/__pycache__/
-Python/src/classifier/__pycache__/
-Python/src/onto/__pycache__/
+
 
 # OS files
 .DS_Store
@@ -56,7 +49,7 @@ Thumbs.db
 *.swp
 *.swo
 *~
-
+*.pyc
 # Logs
 *.log
 npm-debug.log*

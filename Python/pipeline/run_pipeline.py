@@ -44,7 +44,7 @@ _EMBED_SCRIPT = _PYTHON_DIR / "src" / "classifier" / "generate_embeddings.py"
 # Map store name → (ingest function, source file)
 _STORE_SOURCES: dict[str, Path] = {
     "amazon": _RAW_DIR / "AmazonLaptopData.csv",
-    "without_store": _RAW_DIR / "laptops_specs_without_store.csv",
+    "icecat": _RAW_DIR / "laptops_specs_multiple_stores.parquet",
 }
 
 
@@ -91,8 +91,8 @@ def _run_ingest(store: str) -> None:
     # Dynamic import so we don't import unused stores
     if store == "amazon":
         from pipeline.stores.amazon import ingest
-    elif store == "without_store":
-        from pipeline.stores.without_store import ingest
+    elif store == "icecat":
+        from pipeline.stores.ingest_awin_icecat import ingest
     else:
         print(f"[Error] No ingestor implemented for store '{store}'.")
         sys.exit(1)
