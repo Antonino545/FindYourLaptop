@@ -29,9 +29,74 @@
     <meta property="twitter:title" content="FindYourLaptop - Trova il Laptop Perfetto con l'IA" />
     <meta property="twitter:description" content="Usa la nostra ricerca semantica intelligente basata su intelligenza artificiale per trovare il laptop ideale per le tue esigenze di studio, lavoro, gaming o creatività." />
     <meta property="twitter:image" content="https://findyourlaptop.onrender.com/favicon.ico" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FindYourLaptop",
+        "url": "https://findyourlaptop.onrender.com/",
+        "description": "Trova il laptop perfetto per studio, lavoro o gaming con la nostra ricerca semantica basata sull'intelligenza artificiale.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- SEO Fallback Content for Crawlers & Loading State -->
+      <div style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 25px; color: #cdd6f4; background-color: #1e1e2e; text-align: center; border-radius: 12px; margin-top: 50px; border: 1px solid #313244; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);">
+        <h1 style="color: #89b4fa; font-size: 2.5rem; margin-bottom: 10px; font-weight: 700;">FindYourLaptop</h1>
+        <p style="color: #a6adc8; font-size: 1.25rem; margin-bottom: 30px;">Trova il Laptop Perfetto con l'Intelligenza Artificiale</p>
+        
+        <noscript>
+          <div style="background-color: #f38ba8; color: #11111b; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold;">
+            Abilita JavaScript nel browser per utilizzare la ricerca interattiva e l'assistente IA di FindYourLaptop.
+          </div>
+        </noscript>
+
+        <div style="text-align: left; background-color: #181825; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #313244;">
+          <h2 style="color: #cba6f7; font-size: 1.4rem; margin-top: 0; margin-bottom: 10px; font-weight: 600;">Che cos'è FindYourLaptop?</h2>
+          <p style="color: #cdd6f4; line-height: 1.6; margin: 0;">
+            FindYourLaptop è un sistema di raccomandazione intelligente che ti guida nella scelta del computer ideale. 
+            Utilizza la <strong>ricerca semantica avanzata</strong> per comprendere le tue esigenze reali a partire da descrizioni in linguaggio naturale.
+          </p>
+        </div>
+
+        <div style="text-align: left; background-color: #181825; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #313244;">
+          <h2 style="color: #cba6f7; font-size: 1.4rem; margin-top: 0; margin-bottom: 10px; font-weight: 600;">Modalità di Ricerca</h2>
+          <ul style="color: #cdd6f4; line-height: 1.6; padding-left: 20px; margin: 0;">
+            <li style="margin-bottom: 10px;"><strong>Ricerca Semantica IA:</strong> Scrivi cosa vuoi fare con il computer (es. <em>"pc leggero per viaggiare e scrivere testi"</em> oppure <em>"laptop potente per montaggio video 4K e rendering"</em>) e l'algoritmo troverà le migliori corrispondenze.</li>
+            <li><strong>Filtri Classici:</strong> Seleziona componenti specifici come RAM, processore, scheda video (GPU), memoria e fascia di prezzo.</li>
+          </ul>
+        </div>
+
+        <div style="text-align: left; background-color: #181825; padding: 20px; border-radius: 8px; border: 1px solid #313244;">
+          <h2 style="color: #cba6f7; font-size: 1.4rem; margin-top: 0; margin-bottom: 12px; font-weight: 600;">Categorie Principali</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; color: #cdd6f4;">
+            <div>⚡ <strong>Workstation:</strong> Per carichi estremi e calcolo.</div>
+            <div>🎨 <strong>Creatività:</strong> Ideale per grafica e foto.</div>
+            <div>✈️ <strong>Viaggio:</strong> Ultrabook leggeri e sottili.</div>
+            <div>🎓 <strong>Studio:</strong> Portatili per studenti.</div>
+            <div>🎮 <strong>Gaming:</strong> Per giocare al massimo.</div>
+            <div>🌐 <strong>Quotidiano:</strong> Navigazione e media.</div>
+            <div>💼 <strong>Ufficio:</strong> Produttività aziendale.</div>
+            <div>🚀 <strong>Business:</strong> Lavoro in movimento.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 30px; color: #a6adc8; font-size: 0.95rem;">
+          Caricamento dell'applicazione in corso...
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
