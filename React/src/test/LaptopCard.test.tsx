@@ -7,11 +7,13 @@ import type { Laptop } from '../types/Laptop'
 
 // jsdom doesn't implement IntersectionObserver — provide a stub
 beforeAll(() => {
-  const mockObserver = vi.fn(() => ({
-    observe: vi.fn(),
-    unobserve: vi.fn(),
-    disconnect: vi.fn(),
-  }))
+  const mockObserver = vi.fn().mockImplementation(function () {
+    return {
+      observe: vi.fn(),
+      unobserve: vi.fn(),
+      disconnect: vi.fn(),
+    }
+  })
   vi.stubGlobal('IntersectionObserver', mockObserver)
 })
 

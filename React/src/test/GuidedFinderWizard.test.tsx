@@ -7,11 +7,13 @@ import * as laptopApi from '../utils/laptopApi'
 
 // Stub browser APIs not available in jsdom
 beforeAll(() => {
-  const mockObserver = vi.fn(() => ({
-    observe: vi.fn(),
-    unobserve: vi.fn(),
-    disconnect: vi.fn(),
-  }))
+  const mockObserver = vi.fn().mockImplementation(function () {
+    return {
+      observe: vi.fn(),
+      unobserve: vi.fn(),
+      disconnect: vi.fn(),
+    }
+  })
   vi.stubGlobal('IntersectionObserver', mockObserver)
 })
 
