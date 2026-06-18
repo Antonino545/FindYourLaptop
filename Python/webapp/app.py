@@ -1,5 +1,26 @@
 import os
 import sys
+import logging
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Logging configuration
+# ---------------------------------------------------------------------------
+_PROJECT_DIR = Path(__file__).resolve().parents[2]  # Go up two levels: webapp -> Python -> FindYourLaptop
+_LOG_DIR = _PROJECT_DIR / "logs"
+_LOG_DIR.mkdir(parents=True, exist_ok=True)
+_LOG_FILE = _LOG_DIR / "flask.log"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    handlers=[
+        logging.FileHandler(_LOG_FILE, encoding="utf-8"),
+        logging.StreamHandler(sys.stdout),
+    ],
+)
+logger = logging.getLogger(__name__)
+
 base_dir = os.path.dirname(os.path.abspath(__file__))
 print("DEBUG sys.path:", sys.path)
 print("DEBUG cwd:", os.getcwd())
@@ -44,12 +65,12 @@ laptop_df = None
 
 try:
     if os.path.exists(laptop_path):
-        print(f"Pre-loading laptop dataset from {laptop_path}...")
+        logger.info(f"Pre-loading laptop dataset from {laptop_path}...")
         laptop_df = pd.read_parquet(laptop_path)
     else:
-        print(f"Warning: Laptop dataset not found at {laptop_path}")
+        logger.warning(f"Laptop dataset not found at {laptop_path}")
 except Exception as e:
-    print(f"Error loading laptop dataset: {e}")
+    logger.error(f"Error loading laptop dataset: {e}")
 
 # Initialize SentenceTransformer model and load vector embeddings
 embedding_model = None
@@ -58,26 +79,26 @@ laptop_embeddings = None
 try:
     from sentence_transformers import SentenceTransformer
     embeddings_path = os.path.join(base_dir, '../../data/laptop_embeddings.npy')
-    
-    print("Loading SentenceTransformer model ('paraphrase-multilingual-MiniLM-L12-v2')...")
+
+    logger.info("Loading SentenceTransformer model ('paraphrase-multilingual-MiniLM-L12-v2')...")
     embedding_model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
-    
+
     if os.path.exists(embeddings_path):
-        print(f"Loading pre-computed laptop embeddings from {embeddings_path}...")
+        logger.info(f"Loading pre-computed laptop embeddings from {embeddings_path}...")
         laptop_embeddings = np.load(embeddings_path)
-        print("--> Pre-computed laptop embeddings loaded successfully!")
+        logger.info("--> Pre-computed laptop embeddings loaded successfully!")
     else:
-        print(f"Warning: Pre-computed embeddings not found at {embeddings_path}. Run generate_embeddings.py first.")
-    print("--> Flask API initialization completed. Ready to receive requests!")
+        logger.warning(f"Pre-computed embeddings not found at {embeddings_path}. Run generate_embeddings.py first.")
+    logger.info("--> Flask API initialization completed. Ready to receive requests!")
 except Exception as e:
-    print(f"Error initializing SentenceTransformer or loading embeddings: {e}")
+    logger.error(f"Error initializing SentenceTransformer or loading embeddings: {e}")
 
 # Route for main page
 @app.route('/')
 def index():
     if os.getenv("DEBUG") == "1":
-        print("DEBUG from env:", os.getenv("DEBUG"))
-        print("Debug mode is on")
+        logger.debug("DEBUG from env: %s", os.getenv("DEBUG"))
+        logger.debug("Debug mode is on")
         base_dir = os.path.dirname(os.path.abspath(__file__))
         templates_path = os.path.join(base_dir, 'templates')
         return render_template('index.html', templates_path=templates_path)
@@ -96,8 +117,9 @@ def index():
 def ClassifiedLaptop(name):
     if request.method == 'OPTIONS':
         return '', 200
-        
+
     if laptop_df is None:
+        logger.error("Laptop dataframe is None")
         return 'Nodata', 503
 
     safe_name = secure_filename(name)
@@ -112,18 +134,20 @@ def ClassifiedLaptop(name):
         CocosPath = os.path.join(base_dir, f'../../data/prototypes/{safe_name}.json')
 
     if not os.path.exists(CocosPath):
+        logger.debug("CocosPath not found: %s", CocosPath)
         return 'Nodata'
 
     try:
         result = classifier.classify_single(CocosPath, safe_name, laptop_df)
         df = result.df
         if df is None or df.empty:
+            logger.debug("Classification result empty for %s", safe_name)
             return 'Nodata'
         df = df.copy()
         df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return df.to_json(orient='records')
     except Exception as e:
-        print(f"Error classifying laptop: {e}")
+        logger.error(f"Error classifying laptop: {e}")
         return jsonify({"error": "An internal error occurred during classification."}), 500
 
 
@@ -134,21 +158,22 @@ def SemanticSearch():
 
     # Check if embeddings are available
     if embedding_model is None or laptop_embeddings is None or laptop_df is None:
+        logger.warning("Semantic search engine unavailable: missing model/embeddings/df")
         return jsonify({"error": "Semantic search engine is currently unavailable or indexing embeddings."}), 503
 
     try:
         # Get request params
         req_data = request.get_json() or {}
-        
+
         # Input validation for query
         query_raw = req_data.get('query', '')
         if not isinstance(query_raw, str):
             return jsonify({"error": "Invalid query format."}), 400
-            
+
         query = query_raw.strip()
         if len(query) > 500: # Limit query length to prevent DoS
             return jsonify({"error": "Query too long. Max 500 characters."}), 400
-            
+
         if not query:
             return jsonify([])
 
@@ -169,16 +194,18 @@ def SemanticSearch():
         )
 
         if top_df.empty:
+            logger.debug("Semantic search returned empty results for query: %s", query)
             return jsonify([])
 
         return top_df.to_json(orient='records')
 
     except Exception as e:
-        print(f"Error in SemanticSearch: {e}")
+        logger.error(f"Error in SemanticSearch: {e}")
         return jsonify({"error": "An internal error occurred during semantic search."}), 500
 
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5001))
     is_debug = os.environ.get("FLASK_ENV") == "development" or os.environ.get("DEBUG") == "1"
+    logger.info("Starting Flask server on port %d (debug=%s)", port, is_debug)
     app.run(debug=is_debug, port=port)
