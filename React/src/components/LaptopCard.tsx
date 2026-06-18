@@ -19,7 +19,10 @@ import {
     ExternalLink,
     X,
     CheckCircle2,
-    AlertTriangle
+    AlertTriangle,
+    ShieldCheck,
+    Truck,
+    Clock
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
@@ -337,8 +340,6 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     // === BUTTON COLORS ===
     // Use Catppuccin Mocha palette for all buttons
     const primaryButtonClass = "bg-[#cba6f7] hover:bg-[#b4befe] text-[#1e1e2e] font-bold shadow-md border-0";
-    const storeButtonClass = "bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-semibold shadow-md border-0";
-    const modalCloseButtonClass = "text-[#1e1e2e] bg-[#f5c2e7] hover:bg-[#cba6f7] rounded-full p-2 transition-colors shadow-md border-0";
     const disabledButtonClass = "bg-[#313244] text-[#a6adc8] cursor-not-allowed border-0";
 
     // === SPECS ===
@@ -706,74 +707,393 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         );
     };
 
+    const getStoreDetailsTranslations = () => {
+        const lang = language || 'en';
+        switch (lang) {
+            case 'it':
+                return {
+                    shippingLabel: "Spedizione",
+                    shippingVal: "Gratuita",
+                    availabilityLabel: "Disponibilità",
+                    availabilityVal: "Disponibile",
+                    deliveryLabel: "Consegna",
+                    deliveryVal: "1-3 giorni lavorativi",
+                    proceedButton: `Procedi su ${stores[0]?.name || 'Store'}`,
+                    secureRedirect: "Reindirizzamento sicuro al partner ufficiale",
+                    affiliateNotice: "Cliccando sul link verrai reindirizzato al sito del venditore. Potremmo ricevere una commissione senza alcun costo aggiuntivo per te."
+                };
+            case 'es':
+                return {
+                    shippingLabel: "Envío",
+                    shippingVal: "Gratis",
+                    availabilityLabel: "Disponibilidad",
+                    availabilityVal: "Disponible",
+                    deliveryLabel: "Entrega",
+                    deliveryVal: "1-3 días laborables",
+                    proceedButton: `Ir a ${stores[0]?.name || 'Store'}`,
+                    secureRedirect: "Redirección segura al socio oficial",
+                    affiliateNotice: "Al hacer clic en el enlace se le redirigirá al sitio del vendedor. Podemos recibir una comisión sin costo adicional para usted."
+                };
+            case 'fr':
+                return {
+                    shippingLabel: "Livraison",
+                    shippingVal: "Gratuite",
+                    availabilityLabel: "Disponibilité",
+                    availabilityVal: "En stock",
+                    deliveryLabel: "Remise",
+                    deliveryVal: "1-3 jours ouvrables",
+                    proceedButton: `Aller sur ${stores[0]?.name || 'Store'}`,
+                    secureRedirect: "Redirection sécurisée vers le partenaire officiel",
+                    affiliateNotice: "En cliquant sur le lien, vous serez redirigé vers le site du vendeur. Nous pouvons recevoir une commission sans frais supplémentaires pour vous."
+                };
+            case 'de':
+                return {
+                    shippingLabel: "Versand",
+                    shippingVal: "Kostenlos",
+                    availabilityLabel: "Verfügbarkeit",
+                    availabilityVal: "Auf Lager",
+                    deliveryLabel: "Lieferung",
+                    deliveryVal: "1-3 Werktage",
+                    proceedButton: `Weiter zu ${stores[0]?.name || 'Store'}`,
+                    secureRedirect: "Sichere Weiterleitung zum offiziellen Partner",
+                    affiliateNotice: "Durch Klicken auf den Link werden Sie zur Website des Verkäufers weitergeleitet. Wir erhalten möglicherweise eine Partnerprovision, ohne dass Ihnen zusätzliche Kosten entstehen."
+                };
+            default:
+                return {
+                    shippingLabel: "Shipping",
+                    shippingVal: "Free",
+                    availabilityLabel: "Availability",
+                    availabilityVal: "In stock",
+                    deliveryLabel: "Delivery",
+                    deliveryVal: "1-3 business days",
+                    proceedButton: `Go to ${stores[0]?.name || 'Store'}`,
+                    secureRedirect: "Secure redirection to official partner",
+                    affiliateNotice: "Clicking the link redirects you to the seller's site. We may earn a commission at no extra cost to you."
+                };
+        }
+    };
+
+    const renderSingleStoreLayout = (store: typeof stores[0]) => {
+        const trans = getStoreDetailsTranslations();
+        return (
+            <>
+                {/* Mobile Layout - Stays exactly as it was */}
+                <div className="flex flex-col items-center md:hidden">
+                    {/* Store Branding Logo Frame */}
+                    <div className="w-full flex justify-center mb-6 mt-2">
+                        <div className="bg-white px-8 py-5 rounded-2xl shadow-sm border border-[#313244]/40 flex items-center justify-center min-h-[84px] min-w-[220px] transition-transform duration-300 hover:scale-[1.03]">
+                            {store.logoUrl ? (
+                                <img
+                                    src={store.logoUrl}
+                                    alt={store.name}
+                                    className="max-h-12 max-w-[180px] object-contain"
+                                />
+                            ) : (
+                                <span className="text-4xl">🛍️</span>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Verified Trusted Badge */}
+                    {store.trusted && (
+                        <div className="flex items-center gap-1.5 bg-[#a6e3a1]/10 border border-[#a6e3a1]/30 text-[#a6e3a1] px-3.5 py-1.5 rounded-full text-xs font-bold mb-6 select-none animate-pulse">
+                            <ShieldCheck className="w-4 h-4" />
+                            <span>{t('verified')}</span>
+                        </div>
+                    )}
+
+                    {/* Details Grid */}
+                    <div className="w-full grid grid-cols-2 gap-3.5 mb-6">
+                        {/* Price Cell */}
+                        <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-2xl p-4 flex flex-col justify-center">
+                            <span className="text-[10px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1">
+                                {t('price')}
+                            </span>
+                            <span className="text-[#f9e2af] text-2xl font-extrabold">
+                                €{store.price.toLocaleString()}
+                            </span>
+                        </div>
+
+                        {/* Availability Cell */}
+                        <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-2xl p-4 flex flex-col justify-center">
+                            <span className="text-[10px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#a6e3a1]" />
+                                {trans.availabilityLabel}
+                            </span>
+                            <span className="text-[#a6e3a1] text-sm font-bold">
+                                {trans.availabilityVal}
+                            </span>
+                        </div>
+
+                        {/* Shipping Cell */}
+                        <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-2xl p-4 flex flex-col justify-center">
+                            <span className="text-[10px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
+                                <Truck className="w-3.5 h-3.5 text-[#cba6f7]" />
+                                {trans.shippingLabel}
+                            </span>
+                            <span className="text-[#cba6f7] text-sm font-bold">
+                                {trans.shippingVal}
+                            </span>
+                        </div>
+
+                        {/* Delivery Cell */}
+                        <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-2xl p-4 flex flex-col justify-center">
+                            <span className="text-[10px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5 text-[#89b4fa]" />
+                                {trans.deliveryLabel}
+                            </span>
+                            <span className="text-[#89b4fa] text-sm font-bold">
+                                {trans.deliveryVal}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Redirect Animation / Security Notice */}
+                    <div className="w-full flex items-center justify-center gap-2 text-xs text-[#a6adc8] mb-6 bg-[#313244]/20 py-2.5 px-4 rounded-xl border border-[#313244]/40">
+                        <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a6e3a1] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#a6e3a1]"></span>
+                        </span>
+                        <span>{trans.secureRedirect}</span>
+                    </div>
+
+                    {/* Main Action Call to Action Button */}
+                    <a
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full group"
+                    >
+                        <button
+                            className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-extrabold text-base shadow-lg shadow-[#cba6f7]/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer border-0"
+                        >
+                            <span>{trans.proceedButton}</span>
+                            <ExternalLink className="w-5 h-5 text-[#1e1e2e] transition-transform duration-300 group-hover:translate-x-1" />
+                        </button>
+                    </a>
+
+                    {/* Footnote */}
+                    <p className="text-[10px] text-[#585b70] text-center mt-5 leading-normal max-w-sm">
+                        {trans.affiliateNotice}
+                    </p>
+                </div>
+
+                {/* Desktop Layout - Re-designed 2-column view to prevent scrolling and "sidebar" appearance */}
+                <div className="hidden md:flex md:flex-row md:gap-6 items-stretch w-full">
+                    {/* Left Column: Branding and Price */}
+                    <div className="w-[45%] flex flex-col items-center justify-center bg-[#313244]/20 border border-[#313244]/40 rounded-2xl p-5">
+                        {/* Store Branding Logo Frame */}
+                        <div className="bg-white px-6 py-4 rounded-xl border border-[#313244]/20 flex items-center justify-center min-h-[72px] w-full max-w-[180px] transition-transform duration-300 hover:scale-[1.03] mb-4 shadow-sm">
+                            {store.logoUrl ? (
+                                <img
+                                    src={store.logoUrl}
+                                    alt={store.name}
+                                    className="max-h-10 max-w-full object-contain"
+                                />
+                            ) : (
+                                <span className="text-3xl">🛍️</span>
+                            )}
+                        </div>
+
+                        {/* Verified Trusted Badge */}
+                        {store.trusted && (
+                            <div className="flex items-center gap-1.5 bg-[#a6e3a1]/10 border border-[#a6e3a1]/30 text-[#a6e3a1] px-3 py-1 rounded-full text-[10px] font-bold mb-4 select-none animate-pulse">
+                                <ShieldCheck className="w-3.5 h-3.5" />
+                                <span>{t('verified')}</span>
+                            </div>
+                        )}
+
+                        {/* Price Display */}
+                        <div className="text-center bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3 w-full max-w-[180px]">
+                            <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider block mb-1">
+                                {t('price')}
+                            </span>
+                            <span className="text-[#f9e2af] text-2xl font-extrabold block">
+                                €{store.price.toLocaleString()}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Right Column: Details & Action */}
+                    <div className="w-[55%] flex flex-col justify-between">
+                        {/* Details Grid */}
+                        <div className="grid grid-cols-2 gap-3 mb-4">
+                            {/* Availability Cell */}
+                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center">
+                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <CheckCircle2 className="w-3 h-3 text-[#a6e3a1]" />
+                                    {trans.availabilityLabel}
+                                </span>
+                                <span className="text-[#a6e3a1] text-xs font-bold truncate">
+                                    {trans.availabilityVal}
+                                </span>
+                            </div>
+
+                            {/* Shipping Cell */}
+                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center">
+                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <Truck className="w-3 h-3 text-[#cba6f7]" />
+                                    {trans.shippingLabel}
+                                </span>
+                                <span className="text-[#cba6f7] text-xs font-bold truncate">
+                                    {trans.shippingVal}
+                                </span>
+                            </div>
+
+                            {/* Delivery Cell */}
+                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center col-span-2">
+                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <Clock className="w-3.5 h-3.5 text-[#89b4fa]" />
+                                    {trans.deliveryLabel}
+                                </span>
+                                <span className="text-[#89b4fa] text-xs font-bold">
+                                    {trans.deliveryVal}
+                                </span>
+                            </div>
+                        </div>
+
+                        {/* Redirect Animation / Security Notice */}
+                        <div className="w-full flex items-center justify-center gap-2 text-[10px] text-[#a6adc8] mb-4 bg-[#313244]/20 py-2 px-3 rounded-xl border border-[#313244]/40">
+                            <span className="relative flex h-1.5 w-1.5 shrink-0">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a6e3a1] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#a6e3a1]"></span>
+                            </span>
+                            <span className="truncate">{trans.secureRedirect}</span>
+                        </div>
+
+                        {/* Main Action Call to Action Button */}
+                        <a
+                            href={store.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full group"
+                        >
+                            <button
+                                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-extrabold text-xs tracking-wider shadow-lg shadow-[#cba6f7]/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-1.5 cursor-pointer border-0"
+                            >
+                                <span>{trans.proceedButton}</span>
+                                <ExternalLink className="w-4 h-4 text-[#1e1e2e] transition-transform duration-300 group-hover:translate-x-0.5" />
+                            </button>
+                        </a>
+
+                        {/* Footnote */}
+                        <p className="text-[9px] text-[#585b70] text-center mt-3 leading-normal">
+                            {trans.affiliateNotice}
+                        </p>
+                    </div>
+                </div>
+            </>
+        );
+    };
+
+    const renderMultiStoreLayout = () => {
+        return (
+            <div className="space-y-3 mt-2">
+                {stores.map((store, index) => (
+                    <div
+                        key={index}
+                        className="bg-[#313244]/40 hover:bg-[#313244]/70 border border-[#313244] hover:border-[#45475a] rounded-2xl p-4 transition-all duration-300 flex items-center justify-between gap-4 group"
+                    >
+                        <div className="flex items-center space-x-3.5">
+                            {/* Logo */}
+                            <div className="bg-white p-2 rounded-xl border border-[#313244]/20 flex items-center justify-center h-11 w-24 shrink-0 shadow-xs">
+                                {store.logoUrl ? (
+                                    <img
+                                        src={store.logoUrl}
+                                        alt={store.name}
+                                        className="max-h-7 max-w-full object-contain"
+                                    />
+                                ) : (
+                                    <span className="text-xl">🛍️</span>
+                                )}
+                            </div>
+                            
+                            <div>
+                                <div className="flex items-center space-x-2 mb-0.5">
+                                    <h4 className="font-bold text-[#cdd6f4] text-sm">{store.name}</h4>
+                                    {store.trusted && (
+                                        <span className="bg-[#a6e3a1]/10 text-[#a6e3a1] px-2 py-0.5 rounded-full text-[9px] font-bold border border-[#a6e3a1]/20">
+                                            {t('verified')}
+                                        </span>
+                                    )}
+                                </div>
+                                <div className="flex items-center gap-3 text-[10px] text-[#a6adc8]">
+                                    <span className="flex items-center gap-1">
+                                        <Truck className="w-3 h-3 text-[#cba6f7]" />
+                                        {store.shipping === "Gratuita" ? "Free" : store.shipping}
+                                    </span>
+                                    <span className="flex items-center gap-1">
+                                        <Clock className="w-3 h-3 text-[#89b4fa]" />
+                                        {store.deliveryTime || "1-3d"}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-3.5 shrink-0">
+                            <div className="text-right">
+                                <div className="text-lg font-extrabold text-[#f9e2af]">
+                                    €{store.price.toLocaleString()}
+                                </div>
+                            </div>
+                            
+                            <a
+                                href={store.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <button
+                                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#89b4fa] hover:to-[#cba6f7] text-[#1e1e2e] font-bold text-xs flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] border-0 cursor-pointer"
+                                >
+                                    <span>{t('buy')}</span>
+                                    <ExternalLink className="w-3.5 h-3.5 text-[#1e1e2e]" />
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    };
+
     const renderStoreModal = () => {
         if (!showStores) return null;
+        const isSingle = stores.length === 1;
+
         return (
-            <div className="fixed inset-0 bg-[#11111b]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-[#1e1e2e] rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-[#313244]">
+            <div className="fixed inset-0 bg-[#11111b]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300">
+                <div className={`bg-[#1e1e2e]/95 rounded-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-[#313244] flex flex-col transform transition-transform animate-[zoomIn_0.2s_ease-out] ${isSingle ? 'max-w-md md:max-w-2xl' : 'max-w-md'}`}>
+                    
                     {/* Header */}
-                    <div className="sticky top-0 bg-[#1e1e2e] p-4 border-b border-[#313244] flex justify-between items-center rounded-t-2xl">
-                        <h3 className="text-xl font-bold text-[#cdd6f4]">{t('whereToBuy')}</h3>
+                    <div className="sticky top-0 bg-[#1e1e2e]/90 backdrop-blur-sm p-5 border-b border-[#313244]/60 flex justify-between items-center rounded-t-3xl z-10">
+                        <div className="flex items-center gap-2">
+                            <ShoppingCart className="w-5 h-5 text-[#cba6f7]" />
+                            <h3 className="text-lg font-extrabold text-[#cdd6f4] tracking-wide">
+                                {isSingle ? t('buy') : t('whereToBuy')}
+                            </h3>
+                        </div>
                         <button
                             onClick={() => setShowStores(false)}
-                            className={modalCloseButtonClass}
+                            className="p-2 rounded-xl text-[#a6adc8] hover:text-[#f38ba8] hover:bg-[#313244]/50 transition-all duration-200 cursor-pointer border-0 bg-transparent"
                         >
                             <X className="w-5 h-5" />
                         </button>
                     </div>
 
                     {/* Content */}
-                    <div className="p-4">
-                        <p className="text-[#bac2de] mb-5 text-sm">
-                            {t('comparePricesFor')} <strong className="text-[#cdd6f4]">{laptop.Title}</strong>
+                    <div className="p-6 flex-1">
+                        <p className="text-[#bac2de] mb-6 text-sm leading-relaxed">
+                            {t('comparePricesFor')}{" "}
+                            <strong className="text-[#cba6f7] block mt-1 text-base font-bold">
+                                {laptop.Title}
+                            </strong>
                         </p>
-                        <div className="space-y-3">
-                            {stores.map((store, index) => (
-                                <div key={index} className="bg-[#313244] rounded-xl p-4 border border-[#45475a] hover:bg-[#45475a] transition-colors">
-                                    <div className="flex items-center justify-between mb-3">
-                                        <div className="flex items-center space-x-3">
-                                            <span>
-                                                {store.logoUrl ? (
-                                                    <img
-                                                        src={store.logoUrl}
-                                                        alt={store.name}
-                                                        style={{ height: 18, width: "auto", verticalAlign: "middle", marginRight: 4 }}
-                                                    />
-                                                ) : (
-                                                    <span className="text-2xl">🛍️</span>
-                                                )}
-                                            </span>
-                                            <div>
-                                                <div className="flex items-center space-x-2">
-                                                    <h4 className="font-bold text-[#cdd6f4]">{store.name}</h4>
-                                                    {store.trusted && (
-                                                        <div className="bg-[#a6e3a1]/20 text-[#a6e3a1] px-2 py-0.5 rounded-full text-xs font-semibold">
-                                                            {t('verified')}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="text-right">
-                                            <div className="text-xl font-bold text-[#f9e2af]">
-                                                €{store.price.toLocaleString()}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="flex justify-end">
-                                        <a
-                                            href={store.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={`px-4 py-2 rounded-lg flex items-center transition-colors text-sm shadow-md border-0 ${storeButtonClass}`}
-                                        >
-                                            {t('buy')}
-                                            <ExternalLink className="w-4 h-4 ml-2 text-[#1e1e2e]" />
-                                        </a>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+
+                        {isSingle ? (
+                            renderSingleStoreLayout(stores[0])
+                        ) : (
+                            renderMultiStoreLayout()
+                        )}
                     </div>
                 </div>
             </div>
@@ -782,7 +1102,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
 
     // === MAIN ===
     return (
-        <>
+        <div className="h-full">
             <Card 
                 ref={cardRef}
                 className={`relative flex flex-col h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
@@ -848,7 +1168,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                 </CardContent>
             </Card>
             {renderStoreModal()}
-        </>
+        </div>
     );
 };
 export default LaptopCard;
