@@ -191,7 +191,6 @@ function MainApp() {
     ];
     const storeOptions = [
         { value: 'google', label: 'Google' },
-        { value: 'amazon', label: 'Amazon' },
         { value: 'euronics', label: 'Euronics' },
         { value: 'acer', label: 'Acer IT' }
     ];

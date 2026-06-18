@@ -35,7 +35,6 @@ def extract_and_apply_text_filters(query_lower: str, df: pd.DataFrame) -> pd.Dat
     form factors, dedicated GPU exclusion, and budget ceiling.
     """
     filtered_df = df.copy()
-    filtered_df=filtered_df[filtered_df['Store']!='Amazon']
 
     # ── Brand normalisation ──────────────────────────────────────────────────
     query_for_brands = query_lower

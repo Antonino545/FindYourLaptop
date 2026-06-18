@@ -61,6 +61,7 @@ def perform_semantic_search(
     embedding_model,
     laptop_embeddings: np.ndarray,
     lang: str = "en",
+    exclude_amazon: bool = True,
 ) -> pd.DataFrame:
     """
     Run the full semantic search pipeline and return a ranked DataFrame.
@@ -75,6 +76,8 @@ def perform_semantic_search(
     laptop_embeddings : Pre-computed NumPy embedding matrix (N × D).
     lang              : ISO 639-1 language code for result explanations
                         ('en', 'it', 'es', 'fr', 'de').  Default: 'en'.
+    exclude_amazon    : Whether to exclude Amazon laptops from the results.
+                        Default: True.
 
     Returns
     -------
@@ -93,6 +96,10 @@ def perform_semantic_search(
     # Track original row positions so the embedding matrix can be sliced to
     # match any filtered subset of the DataFrame.
     df['__orig_position'] = np.arange(len(df))
+
+    # Exclude Amazon results completely if requested (no affiliate links & old dataset)
+    if exclude_amazon and 'Store' in df.columns:
+        df = df[df['Store'].astype(str).str.lower() != 'amazon']
 
     # Drop rows with no price (unlisted / invalid listings)
     price_col = pd.to_numeric(df.get('Price', 0), errors='coerce').fillna(0)
