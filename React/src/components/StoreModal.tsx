@@ -14,6 +14,7 @@ import {
 interface StoreInfo {
     name: string;
     price: number;
+    oldPrice?: number;
     url: string;
     logoUrl: string;
     alt: string;
@@ -59,6 +60,7 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
         {
             name: laptop.Store || "Unknown",
             price: laptop.Price || 0,
+            oldPrice: laptop.OldPrice,
             url: laptop.Affiliate_link || "#",
             logoUrl: getStoreLogo(laptop.Store || "").url,
             alt: getStoreLogo(laptop.Store || "").alt,
@@ -229,6 +231,16 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                             <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider block mb-1">
                                 {t('price')}
                             </span>
+                            {store.oldPrice && store.oldPrice > store.price && (
+                                <div className="flex items-center justify-center gap-2 mb-1">
+                                    <span className="text-[#a6adc8] line-through text-xs">
+                                        €{store.oldPrice.toLocaleString()}
+                                    </span>
+                                    <span className="bg-[#f38ba8]/20 text-[#f38ba8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#f38ba8]/40">
+                                        -{Math.round(((store.oldPrice - store.price) / store.oldPrice) * 100)}%
+                                    </span>
+                                </div>
+                            )}
                             <span className="text-[#f9e2af] text-2xl font-extrabold block">
                                 €{store.price.toLocaleString()}
                             </span>

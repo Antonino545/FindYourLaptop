@@ -392,6 +392,7 @@ if __name__ == "__main__":
             df_final_row["awin_mpn"] = awin_mpn
             df_final_row["awin_product_name"] = awin_title
             df_final_row["awin_price"] = awin_row.get("search_price")
+            df_final_row["awin_old_price"]= awin_row.get("product_price_old")
             df_final_row["awin_currency"] = awin_row.get("currency")
             df_final_row["awin_url"] = awin_row.get("aw_deep_link")
             df_final_row["awin_delivery_cost"] = awin_row.get("delivery_cost")
@@ -442,6 +443,7 @@ if __name__ == "__main__":
             df_final_row.at[0, "awin_mpn"] = awin_mpn
             df_final_row.at[0, "awin_product_name"] = awin_title
             df_final_row.at[0, "awin_price"] = awin_row.get("search_price")
+            df_final_row.at[0, "awin_old_price"] = awin_row.get("product_price_old")
             df_final_row.at[0, "awin_currency"] = awin_row.get("currency")
             df_final_row.at[0, "awin_url"] = awin_row.get("merchant_deep_link", awin_row.get("aw_deep_link"))
             df_final_row.at[0, "awin_delivery_cost"] = awin_row.get("delivery_cost")
