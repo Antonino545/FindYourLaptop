@@ -12,7 +12,8 @@ const Navbar: React.FC = () => {
                 {/* Logo / Title */}
                 <div className="flex items-center gap-3">
                     <Link to="/" className="no-underline">
-                        <div className="flex items-center">
+                        <div className="flex items-center gap-2.5">
+                            <img src="/logo.png" alt="FindYourLaptop Logo" className="w-12 h-12 rounded-xl object-contain shadow-lg hover:scale-105 transition-transform duration-300" />
                             <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] bg-clip-text text-transparent hover:brightness-110 transition-all duration-300 cursor-pointer select-none">
                                 FindYourLaptop
                             </h1>
