@@ -247,4 +247,15 @@ describe('normalizeLaptop', () => {
     expect(result.Brand).toBe('ASUS')
     expect(result.Title).toBe('ASUS ROG Zephyrus G14')
   })
+
+  it('does not prepend brand name if it is already contained in the title elsewhere', () => {
+    const laptop: Laptop = {
+      ...mockLaptops[0],
+      Brand: 'HP',
+      Title: 'Notebook HP 15s-fq5040nl'
+    }
+    const result = normalizeLaptop(laptop)
+    expect(result.Brand).toBe('HP')
+    expect(result.Title).toBe('Notebook HP 15s-fq5040nl')
+  })
 })
