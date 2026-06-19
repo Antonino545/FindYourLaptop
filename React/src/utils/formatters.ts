@@ -159,7 +159,7 @@ export interface CpuPerformance {
     borderClass: string;
 }
 
-export const getCpuPerformance = (cpu: string): CpuPerformance => {
+export const getCpuPerformance = (cpu: string, category?: string): CpuPerformance => {
     if (!cpu || cpu === "N/D" || cpu === "unknown") {
         return {
             score: 0,
@@ -172,6 +172,8 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
     }
     
     const s = cpu.toLowerCase().trim();
+    const cat = category ? category.toLowerCase().trim() : '';
+    const isLightUse = ['everyday', 'education', 'office', 'professional', 'travel', 'business'].includes(cat);
 
     // 1. Extreme Power
     if (
@@ -180,6 +182,7 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
         s.includes('r8') ||
         s.includes('iu9') ||
         s.includes('xeon') || 
+        /ryzen.*9/.test(s) ||
         (s.includes('apple-m') && (s.includes('max') || s.includes('ultra')|| s.includes('pro')))
     ) {
         return {
@@ -198,10 +201,11 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
         s.includes('r7') ||
         s.includes('iu7') ||
         s.includes('apple-m') || 
-        s.includes('snapdragon')
+        s.includes('snapdragon') ||
+        /ryzen.*7/.test(s)
     ) {
         return {
-            score: 75,
+            score: isLightUse ? 100 : 75,
             labelKey: 'cpuHighLabel',
             descKey: 'cpuHighDesc',
             color: 'from-[#89b4fa] to-[#b4befe]',
@@ -213,10 +217,11 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
     // 3. Standard Power
     if (
         s.includes('i5') || 
-        s.includes('r5')
+        s.includes('r5') ||
+        /ryzen.*5/.test(s)
     ) {
         return {
-            score: 50,
+            score: isLightUse ? 100 : 50,
             labelKey: 'cpuStandardLabel',
             descKey: 'cpuStandardDesc',
             color: 'from-[#a6e3a1] to-[#94e2d5]',
@@ -226,8 +231,9 @@ export const getCpuPerformance = (cpu: string): CpuPerformance => {
     }
 
     // 4. Basic Use
+    const isBasicRyzen = s.includes('r3') || /ryzen.*3/.test(s);
     return {
-        score: 25,
+        score: isLightUse ? (isBasicRyzen ? 90 : 80) : 25,
         labelKey: 'cpuBasicLabel',
         descKey: 'cpuBasicDesc',
         color: 'from-[#f9e2af] to-[#fab387]',
@@ -245,7 +251,7 @@ export interface GpuPerformance {
     borderClass: string;
 }
 
-export const getGpuPerformance = (gpu: string): GpuPerformance => {
+export const getGpuPerformance = (gpu: string, category?: string): GpuPerformance => {
     if (!gpu || gpu === "N/D" || gpu === "unknown") {
         return {
             score: 0,
@@ -258,6 +264,8 @@ export const getGpuPerformance = (gpu: string): GpuPerformance => {
     }
     
     const s = gpu.toLowerCase().trim();
+    const cat = category ? category.toLowerCase().trim() : '';
+    const isLightUse = ['everyday', 'education', 'office', 'professional', 'travel', 'business'].includes(cat);
 
     // 1. Extreme Graphics
     if (
@@ -291,7 +299,7 @@ export const getGpuPerformance = (gpu: string): GpuPerformance => {
         (s.includes('apple-m') && s.includes('pro'))
     ) {
         return {
-            score: 75,
+            score: isLightUse ? 100 : 75,
             labelKey: 'gpuHighLabel',
             descKey: 'gpuHighDesc',
             color: 'from-[#89b4fa] to-[#b4befe]',
@@ -310,7 +318,7 @@ export const getGpuPerformance = (gpu: string): GpuPerformance => {
         s.includes('apple-m')
     ) {
         return {
-            score: 50,
+            score: isLightUse ? 100 : 50,
             labelKey: 'gpuStandardLabel',
             descKey: 'gpuStandardDesc',
             color: 'from-[#a6e3a1] to-[#94e2d5]',
@@ -321,7 +329,7 @@ export const getGpuPerformance = (gpu: string): GpuPerformance => {
 
     // 4. Basic Graphics
     return {
-        score: 25,
+        score: isLightUse ? 100 : 25,
         labelKey: 'gpuBasicLabel',
         descKey: 'gpuBasicDesc',
         color: 'from-[#f9e2af] to-[#fab387]',

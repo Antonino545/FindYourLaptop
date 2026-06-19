@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { Laptop } from "../types/Laptop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance } from '../utils/formatters';
+import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, getGpuPerformance } from '../utils/formatters';
 import {
     Cpu,
     HardDrive,
@@ -547,36 +547,38 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             : 'Tradeoffs';
 
         return (
-            <div className="rounded-2xl bg-[#11111b]/35 border border-[#313244]/55 p-3.5 space-y-2">
+            <div className="rounded-2xl bg-[#11111b]/35 border border-[#313244]/55 p-3.5 space-y-3">
                 {reasons.length > 0 && (
                     <div>
                         <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#a6e3a1] font-extrabold mb-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>{title}</span>
                         </div>
-                        <div className="space-y-1">
+                        <ul className="space-y-1.5 list-none pl-0">
                             {reasons.map((reason, index) => (
-                                <p key={`reason-${index}`} className="text-xs text-[#cdd6f4] leading-relaxed">
-                                    {reason}
-                                </p>
+                                <li key={`reason-${index}`} className="text-xs text-[#cdd6f4] leading-relaxed flex items-start gap-2">
+                                    <span className="text-[#a6e3a1] mt-0.5 shrink-0">✓</span>
+                                    <span>{reason}</span>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
                 )}
 
                 {tradeoffs.length > 0 && (
-                    <div className={reasons.length > 0 ? 'border-t border-[#313244]/45 pt-2' : ''}>
+                    <div className={reasons.length > 0 ? 'border-t border-[#313244]/45 pt-3' : ''}>
                         <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#f9e2af] font-extrabold mb-1.5">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>{tradeoffTitle}</span>
                         </div>
-                        <div className="space-y-1">
+                        <ul className="space-y-1.5 list-none pl-0">
                             {tradeoffs.map((tradeoff, index) => (
-                                <p key={`tradeoff-${index}`} className="text-xs text-[#bac2de] leading-relaxed">
-                                    {tradeoff}
-                                </p>
+                                <li key={`tradeoff-${index}`} className="text-xs text-[#cdd6f4] leading-relaxed flex items-start gap-2">
+                                    <span className="text-[#f9e2af] mt-0.5 shrink-0">⚠</span>
+                                    <span>{tradeoff}</span>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
                 )}
             </div>
@@ -593,12 +595,13 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             if (!spec) return null;
             const IconComponent = spec.icon;
             const isCpu = spec.key === 'CPU';
+            const isGpu = spec.key === 'GPU';
 
-            // CPU performance progress bar
-            let cpuPerformanceBar = null;
+            // Performance progress bar
+            let performanceBar = null;
             if (isCpu) {
-                const perf = getCpuPerformance(laptop.CPU);
-                cpuPerformanceBar = (
+                const perf = getCpuPerformance(laptop.CPU, laptop.Category);
+                performanceBar = (
                     <div className="mt-2.5 w-full">
                         <div className="flex justify-between text-[9px] text-[#a6adc8] mb-0.5 font-bold">
                             <span>{t('performance') || 'Performance'}</span>
@@ -607,6 +610,22 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                         <div className="w-full h-1.5 rounded-full bg-[#11111b] overflow-hidden">
                             <div
                                 className="h-full bg-gradient-to-r from-[#cba6f7] to-[#b4befe] rounded-full transition-all duration-500"
+                                style={{ width: `${perf.score}%` }}
+                            />
+                        </div>
+                    </div>
+                );
+            } else if (isGpu) {
+                const perf = getGpuPerformance(laptop.GPU, laptop.Category);
+                performanceBar = (
+                    <div className="mt-2.5 w-full">
+                        <div className="flex justify-between text-[9px] text-[#a6adc8] mb-0.5 font-bold">
+                            <span>{t('performance') || 'Performance'}</span>
+                            <span>{perf.score}%</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-[#11111b] overflow-hidden">
+                            <div
+                                className="h-full bg-gradient-to-r from-[#89b4fa] to-[#b4befe] rounded-full transition-all duration-500"
                                 style={{ width: `${perf.score}%` }}
                             />
                         </div>
@@ -630,7 +649,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     <div className="text-xs sm:text-sm font-extrabold ml-5 text-[#cdd6f4] whitespace-normal break-words leading-tight">
                         {spec.value}
                     </div>
-                    {cpuPerformanceBar}
+                    {performanceBar}
                 </div>
             );
         };

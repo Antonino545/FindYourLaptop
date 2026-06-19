@@ -2,17 +2,28 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
 import LaptopCard from './LaptopCard';
+import FeedbackForm from './FeedbackForm';
 import type { Laptop } from '../types/Laptop';
-import { ChevronDown, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal, ArrowUpDown, MessageSquare } from 'lucide-react';
 
 interface LaptopResultsProps {
   comparisonList: Laptop[];
   onToggleCompare: (laptop: Laptop) => void;
+  semanticQuery: string;
+  searchMode: 'classic' | 'semantic';
+  filters: any;
 }
 
-const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleCompare }) => {
+const LaptopResults: React.FC<LaptopResultsProps> = ({ 
+  comparisonList, 
+  onToggleCompare,
+  semanticQuery,
+  searchMode,
+  filters
+}) => {
   const { laptops, loading } = useAppState();
   const { language } = useLanguage();
+  const [showFeedback, setShowFeedback] = useState(false);
 
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>('score');
@@ -326,8 +337,36 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({ comparisonList, onToggleC
             </div>
           </div>
 
+          {/* Feedback Toggle Button */}
+          <button
+            onClick={() => setShowFeedback(prev => !prev)}
+            className={`flex items-center space-x-2 bg-[#313244] border hover:border-[#cba6f7] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer ${
+              showFeedback 
+                ? 'border-[#cba6f7] text-[#cba6f7] bg-[#cba6f7]/10' 
+                : 'border-[#45475a] text-[#cdd6f4]'
+            }`}
+            type="button"
+          >
+            <MessageSquare className="w-4 h-4 text-[#cba6f7]" />
+            <span className="hidden sm:inline">
+              {language === 'it' ? 'Feedback?' : language === 'es' ? '¿Comentarios?' : language === 'fr' ? 'Commentaires ?' : language === 'de' ? 'Feedback?' : 'Feedback?'}
+            </span>
+          </button>
+
         </div>
       </div>
+
+      {/* Collapsible Feedback Form */}
+      {showFeedback && (
+        <div className="mb-8">
+          <FeedbackForm
+            query={semanticQuery}
+            searchMode={searchMode}
+            filters={filters}
+            results={laptops}
+          />
+        </div>
+      )}
 
       {/* Laptops Grid */}
       {Object.keys(groupedLaptops).length === 0 ? (

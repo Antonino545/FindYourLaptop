@@ -319,7 +319,17 @@ def build_match_explanations(
         if dedicated:
             add_reason("creative_dedicated_gpu")
         elif intents.get('power') or intents.get('creative'):
-            add_tradeoff("creative_no_dedicated_gpu")
+            # Only add dedicated GPU tradeoff if user is NOT looking for everyday/study/office/budget/portable laptops
+            is_light_or_budget = (
+                intents.get('everyday') or
+                intents.get('study') or
+                intents.get('office') or
+                intents.get('budget') or
+                intents.get('portability') or
+                intents.get('battery')
+            )
+            if not is_light_or_budget:
+                add_tradeoff("creative_no_dedicated_gpu")
         if re.search(r'i7|i9|r7|r9|ultra|m[1234]', cpu):
             add_reason("creative_performance_cpu")
 
