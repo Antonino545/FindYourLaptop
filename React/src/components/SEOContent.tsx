@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 const seoData: Record<string, {
@@ -121,6 +121,41 @@ const seoData: Record<string, {
 const SEOContent: React.FC = () => {
   const { language } = useLanguage();
   const data = seoData[language] || seoData.it;
+
+  useEffect(() => {
+    // Generate the JSON-LD structured data for the current language
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": data.faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    };
+
+    // Find or create the script element
+    let script = document.getElementById("faq-jsonld") as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "faq-jsonld";
+      script.type = "application/ld+json";
+      document.head.appendChild(script);
+    }
+    
+    script.textContent = JSON.stringify(faqSchema);
+
+    // Cleanup script on unmount
+    return () => {
+      const existingScript = document.getElementById("faq-jsonld");
+      if (existingScript) {
+        existingScript.remove();
+      }
+    };
+  }, [data]);
 
   return (
     <section className="mt-8 sm:mt-12 mb-6 sm:mb-8 px-4 sm:px-6 max-w-3xl mx-auto transition-all duration-300">
