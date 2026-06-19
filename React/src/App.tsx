@@ -268,7 +268,7 @@ function MainApp() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={
-                        <div className="bg-[#1e1e2e]">
+                        <main className="bg-[#1e1e2e]">
                             <Navbar />
                             <div className="min-h-screen">
                                 <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
@@ -353,7 +353,7 @@ function MainApp() {
                                     <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
                             </div>
-                        </div>
+                        </main>
                     } />
                 </Routes>
                 <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} defaultTab={termsTab} />

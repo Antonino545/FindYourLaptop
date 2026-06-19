@@ -210,16 +210,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         || filters.feature !== ''
         || filters.store !== '';
 
-    const handleAdvancedSearchClick = (event: React.MouseEvent) => {
-        event.preventDefault();
-        setShowAdvancedSpecs(true);
-        setTimeout(() => {
-            advancedFiltersRef.current?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }, 150);
-    };
+
 
     return (
         <div className="w-full max-w-xl md:max-w-3xl lg:max-w-4xl mx-auto py-8 sm:py-8 mobile:py-4 px-4 min-h-screen md:min-h-0 flex flex-col justify-start">
@@ -235,7 +226,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     textareaRef={textareaRef}
                     selectedCategories={selectedCategories}
                     handleCategorySelect={handleCategorySelect}
-                    onAdvancedSearchClick={handleAdvancedSearchClick}
                 />
 
                 {searchMode === 'semantic' && isBudgetVisible && (

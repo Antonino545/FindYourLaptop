@@ -32,7 +32,7 @@ const CookieConsent: React.FC<CookieConsentProps> = ({ onOpenTab }) => {
           <h3 className="text-lg font-bold text-[#cba6f7] flex items-center gap-2">
             🍪 {t('cookieTitle')}
           </h3>
-          <p className="text-sm text-[#a6adc8] mt-2 leading-relaxed">
+          <p className="text-sm text-[#cdd6f4] mt-2 leading-relaxed">
             {t('cookieMessage')}
           </p>
         </div>
