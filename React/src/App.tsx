@@ -302,10 +302,16 @@ function MainApp() {
                                     )}
 
                                     {/* Results Section */}
-                                    <LaptopResults comparisonList={comparisonList} onToggleCompare={handleToggleCompare} />
+                                    <LaptopResults 
+                                        comparisonList={comparisonList} 
+                                        onToggleCompare={handleToggleCompare}
+                                        semanticQuery={semanticQuery}
+                                        searchMode={searchMode}
+                                        filters={filters}
+                                    />
 
-                                    {/* Feedback Section */}
-                                    {hasSearched && !loading && (
+                                    {/* Feedback Section (Fallback for Empty Results) */}
+                                    {hasSearched && !loading && laptops.length === 0 && (
                                         <FeedbackForm
                                             query={semanticQuery}
                                             searchMode={searchMode}
