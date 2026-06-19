@@ -441,11 +441,28 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         );
     };
 
-    const renderPriceAndActionRow = () => (
+    const renderPriceAndActionRow = () => {
+        const hasDiscount = laptop.OldPrice && laptop.OldPrice > laptop.Price && laptop.Price > 0;
+        const discountPct = hasDiscount
+            ? Math.round(((laptop.OldPrice! - laptop.Price) / laptop.OldPrice!) * 100)
+            : 0;
+        return (
         <div className="flex justify-between items-center gap-4 mt-1">
-            <span className="text-[#f9e2af] font-extrabold text-xl shrink-0">
-                {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
-            </span>
+            <div className="flex flex-col shrink-0">
+                {hasDiscount && (
+                    <div className="flex items-center gap-2 mb-0.5">
+                        <span className="text-[#a6adc8] line-through text-sm">
+                            €{laptop.OldPrice!.toLocaleString()}
+                        </span>
+                        <span className="bg-[#f38ba8]/20 text-[#f38ba8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#f38ba8]/40">
+                            -{discountPct}%
+                        </span>
+                    </div>
+                )}
+                <span className="text-[#f9e2af] font-extrabold text-xl">
+                    {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
+                </span>
+            </div>
             {laptop.Affiliate_link ? (
                 laptop.Store && laptop.Store.toLowerCase() === "google" ? (
                     <a
@@ -478,7 +495,8 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                 </Button>
             )}
         </div>
-    );
+        );
+    };
 
     const renderMatchExplanation = () => {
         const reasons = Array.isArray(laptop.MatchReasons) ? laptop.MatchReasons.filter(Boolean).slice(0, 3) : [];

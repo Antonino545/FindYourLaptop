@@ -29,6 +29,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   const [sortBy, setSortBy] = useState<string>('score');
   const [showBrandDropdown, setShowBrandDropdown] = useState<boolean>(false);
   const [displayLimit, setDisplayLimit] = useState<number>(9);
+  const [onSaleOnly, setOnSaleOnly] = useState<boolean>(false);
   
   const dropdownRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -96,7 +97,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   // Reset display limit when sorting or brand filters change
   useEffect(() => {
     setDisplayLimit(9);
-  }, [sortBy, selectedBrands]);
+  }, [sortBy, selectedBrands, onSaleOnly]);
 
   // Infinite scroll logic using IntersectionObserver
   useEffect(() => {
@@ -140,14 +141,19 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
     setSelectedBrands([]);
   };
 
-  // Filter laptops by selected brands
+  // Filter laptops by selected brands and on-sale toggle
   const filteredLaptops = useMemo(() => {
     return laptops.filter(laptop => {
-      if (selectedBrands.length === 0) return true;
-      const brand = normalizeBrand(laptop.Brand || '');
-      return selectedBrands.includes(brand);
+      if (selectedBrands.length > 0) {
+        const brand = normalizeBrand(laptop.Brand || '');
+        if (!selectedBrands.includes(brand)) return false;
+      }
+      if (onSaleOnly) {
+        if (!laptop.OldPrice || laptop.OldPrice <= laptop.Price || laptop.Price <= 0) return false;
+      }
+      return true;
     });
-  }, [laptops, selectedBrands]);
+  }, [laptops, selectedBrands, onSaleOnly]);
 
   // Sort laptops
   const sortedLaptops = useMemo(() => {
@@ -158,6 +164,12 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
       list.sort((a, b) => (b.Price || 0) - (a.Price || 0));
     } else if (sortBy === 'year') {
       list.sort((a, b) => (b.Year || 0) - (a.Year || 0));
+    } else if (sortBy === 'discount') {
+      list.sort((a, b) => {
+        const discA = a.OldPrice && a.OldPrice > a.Price ? ((a.OldPrice - a.Price) / a.OldPrice) : 0;
+        const discB = b.OldPrice && b.OldPrice > b.Price ? ((b.OldPrice - b.Price) / b.OldPrice) : 0;
+        return discB - discA;
+      });
     } else {
       // score (default)
       list.sort((a, b) => b.Score - a.Score);
@@ -330,12 +342,45 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                     ? 'Jahr: Neueste' 
                     : 'Year: Newest'}
                 </option>
+                <option value="discount">
+                  {language === 'it'
+                    ? '🏷️ Sconto Maggiore'
+                    : language === 'es'
+                    ? '🏷️ Mayor Descuento'
+                    : language === 'fr'
+                    ? '🏷️ Remise Maximale'
+                    : language === 'de'
+                    ? '🏷️ Größter Rabatt'
+                    : '🏷️ Biggest Discount'}
+                </option>
               </select>
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#cba6f7]">
                 <ArrowUpDown className="w-4 h-4" />
               </div>
             </div>
           </div>
+
+          {/* On Sale Only Toggle */}
+          <button
+            onClick={() => setOnSaleOnly(prev => !prev)}
+            className={`flex items-center gap-2 border px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer ${
+              onSaleOnly
+                ? 'bg-[#f38ba8]/15 border-[#f38ba8] text-[#f38ba8]'
+                : 'bg-[#313244] border-[#45475a] text-[#cdd6f4] hover:border-[#f38ba8]'
+            }`}
+            type="button"
+            title={language === 'it' ? 'Mostra solo offerte' : 'Show sale items only'}
+          >
+            <span>🏷️</span>
+            <span className="hidden sm:inline">
+              {language === 'it' ? 'In Offerta' : language === 'es' ? 'En Oferta' : language === 'fr' ? 'En Promo' : language === 'de' ? 'Im Angebot' : 'On Sale'}
+            </span>
+            {onSaleOnly && (
+              <span className="bg-[#f38ba8] text-[#1e1e2e] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
+                ON
+              </span>
+            )}
+          </button>
 
           {/* Feedback Toggle Button */}
           <button

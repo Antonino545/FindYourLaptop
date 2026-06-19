@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS laptops (
     GPU             TEXT,
     OS              TEXT,
     Price           REAL,
+    OldPrice        REAL,
     ScreenSize      REAL,
     Resolution      TEXT,
     Images          TEXT,
@@ -83,7 +84,7 @@ CREATE TABLE IF NOT EXISTS laptops (
 _UPSERT_COLS = [
     "Product_code", "Store", "Title", "Description", "Brand",
     "CPU", "RAM", "Storage", "GPU", "OS",
-    "Price", "ScreenSize", "Resolution", "Images",
+    "Price", "OldPrice", "ScreenSize", "Resolution", "Images",
     "Touchscreen", "Convertible", "ItemWeight",
     "Length", "Width", "Height", "Year",
     "BatteryLife", "Category", "Affiliate_link", "DedicatedGPU",
@@ -270,7 +271,8 @@ def ingest(input_path: str | Path, db_path: str | Path) -> int:
         "awin_mpn": "Product_code",
         "awin_merchant": "Store",
         "awin_url": "Affiliate_link",
-        "awin_price": "Price"
+        "awin_price": "Price",
+        "awin_old_price": "OldPrice"
     })
 
     # Ensure Product_code exists (fallback to product_id or xml_id if Awin MPN is missing)
@@ -324,6 +326,14 @@ def ingest(input_path: str | Path, db_path: str | Path) -> int:
     df.loc[df["Store"] == "", "Store"] = "Google"
 
     df["Price"] = pd.to_numeric(df["Price"], errors="coerce").fillna(0.0)
+    if "OldPrice" in df.columns:
+        # Strip currency text like "1399.00 EUR" → "1399.00" before numeric conversion
+        df["OldPrice"] = (
+            df["OldPrice"].astype(str)
+            .str.replace(r"[^\d\.]", "", regex=True)  # keep only digits and dots
+            .replace("", float("nan"))
+        )
+        df["OldPrice"] = pd.to_numeric(df["OldPrice"], errors="coerce")
 
     df["Affiliate_link"] = df["Affiliate_link"].fillna(
         "https://www.google.com/search?q=" + df["Product_code"]
