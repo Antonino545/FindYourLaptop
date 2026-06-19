@@ -212,11 +212,16 @@ def perform_semantic_search(
         query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
 
     for b in BRANDS:
-        if re.search(rf'\b{b}\b', query_for_brands) and is_negated(b, query_for_brands):
+        if re.search(rf'\b{b}s?\b', query_for_brands) and (is_negated(b, query_for_brands) or is_negated(f"{b}s", query_for_brands)):
             df = df[~df['Brand'].astype(str).str.lower().str.contains(b, na=False)]
 
-    if re.search(r'\b(macbook|mac)\b', query_for_brands):
-        if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
+    if re.search(r'\b(macbooks?|macs?)\b', query_for_brands):
+        if (
+            is_negated('macbook', query_for_brands)
+            or is_negated('macbooks', query_for_brands)
+            or is_negated('mac', query_for_brands)
+            or is_negated('macs', query_for_brands)
+        ):
             df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
 
     # =========================================================================
@@ -351,16 +356,27 @@ def perform_semantic_search(
     req_brands = []
     for b in BRANDS:
         if (
-            re.search(rf'\b{b}\b', query_for_brands)
-            and not is_negated(b, query_for_brands)
-            and not is_preferred(b, query_for_brands)
+            re.search(rf'\b{b}s?\b', query_for_brands)
+            and not (is_negated(b, query_for_brands) or is_negated(f"{b}s", query_for_brands))
+            and not (is_preferred(b, query_for_brands) or is_preferred(f"{b}s", query_for_brands))
         ):
             req_brands.append(b)
 
+    has_mac = re.search(r'\bmacbooks?\b', query_for_brands) or re.search(r'\bmacs?\b', query_for_brands)
     if (
-        re.search(r'\b(macbook|mac)\b', query_for_brands)
-        and not is_negated('mac', query_for_brands)
-        and not is_preferred('mac', query_for_brands)
+        has_mac
+        and not (
+            (re.search(r'\bmacbook\b', query_for_brands) and is_negated('macbook', query_for_brands))
+            or (re.search(r'\bmacbooks\b', query_for_brands) and is_negated('macbooks', query_for_brands))
+            or (re.search(r'\bmac\b', query_for_brands) and is_negated('mac', query_for_brands))
+            or (re.search(r'\bmacs\b', query_for_brands) and is_negated('macs', query_for_brands))
+        )
+        and not (
+            (re.search(r'\bmacbook\b', query_for_brands) and is_preferred('macbook', query_for_brands))
+            or (re.search(r'\bmacbooks\b', query_for_brands) and is_preferred('macbooks', query_for_brands))
+            or (re.search(r'\bmac\b', query_for_brands) and is_preferred('mac', query_for_brands))
+            or (re.search(r'\bmacs\b', query_for_brands) and is_preferred('macs', query_for_brands))
+        )
         and 'apple' not in req_brands
     ):
         req_brands.append('apple')
@@ -371,12 +387,12 @@ def perform_semantic_search(
         df.loc[~brand_matches, 'Score'] = 0.0
 
     # Hard Apple/Chromebook exclusions
-    if any(is_negated(w, query_for_brands) for w in ['apple', 'macbook', 'macbooks', 'mac', 'macos']):
+    if any(is_negated(w, query_for_brands) for w in ['apple', 'macbook', 'macbooks', 'mac', 'macs', 'macos']):
         df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
         if 'OS' in df.columns:
             df = df[~df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
 
-    if any(is_negated(w, query_for_brands) for w in ['chrome', 'chromebook', 'chromebooks', 'chromeos', 'chrome-os']):
+    if any(is_negated(w, query_for_brands) for w in ['chrome', 'chromebook', 'chromebooks', 'chromeos', 'chrome-os', 'google']):
         if 'OS'    in df.columns:
             df = df[~df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
         if 'Model' in df.columns:
