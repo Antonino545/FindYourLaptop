@@ -14,9 +14,16 @@ interface LanguageContextProps {
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>(
-    (localStorage.getItem('language') as Language) || 'it'
-  );
+  const [language, setLanguageState] = useState<Language>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang') as Language;
+    const supportedLanguages: Language[] = ['it', 'en', 'es', 'fr', 'de'];
+    if (urlLang && supportedLanguages.includes(urlLang)) {
+      localStorage.setItem('language', urlLang);
+      return urlLang;
+    }
+    return (localStorage.getItem('language') as Language) || 'it';
+  });
 
   const metaDescriptions: Record<string, string> = {
     it: "Usa la nostra ricerca semantica intelligente basata su intelligenza artificiale per trovare il laptop ideale per le tue esigenze di studio, lavoro, gaming o creatività.",
@@ -35,20 +42,60 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    const title = metaTitles[language] || 'FindYourLaptop';
+    const description = metaDescriptions[language] || metaDescriptions['it'];
+
     // Dynamically set HTML lang attribute
     document.documentElement.lang = language;
     
     // Dynamically set document title
-    document.title = metaTitles[language] || 'FindYourLaptop';
+    document.title = title;
     
-    // Dynamically set meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', metaDescriptions[language] || metaDescriptions['it']);
+    // Helper to update or create meta tags
+    const setMetaTag = (selector: string, attrName: string, attrVal: string, contentVal: string) => {
+      let element = document.querySelector(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attrName, attrVal);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', contentVal);
+    };
+
+    // Update standard meta tags
+    setMetaTag('meta[name="title"]', 'name', 'title', title);
+    setMetaTag('meta[name="description"]', 'name', 'description', description);
+
+    // Update Open Graph tags
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+
+    // Update Twitter tags
+    setMetaTag('meta[property="twitter:title"]', 'property', 'twitter:title', title);
+    setMetaTag('meta[property="twitter:description"]', 'property', 'twitter:description', description);
+
+    // Update dynamic Alternate Hreflang links
+    const supportedLangs: Language[] = ['it', 'en', 'es', 'fr', 'de'];
+    
+    // Remove existing dynamic hreflang alternates first to prevent duplication
+    const oldAlternates = document.querySelectorAll('link[rel="alternate"][hreflang]');
+    oldAlternates.forEach(el => el.remove());
+
+    // Add fresh alternates
+    supportedLangs.forEach(lang => {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', lang);
+      link.setAttribute('href', `https://findyourlaptop.onrender.com/?lang=${lang}`);
+      document.head.appendChild(link);
+    });
+
+    // Add x-default (defaults to Italian / main URL)
+    const defaultLink = document.createElement('link');
+    defaultLink.setAttribute('rel', 'alternate');
+    defaultLink.setAttribute('hreflang', 'x-default');
+    defaultLink.setAttribute('href', 'https://findyourlaptop.onrender.com/');
+    document.head.appendChild(defaultLink);
   }, [language]);
 
   useEffect(() => {
