@@ -66,7 +66,7 @@ const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
         </div>
 
         {/* Affiliate disclaimer footnote */}
-        <p className="text-center text-[11px] text-[#a6adc8]/60 leading-relaxed font-sans max-w-2xl mt-2">
+        <p className="text-center text-[11px] text-[#bac2de] leading-relaxed font-sans max-w-2xl mt-2">
           &copy; {currentYear} Antonino Incorvaia. {t('termsAffiliationText').replace(/\\n/g, ' ')}
         </p>
 

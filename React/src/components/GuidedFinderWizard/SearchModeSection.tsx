@@ -16,7 +16,6 @@ interface SearchModeSectionProps {
     textareaRef: React.RefObject<HTMLTextAreaElement | null>;
     selectedCategories: SelectedCategories;
     handleCategorySelect: (categoryId: string) => void;
-    onAdvancedSearchClick: (event: React.MouseEvent) => void;
 }
 
 const titleByLanguage = {
@@ -45,8 +44,7 @@ const SearchModeSection = ({
     placeholderIndex,
     textareaRef,
     selectedCategories,
-    handleCategorySelect,
-    onAdvancedSearchClick
+    handleCategorySelect
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
 
@@ -122,9 +120,9 @@ const SearchModeSection = ({
                         )}
                     </div>
 
-                    <div className="flex justify-between items-center px-2 text-[10px] text-[#a6adc8] select-none mt-1">
+                    <div className="flex justify-between items-center px-2 text-xs md:text-sm text-[#cdd6f4] select-none mt-2">
                         <span className="font-extrabold">{semanticQuery.length}/500</span>
-                        <span>{helperByLanguage[supportedLanguage]}</span>
+                        <span className="font-medium">{helperByLanguage[supportedLanguage]}</span>
                     </div>
 
 
@@ -161,15 +159,6 @@ const SearchModeSection = ({
                 />
             )}
 
-            <div className="text-center mt-2">
-                <button
-                    type="button"
-                    onClick={onAdvancedSearchClick}
-                    className="text-xs text-[#a6adc8]/70 hover:text-[#cba6f7] hover:underline bg-transparent border-0 cursor-pointer select-none"
-                >
-                    {t('wizard_quick_search')}
-                </button>
-            </div>
         </div>
     );
 };
