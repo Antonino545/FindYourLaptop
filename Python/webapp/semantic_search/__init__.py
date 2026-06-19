@@ -161,17 +161,33 @@ def perform_semantic_search(
     # 2. SEMANTIC SCORING via cosine similarity
     # =========================================================================
 
-    # Expand the query with multilingual synonyms and UI-tag terms
+    # Detect intents early to expand query and standardize semantic vectors
+    ui_tags = [normalize_ui_tag(t) for t in tags if isinstance(t, str)]
+    intents = apply_ui_tag_intents(detect_search_intents(query_lower), ui_tags)
+
+    canonical_intent_tags = []
+    for intent_name, active in intents.items():
+        if active and intent_name not in ['everyday']:
+            if intent_name == 'portability':
+                canonical_intent_tags.extend(['travel', 'portable', 'lightweight'])
+            elif intent_name == 'creative':
+                canonical_intent_tags.extend(['creative', 'design', 'editing'])
+            elif intent_name == 'workstation':
+                canonical_intent_tags.extend(['workstation', 'cad', 'developer'])
+            elif intent_name == 'touchscreen':
+                canonical_intent_tags.extend(['touchscreen', '2-in-1', 'stylus'])
+            else:
+                canonical_intent_tags.append(intent_name)
+
+    # Expand the query with multilingual synonyms, UI-tag terms, and canonical intent tags
     local_tags   = translate_and_expand_multilingual(query_lower)
-    ui_tags      = [normalize_ui_tag(t) for t in tags if isinstance(t, str)]
     ui_tag_terms = []
     for tag in ui_tags:
         ui_tag_terms.extend(tag.replace('&', ' ').split())
 
-    if local_tags:
-        expanded_query = f"{query} {' '.join(local_tags)} {' '.join(ui_tag_terms)}"
-    elif ui_tag_terms:
-        expanded_query = f"{query} {' '.join(ui_tag_terms)}"
+    expanded_terms = set(local_tags + ui_tag_terms + canonical_intent_tags)
+    if expanded_terms:
+        expanded_query = f"{query} {' '.join(sorted(expanded_terms))}"
     else:
         expanded_query = query
 
@@ -227,8 +243,6 @@ def perform_semantic_search(
     # =========================================================================
     # 4. INTENT DETECTION + COCOS RIGID FILTERS
     # =========================================================================
-
-    intents = apply_ui_tag_intents(detect_search_intents(query_lower), ui_tags)
     sh = SCORING_HEURISTICS
 
     # ── TAG → COCOS dispatch ─────────────────────────────────────────────────
