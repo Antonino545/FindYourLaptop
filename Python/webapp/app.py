@@ -1,13 +1,19 @@
 import os
 import sys
 import logging
+import threading
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Logging configuration
 # ---------------------------------------------------------------------------
-_PROJECT_DIR = Path(__file__).resolve().parents[2]  # Go up two levels: webapp -> Python -> FindYourLaptop
-_LOG_DIR = _PROJECT_DIR / "logs"
+# Check if running in a Hugging Face Space with persistent storage mounted at /data
+if os.path.exists("/data"):
+    _LOG_DIR = Path("/data/logs")
+else:
+    _PROJECT_DIR = Path(__file__).resolve().parents[2]  # Go up two levels: webapp -> Python -> FindYourLaptop
+    _LOG_DIR = _PROJECT_DIR / "logs"
+
 _LOG_DIR.mkdir(parents=True, exist_ok=True)
 _LOG_FILE = _LOG_DIR / "flask.log"
 
@@ -36,6 +42,7 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, redirect, request, jsonify
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
+from werkzeug.exceptions import HTTPException
 import numpy as np
 import pandas as pd
 
@@ -45,6 +52,8 @@ from webapp.semantic_search import perform_semantic_search
 
 
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024  # Limit request payload size to 1MB
+
 ALLOWED_ORIGINS = [
     "https://findyourlaptop.onrender.com",
     "http://localhost:5173",
@@ -53,6 +62,16 @@ ALLOWED_ORIGINS = [
     "http://127.0.0.1:4173"
 ]
 CORS(app, resources={r"/*": {"origins": ALLOWED_ORIGINS}})
+
+# Inject security headers on every response
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none';"
+    return response
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
@@ -151,6 +170,8 @@ def ClassifiedLaptop(name):
             return 'Nodata'
         df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return df.to_json(orient='records')
+    except HTTPException as e:
+        raise e
     except Exception as e:
         logger.error(f"Error classifying laptop: {e}")
         return jsonify({"error": "An internal error occurred during classification."}), 500
@@ -204,9 +225,66 @@ def SemanticSearch():
 
         return top_df.to_json(orient='records')
 
+    except HTTPException as e:
+        raise e
     except Exception as e:
         logger.error(f"Error in SemanticSearch: {e}")
         return jsonify({"error": "An internal error occurred during semantic search."}), 500
+
+
+def upload_to_hf_dataset():
+    # Check if upload is enabled/disabled by environment config
+    is_debug = os.getenv("FLASK_DEBUG") == "1" or os.getenv("DEBUG") == "1"
+    enable_upload_env = os.getenv("ENABLE_HF_UPLOAD")
+    
+    if enable_upload_env in ["0", "false"]:
+        should_upload = False
+    elif enable_upload_env in ["1", "true"]:
+        should_upload = True
+    else:
+        should_upload = not is_debug
+
+    if not should_upload:
+        logger.debug(f"HF upload skipped (ENABLE_HF_UPLOAD={enable_upload_env}, is_debug={is_debug})")
+        return
+
+    hf_token = os.getenv("WRITEHUGGINFACE")
+    if not hf_token or hf_token == "your_hugging_face_token_here":
+        logger.debug("WRITEHUGGINFACE token not configured or is placeholder. Skipping dataset upload.")
+        return
+
+    try:
+        from huggingface_hub import HfApi
+        api = HfApi(token=hf_token)
+        
+        # Upload feedback.jsonl
+        feedback_file = _LOG_DIR / "feedback.jsonl"
+        if feedback_file.exists():
+            api.upload_file(
+                path_or_fileobj=str(feedback_file),
+                path_in_repo="feedback.jsonl",
+                repo_id="Antonino54/FindYourLaptop",
+                repo_type="dataset",
+                commit_message="Update feedback.jsonl"
+            )
+            
+        # Upload flask.log
+        if _LOG_FILE.exists():
+            api.upload_file(
+                path_or_fileobj=str(_LOG_FILE),
+                path_in_repo="flask.log",
+                repo_id="Antonino54/FindYourLaptop",
+                repo_type="dataset",
+                commit_message="Update flask.log"
+            )
+            
+        logger.info("Successfully uploaded logs and feedback to Hugging Face dataset Antonino54/FindYourLaptop")
+    except Exception as e:
+        logger.error(f"Failed to upload to Hugging Face dataset: {e}")
+
+
+def trigger_upload_background():
+    threading.Thread(target=upload_to_hf_dataset, daemon=True).start()
 
 
 @app.route('/SubmitFeedback', methods=['POST', 'OPTIONS'])
@@ -216,6 +294,7 @@ def SubmitFeedback():
 
     try:
         req_data = request.get_json() or {}
+        
         query = req_data.get('query', '')
         feedback = req_data.get('feedback', '')
         feedback_reason = req_data.get('feedbackReason', '')
@@ -223,8 +302,25 @@ def SubmitFeedback():
         client_filters = req_data.get('filters', {})
         results = req_data.get('results', [])
 
+        # Validate types
+        if not isinstance(query, str) or not isinstance(feedback, str) or not isinstance(feedback_reason, str) or not isinstance(search_mode, str):
+            return jsonify({"error": "Invalid input types. Fields must be strings."}), 400
+            
+        if not isinstance(client_filters, dict):
+            return jsonify({"error": "Invalid filters format."}), 400
+            
+        if not isinstance(results, list):
+            return jsonify({"error": "Invalid results format."}), 400
+
+        # Enforce string length limits to prevent resource exhaustion / large payloads
+        if len(query) > 1000 or len(feedback) > 1000 or len(feedback_reason) > 1000 or len(search_mode) > 50:
+            return jsonify({"error": "Input length exceeds maximum allowed limit."}), 400
+
+        if search_mode and search_mode not in ['classic', 'semantic']:
+            return jsonify({"error": "Invalid search mode value."}), 400
+
         # Limit to top 10 results
-        results_subset = results[:10] if isinstance(results, list) else []
+        results_subset = results[:10]
 
         # Use pandas Timestamp if loaded, else fallback to standard datetime
         try:
@@ -264,8 +360,11 @@ def SubmitFeedback():
             f.write(json.dumps(feedback_entry, ensure_ascii=False) + "\n")
 
         logger.info("Feedback submitted successfully for query: %s", query)
+        trigger_upload_background()
         return jsonify({"status": "success", "message": "Feedback submitted successfully."})
 
+    except HTTPException as e:
+        raise e
     except Exception as e:
         logger.error(f"Error in SubmitFeedback: {e}")
         return jsonify({"error": "An internal error occurred during feedback submission."}), 500
@@ -274,6 +373,6 @@ def SubmitFeedback():
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5001))
-    is_debug = os.environ.get("FLASK_ENV") == "development" or os.environ.get("DEBUG") == "1"
+    is_debug = os.environ.get("FLASK_DEBUG") == "1" or os.environ.get("DEBUG") == "1"
     logger.info("Starting Flask server on port %d (debug=%s)", port, is_debug)
     app.run(debug=is_debug, port=port)
