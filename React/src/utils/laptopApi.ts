@@ -47,13 +47,15 @@ export function normalizeLaptop(laptop: Laptop): Laptop {
         
         // Special case for Acer / Predator
         if (brandNameLower === 'acer') {
+            const hasAcer = titleLower.includes('acer');
             if (titleLower.startsWith('predator')) {
                 title = `Acer ${title}`;
-            } else if (!titleLower.startsWith('acer')) {
+            } else if (!hasAcer && !titleLower.startsWith('acer')) {
                 title = `Acer ${title}`;
             }
         } else if (brandName && brandNameLower !== 'unknown') {
-            if (!titleLower.startsWith(brandNameLower)) {
+            const hasBrand = titleLower.includes(brandNameLower);
+            if (!hasBrand && !titleLower.startsWith(brandNameLower)) {
                 title = `${brandName} ${title}`;
             }
         }
