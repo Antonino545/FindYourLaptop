@@ -17,6 +17,7 @@ import CookieConsent from './components/CookieConsent';
 import type { Laptop } from './types/Laptop';
 import GuidedFinderWizard from './components/GuidedFinderWizard';
 import LoadingSpinner from './components/LoadingSpinner';
+import SEOContent from './components/SEOContent';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -301,6 +302,7 @@ function MainApp() {
 
                                     {/* Results Section */}
                                     <LaptopResults comparisonList={comparisonList} onToggleCompare={handleToggleCompare} />
+                                    <SEOContent />
                                     <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
                             </div>
