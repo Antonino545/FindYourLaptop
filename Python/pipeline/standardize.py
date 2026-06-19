@@ -261,6 +261,7 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
         if b.startswith("dynabook"): return "Dynabook"
         if b.startswith("jumper"): return "Jumper"
         if b.startswith("gateway"): return "Gateway"
+        if b.startswith("predator"): return "Acer"
         return str(val).strip()
 
     df["Brand"] = df["Brand"].apply(_clean_brand)
