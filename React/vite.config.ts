@@ -33,6 +33,12 @@ export default ({ mode }: { mode: string }) => {
                     secure: false,
                     rewrite: (path) => path,
                 },
+                '/SubmitFeedback': {
+                    target: apiUrl,
+                    changeOrigin: true,
+                    secure: false,
+                    rewrite: (path) => path,
+                },
             },
         },
 
@@ -45,6 +51,12 @@ export default ({ mode }: { mode: string }) => {
                     rewrite: (path) => path,
                 },
                 '/SemanticSearch': {
+                    target: apiUrl,
+                    changeOrigin: true,
+                    secure: false,
+                    rewrite: (path) => path,
+                },
+                '/SubmitFeedback': {
                     target: apiUrl,
                     changeOrigin: true,
                     secure: false,

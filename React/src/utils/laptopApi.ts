@@ -171,3 +171,30 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
         return true;
     });
 }
+
+export interface FeedbackPayload {
+    query: string;
+    feedback: string;
+    feedbackReason: string;
+    searchMode: 'classic' | 'semantic';
+    filters: any;
+    results: Laptop[];
+}
+
+export async function submitFeedback(payload: FeedbackPayload): Promise<boolean> {
+    const API_BASE_URL = import.meta.env.DEV ? '/SubmitFeedback' : (import.meta.env.VITE_API_URL || '') + '/SubmitFeedback';
+    try {
+        const response = await axios.post(
+            API_BASE_URL,
+            payload,
+            {
+                timeout: 10000,
+                headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {}
+            }
+        );
+        return response?.data?.status === 'success';
+    } catch (err) {
+        console.error('Error submitting feedback:', err);
+        return false;
+    }
+}
