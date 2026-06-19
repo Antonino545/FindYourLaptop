@@ -46,6 +46,13 @@ from werkzeug.exceptions import HTTPException
 import numpy as np
 import pandas as pd
 
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from flask_limiter.errors import RateLimitExceeded
+from flasgger import Swagger
+from pydantic import BaseModel, Field, ValidationError
+from typing import Optional, List, Dict, Any
+
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.semantic_search import perform_semantic_search
@@ -73,6 +80,40 @@ def add_security_headers(response):
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none';"
     return response
+
+# Initialize rate limiter (default limits: 100 per hour, 20 per minute globally)
+limiter = Limiter(
+    key_func=get_remote_address,
+    app=app,
+    default_limits=["100 per hour", "20 per minute"],
+    storage_uri="memory://"
+)
+
+# Customize rate limit error handler
+@app.errorhandler(RateLimitExceeded)
+def handle_rate_limit_exceeded(e):
+    return jsonify({
+        "error": "Rate limit exceeded. Please try again later.",
+        "description": str(e.description)
+    }), 429
+
+# Initialize Swagger documentation UI
+swagger = Swagger(app)
+
+# Define Pydantic request models
+class SemanticSearchRequestModel(BaseModel):
+    query: str = Field(..., min_length=1, max_length=500)
+    filters: Optional[Dict[str, Any]] = Field(default_factory=dict)
+    tags: Optional[List[str]] = Field(default_factory=list)
+    lang: Optional[str] = Field(default="en")
+
+class FeedbackRequestModel(BaseModel):
+    query: Optional[str] = Field(default="", max_length=1000)
+    feedback: str = Field(..., min_length=1, max_length=1000)
+    feedbackReason: Optional[str] = Field(default="None", max_length=1000)
+    searchMode: Optional[str] = Field(default="", max_length=50)
+    filters: Optional[Dict[str, Any]] = Field(default_factory=dict)
+    results: Optional[List[Dict[str, Any]]] = Field(default_factory=list)
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
@@ -134,7 +175,25 @@ def index():
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
+@limiter.limit("60 per minute")
 def ClassifiedLaptop(name):
+    """
+    Get classified laptops by category name.
+    ---
+    parameters:
+      - name: name
+        in: path
+        type: string
+        required: true
+        description: The name of the laptop category (e.g. gaming, office, creative).
+    responses:
+      200:
+        description: JSON array of classified laptops.
+      400:
+        description: Invalid category name.
+      503:
+        description: Dataset not loaded.
+    """
     if request.method == 'OPTIONS':
         return '', 200
 
@@ -179,7 +238,45 @@ def ClassifiedLaptop(name):
 
 
 @app.route('/SemanticSearch', methods=['POST', 'OPTIONS'])
+@limiter.limit("30 per minute")
 def SemanticSearch():
+    """
+    Perform a semantic search for laptops using natural language.
+    ---
+    parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          id: SemanticSearchRequest
+          required:
+            - query
+          properties:
+            query:
+              type: string
+              maxLength: 500
+              description: The natural language search query.
+            filters:
+              type: object
+              description: Spec filters (budget, OS, RAM, etc.).
+            tags:
+              type: array
+              items:
+                type: string
+              description: Feature tags.
+            lang:
+              type: string
+              enum: [en, it, es, fr, de]
+              default: en
+              description: ISO language code for explanations.
+    responses:
+      200:
+        description: ranked array of matching laptops.
+      400:
+        description: Validation or parameter error.
+      503:
+        description: Search engine unavailable.
+    """
     if request.method == 'OPTIONS':
         return '', 200
 
@@ -189,30 +286,21 @@ def SemanticSearch():
         return jsonify({"error": "Semantic search engine is currently unavailable or indexing embeddings."}), 503
 
     try:
-        # Get request params
-        req_data = request.get_json() or {}
+        req_json = request.get_json() or {}
+        validated_data = SemanticSearchRequestModel(**req_json)
+    except ValidationError as err:
+        errors = [{"field": " -> ".join(map(str, e["loc"])), "message": e["msg"]} for e in err.errors()]
+        return jsonify({"error": "Validation Error", "details": errors}), 400
 
-        # Input validation for query
-        query_raw = req_data.get('query', '')
-        if not isinstance(query_raw, str):
-            return jsonify({"error": "Invalid query format."}), 400
-
-        query = query_raw.strip()
-        if len(query) > 500: # Limit query length to prevent DoS
-            return jsonify({"error": "Query too long. Max 500 characters."}), 400
-
+    try:
+        query = validated_data.query.strip()
         if not query:
             return jsonify([])
 
-        # Input validation for filters
-        client_filters = req_data.get('filters', {})
-        if not isinstance(client_filters, dict):
-            client_filters = {}
-        tags = req_data.get('tags', [])
-        if not isinstance(tags, list):
-            tags = []
-        lang = req_data.get('lang', 'en')
-        if not isinstance(lang, str) or lang not in ['en', 'it', 'es', 'fr', 'de']:
+        client_filters = validated_data.filters or {}
+        tags = validated_data.tags or []
+        lang = validated_data.lang or "en"
+        if lang not in ['en', 'it', 'es', 'fr', 'de']:
             lang = 'en'
 
         # Perform semantic search with custom hybrid scorer
@@ -289,33 +377,67 @@ def trigger_upload_background():
 
 
 @app.route('/SubmitFeedback', methods=['POST', 'OPTIONS'])
+@limiter.limit("5 per minute")
 def SubmitFeedback():
+    """
+    Submit user search feedback and save it persistently.
+    ---
+    parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          id: FeedbackRequest
+          required:
+            - feedback
+          properties:
+            query:
+              type: string
+              maxLength: 1000
+              description: The user query string.
+            feedback:
+              type: string
+              maxLength: 1000
+              description: Feedback text detail.
+            feedbackReason:
+              type: string
+              maxLength: 1000
+              description: Categorized reason.
+            searchMode:
+              type: string
+              enum: [classic, semantic]
+              description: Search mode.
+            filters:
+              type: object
+              description: Active filters.
+            results:
+              type: array
+              items:
+                type: object
+              description: Displayed results subset.
+    responses:
+      200:
+        description: Feedback recorded successfully.
+      400:
+        description: Validation or parameter error.
+    """
     if request.method == 'OPTIONS':
         return '', 200
 
     try:
-        req_data = request.get_json() or {}
-        
-        query = req_data.get('query', '')
-        feedback = req_data.get('feedback', '')
-        feedback_reason = req_data.get('feedbackReason', '')
-        search_mode = req_data.get('searchMode', '')
-        client_filters = req_data.get('filters', {})
-        results = req_data.get('results', [])
+        req_json = request.get_json() or {}
+        validated_data = FeedbackRequestModel(**req_json)
+    except ValidationError as err:
+        errors = [{"field": " -> ".join(map(str, e["loc"])), "message": e["msg"]} for e in err.errors()]
+        return jsonify({"error": "Validation Error", "details": errors}), 400
 
-        # Validate types
-        if not isinstance(query, str) or not isinstance(feedback, str) or not isinstance(feedback_reason, str) or not isinstance(search_mode, str):
-            return jsonify({"error": "Invalid input types. Fields must be strings."}), 400
-            
-        if not isinstance(client_filters, dict):
-            return jsonify({"error": "Invalid filters format."}), 400
-            
-        if not isinstance(results, list):
-            return jsonify({"error": "Invalid results format."}), 400
-
-        # Enforce string length limits to prevent resource exhaustion / large payloads
-        if len(query) > 1000 or len(feedback) > 1000 or len(feedback_reason) > 1000 or len(search_mode) > 50:
-            return jsonify({"error": "Input length exceeds maximum allowed limit."}), 400
+    try:
+        query = validated_data.query or ""
+        feedback = validated_data.feedback
+        feedback_reason = validated_data.feedbackReason or "None"
+        search_mode = validated_data.searchMode or ""
+        client_filters = validated_data.filters or {}
+        results = validated_data.results or []
 
         if search_mode and search_mode not in ['classic', 'semantic']:
             return jsonify({"error": "Invalid search mode value."}), 400
@@ -373,6 +495,7 @@ def SubmitFeedback():
 
 
 if __name__ == '__main__':
+    load_dotenv()
     port = int(os.environ.get("PORT", 5001))
     is_debug = os.environ.get("FLASK_DEBUG") == "1" or os.environ.get("DEBUG") == "1"
     logger.info("Starting Flask server on port %d (debug=%s)", port, is_debug)
