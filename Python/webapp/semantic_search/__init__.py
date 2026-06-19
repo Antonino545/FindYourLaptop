@@ -161,17 +161,33 @@ def perform_semantic_search(
     # 2. SEMANTIC SCORING via cosine similarity
     # =========================================================================
 
-    # Expand the query with multilingual synonyms and UI-tag terms
+    # Detect intents early to expand query and standardize semantic vectors
+    ui_tags = [normalize_ui_tag(t) for t in tags if isinstance(t, str)]
+    intents = apply_ui_tag_intents(detect_search_intents(query_lower), ui_tags)
+
+    canonical_intent_tags = []
+    for intent_name, active in intents.items():
+        if active and intent_name not in ['everyday']:
+            if intent_name == 'portability':
+                canonical_intent_tags.extend(['travel', 'portable', 'lightweight'])
+            elif intent_name == 'creative':
+                canonical_intent_tags.extend(['creative', 'design', 'editing'])
+            elif intent_name == 'workstation':
+                canonical_intent_tags.extend(['workstation', 'cad', 'developer'])
+            elif intent_name == 'touchscreen':
+                canonical_intent_tags.extend(['touchscreen', '2-in-1', 'stylus'])
+            else:
+                canonical_intent_tags.append(intent_name)
+
+    # Expand the query with multilingual synonyms, UI-tag terms, and canonical intent tags
     local_tags   = translate_and_expand_multilingual(query_lower)
-    ui_tags      = [normalize_ui_tag(t) for t in tags if isinstance(t, str)]
     ui_tag_terms = []
     for tag in ui_tags:
         ui_tag_terms.extend(tag.replace('&', ' ').split())
 
-    if local_tags:
-        expanded_query = f"{query} {' '.join(local_tags)} {' '.join(ui_tag_terms)}"
-    elif ui_tag_terms:
-        expanded_query = f"{query} {' '.join(ui_tag_terms)}"
+    expanded_terms = set(local_tags + ui_tag_terms + canonical_intent_tags)
+    if expanded_terms:
+        expanded_query = f"{query} {' '.join(sorted(expanded_terms))}"
     else:
         expanded_query = query
 
@@ -212,18 +228,21 @@ def perform_semantic_search(
         query_for_brands = re.sub(rf'\b{typo}\b', correct, query_for_brands)
 
     for b in BRANDS:
-        if re.search(rf'\b{b}\b', query_for_brands) and is_negated(b, query_for_brands):
+        if re.search(rf'\b{b}s?\b', query_for_brands) and (is_negated(b, query_for_brands) or is_negated(f"{b}s", query_for_brands)):
             df = df[~df['Brand'].astype(str).str.lower().str.contains(b, na=False)]
 
-    if re.search(r'\b(macbook|mac)\b', query_for_brands):
-        if is_negated('macbook', query_for_brands) or is_negated('mac', query_for_brands):
+    if re.search(r'\b(macbooks?|macs?)\b', query_for_brands):
+        if (
+            is_negated('macbook', query_for_brands)
+            or is_negated('macbooks', query_for_brands)
+            or is_negated('mac', query_for_brands)
+            or is_negated('macs', query_for_brands)
+        ):
             df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
 
     # =========================================================================
     # 4. INTENT DETECTION + COCOS RIGID FILTERS
     # =========================================================================
-
-    intents = apply_ui_tag_intents(detect_search_intents(query_lower), ui_tags)
     sh = SCORING_HEURISTICS
 
     # ── TAG → COCOS dispatch ─────────────────────────────────────────────────
@@ -351,16 +370,27 @@ def perform_semantic_search(
     req_brands = []
     for b in BRANDS:
         if (
-            re.search(rf'\b{b}\b', query_for_brands)
-            and not is_negated(b, query_for_brands)
-            and not is_preferred(b, query_for_brands)
+            re.search(rf'\b{b}s?\b', query_for_brands)
+            and not (is_negated(b, query_for_brands) or is_negated(f"{b}s", query_for_brands))
+            and not (is_preferred(b, query_for_brands) or is_preferred(f"{b}s", query_for_brands))
         ):
             req_brands.append(b)
 
+    has_mac = re.search(r'\bmacbooks?\b', query_for_brands) or re.search(r'\bmacs?\b', query_for_brands)
     if (
-        re.search(r'\b(macbook|mac)\b', query_for_brands)
-        and not is_negated('mac', query_for_brands)
-        and not is_preferred('mac', query_for_brands)
+        has_mac
+        and not (
+            (re.search(r'\bmacbook\b', query_for_brands) and is_negated('macbook', query_for_brands))
+            or (re.search(r'\bmacbooks\b', query_for_brands) and is_negated('macbooks', query_for_brands))
+            or (re.search(r'\bmac\b', query_for_brands) and is_negated('mac', query_for_brands))
+            or (re.search(r'\bmacs\b', query_for_brands) and is_negated('macs', query_for_brands))
+        )
+        and not (
+            (re.search(r'\bmacbook\b', query_for_brands) and is_preferred('macbook', query_for_brands))
+            or (re.search(r'\bmacbooks\b', query_for_brands) and is_preferred('macbooks', query_for_brands))
+            or (re.search(r'\bmac\b', query_for_brands) and is_preferred('mac', query_for_brands))
+            or (re.search(r'\bmacs\b', query_for_brands) and is_preferred('macs', query_for_brands))
+        )
         and 'apple' not in req_brands
     ):
         req_brands.append('apple')
@@ -371,12 +401,12 @@ def perform_semantic_search(
         df.loc[~brand_matches, 'Score'] = 0.0
 
     # Hard Apple/Chromebook exclusions
-    if any(is_negated(w, query_for_brands) for w in ['apple', 'macbook', 'macbooks', 'mac', 'macos']):
+    if any(is_negated(w, query_for_brands) for w in ['apple', 'macbook', 'macbooks', 'mac', 'macs', 'macos']):
         df = df[~df['Brand'].astype(str).str.lower().str.contains('apple', na=False)]
         if 'OS' in df.columns:
             df = df[~df['OS'].astype(str).str.lower().str.contains('mac', na=False)]
 
-    if any(is_negated(w, query_for_brands) for w in ['chrome', 'chromebook', 'chromebooks', 'chromeos', 'chrome-os']):
+    if any(is_negated(w, query_for_brands) for w in ['chrome', 'chromebook', 'chromebooks', 'chromeos', 'chrome-os', 'google']):
         if 'OS'    in df.columns:
             df = df[~df['OS'].astype(str).str.lower().str.contains('chrome', na=False)]
         if 'Model' in df.columns:
