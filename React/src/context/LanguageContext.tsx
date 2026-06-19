@@ -42,14 +42,29 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    const title = metaTitles[language] || 'FindYourLaptop';
+    const baseTitle = metaTitles[language] || 'FindYourLaptop';
+    
+    // Check if there is a semantic query or category in the URL to boost SEO title
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    const cat = params.get('category');
+    
+    let dynamicTitle = baseTitle;
+    if (q) {
+      const capitalizedQ = q.charAt(0).toUpperCase() + q.slice(1);
+      dynamicTitle = `${capitalizedQ} - ${baseTitle.split(' - ')[0]}`;
+    } else if (cat) {
+      const capitalizedCat = cat.charAt(0).toUpperCase() + cat.slice(1);
+      dynamicTitle = `Laptop ${capitalizedCat} - ${baseTitle.split(' - ')[0]}`;
+    }
+
     const description = metaDescriptions[language] || metaDescriptions['it'];
 
     // Dynamically set HTML lang attribute
     document.documentElement.lang = language;
     
     // Dynamically set document title
-    document.title = title;
+    document.title = dynamicTitle;
     
     // Helper to update or create meta tags
     const setMetaTag = (selector: string, attrName: string, attrVal: string, contentVal: string) => {
@@ -63,15 +78,15 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     };
 
     // Update standard meta tags
-    setMetaTag('meta[name="title"]', 'name', 'title', title);
+    setMetaTag('meta[name="title"]', 'name', 'title', dynamicTitle);
     setMetaTag('meta[name="description"]', 'name', 'description', description);
 
     // Update Open Graph tags
-    setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', dynamicTitle);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
 
     // Update Twitter tags
-    setMetaTag('meta[property="twitter:title"]', 'property', 'twitter:title', title);
+    setMetaTag('meta[property="twitter:title"]', 'property', 'twitter:title', dynamicTitle);
     setMetaTag('meta[property="twitter:description"]', 'property', 'twitter:description', description);
 
     // Update dynamic Alternate Hreflang links
