@@ -70,6 +70,7 @@ _TAG_KEYWORDS: dict = {
         'compact', 'compatto', 'slim', 'thin', 'sottile',
         'pendolare', 'commute', 'zaino', 'backpack', 'aereo', 'flight',
         'mobilità', 'mobility', 'on the go', 'fuori casa',
+        'tren', 'zug', 'mochila', 'reisen', 'viajo', 'viajar', 'voyage', 'bagaglio', 'sac à dos',
     ],
     'budget': [
         'economico', 'economica', 'risparmio', 'budget', 'low cost',
@@ -134,6 +135,8 @@ _TOUCHSCREEN_PATTERNS = [
     r'\bberührungsbildschirm\b', r'\bzeichnen\b', r'\bdisegnare\b',
     r'\bdibujar\b', r'\bdessiner\b', r'\bdigital\s*art\b', r'\barte\s*digitale\b',
     r'\billustraz', r'\billustrat',
+    r'\bipad\b', r'\bpen\b', r'\bpens\b', r'\bsketch\b', r'\ba\s*schermo\b',
+    r'\ba\s*mano\s*libera\b', r'\bmano\s*libera\b',
 ]
 
 # UI tag string → list of internal intent keys it activates

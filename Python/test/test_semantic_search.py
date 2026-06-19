@@ -48,8 +48,16 @@ def run_multilingual_test(test_name, queries_dict, validation_fn, df, model, emb
     test_failures_start = failures
     is_first_query = True
 
-    for label, q in queries_dict.items():
-        res = perform_semantic_search(q, {}, [], df, model, embeddings, exclude_amazon=False)
+    for label, val in queries_dict.items():
+        if isinstance(val, dict):
+            q = val["query"]
+            filters = val.get("filters", {})
+            tags = val.get("tags", [])
+        else:
+            q = val
+            filters = {}
+            tags = []
+        res = perform_semantic_search(q, filters, tags, df, model, embeddings, exclude_amazon=False)
 
         if not assert_test(not res.empty, f"[{label}] Query returned 0 results: '{q}'"):
             continue
@@ -126,16 +134,16 @@ def run_tests():
     run_multilingual_test(
         test_name="Frequent Flyer Air Travel (10 Extreme Phrasings)",
         queries_dict={
-            "English_1": "I fly out for work every week, I need a laptop that fits in my carry-on and weighs basically nothing.",
-            "English_2": "Need a compact notebook for business trips, max 13 inches so I can actually open it on the airplane tray table.",
-            "English_3": "Looking for an ultrabook for digital nomad life, needs to be super thin to slide into my backpack.",
-            "English_4": "I spend half my life in airports, give me a travel laptop with a tiny screen and great battery.",
-            "English_5": "What's the best featherweight laptop for constant travel? I hate lugging heavy tech around.",
-            "Italian_1": "Prendo l'aereo tutte le settimane per lavoro, mi serve un pc che stia nel bagaglio a mano e pesi zero.",
-            "Italian_2": "Mi serve un notebook compatto per le trasferte, massimo 13 pollici così riesco a usarlo sul tavolino dell'aereo.",
-            "Italian_3": "Cerco un ultrabook per viaggiare sempre, deve essere sottilissimo per infilarlo nello zaino senza impazzire.",
-            "Italian_4": "Passo la vita in aeroporto, voglio un portatile da viaggio con uno schermo piccolo e tanta batteria.",
-            "Italian_5": "Qual è il miglior portatile peso piuma per chi è sempre in giro? Odio portarmi dietro dei mattoni."
+            "English_1": {"query": "I fly out for work every week, I need a laptop that fits in my carry-on and weighs basically nothing.", "tags": ["travel & battery"]},
+            "English_2": {"query": "Need a compact notebook for business trips, max 13 inches so I can actually open it on the airplane tray table.", "tags": ["travel & battery"]},
+            "English_3": {"query": "Looking for an ultrabook for digital nomad life, needs to be super thin to slide into my backpack.", "tags": ["travel & battery"]},
+            "English_4": {"query": "I spend half my life in airports, give me a travel laptop with a tiny screen and great battery.", "tags": ["travel & battery"]},
+            "English_5": {"query": "What's the best featherweight laptop for constant travel? I hate lugging heavy tech around.", "tags": ["travel & battery"]},
+            "Italian_1": {"query": "Prendo l'aereo tutte le settimane per lavoro, mi serve un pc che stia nel bagaglio a mano e pesi zero.", "tags": ["travel & battery"]},
+            "Italian_2": {"query": "Mi serve un notebook compatto per le trasferte, massimo 13 pollici così riesco a usarlo sul tavolino dell'aereo.", "tags": ["travel & battery"]},
+            "Italian_3": {"query": "Cerco un ultrabook per viaggiare sempre, deve essere sottilissimo per infilarlo nello zaino senza impazzire.", "tags": ["travel & battery"]},
+            "Italian_4": {"query": "Passo la vita in aeroporto, voglio un portatile da viaggio con uno schermo piccolo e tanta batteria.", "tags": ["travel & battery"]},
+            "Italian_5": {"query": "Qual è il miglior portatile peso piuma per chi è sempre in giro? Odio portarmi dietro dei mattoni.", "tags": ["travel & battery"]}
         },
         validation_fn=validate_travel, df=df, model=model, embeddings=embeddings
     )
@@ -155,11 +163,11 @@ def run_tests():
     run_multilingual_test(
         test_name="Heavy 3D Workstation",
         queries_dict={
-            "English": "powerful workstation for 3D modeling and heavy rendering",
-            "Italian": "workstation potente per modellazione 3D e rendering pesante",
-            "Spanish": "estación de trabajo potente para modelado 3D y renderizado pesado",
-            "French": "station de travail puissante pour la modélisation 3D et le rendu lourd",
-            "German": "leistungsstarke Workstation für 3D-Modellierung und schweres Rendering"
+            "English": {"query": "powerful workstation for 3D modeling and heavy rendering", "tags": ["dev & cad"]},
+            "Italian": {"query": "workstation potente per modellazione 3D e rendering pesante", "tags": ["dev & cad"]},
+            "Spanish": {"query": "estación de trabajo potente para modelado 3D y renderizado pesado", "tags": ["dev & cad"]},
+            "French": {"query": "station de travail puissante pour la modélisation 3D et le rendu lourd", "tags": ["dev & cad"]},
+            "German": {"query": "leistungsstarke Workstation für 3D-Modellierung und schweres Rendering", "tags": ["dev & cad"]}
         },
         validation_fn=validate_workstation, df=df, model=model, embeddings=embeddings
     )
@@ -181,11 +189,11 @@ def run_tests():
     run_multilingual_test(
         test_name="Extreme Commuter (Slang, Contextual, Implied Needs)",
         queries_dict={
-            "English": "need a daily driver for my 2 hour train commute, my back is dying so make it light",
-            "Italian": "faccio il pendolare due volte al giorno in treno per andare al PoliTo, mi serve un pc che non mi spacchi la schiena",
-            "Spanish": "viajo en tren todos los días, necesito una laptop que quepa en una mochila enana",
-            "French": "je prends le train deux fois par jour, je veux un PC ultraportable avec autonomie",
-            "German": "Ich pendle jeden Tag mit dem Zug, brauche ein extrem leichtes Notebook"
+            "English": {"query": "need a daily driver for my 2 hour train commute, my back is dying so make it light", "tags": ["travel & battery"]},
+            "Italian": {"query": "faccio il pendolare due volte al giorno in treno per andare al PoliTo, mi serve un pc che non mi spacchi la schiena", "tags": ["travel & battery"]},
+            "Spanish": {"query": "viajo en tren todos los días, necesito una laptop que quepa en una mochila enana", "tags": ["travel & battery"]},
+            "French": {"query": "je prends le train deux fois par jour, je veux un PC ultraportable avec autonomie", "tags": ["travel & battery"]},
+            "German": {"query": "Ich pendle jeden Tag mit dem Zug, brauche ein extrem leichtes Notebook", "tags": ["travel & battery"]}
         },
         validation_fn=validate_commuter, df=df, model=model, embeddings=embeddings
     )
@@ -206,9 +214,9 @@ def run_tests():
     run_multilingual_test(
         test_name="Cheap Basic Usage (Emails & Browsing)",
         queries_dict={
-            "English": "just need something cheap for emails and web browsing",
-            "Italian": "mi serve solo qualcosa di economico per email e navigare",
-            "Spanish": "solo necesito algo barato para correos y navegar"
+            "English": {"query": "just need something cheap for emails and web browsing", "tags": ["budget friendly"]},
+            "Italian": {"query": "mi serve solo qualcosa di economico per email e navigare", "tags": ["budget friendly"]},
+            "Spanish": {"query": "solo necesito algo barato para correos y navegar", "tags": ["budget friendly"]}
         },
         validation_fn=validate_budget, df=df, model=model, embeddings=embeddings
     )
@@ -228,8 +236,8 @@ def run_tests():
     run_multilingual_test(
         test_name="Computer Science & AI (Resilience to typos)",
         queries_dict={
-            "English": "laptop for computer sicence student to train artifical inteligence",
-            "Italian": "computer per studiare informatica e fare inteligenza artiiciale"
+            "English": {"query": "laptop for computer sicence student to train artifical inteligence", "tags": ["dev & cad"]},
+            "Italian": {"query": "computer per studiare informatica e fare inteligenza artiiciale", "tags": ["dev & cad"]}
         },
         validation_fn=validate_ai, df=df, model=model, embeddings=embeddings
     )
@@ -248,16 +256,16 @@ def run_tests():
     run_multilingual_test(
         test_name="Apple Creative (Strict Brand Lock-in & Software Mentions)",
         queries_dict={
-            "English_1": "Need a macbook pro for video editing on final cut pro.",
-            "English_2": "I'm a music producer, I only use Logic Pro so I need a powerful Apple laptop with lots of RAM.",
-            "English_3": "Looking for an M-series Mac to render heavy 4K timelines without lagging.",
-            "English_4": "Only show me MacBooks, I'm a graphic designer and refuse to use Windows for my Adobe workflow.",
-            "English_5": "Top tier Apple laptop for a professional video editor, money is no object just need performance.",
-            "Italian_1": "Voglio un portatile apple per montare video e produrre musica con logic pro.",
-            "Italian_2": "Faccio il videomaker, mi serve un MacBook Pro potente che non si impalli con Final Cut.",
-            "Italian_3": "Cerco un Mac con chip M-series per rendering 3D, deve avere almeno 16 o 32 giga di ram.",
-            "Italian_4": "Solo computer della Apple per favore, faccio grafica editoriale e odio Windows.",
-            "Italian_5": "Mi serve il miglior portatile Apple in circolazione per editing video pesante."
+            "English_1": {"query": "Need a macbook pro for video editing on final cut pro.", "tags": ["design & editing"]},
+            "English_2": {"query": "I'm a music producer, I only use Logic Pro so I need a powerful Apple laptop with lots of RAM.", "tags": ["design & editing"]},
+            "English_3": {"query": "Looking for an M-series Mac to render heavy 4K timelines without lagging.", "tags": ["design & editing"]},
+            "English_4": {"query": "Only show me MacBooks, I'm a graphic designer and refuse to use Windows for my Adobe workflow.", "tags": ["design & editing"]},
+            "English_5": {"query": "Top tier Apple laptop for a professional video editor, money is no object just need performance.", "tags": ["design & editing"]},
+            "Italian_1": {"query": "Voglio un portatile apple per montare video e produrre musica con logic pro.", "tags": ["design & editing"]},
+            "Italian_2": {"query": "Faccio il videomaker, mi serve un MacBook Pro potente che non si impalli con Final Cut.", "tags": ["design & editing"]},
+            "Italian_3": {"query": "Cerco un Mac con chip M-series per rendering 3D, deve avere almeno 16 o 32 giga di ram.", "tags": ["design & editing"]},
+            "Italian_4": {"query": "Solo computer della Apple per favore, faccio grafica editoriale e odio Windows.", "tags": ["design & editing"]},
+            "Italian_5": {"query": "Mi serve il miglior portatile Apple in circolazione per editing video pesante.", "tags": ["design & editing"]}
         },
         validation_fn=validate_apple_creative, df=df, model=model, embeddings=embeddings
     )
@@ -274,16 +282,16 @@ def run_tests():
     run_multilingual_test(
         test_name="Digital Artist (Touchscreen & Convertible Mapping)",
         queries_dict={
-            "English_1": "2-in-1 touchscreen laptop with a stylus for digital art and drawing.",
-            "English_2": "I illustrate comics, I need a laptop that folds back into a tablet with a really good pen.",
-            "English_3": "Looking for a convertible laptop so I can draw directly on the screen.",
-            "English_4": "Need something for sketching and taking handwritten notes, must have a touchscreen.",
-            "English_5": "A portable computer for a digital artist, it has to work like an iPad but run full desktop apps.",
-            "Italian_1": "Portatile convertibile con penna per disegnare in digitale.",
-            "Italian_2": "Faccio l'illustratore, voglio un pc che si piega a tablet per usare il pennino sullo schermo.",
-            "Italian_3": "Cerco un laptop 2 in 1 touch, mi serve per prendere appunti a mano all'università.",
-            "Italian_4": "Computer portatile per fare sketch e grafica vettoriale a mano libera direttamente a schermo.",
-            "Italian_5": "Mi serve un pc che diventi una tavoletta grafica per disegnare illustrazioni."
+            "English_1": {"query": "2-in-1 touchscreen laptop with a stylus for digital art and drawing.", "tags": ["touch & 2 in 1"]},
+            "English_2": {"query": "I illustrate comics, I need a laptop that folds back into a tablet with a really good pen.", "tags": ["touch & 2 in 1"]},
+            "English_3": {"query": "Looking for a convertible laptop so I can draw directly on the screen.", "tags": ["touch & 2 in 1"]},
+            "English_4": {"query": "Need something for sketching and taking handwritten notes, must have a touchscreen.", "tags": ["touch & 2 in 1"]},
+            "English_5": {"query": "A portable computer for a digital artist, it has to work like an iPad but run full desktop apps.", "tags": ["touch & 2 in 1"]},
+            "Italian_1": {"query": "Portatile convertibile con penna per disegnare in digitale.", "tags": ["touch & 2 in 1"]},
+            "Italian_2": {"query": "Faccio l'illustratore, voglio un pc che si piega a tablet per usare il pennino sullo schermo.", "tags": ["touch & 2 in 1"]},
+            "Italian_3": {"query": "Cerco un laptop 2 in 1 touch, mi serve per prendere appunti a mano all'università.", "tags": ["touch & 2 in 1"]},
+            "Italian_4": {"query": "Computer portatile per fare sketch e grafica vettoriale a mano libera direttamente a schermo.", "tags": ["touch & 2 in 1"]},
+            "Italian_5": {"query": "Mi serve un pc che diventi una tavoletta grafica per disegnare illustrazioni.", "tags": ["touch & 2 in 1"]}
         },
         validation_fn=validate_artist, df=df, model=model, embeddings=embeddings
     )
@@ -301,16 +309,16 @@ def run_tests():
     run_multilingual_test(
         test_name="Enterprise User (Multi-Negation: No Mac, No Chrome)",
         queries_dict={
-            "English_1": "Powerful windows business laptop, absolutely no macbooks and no chromebooks.",
-            "English_2": "Need a reliable corporate machine for Excel. Must run Windows, I don't want Apple garbage or Chrome OS.",
-            "English_3": "Strictly Windows PC for enterprise software, do not show me any Macs.",
-            "English_4": "Looking for a ThinkPad or Dell for accounting work, no Chromebooks allowed.",
-            "English_5": "Need a classic business laptop with a real operating system, nothing from Apple or Google.",
-            "Italian_1": "Portatile aziendale potente solo windows, niente apple e niente chromebook.",
-            "Italian_2": "Cerco una macchina da ufficio affidabile per Excel. Solo Windows, non voglio roba Apple.",
-            "Italian_3": "Computer strettamente Windows per software gestionali, non fatemi vedere i Mac.",
-            "Italian_4": "Voglio un classico pc da lavoro, no chromebook che non fanno girare i programmi seri.",
-            "Italian_5": "Portatile business tradizionale, assolutamente vietati i MacBook e i sistemi Chrome."
+            "English_1": {"query": "Powerful windows business laptop, absolutely no macbooks and no chromebooks.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "English_2": {"query": "Need a reliable corporate machine for Excel. Must run Windows, I don't want Apple garbage or Chrome OS.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "English_3": {"query": "Strictly Windows PC for enterprise software, do not show me any Macs.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "English_4": {"query": "Looking for a ThinkPad or Dell for accounting work, no Chromebooks allowed.", "tags": ["office & business"]},
+            "English_5": {"query": "Need a classic business laptop with a real operating system, nothing from Apple or Google.", "tags": ["office & business"]},
+            "Italian_1": {"query": "Portatile aziendale potente solo windows, niente apple e niente chromebook.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "Italian_2": {"query": "Cerco una macchina da ufficio affidabile per Excel. Solo Windows, non voglio roba Apple.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "Italian_3": {"query": "Computer strettamente Windows per software gestionali, non fatemi vedere i Mac.", "tags": ["office & business"], "filters": {"os": "windows"}},
+            "Italian_4": {"query": "Voglio un classico pc da lavoro, no chromebook che non fanno girare i programmi seri.", "tags": ["office & business"]},
+            "Italian_5": {"query": "Portatile business tradizionale, assolutamente vietati i MacBook e i sistemi Chrome.", "tags": ["office & business"]}
         },
         validation_fn=validate_enterprise, df=df, model=model, embeddings=embeddings
     )

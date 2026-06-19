@@ -8,7 +8,7 @@ All symbols are module-level constants so they are read once at import time.
 import os
 import json
 
-_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 # ---------------------------------------------------------------------------
@@ -69,6 +69,7 @@ _ESSENTIAL_NEGATIONS = [
     r'\bno\b', r'\bnon\b', r'\bniente\b', r'\bsenza\b', r'\bwithout\b',
     r'\bzero\b', r'\bvietat', r'\besclus', r'\banti', r'\bexclude\b',
     r'\bavoid\b', r'\bskip\b', r'\bnever\b', r'\bdon\'t\b', r'\bdo not\b',
+    r'\bnothing\b', r'\bnessun\b', r'\bnessuno\b', r'\brefus',
 ]
 for _neg in _ESSENTIAL_NEGATIONS:
     if _neg not in NEGATIONS:
