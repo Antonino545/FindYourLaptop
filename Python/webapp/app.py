@@ -210,6 +210,69 @@ def SemanticSearch():
         return jsonify({"error": "An internal error occurred during semantic search."}), 500
 
 
+@app.route('/SubmitFeedback', methods=['POST', 'OPTIONS'])
+def SubmitFeedback():
+    if request.method == 'OPTIONS':
+        return '', 200
+
+    try:
+        req_data = request.get_json() or {}
+        query = req_data.get('query', '')
+        feedback = req_data.get('feedback', '')
+        feedback_reason = req_data.get('feedbackReason', '')
+        search_mode = req_data.get('searchMode', '')
+        client_filters = req_data.get('filters', {})
+        results = req_data.get('results', [])
+
+        # Limit to top 10 results
+        results_subset = results[:10] if isinstance(results, list) else []
+
+        # Use pandas Timestamp if loaded, else fallback to standard datetime
+        try:
+            timestamp = pd.Timestamp.now().isoformat()
+        except Exception:
+            import datetime
+            timestamp = datetime.datetime.now().isoformat()
+
+        feedback_entry = {
+            "timestamp": timestamp,
+            "query": query,
+            "feedback": feedback,
+            "feedback_reason": feedback_reason,
+            "search_mode": search_mode,
+            "filters": client_filters,
+            "results_count": len(results),
+            "results": [
+                {
+                    "Product_code": r.get("Product_code", "") if isinstance(r, dict) else "",
+                    "Title": r.get("Title", "") if isinstance(r, dict) else "",
+                    "Brand": r.get("Brand", "") if isinstance(r, dict) else "",
+                    "Price": r.get("Price", 0) if isinstance(r, dict) else 0,
+                    "CPU": r.get("CPU", "") if isinstance(r, dict) else "",
+                    "GPU": r.get("GPU", "") if isinstance(r, dict) else "",
+                    "RAM": r.get("RAM", "") if isinstance(r, dict) else "",
+                    "Storage": r.get("Storage", "") if isinstance(r, dict) else "",
+                    "Score": r.get("Score", 0) if isinstance(r, dict) else 0
+                }
+                for r in results_subset
+            ]
+        }
+
+        # Write to logs/feedback.jsonl
+        feedback_file = _LOG_DIR / "feedback.jsonl"
+        import json
+        with open(feedback_file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(feedback_entry, ensure_ascii=False) + "\n")
+
+        logger.info("Feedback submitted successfully for query: %s", query)
+        return jsonify({"status": "success", "message": "Feedback submitted successfully."})
+
+    except Exception as e:
+        logger.error(f"Error in SubmitFeedback: {e}")
+        return jsonify({"error": "An internal error occurred during feedback submission."}), 500
+
+
+
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5001))
     is_debug = os.environ.get("FLASK_ENV") == "development" or os.environ.get("DEBUG") == "1"

@@ -1,6 +1,7 @@
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AppStateProvider, useAppState } from './context/AppStateContext';
 import LaptopResults from './components/LaptopResults';
+import FeedbackForm from './components/FeedbackForm';
 import Footer from './components/Footer';
 import SearchButton from './components/SearchButton';
 import SelectedFiltersSummary from './components/SelectedFiltersSummary';
@@ -45,7 +46,7 @@ function MainApp() {
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
     const [showComparisonModal, setShowComparisonModal] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
-    const { setAlert, setLoading, setLaptops, loading } = useAppState();
+    const { setAlert, setLoading, setLaptops, loading, laptops } = useAppState();
 
 
     useEffect(() => {
@@ -301,7 +302,24 @@ function MainApp() {
                                     )}
 
                                     {/* Results Section */}
-                                    <LaptopResults comparisonList={comparisonList} onToggleCompare={handleToggleCompare} />
+                                    <LaptopResults 
+                                        comparisonList={comparisonList} 
+                                        onToggleCompare={handleToggleCompare}
+                                        semanticQuery={semanticQuery}
+                                        searchMode={searchMode}
+                                        filters={filters}
+                                    />
+
+                                    {/* Feedback Section (Fallback for Empty Results) */}
+                                    {hasSearched && !loading && laptops.length === 0 && (
+                                        <FeedbackForm
+                                            query={semanticQuery}
+                                            searchMode={searchMode}
+                                            filters={filters}
+                                            results={laptops}
+                                        />
+                                    )}
+
                                     <SEOContent />
                                     <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
