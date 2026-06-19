@@ -400,6 +400,22 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
         </div>
       ) : (
         <>
+          {/* Affiliate & Data Disclosure Banner */}
+          <div className="mb-6 px-4 py-2.5 rounded-xl bg-[#1e1e2e]/30 border border-[#313244]/40 flex items-center justify-between gap-3 text-[10px] text-[#a6adc8] leading-relaxed select-none">
+            <span className="flex items-center gap-1.5">
+              📢 {language === 'it' 
+                ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
+                : language === 'es'
+                ? "Afiliación: Como socio afiliado, podemos ganar una comisión por compras elegibles a través de nuestros enlaces, sin costo adicional."
+                : language === 'fr'
+                ? "Affiliation : En tant que partenaire affilié, nous pouvons recevoir une commission pour les achats éligibles via nos liens, sans frais supplémentaires."
+                : language === 'de'
+                ? "Partnerprogramm: Als Partner können wir an qualifizierten Käufen über unsere Links eine Provision verdienen, ohne zusätzliche Kosten."
+                : "Affiliate Disclosure: As an affiliate partner, we may earn a commission on qualifying purchases made through our links, at no extra cost to you."
+              }
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleEntries.map(([title, group]) => (
               <LaptopCard
