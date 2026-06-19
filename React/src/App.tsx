@@ -50,6 +50,35 @@ function MainApp() {
 
 
     useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        const cat = params.get('category');
+
+        if (q) {
+            setSearchMode('semantic');
+            setSemanticQuery(q);
+            setHasSearched(true);
+            setTimeout(() => {
+                const btn = document.getElementById('find-laptop-button');
+                if (btn) btn.click();
+            }, 300);
+        } else if (cat) {
+            const matched = CategoryData.categories.find(
+                c => c.id.toLowerCase() === cat.toLowerCase()
+            );
+            if (matched) {
+                setSearchMode('classic');
+                setSelectedCategories({ primary: matched.id, secondary: null });
+                setHasSearched(true);
+                setTimeout(() => {
+                    const btn = document.getElementById('find-laptop-button');
+                    if (btn) btn.click();
+                }, 300);
+            }
+        }
+    }, []);
+
+    useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
                 setShowComparisonModal(false);
