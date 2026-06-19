@@ -4,6 +4,65 @@ import type { Laptop } from '../types/Laptop';
 // Retrieve the token from Vite's environment variables
 const HF_TOKEN = import.meta.env.VITE_TOKEN_KEY_SERVER;
 
+export function normalizeLaptop(laptop: Laptop): Laptop {
+    const normalized = { ...laptop };
+    
+    // Normalize Brand
+    let brand = (normalized.Brand || '').trim();
+    brand = brand.replace(/\s+(inc\.?|co\.?|ltd\.?|corp\.?|corporation)$/i, '');
+    const brandLower = brand.toLowerCase();
+    
+    if (brandLower.includes('asus')) {
+        normalized.Brand = 'ASUS';
+    } else if (brandLower.includes('lenovo')) {
+        normalized.Brand = 'Lenovo';
+    } else if (brandLower.includes('apple')) {
+        normalized.Brand = 'Apple';
+    } else if (brandLower.includes('dell')) {
+        normalized.Brand = 'Dell';
+    } else if (brandLower.includes('hp') || brandLower.includes('hewlett')) {
+        normalized.Brand = 'HP';
+    } else if (brandLower.includes('acer') || brandLower.includes('predator')) {
+        normalized.Brand = 'Acer';
+    } else if (brandLower.includes('msi')) {
+        normalized.Brand = 'MSI';
+    } else if (brandLower.includes('gigabyte')) {
+        normalized.Brand = 'Gigabyte';
+    } else if (brandLower.includes('samsung')) {
+        normalized.Brand = 'Samsung';
+    } else if (brandLower.includes('microsoft')) {
+        normalized.Brand = 'Microsoft';
+    } else if (brand) {
+        normalized.Brand = brand.charAt(0).toUpperCase() + brand.slice(1);
+    } else {
+        normalized.Brand = 'Unknown';
+    }
+
+    // Normalize Title
+    let title = (normalized.Title || '').trim();
+    if (title) {
+        const titleLower = title.toLowerCase();
+        const brandName = normalized.Brand;
+        const brandNameLower = brandName.toLowerCase();
+        
+        // Special case for Acer / Predator
+        if (brandNameLower === 'acer') {
+            if (titleLower.startsWith('predator')) {
+                title = `Acer ${title}`;
+            } else if (!titleLower.startsWith('acer')) {
+                title = `Acer ${title}`;
+            }
+        } else if (brandName && brandNameLower !== 'unknown') {
+            if (!titleLower.startsWith(brandNameLower)) {
+                title = `${brandName} ${title}`;
+            }
+        }
+        normalized.Title = title;
+    }
+    
+    return normalized;
+}
+
 async function retryRequest<T>(
     fn: () => Promise<T>,
     retries = 3,
@@ -45,7 +104,7 @@ export async function fetchLaptops(
         if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
             return [];
         }
-        return Array.isArray(response.data) ? response.data.map((l: Laptop) => ({ ...l })) : [];
+        return Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
     } catch {
         return [];
     }
@@ -86,7 +145,7 @@ export async function fetchLaptopsSemantic(
         if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
             return [];
         }
-        return Array.isArray(response.data) ? response.data.map((l: Laptop) => ({ ...l })) : [];
+        return Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
     } catch {
         return [];
     }

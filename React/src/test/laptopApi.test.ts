@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Laptop } from '../types/Laptop'
-import { filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi'
+import { filterLaptopsByBudget, filterLaptopsByAdvanced, normalizeLaptop } from '../utils/laptopApi'
 
 // Mock laptop data
 const mockLaptops: Laptop[] = [
@@ -202,3 +202,49 @@ const mockFilters = {
   store: '',
   budget: { min: 1, max: 3000 }
 }
+
+describe('normalizeLaptop', () => {
+  it('normalizes Predator brand to Acer and prepends Acer to Predator title', () => {
+    const laptop: Laptop = {
+      ...mockLaptops[0],
+      Brand: 'Predator',
+      Title: 'Predator Helios Neo 16 AI'
+    }
+    const result = normalizeLaptop(laptop)
+    expect(result.Brand).toBe('Acer')
+    expect(result.Title).toBe('Acer Predator Helios Neo 16 AI')
+  })
+
+  it('keeps Acer brand and prepends Acer to Predator title if not already present', () => {
+    const laptop: Laptop = {
+      ...mockLaptops[0],
+      Brand: 'Acer',
+      Title: 'Predator Helios Neo 16 AI'
+    }
+    const result = normalizeLaptop(laptop)
+    expect(result.Brand).toBe('Acer')
+    expect(result.Title).toBe('Acer Predator Helios Neo 16 AI')
+  })
+
+  it('does not prepend brand to title if it already starts with it', () => {
+    const laptop: Laptop = {
+      ...mockLaptops[0],
+      Brand: 'Acer',
+      Title: 'Acer Predator Helios Neo 16 AI'
+    }
+    const result = normalizeLaptop(laptop)
+    expect(result.Brand).toBe('Acer')
+    expect(result.Title).toBe('Acer Predator Helios Neo 16 AI')
+  })
+
+  it('prepends brand name to other brands if missing', () => {
+    const laptop: Laptop = {
+      ...mockLaptops[0],
+      Brand: 'ASUS',
+      Title: 'ROG Zephyrus G14'
+    }
+    const result = normalizeLaptop(laptop)
+    expect(result.Brand).toBe('ASUS')
+    expect(result.Title).toBe('ASUS ROG Zephyrus G14')
+  })
+})

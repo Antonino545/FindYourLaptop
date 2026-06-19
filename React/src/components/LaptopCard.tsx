@@ -46,10 +46,8 @@ const isSpecAvailable = (val: any): boolean => {
     if (val === undefined || val === null || val === "N/D" || val === "") {
         return false;
     }
-    if (typeof val === 'number' && val === 0) {
-        return false;
-    }
-    return true;
+    return !(typeof val === 'number' && val === 0);
+
 };
 
 const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare }) => {
@@ -739,7 +737,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     deliveryVal: "1-3 giorni lavorativi",
                     proceedButton: `Procedi su ${stores[0]?.name || 'Store'}`,
                     secureRedirect: "Reindirizzamento sicuro al partner ufficiale",
-                    affiliateNotice: "Cliccando sul link verrai reindirizzato al sito del venditore. Potremmo ricevere una commissione senza alcun costo aggiuntivo per te."
+                    affiliateNotice: "Cliccando sul link verrai reindirizzato al sito del venditore. Potremmo ricevere una commissione senza alcun costo aggiuntivo per te.",
+                    specDisclaimer: "Nota: Prezzi, immagini e specifiche sono indicativi e aggiornati periodicamente; quelli visualizzati sul sito del venditore al momento del pagamento sono definitivi. I punteggi di affinità sono stime algoritmiche a scopo illustrativo e non costituiscono una garanzia o un consiglio professionale.",
+                    legalNotes: "FindYourLaptop non vende direttamente alcun prodotto né gestisce le transazioni. I marchi, i loghi e i marchi registrati appartengono ai legittimi proprietari. Eventuali reclami, spedizioni, resi o problemi di garanzia devono essere gestiti direttamente con l'assistenza clienti del venditore finale."
                 };
             case 'es':
                 return {
@@ -751,7 +751,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     deliveryVal: "1-3 días laborables",
                     proceedButton: `Ir a ${stores[0]?.name || 'Store'}`,
                     secureRedirect: "Redirección segura al socio oficial",
-                    affiliateNotice: "Al hacer clic en el enlace se le redirigirá al sitio del vendedor. Podemos recibir una comisión sin costo adicional para usted."
+                    affiliateNotice: "Al hacer clic en el enlace se le redirigirá al sitio del vendedor. Podemos recibir una comisión sin costo adicional para usted.",
+                    specDisclaimer: "Nota: Los precios, imágenes y especificaciones son indicativos y se actualizan periódicamente; los que se muestran en el sitio web del vendedor al finalizar la compra son definitivos. Las puntuaciones de afinidad son estimaciones algorítmicas con fines ilustrativos y no constituyen una garantía de compatibilidad ni asesoramiento profesional.",
+                    legalNotes: "FindYourLaptop no vende ningún producto directamente ni procesa transacciones. Todas las marcas comerciales, logotipos y marcas registradas pertenecen a sus respectivos propietarios. Cualquier reclamación, envío, devolución o problema de garantía debe gestionarse directamente con el servicio de atención al cliente del vendedor final."
                 };
             case 'fr':
                 return {
@@ -763,7 +765,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     deliveryVal: "1-3 jours ouvrables",
                     proceedButton: `Aller sur ${stores[0]?.name || 'Store'}`,
                     secureRedirect: "Redirection sécurisée vers le partenaire officiel",
-                    affiliateNotice: "En cliquant sur le lien, vous serez redirigé vers le site du vendeur. Nous pouvons recevoir une commission sans frais supplémentaires pour vous."
+                    affiliateNotice: "En cliquant sur le lien, vous serez redirigé vers le site du vendeur. Nous pouvons recevoir une commission sans frais supplémentaires pour vous.",
+                    specDisclaimer: "Note : Les prix, les images et les spécifications sont indicatifs et mis à jour périodiquement ; ceux affichés sur le site du vendeur au moment du paiement font foi. Les scores d'affinité sont des estimations algorithmiques à des fins illustratives et ne constituent pas une garantie de compatibilité ou un conseil professionnel.",
+                    legalNotes: "FindYourLaptop ne vend aucun produit directement et ne traite pas les transactions. Toutes les marques commerciales, logos et marques déposées appartiennent à leurs propriétaires respectifs. Tout litige, problème d'expédition, retour ou réclamation de garantie doit être géré directement avec le service client du vendeur final."
                 };
             case 'de':
                 return {
@@ -775,7 +779,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     deliveryVal: "1-3 Werktage",
                     proceedButton: `Weiter zu ${stores[0]?.name || 'Store'}`,
                     secureRedirect: "Sichere Weiterleitung zum offiziellen Partner",
-                    affiliateNotice: "Durch Klicken auf den Link werden Sie zur Website des Verkäufers weitergeleitet. Wir erhalten möglicherweise eine Partnerprovision, ohne dass Ihnen zusätzliche Kosten entstehen."
+                    affiliateNotice: "Durch Klicken auf den Link werden Sie zur Website des Verkäufers weitergeleitet. Wir erhalten möglicherweise eine Partnerprovision, ohne dass Ihnen zusätzliche Kosten entstehen.",
+                    specDisclaimer: "Hinweis: Preise, Bilder und technische Daten sind Richtwerte und werden regelmäßig aktualisiert; maßgeblich sind die Angaben auf der Website des Händlers beim Kauf. Die Affinitätswerte sind algorithmische Schätzungen zu Illustrationszwecken und stellen keine Kompatibilitätsgarantie oder Beratung dar.",
+                    legalNotes: "FindYourLaptop verkauft keine Produkte direkt und wickelt keine Transaktionen ab. Alle Marken, Logos und eingetragenen Marken sind Eigentum ihrer jeweiligen Inhaber. Reklamationen, Lieferungen, Rücksendungen oder Garantieansprüche müssen direkt mit dem Kundenservice des Händlers geklärt werden."
                 };
             default:
                 return {
@@ -787,7 +793,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     deliveryVal: "1-3 business days",
                     proceedButton: `Go to ${stores[0]?.name || 'Store'}`,
                     secureRedirect: "Secure redirection to official partner",
-                    affiliateNotice: "Clicking the link redirects you to the seller's site. We may earn a commission at no extra cost to you."
+                    affiliateNotice: "Clicking the link redirects you to the seller's site. We may earn a commission at no extra cost to you.",
+                    specDisclaimer: "Note: Prices, images, and specifications are indicative and updated periodically; those shown on the seller's website at checkout are final. Affinity scores are algorithmic estimates for illustrative purposes and do not constitute a compatibility guarantee or professional advice.",
+                    legalNotes: "FindYourLaptop does not sell any products directly nor process transactions. All trademarks, logos, and registered trademarks belong to their respective owners. Any disputes, shipping issues, returns, or warranty claims must be resolved directly with the final retailer's customer support."
                 };
         }
     };
@@ -1078,6 +1086,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const renderStoreModal = () => {
         if (!showStores) return null;
         const isSingle = stores.length === 1;
+        const trans = getStoreDetailsTranslations();
 
         return (
             <div className="fixed inset-0 bg-[#11111b]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300">
@@ -1113,6 +1122,19 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                         ) : (
                             renderMultiStoreLayout()
                         )}
+
+                        {/* Specs & Pricing Disclaimer */}
+                        <div className="mt-6 p-3.5 bg-[#f9e2af]/10 border border-[#f9e2af]/20 rounded-2xl flex gap-2.5 items-start">
+                            <span className="text-[#f9e2af] text-base leading-none select-none mt-0.5">⚠️</span>
+                            <p className="text-[11px] text-[#f9e2af] leading-relaxed font-semibold">
+                                {trans.specDisclaimer}
+                            </p>
+                        </div>
+
+                        {/* General Legal Footnote */}
+                        <p className="text-[9px] text-[#585b70] text-center mt-5 leading-normal">
+                            {trans.legalNotes}
+                        </p>
                     </div>
                 </div>
             </div>
