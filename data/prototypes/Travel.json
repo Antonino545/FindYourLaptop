@@ -1,0 +1,56 @@
+{
+  "Travel": {
+    "Storage": {
+      "256gb": 0.6,
+      "1tb": 0.9
+    },
+    "CPU": {
+      "celeron": 0.9,
+      "i5": 0.9,
+      "iu7": 0.6
+    },
+    "GPU": {
+      "integrated": 0.9,
+      "intel-uhd-graphics": 0.6
+    },
+    "OS": {
+      "windows": 0.9
+    },
+    "ItemWeight": {
+      "light": 1.0,
+      "-Heavy": 1,
+      "-Very-Heavy": 1
+    },
+    "Resolution": {
+      "1920x1080": 0.6,
+      "1366x768": 0.9,
+      "1920x1200": 0.6
+    },
+    "RAM": {
+      "8": 0.6,
+      "16": 0.9,
+      "4": 0.9
+    },
+    "Length": {
+      "compact": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "14.0": 0.9
+    },
+    "Touchscreen": {
+      "0": 0.9
+    },
+    "Convertible": {
+      "0": 0.9
+    }
+  }
+}
