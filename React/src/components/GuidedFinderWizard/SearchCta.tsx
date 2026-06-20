@@ -10,6 +10,7 @@ interface SearchCtaProps {
     loading: boolean;
     resetSpecs: () => void;
     triggerSearch: () => void;
+    hasSearched?: boolean;
 }
 
 const countingLabel = {
@@ -20,12 +21,20 @@ const countingLabel = {
     de: 'Berechnen...'
 };
 
-const resultLabel = {
-    it: (count: number) => `Trova ${count} portatili →`,
-    en: (count: number) => `Find ${count} laptops →`,
-    es: (count: number) => `Buscar ${count} portátiles →`,
-    fr: (count: number) => `Trouver ${count} ordinateurs →`,
-    de: (count: number) => `${count} Laptops finden →`
+const initialSearchLabel = {
+    it: 'Cerca portatili →',
+    en: 'Search laptops →',
+    es: 'Buscar portátiles →',
+    fr: 'Rechercher des ordinateurs →',
+    de: 'Laptops suchen →'
+};
+
+const refineLabel = {
+    it: 'Perfeziona i risultati →',
+    en: 'Refine results →',
+    es: 'Refinar resultados →',
+    fr: 'Affiner les résultats →',
+    de: 'Ergebnisse verfeinern →'
 };
 
 const SearchCta = ({
@@ -36,7 +45,8 @@ const SearchCta = ({
     isCounting,
     loading,
     resetSpecs,
-    triggerSearch
+    triggerSearch,
+    hasSearched = false
 }: SearchCtaProps) => {
     const supportedLanguage = toSupportedLanguage(language);
 
@@ -73,9 +83,9 @@ const SearchCta = ({
                         <span>
                             {isCounting
                                 ? countingLabel[supportedLanguage]
-                                : liveCount !== null
-                                  ? resultLabel[supportedLanguage](liveCount)
-                                  : t('findLaptop')}
+                                : hasSearched
+                                    ? refineLabel[supportedLanguage]
+                                    : initialSearchLabel[supportedLanguage]}
                         </span>
                     </button>
                 </>

@@ -285,6 +285,7 @@ function MainApp() {
                                         setSearchMode={setSearchMode}
                                         triggerSearch={triggerSearch}
                                         loading={loading}
+                                        hasSearched={hasSearched}
                                         osOptions={osOptions}
                                         ramOptions={ramOptions}
                                         storageOptions={storageOptions}

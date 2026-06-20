@@ -29,6 +29,7 @@ interface Props {
     laptopGroup: Laptop[];
     comparisonList: Laptop[];
     onToggleCompare: (laptop: Laptop) => void;
+    activeTags?: Array<{ id: string; label: string; emoji: string }>;
 }
 
 interface SpecItem {
@@ -47,7 +48,7 @@ const isSpecAvailable = (val: any): boolean => {
 
 };
 
-const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare }) => {
+const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare, activeTags = [] }) => {
     const { t, language } = useLanguage();
     const [simpleMode, setSimpleMode] = useState(false);
     const modeLabels = getSimpleModeLabels(language);
@@ -60,6 +61,52 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const [isVisible, setIsVisible] = useState(false);
 
     const cardRef = useRef<HTMLDivElement>(null);
+
+    const elevatedSpecKeys = useMemo(() => {
+        const keys = new Set<string>();
+        const gamingActive = activeTags.some(t => t.id === 'gaming');
+        const devActive = activeTags.some(t => t.id === 'dev-cad' || t.id === 'design-editing');
+        const travelActive = activeTags.some(t => t.id === 'travel-battery');
+
+        if (gamingActive) {
+            keys.add('CPU');
+            keys.add('GPU');
+        }
+        if (devActive) {
+            keys.add('CPU');
+            keys.add('RAM');
+        }
+        if (travelActive) {
+            keys.add('ItemWeightKg');
+            keys.add('Weight');
+        }
+        return keys;
+    }, [activeTags]);
+
+    const seeWhyItMatchesLabel = useMemo(() => {
+        if (language === 'it') return 'Scopri perché fa per te';
+        if (language === 'es') return 'Ver por qué coincide';
+        if (language === 'fr') return 'Pourquoi il correspond';
+        if (language === 'de') return 'Warum es passt';
+        return 'See why it matches';
+    }, [language]);
+
+    const mostRelevantLabel = useMemo(() => {
+        if (language === 'it') return 'Più Rilevante';
+        if (language === 'es') return 'Más Relevante';
+        if (language === 'fr') return 'Plus Pertinent';
+        if (language === 'de') return 'Sehr Relevant';
+        return 'Most Relevant';
+    }, [language]);
+
+    const gamingWarningLabel = useMemo(() => {
+        if (language === 'it') return '⚠️ Integrata - Limite Gaming';
+        if (language === 'es') return '⚠️ Integrada - Límite de Juego';
+        if (language === 'fr') return '⚠️ Intégrée - Limite Jeu';
+        if (language === 'de') return '⚠️ Integriert - Gaming-Limit';
+        return '⚠️ Integrated - Gaming Limit';
+    }, [language]);
+
 
     /**
      * parseRamValue
@@ -411,11 +458,17 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const renderLaptopImage = () => {
         const displayScore = Math.round(score);
         return (
-            <div className="relative flex justify-center items-center bg-white rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.06)] min-h-[120px] transition-all duration-300 hover:shadow-md group">
-                <div className={`absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none ${getScoreBadgeClasses(score)}`}>
-                    <span>{displayScore}%</span>
-                    <span className="text-[8px] opacity-85 uppercase tracking-wider font-extrabold">{t('affinityScore')}</span>
-                </div>
+            <div className="relative flex justify-center items-center bg-[#181825] rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55)] min-h-[120px] transition-all duration-300 hover:shadow-md group">
+                {score >= 60 ? (
+                    <div className={`absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none ${getScoreBadgeClasses(score)}`}>
+                        <span>{displayScore}%</span>
+                        <span className="text-[8px] opacity-85 uppercase tracking-wider font-extrabold">{t('affinityScore')}</span>
+                    </div>
+                ) : (
+                    <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none bg-[#11111b]/85 text-[#a6adc8] border-[#313244]/55 hover:border-[#a6adc8]/35 transition-colors">
+                        <span>{seeWhyItMatchesLabel}</span>
+                    </div>
+                )}
 
                 <a href={laptop.Affiliate_link || "#"} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-full h-full">
                     <img
@@ -576,6 +629,9 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             const IconComponent = spec.icon;
             const isCpu = spec.key === 'CPU';
             const isGpu = spec.key === 'GPU';
+            const isElevated = elevatedSpecKeys.has(spec.key);
+            const gamingActive = activeTags.some(t => t.id === 'gaming');
+            const isIntegratedGPU = !laptop.DedicatedGPU;
 
             // Performance progress bar
             let performanceBar = null;
@@ -616,9 +672,18 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             return (
                 <div
                     key={key}
-                    className={`bg-[#11111b]/35 border border-[#313244]/50 hover:border-[#45475a]/60 rounded-xl p-3 backdrop-blur-sm transition-all duration-300 ${wide ? "col-span-2" : ""}`}
+                    className={`relative bg-[#11111b]/35 border rounded-xl p-3 backdrop-blur-sm transition-all duration-300 ${
+                        isElevated
+                            ? "border-[#cba6f7]/50 bg-[#cba6f7]/5 shadow-[0_0_12px_rgba(203,166,247,0.05)]"
+                            : "border-[#313244]/50 hover:border-[#45475a]/60"
+                    } ${wide ? "col-span-2" : ""}`}
                 >
-                    <div className="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
+                    {isElevated && (
+                        <span className="absolute top-2 right-2 text-[8px] uppercase tracking-wider font-extrabold text-[#cba6f7] bg-[#cba6f7]/10 px-1.5 py-0.5 rounded-md border border-[#cba6f7]/25 select-none">
+                            {mostRelevantLabel}
+                        </span>
+                    )}
+                    <div className="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap pr-16">
                         <div className="flex items-center gap-1.5 min-w-0">
                             <IconComponent className={`w-3.5 h-3.5 ${spec.iconColor} shrink-0`} />
                             <span className="font-bold text-[10px] text-[#a6adc8] uppercase tracking-wider truncate">
@@ -626,8 +691,13 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                             </span>
                         </div>
                     </div>
-                    <div className="text-xs sm:text-sm font-extrabold ml-5 text-[#cdd6f4] whitespace-normal break-words leading-tight">
-                        {spec.value}
+                    <div className="text-xs sm:text-sm font-extrabold ml-5 text-[#cdd6f4] whitespace-normal break-words leading-tight flex flex-col gap-1">
+                        <div>{spec.value}</div>
+                        {isGpu && gamingActive && isIntegratedGPU && (
+                            <span className="text-[10px] font-extrabold text-[#f38ba8] bg-[#f38ba8]/10 px-2 py-0.5 rounded border border-[#f38ba8]/30 mt-1 self-start select-none">
+                                {gamingWarningLabel}
+                            </span>
+                        )}
                     </div>
                     {performanceBar}
                 </div>
@@ -638,7 +708,10 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             <div className="grid grid-cols-2 gap-3">
                 {cpuSpec && renderSpec(cpuSpec, true, 'CPU')}
                 {gpuSpec && renderSpec(gpuSpec, true, 'GPU')}
-                {otherSpecs.map(spec => renderSpec(spec, false, spec.key))}
+                {otherSpecs.map(spec => {
+                    const isElevated = elevatedSpecKeys.has(spec.key);
+                    return renderSpec(spec, isElevated, spec.key);
+                })}
             </div>
         );
     };
@@ -745,30 +818,40 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     {renderMatchExplanation()}
 
                     {/* Specifications Mode Toggle */}
-                    <div className="flex justify-center p-0.5 rounded-xl bg-[#11111b]/55 border border-[#313244]/50 select-none mt-2">
-                        <button
-                            type="button"
-                            onClick={() => setSimpleMode(true)}
-                            className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
-                                simpleMode 
-                                    ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
-                                    : 'text-[#bac2de] hover:text-[#cdd6f4]'
-                            }`}
-                        >
-                            {modeLabels.simple}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setSimpleMode(false)}
-                            className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
-                                !simpleMode 
-                                    ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
-                                    : 'text-[#bac2de] hover:text-[#cdd6f4]'
-                            }`}
-                        >
-                            {modeLabels.tech}
-                        </button>
-                    </div>
+                    {(() => {
+                        const availableTechSpecsCount = specs.filter(spec => isSpecAvailable(laptop[spec.key])).length;
+                        const extraSpecsCount = availableTechSpecsCount - 5;
+                        const techLabelToDisplay = (simpleMode && extraSpecsCount > 0)
+                            ? `${modeLabels.tech} (+${extraSpecsCount})`
+                            : modeLabels.tech;
+
+                        return (
+                            <div className="flex justify-center p-0.5 rounded-xl bg-[#11111b]/55 border border-[#313244]/50 select-none mt-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setSimpleMode(true)}
+                                    className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
+                                        simpleMode 
+                                            ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
+                                            : 'text-[#bac2de] hover:text-[#cdd6f4]'
+                                    }`}
+                                >
+                                    {modeLabels.simple}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setSimpleMode(false)}
+                                    className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
+                                        !simpleMode 
+                                            ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
+                                            : 'text-[#bac2de] hover:text-[#cdd6f4]'
+                                    }`}
+                                >
+                                    {techLabelToDisplay}
+                                </button>
+                            </div>
+                        );
+                    })()}
 
                     {simpleMode ? renderSimpleSpecs() : renderSpecsGrid()}
                 </CardContent>

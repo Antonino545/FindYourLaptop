@@ -118,6 +118,60 @@ const seoData: Record<string, {
   }
 };
 
+const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [isRendered, setIsRendered] = React.useState(false);
+
+  const handleToggle = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
+    if (isOpen) {
+      setIsOpen(false);
+    } else {
+      setIsRendered(true);
+      setTimeout(() => {
+        setIsOpen(true);
+      }, 10);
+    }
+  };
+
+  const handleTransitionEnd = () => {
+    if (!isOpen) {
+      setIsRendered(false);
+    }
+  };
+
+  return (
+    <details 
+      open={isRendered} 
+      className="group py-3 sm:py-4 transition-all duration-300"
+    >
+      <summary 
+        onClick={handleToggle}
+        className="flex items-start justify-between text-xs sm:text-base font-semibold text-[#cdd6f4] hover:text-[#89b4fa] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#89b4fa]"
+      >
+        <span className="pr-4 leading-snug font-semibold">{q}</span>
+        <span className={`shrink-0 text-[#a6adc8] transition-transform duration-300 pt-0.5 ${isOpen ? 'rotate-180' : ''}`}>
+          <svg className="w-4 h-4 sm:w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+          </svg>
+        </span>
+      </summary>
+      <div 
+        onTransitionEnd={handleTransitionEnd}
+        className={`grid transition-all duration-300 ease-in-out ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="mt-2 text-[#a6adc8] leading-relaxed text-[11px] sm:text-sm pl-1 pr-6 pb-2">
+            {a}
+          </p>
+        </div>
+      </div>
+    </details>
+  );
+};
+
 const SEOContent: React.FC = () => {
   const { language } = useLanguage();
   const data = seoData[language] || seoData.it;
@@ -170,22 +224,7 @@ const SEOContent: React.FC = () => {
 
       <div className="border-t border-[#313244]/80 divide-y divide-[#313244]/80">
         {data.faqs.map((faq, index) => (
-          <details 
-            key={index} 
-            className="group py-3 sm:py-4 transition-all duration-300"
-          >
-            <summary className="flex items-start justify-between text-xs sm:text-base font-semibold text-[#cdd6f4] hover:text-[#89b4fa] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#89b4fa]">
-              <span className="pr-4 leading-snug font-semibold">{faq.q}</span>
-              <span className="shrink-0 text-[#a6adc8] group-open:rotate-180 transition-transform duration-300 pt-0.5">
-                <svg className="w-4 h-4 sm:w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </summary>
-            <p className="mt-2 text-[#a6adc8] leading-relaxed text-[11px] sm:text-sm pl-1 pr-6 pb-2">
-              {faq.a}
-            </p>
-          </details>
+          <FaqItem key={index} q={faq.q} a={faq.a} />
         ))}
       </div>
     </section>

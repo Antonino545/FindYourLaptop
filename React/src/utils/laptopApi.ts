@@ -106,7 +106,8 @@ export async function fetchLaptops(
         if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
             return [];
         }
-        return Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
+        const laptops = Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
+        return deduplicateLaptops(laptops);
     } catch {
         return [];
     }
@@ -147,7 +148,8 @@ export async function fetchLaptopsSemantic(
         if (!response || !response.data || response.data === 'Nodata' || (Array.isArray(response.data) && response.data.length === 0)) {
             return [];
         }
-        return Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
+        const laptops = Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
+        return deduplicateLaptops(laptops);
     } catch {
         return [];
     }
@@ -258,4 +260,35 @@ export async function submitFeedback(payload: FeedbackPayload): Promise<boolean>
         console.error('Error submitting feedback:', err);
         return false;
     }
+}
+
+export function deduplicateLaptops(laptops: Laptop[]): Laptop[] {
+    const seen = new Map<string, Laptop>();
+    
+    laptops.forEach(laptop => {
+        const brand = (laptop.Brand || '').trim().toLowerCase();
+        const cpu = (laptop.CPU || '').trim().toLowerCase();
+        const gpu = (laptop.GPU || '').trim().toLowerCase();
+        const ram = String(laptop.RAM || '').trim().toLowerCase();
+        const storage = String(laptop.Storage || '').trim().toLowerCase();
+        const screenSize = laptop.ScreenSize ? parseFloat(String(laptop.ScreenSize)).toFixed(1) : '';
+        const os = (laptop.OS || '').trim().toLowerCase();
+        
+        const key = `${brand}|${cpu}|${gpu}|${ram}|${storage}|${screenSize}|${os}`;
+        
+        const existing = seen.get(key);
+        if (!existing) {
+            seen.set(key, laptop);
+        } else {
+            const pExisting = existing.Price || 0;
+            const pCurrent = laptop.Price || 0;
+            
+            // Keep the cheaper one. If one is 0/missing, prefer the valid price.
+            if (pCurrent > 0 && (pExisting === 0 || pCurrent < pExisting)) {
+                seen.set(key, laptop);
+            }
+        }
+    });
+    
+    return Array.from(seen.values());
 }

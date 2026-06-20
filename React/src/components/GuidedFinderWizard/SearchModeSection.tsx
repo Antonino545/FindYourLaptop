@@ -20,6 +20,8 @@ interface SearchModeSectionProps {
     onRemoveTag: (id: string) => void;
     onAddTag: (tag: { id: string; label: string; emoji: string }) => void;
     onSubmit: () => void;
+    activeFilters?: Array<{ type: string; value: string; label: string }>;
+    onRemoveFilter?: (type: string, value: string) => void;
 }
 
 const titleByLanguage = {
@@ -102,7 +104,9 @@ const SearchModeSection = ({
     detectedTags,
     onRemoveTag,
     onAddTag,
-    onSubmit
+    onSubmit,
+    activeFilters = [],
+    onRemoveFilter
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
     const [showAddTagDropdown, setShowAddTagDropdown] = useState(false);
@@ -203,6 +207,8 @@ const SearchModeSection = ({
                             detectedTags={detectedTags}
                             onRemoveTag={onRemoveTag}
                             onAddTag={() => setShowAddTagDropdown(true)}
+                            activeFilters={activeFilters}
+                            onRemoveFilter={onRemoveFilter}
                         />
                         {showAddTagDropdown && (
                             <>
