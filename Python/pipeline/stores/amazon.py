@@ -190,6 +190,7 @@ CREATE TABLE IF NOT EXISTS laptops (
     GPU             TEXT,
     OS              TEXT,
     Price           REAL,
+    OldPrice        REAL,
     ScreenSize      REAL,
     Resolution      TEXT,
     Images          TEXT,
@@ -211,7 +212,7 @@ CREATE TABLE IF NOT EXISTS laptops (
 _UPSERT_COLS = [
     "Product_code", "Store", "Title", "Description", "Brand",
     "CPU", "RAM", "Storage", "GPU", "OS",
-    "Price", "ScreenSize", "Resolution", "Images",
+    "Price", "OldPrice", "ScreenSize", "Resolution", "Images",
     "Touchscreen", "Convertible", "ItemWeight",
     "Length", "Width", "Height", "Year",
     "BatteryLife", "Category", "Affiliate_link", "DedicatedGPU",
@@ -224,6 +225,14 @@ def _write_to_db(df: pd.DataFrame, db_path: str) -> None:
     cursor = conn.cursor()
     cursor.execute(_CREATE_TABLE_SQL)
     conn.commit()
+
+    # Migration check: if OldPrice is not in the table, add it
+    cursor.execute("PRAGMA table_info(laptops);")
+    columns = [row[1] for row in cursor.fetchall()]
+    if columns and "OldPrice" not in columns:
+        print("[Migration] Adding missing column 'OldPrice' to 'laptops' table...")
+        cursor.execute("ALTER TABLE laptops ADD COLUMN OldPrice REAL;")
+        conn.commit()
 
     placeholders = ", ".join(["?"] * len(_UPSERT_COLS))
     updates = ", ".join(
@@ -397,6 +406,7 @@ def ingest(csv_path: str | Path, db_path: str | Path) -> int:
     df["Affiliate_link"] = "https://www.amazon.com/dp/" + df["Product_code"].astype(str)
     df["Category"]      = None
     df["BatteryLife"]   = np.nan
+    df["OldPrice"]      = np.nan
 
     # ---- Step 14: Write to DB -----------------------------------------------
     print(f"[Amazon] Upserting {len(df):,} records into {db_path} ...")
