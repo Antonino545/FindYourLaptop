@@ -61,13 +61,17 @@ const SearchButton: React.FC<SearchButtonProps> = ({
         if (searchMode === 'semantic') {
             const queryToSearch = semanticQuery && semanticQuery.trim().length > 0 ? semanticQuery : "laptop";
             
+            const btn = document.getElementById('find-laptop-button');
+            const dataTagsAttr = btn?.getAttribute('data-active-tags');
+            const activeTagsList: string[] | null = dataTagsAttr ? JSON.parse(dataTagsAttr) : null;
+            
             setAlert('');
             if (setLoading) setLoading(true);
             scrollToLoader();
             if (setLaptops) setLaptops([]);
             
             try {
-                const tags = getDetectedTags(queryToSearch).map(tag => tag.label);
+                const tags = activeTagsList || getDetectedTags(queryToSearch).map(tag => tag.label);
                 let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 if (setLaptops) setLaptops(laptops);
