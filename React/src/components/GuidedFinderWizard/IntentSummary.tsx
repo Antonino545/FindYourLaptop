@@ -1,14 +1,16 @@
 import { Brain, X } from 'lucide-react';
 import { getDisplayValue } from '../../lib/displayMaps';
-import { detectSemanticFilters } from './semanticQuery';
+import { detectSemanticFilters, detectBudgetFilter, stripBudgetFromQuery, stripFilterFromQuery } from './semanticQuery';
 import type { WizardFilters } from './types';
 
 interface IntentSummaryProps {
     language: string;
     t: (key: string) => string;
     semanticQuery: string;
+    setSemanticQuery: (query: string) => void;
     filters: WizardFilters;
     handleFilterChange: (filterType: string, value: string) => void;
+    handleBudgetChange: (type: string, value: string) => void;
 }
 
 const labels = {
@@ -53,7 +55,8 @@ const supportedLanguage = (language: string) => (
     language === 'it' || language === 'es' || language === 'fr' || language === 'de' ? language : 'en'
 );
 
-const filterLabel = (filterType: keyof Pick<WizardFilters, 'os' | 'ram' | 'storage' | 'processor' | 'brand' | 'gpuType'>, value: string, t: (key: string) => string) => {
+const filterLabel = (filterType: string, value: string, t: (key: string) => string) => {
+    if (filterType === 'budgetMax') return `Max Budget: ${value}€`;
     if (filterType === 'os') return getDisplayValue('os', value, t);
     if (filterType === 'ram') return `${value}GB RAM`;
     if (filterType === 'storage') return value.toUpperCase();
@@ -66,20 +69,29 @@ const IntentSummary = ({
     language,
     t,
     semanticQuery,
+    setSemanticQuery,
     filters,
-    handleFilterChange
+    handleFilterChange,
+    handleBudgetChange
 }: IntentSummaryProps) => {
     const copy = labels[supportedLanguage(language)];
     const detectedFilters = detectSemanticFilters(semanticQuery);
-    const detectedEntries = Object.entries(detectedFilters).filter(([, value]) => value);
-    const activeEntries = Object.entries({
-        os: filters.os,
-        ram: filters.ram,
-        storage: filters.storage,
-        processor: filters.processor,
-        brand: filters.brand,
-        gpuType: filters.gpuType
-    }).filter(([, value]) => value);
+    const detectedBudget = detectBudgetFilter(semanticQuery);
+    const detectedEntries = [
+        ...Object.entries(detectedFilters).filter(([, value]) => value),
+        ...(detectedBudget !== null ? [['budgetMax', detectedBudget.toString()]] : [])
+    ];
+    const activeEntries = [
+        ...Object.entries({
+            os: filters.os,
+            ram: filters.ram,
+            storage: filters.storage,
+            processor: filters.processor,
+            brand: filters.brand,
+            gpuType: filters.gpuType
+        }).filter(([, value]) => value),
+        ...(filters.budget.max < 3000 ? [['budgetMax', filters.budget.max.toString()]] : [])
+    ];
     const hasSignal = detectedEntries.length > 0 || activeEntries.length > 0;
 
     if (!hasSignal) {
@@ -104,7 +116,7 @@ const IntentSummary = ({
                                             key={`detected-${filterType}`}
                                             className="px-2.5 py-1 rounded-lg bg-[#a6e3a1]/12 text-[#a6e3a1] border border-[#a6e3a1]/25 text-[10px] sm:text-xs font-extrabold"
                                         >
-                                            {filterLabel(filterType as keyof typeof detectedFilters, value, t)}
+                                            {filterLabel(filterType, value, t)}
                                         </span>
                                     ))}
                                 </div>
@@ -119,11 +131,21 @@ const IntentSummary = ({
                                         <button
                                             key={`active-${filterType}`}
                                             type="button"
-                                            onClick={() => handleFilterChange(filterType, '')}
+                                            onClick={() => {
+                                                if (filterType === 'budgetMax') {
+                                                    handleBudgetChange('max', '3000');
+                                                    const newQuery = stripBudgetFromQuery(semanticQuery);
+                                                    setSemanticQuery(newQuery);
+                                                } else {
+                                                    handleFilterChange(filterType, '');
+                                                    const newQuery = stripFilterFromQuery(semanticQuery, filterType, value);
+                                                    setSemanticQuery(newQuery);
+                                                }
+                                            }}
                                             className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#313244]/70 hover:bg-[#45475a]/70 text-[#cdd6f4] border border-[#45475a]/60 hover:border-[#f38ba8]/40 text-[10px] sm:text-xs font-extrabold transition-colors cursor-pointer"
                                             aria-label={`${copy.remove} ${filterType}`}
                                         >
-                                            <span>{filterLabel(filterType as keyof typeof detectedFilters, value, t)}</span>
+                                            <span>{filterLabel(filterType, value, t)}</span>
                                             <X className="w-3 h-3 text-[#a6adc8] group-hover:text-[#f38ba8]" />
                                         </button>
                                     ))}

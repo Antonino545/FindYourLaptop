@@ -7,7 +7,7 @@ import AdvancedFiltersPanel from './GuidedFinderWizard/AdvancedFiltersPanel';
 import IntentSummary from './GuidedFinderWizard/IntentSummary';
 import SearchCta from './GuidedFinderWizard/SearchCta';
 import SearchModeSection from './GuidedFinderWizard/SearchModeSection';
-import { detectSemanticFilters, getDetectedTags } from './GuidedFinderWizard/semanticQuery';
+import { detectSemanticFilters, getDetectedTags, detectBudgetFilter } from './GuidedFinderWizard/semanticQuery';
 import type { GuidedFinderWizardProps } from './GuidedFinderWizard/types';
 
 const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
@@ -208,6 +208,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                 handleFilterChange(filterType, value);
             }
         }
+
+        const detectedBudget = detectBudgetFilter(semanticQuery);
+        if (detectedBudget !== null && detectedBudget !== filters.budget.max) {
+            handleBudgetChange('max', detectedBudget.toString());
+        } else if (detectedBudget === null && !semanticQuery.trim() && filters.budget.max !== 3000) {
+            handleBudgetChange('max', '3000');
+        }
     }, [
         semanticQuery,
         searchMode,
@@ -217,7 +224,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         filters.processor,
         filters.brand,
         filters.gpuType,
-        handleFilterChange
+        filters.budget.max,
+        handleFilterChange,
+        handleBudgetChange
     ]);
 
     useEffect(() => {
@@ -282,8 +291,10 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                         language={language}
                         t={t}
                         semanticQuery={semanticQuery}
+                        setSemanticQuery={setSemanticQuery}
                         filters={filters}
                         handleFilterChange={handleFilterChange}
+                        handleBudgetChange={handleBudgetChange}
                     />
                 )}
 
