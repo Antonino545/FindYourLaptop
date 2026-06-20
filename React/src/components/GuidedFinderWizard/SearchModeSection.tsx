@@ -1,9 +1,10 @@
-import type React from 'react';
+import React, { useState } from 'react';
 import { Monitor, Search } from 'lucide-react';
 import { INSPIRING_PROMPTS } from '@/lib/InspiringPrompts.ts';
 import CategorySelector from '../CategorySelector';
 import { PLACEHOLDERS, toSupportedLanguage } from './constants';
 import type { SearchMode, SelectedCategories } from './types';
+import IntentChips from './IntentChips';
 
 interface SearchModeSectionProps {
     language: string;
@@ -16,6 +17,9 @@ interface SearchModeSectionProps {
     textareaRef: React.RefObject<HTMLTextAreaElement | null>;
     selectedCategories: SelectedCategories;
     handleCategorySelect: (categoryId: string) => void;
+    detectedTags: Array<{ id: string; label: string; emoji: string }>;
+    onRemoveTag: (id: string) => void;
+    onAddTag: (tag: { id: string; label: string; emoji: string }) => void;
 }
 
 const titleByLanguage = {
@@ -34,6 +38,21 @@ const helperByLanguage = {
     de: 'Beschreibe deine Anforderungen frei'
 };
 
+const ALL_TAGS = [
+    { id: 'gaming', label: 'Gaming', emoji: '🎮' },
+    { id: 'dev-cad', label: 'Dev & CAD', emoji: '💻' },
+    { id: 'design-editing', label: 'Design & Editing', emoji: '🎨' },
+    { id: 'office-business', label: 'Office & Business', emoji: '📁' },
+    { id: 'study', label: 'Study', emoji: '🎓' },
+    { id: 'travel-battery', label: 'Travel & Battery', emoji: '🔋' },
+    { id: 'media-entertainment', label: 'Media & Entertainment', emoji: '🎬' },
+    { id: 'budget-friendly', label: 'Budget Friendly', emoji: '🏷️' },
+    { id: 'high-performance', label: 'High Performance', emoji: '🚀' },
+    { id: 'touch-2-in-1', label: 'Touch & 2-in-1', emoji: '✍️' },
+    { id: 'professional', label: 'Professional', emoji: '💼' },
+    { id: 'everyday', label: 'Everyday', emoji: '☕' }
+];
+
 const SearchModeSection = ({
     language,
     t,
@@ -44,9 +63,16 @@ const SearchModeSection = ({
     placeholderIndex,
     textareaRef,
     selectedCategories,
-    handleCategorySelect
+    handleCategorySelect,
+    detectedTags,
+    onRemoveTag,
+    onAddTag
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
+    const [showAddTagDropdown, setShowAddTagDropdown] = useState(false);
+    const availableTags = ALL_TAGS.filter(
+        (tag) => !detectedTags.some((active) => active.id === tag.id)
+    );
 
     return (
         <div className="space-y-4">
@@ -125,7 +151,44 @@ const SearchModeSection = ({
                         <span className="font-medium">{helperByLanguage[supportedLanguage]}</span>
                     </div>
 
-
+                    <div className="relative">
+                        <IntentChips
+                            detectedTags={detectedTags}
+                            onRemoveTag={onRemoveTag}
+                            onAddTag={() => setShowAddTagDropdown(true)}
+                        />
+                        {showAddTagDropdown && (
+                            <>
+                                <div className="fixed inset-0 z-10" onClick={() => setShowAddTagDropdown(false)} />
+                                <div className="absolute left-0 mt-1 z-20 w-56 rounded-xl border border-[#313244] bg-[#181825]/95 p-1.5 shadow-2xl backdrop-blur-md">
+                                    <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                                        Select tag to add
+                                    </div>
+                                    <div className="max-h-48 overflow-y-auto space-y-0.5 mt-1 scrollbar-thin">
+                                        {availableTags.map((tag) => (
+                                            <button
+                                                key={tag.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    onAddTag(tag);
+                                                    setShowAddTagDropdown(false);
+                                                }}
+                                                className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2 cursor-pointer border-0 bg-transparent"
+                                            >
+                                                <span>{tag.emoji}</span>
+                                                <span>{tag.label}</span>
+                                            </button>
+                                        ))}
+                                        {availableTags.length === 0 && (
+                                            <div className="px-2.5 py-2 text-xs font-medium text-[#585b70] italic">
+                                                All tags active
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </>
+                        )}
+                    </div>
 
                     <div className="flex flex-col items-center">
                         <span className="text-[10px] text-[#a6adc8] font-extrabold mb-3.5 uppercase tracking-widest">{t('trySearching')}</span>

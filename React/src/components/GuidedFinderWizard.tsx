@@ -7,7 +7,7 @@ import AdvancedFiltersPanel from './GuidedFinderWizard/AdvancedFiltersPanel';
 import IntentSummary from './GuidedFinderWizard/IntentSummary';
 import SearchCta from './GuidedFinderWizard/SearchCta';
 import SearchModeSection from './GuidedFinderWizard/SearchModeSection';
-import { detectSemanticFilters, getDetectedTagLabels } from './GuidedFinderWizard/semanticQuery';
+import { detectSemanticFilters, getDetectedTags } from './GuidedFinderWizard/semanticQuery';
 import type { GuidedFinderWizardProps } from './GuidedFinderWizard/types';
 
 const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
@@ -39,6 +39,49 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     const [placeholderIndex, setPlaceholderIndex] = useState(0);
     const [liveCount, setLiveCount] = useState<number | null>(null);
     const [isCounting, setIsCounting] = useState(false);
+
+    const [removedTagIds, setRemovedTagIds] = useState<string[]>([]);
+    const [manuallyAddedTags, setManuallyAddedTags] = useState<Array<{ id: string; label: string; emoji: string }>>([]);
+
+    useEffect(() => {
+        if (!semanticQuery.trim()) {
+            setRemovedTagIds([]);
+            setManuallyAddedTags([]);
+        }
+    }, [semanticQuery]);
+
+    // Parse detected tags dynamically
+    const detectedTagsRaw = getDetectedTags(semanticQuery);
+    const parsedDetectedTags = detectedTagsRaw.map(tag => {
+        const match = tag.label.match(/^([^\p{L}\p{N}\s]+)\s+(.+)$/u);
+        const emoji = match ? match[1] : '';
+        const label = match ? match[2] : tag.label;
+        const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        return { id, label, emoji };
+    });
+
+    const activeTags = [
+        ...parsedDetectedTags.filter(tag => !removedTagIds.includes(tag.id)),
+        ...manuallyAddedTags
+    ].filter((tag, index, self) => self.findIndex(t => t.id === tag.id) === index);
+
+    const handleRemoveTag = (tagId: string) => {
+        setRemovedTagIds(prev => [...prev, tagId]);
+        setManuallyAddedTags(prev => prev.filter(t => t.id !== tagId));
+    };
+
+    const handleAddTag = (tag: { id: string; label: string; emoji: string }) => {
+        setRemovedTagIds(prev => prev.filter(id => id !== tag.id));
+        setManuallyAddedTags(prev => [...prev, tag]);
+    };
+
+    const handleSearchSubmit = () => {
+        const btn = document.getElementById('find-laptop-button');
+        if (btn) {
+            btn.setAttribute('data-active-tags', JSON.stringify(activeTags.map(t => t.label)));
+        }
+        triggerSearch();
+    };
 
     const isIntentValid = searchMode === 'semantic'
         ? semanticQuery.trim().length > 0
@@ -75,7 +118,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
                 if (searchMode === 'semantic') {
                     const finalQuery = semanticQuery.trim() || 'laptop';
-                    laptops = await fetchLaptopsSemantic(finalQuery, filters, getDetectedTagLabels(semanticQuery));
+                    laptops = await fetchLaptopsSemantic(finalQuery, filters, activeTags.map(t => t.label));
                     laptops = filterLaptopsByAdvanced(laptops, filters);
                 } else if (selectedCategories.primary) {
                     laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
@@ -110,7 +153,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         selectedCategories.primary,
         selectedCategories.secondary,
         filters,
-        isProgressiveVisible
+        isProgressiveVisible,
+        removedTagIds,
+        manuallyAddedTags
     ]);
 
     useEffect(() => {
@@ -123,13 +168,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
             event.preventDefault();
             if (isProgressiveVisible && (liveCount === null || liveCount > 0)) {
-                triggerSearch();
+                handleSearchSubmit();
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isProgressiveVisible, liveCount, triggerSearch]);
+    }, [isProgressiveVisible, liveCount, handleSearchSubmit]);
 
     useEffect(() => {
         const textarea = textareaRef.current;
@@ -226,6 +271,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     textareaRef={textareaRef}
                     selectedCategories={selectedCategories}
                     handleCategorySelect={handleCategorySelect}
+                    detectedTags={activeTags}
+                    onRemoveTag={handleRemoveTag}
+                    onAddTag={handleAddTag}
                 />
 
                 {searchMode === 'semantic' && isBudgetVisible && (
@@ -284,7 +332,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     isCounting={isCounting}
                     loading={loading}
                     resetSpecs={resetSpecs}
-                    triggerSearch={triggerSearch}
+                    triggerSearch={handleSearchSubmit}
                 />
             </div>
         </div>
