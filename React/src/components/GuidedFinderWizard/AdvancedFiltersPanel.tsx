@@ -171,16 +171,13 @@ const AdvancedFiltersPanel = ({
                 <button
                     type="button"
                     onClick={() => setShowAdvancedSpecs(!showAdvancedSpecs)}
-                    className="w-full flex items-center justify-between p-3.5 bg-[#1e1e2e]/40 hover:bg-[#1e1e2e]/75 border border-[#313244]/80 rounded-2xl text-xs sm:text-sm font-bold text-white transition-all duration-200 cursor-pointer"
+                    className="w-full flex items-center justify-between p-3.5 bg-[#1e1e2e]/40 hover:bg-[#1e1e2e]/75 border border-[#313244]/80 rounded-2xl text-xs sm:text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
                 >
                     <div className="flex items-center gap-2">
                         <Sliders className="w-4 h-4 text-[#cba6f7]" />
                         <span>{t('advancedFilters')} ({t('optional') || 'Opzionale'})</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-[10px] bg-[#cba6f7]/15 text-[#cba6f7] px-2.5 py-0.5 rounded-full border border-[#cba6f7]/25 font-bold">
-                            {showAdvancedSpecs ? t('wizard_hide') : t('wizard_show')}
-                        </span>
                         <ChevronDown className={`w-4 h-4 text-[#cba6f7] transition-transform duration-300 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
                     </div>
                 </button>

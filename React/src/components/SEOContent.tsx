@@ -158,7 +158,7 @@ const SEOContent: React.FC = () => {
   }, [data]);
 
   return (
-    <section className="mt-8 sm:mt-12 mb-6 sm:mb-8 px-4 sm:px-6 max-w-3xl mx-auto transition-all duration-300">
+    <section className="mt-12 mb-6 sm:mb-8 px-4 sm:px-6 max-w-3xl mx-auto transition-all duration-300">
       <div className="text-center mb-6 sm:mb-8">
         <h2 className="text-lg sm:text-2xl font-extrabold text-[#cba6f7] tracking-wide uppercase mb-2">
           {data.title}
@@ -174,8 +174,8 @@ const SEOContent: React.FC = () => {
             key={index} 
             className="group py-3 sm:py-4 transition-all duration-300"
           >
-            <summary className="flex items-start justify-between text-xs sm:text-base font-bold text-[#cdd6f4] hover:text-[#89b4fa] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#89b4fa]">
-              <span className="pr-4 leading-snug">{faq.q}</span>
+            <summary className="flex items-start justify-between text-xs sm:text-base font-semibold text-[#cdd6f4] hover:text-[#89b4fa] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#89b4fa]">
+              <span className="pr-4 leading-snug font-semibold">{faq.q}</span>
               <span className="shrink-0 text-[#a6adc8] group-open:rotate-180 transition-transform duration-300 pt-0.5">
                 <svg className="w-4 h-4 sm:w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />

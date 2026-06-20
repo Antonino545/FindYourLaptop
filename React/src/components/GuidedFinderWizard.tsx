@@ -274,6 +274,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     detectedTags={activeTags}
                     onRemoveTag={handleRemoveTag}
                     onAddTag={handleAddTag}
+                    onSubmit={handleSearchSubmit}
                 />
 
                 {searchMode === 'semantic' && isBudgetVisible && (
