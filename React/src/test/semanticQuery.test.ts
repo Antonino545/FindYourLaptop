@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getDetectedTags, detectSemanticFilters } from '../components/GuidedFinderWizard/semanticQuery'
+import { getDetectedTags, detectSemanticFilters, detectBudgetFilter, stripBudgetFromQuery, stripFilterFromQuery } from '../components/GuidedFinderWizard/semanticQuery'
 
 describe('getDetectedTags', () => {
   it('detects gaming intent from query', () => {
@@ -121,5 +121,32 @@ describe('detectSemanticFilters', () => {
       brand: '',
       gpuType: ''
     })
+  })
+})
+
+describe('detectBudgetFilter & query stripping', () => {
+  it('detects budget with math operators and currency', () => {
+    expect(detectBudgetFilter('Gaming · 16GB RAM · Budget ≤ 800€')).toBe(800)
+    expect(detectBudgetFilter('Gaming · 16GB RAM · Budget <= 800')).toBe(800)
+    expect(detectBudgetFilter('Budget < 1200 euro')).toBe(1200)
+    expect(detectBudgetFilter('≤ 500$')).toBe(500)
+    expect(detectBudgetFilter('around 800')).toBe(800)
+    expect(detectBudgetFilter('less than 600€')).toBe(600)
+    expect(detectBudgetFilter('circa 700')).toBe(700)
+    expect(detectBudgetFilter('environ 1000')).toBe(1000)
+    expect(detectBudgetFilter('Budget minore 800€')).toBe(800)
+    expect(detectBudgetFilter('Budget inferiore a 600')).toBe(600)
+  })
+
+  it('strips budget from query text', () => {
+    const query = 'Gaming · 16GB RAM · Budget ≤ 800€'
+    const stripped = stripBudgetFromQuery(query)
+    expect(stripped).toBe('Gaming · 16GB RAM')
+  })
+
+  it('strips other filters from query text', () => {
+    const query = 'Gaming · 16GB RAM · Budget ≤ 800€'
+    const stripped = stripFilterFromQuery(query, 'ram', '16')
+    expect(stripped).toBe('Gaming · Budget ≤ 800€')
   })
 })

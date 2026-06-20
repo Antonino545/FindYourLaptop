@@ -329,3 +329,36 @@ export const detectSemanticFilters = (query: string): Pick<WizardFilters, 'os' |
 
     return filters;
 };
+
+export const detectBudgetFilter = (query: string): number | null => {
+    const q = query.toLowerCase();
+    const match = q.match(/(?:^|[\s·,;])(?:less than|less|lower than|lower|smaller than|smaller|under|max|massimo|sotto i|sotto|budget di|budget von|budget de|budget|menos de|menos|menor de|menor|inferior a|inferior|máximo|presupuesto de|presupuesto|moins de|moins|inférieur à|inférieur|maximum|sous|unter|weniger als|weniger|kleiner als|kleiner|maximal|price|prezzo|precio|prix|preis|around|about|approx|approximately|circa|all\'incirca|intorno a|intorno|environ|autour de|autour|alrededor de|alrededor|cerca de|cerca|aproximadamente|ungefähr|etwa|rund|ca|minore di|minore|inferiore a|inferiore|≤|<=|<)\s*(?:<=|<=|≤|<|=)?\s*(?:€|\$)?\s*(\d+)\b\s*(?:€|\$|euro|euros|dollars)?/i);
+    if (match) {
+        return parseInt(match[1], 10);
+    }
+    return null;
+};
+
+export const stripBudgetFromQuery = (query: string): string => {
+    const regex = /(?:less than|less|lower than|lower|smaller than|smaller|under|max|massimo|sotto i|sotto|budget di|budget von|budget de|budget|menos de|menos|menor de|menor|inferior a|inferior|máximo|presupuesto de|presupuesto|moins de|moins|inférieur à|inférieur|maximum|sous|unter|weniger als|weniger|kleiner als|kleiner|maximal|price|prezzo|precio|prix|preis|around|about|approx|approximately|circa|all\'incirca|intorno a|intorno|environ|autour de|autour|alrededor de|alrededor|cerca de|cerca|aproximadamente|ungefähr|etwa|rund|ca|minore di|minore|inferiore a|inferiore|≤|<=|<)\s*(?:<=|<=|≤|<|=)?\s*(?:€|\$)?\s*\d+\b\s*(?:€|\$|euro|euros|dollars)?/gi;
+    let newQuery = query.replace(regex, '');
+    newQuery = newQuery.replace(/\s*[·|,\s]\s*$/, '').replace(/^\s*[·|,\s]\s*/, '').replace(/\s*[·|,\s]\s*[·|,\s]\s*/g, ' · ').trim();
+    return newQuery;
+};
+
+export const stripFilterFromQuery = (query: string, filterType: string, value: string): string => {
+    let newQuery = query;
+    if (filterType === 'ram') {
+        const regex = new RegExp(`\\b${value}\\s*(?:gb\\s*ram|go\\s*ram|ram|giga|go|gb)\\b|\\b(?:ram|mémoire|memoria|arbeitsspeicher)\\s*${value}\\b`, 'gi');
+        newQuery = newQuery.replace(regex, '');
+    } else if (filterType === 'storage') {
+        const cleanValue = value.replace(/(gb|tb)/gi, '');
+        const regex = new RegExp(`\\b${cleanValue}\\s*(?:gb|go|tb|to|ssd|hd|giga|storage|disco|disk|tera|terabyte)\\b`, 'gi');
+        newQuery = newQuery.replace(regex, '');
+    } else {
+        const regex = new RegExp(`\\b${value}\\b`, 'gi');
+        newQuery = newQuery.replace(regex, '');
+    }
+    newQuery = newQuery.replace(/\s*[·|,\s]\s*$/, '').replace(/^\s*[·|,\s]\s*/, '').replace(/\s*[·|,\s]\s*[·|,\s]\s*/g, ' · ').trim();
+    return newQuery;
+};

@@ -162,10 +162,14 @@ def extract_and_apply_text_filters(query_lower: str, df: pd.DataFrame) -> pd.Dat
 
     # ── Budget ceiling ───────────────────────────────────────────────────────
     budget_match = re.search(
-        r'\b(?:under|less than|max|massimo|sotto|sotto i|budget|budget di|'
-        r'menos de|máximo|presupuesto|presupuesto de|moins de|maximum|'
-        r'budget de|sous|unter|weniger als|maximal|budget von)'
-        r'\s*(?:€|\$)?\s*(\d+)\b',
+        r'(?:^|[\s·,;])(?:less than|less|lower than|lower|smaller than|smaller|under|max|massimo|'
+        r'sotto i|sotto|budget di|budget von|budget de|budget|menos de|menos|menor de|menor|'
+        r'inferior a|inferior|máximo|presupuesto de|presupuesto|moins de|moins|inférieur à|inférieur|'
+        r'maximum|sous|unter|weniger als|weniger|kleiner als|kleiner|maximal|price|prezzo|precio|'
+        r'prix|preis|around|about|approx|approximately|circa|all\'incirca|intorno a|intorno|environ|'
+        r'autour de|autour|alrededor de|alrededor|cerca de|cerca|aproximadamente|ungefähr|etwa|'
+        r'rund|ca|minore di|minore|inferiore a|inferiore|≤|<=|<)'
+        r'\s*(?:<=|<=|≤|<|=)?\s*(?:€|\$)?\s*(\d+)\b\s*(?:€|\$|euro|euros|dollars)?',
         query_lower,
     )
     if budget_match:
