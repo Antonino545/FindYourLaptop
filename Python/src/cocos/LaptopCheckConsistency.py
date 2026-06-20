@@ -281,19 +281,5 @@ async def LaptopCheckConsistency():
     process_all_cocos_files('../../../data/cocos')
 
 
-def test():
-    file_path = "../../../data/cocos/Everyday_Gaming.json"
-
-    coco_data = read_cocos_file(file_path)  # Assuming this function reads the file and returns data
-    consistency, scene = laptop_check_consistency(coco_data, "Everyday_Gaming.json")  # Pass file name directly here
-
-    # Write results into the cocos file json
-    coco_data['consistency'] = consistency
-    coco_data['scene'] = scene
-    with open(file_path, 'w', encoding='utf-8') as file:
-        import json
-        json.dump(coco_data, file, indent=4, ensure_ascii=False)
-
-
 if __name__ == '__main__':
     asyncio.run(LaptopCheckConsistency())
