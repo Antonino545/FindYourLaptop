@@ -1,8 +1,31 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { LanguageProvider } from '../context/LanguageContext'
+
+// Mock Radix Select components as native select/option for robust jsdom testing
+vi.mock('../components/ui/select', () => {
+  return {
+    Select: ({ value, onValueChange }: any) => (
+      <select
+        aria-label="Language selection"
+        value={value}
+        onChange={(e) => onValueChange(e.target.value)}
+      >
+        <option value="it">🇮🇹 IT</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="fr">🇫🇷 FR</option>
+        <option value="de">🇩🇪 DE</option>
+      </select>
+    ),
+    SelectTrigger: ({ children }: any) => <>{children}</>,
+    SelectValue: () => null,
+    SelectContent: ({ children }: any) => <>{children}</>,
+    SelectItem: () => null,
+  }
+})
 
 // Navbar uses <Link> from react-router-dom so it needs a Router context
 const renderNavbar = () =>

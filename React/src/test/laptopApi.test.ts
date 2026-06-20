@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Laptop } from '../types/Laptop'
-import { filterLaptopsByBudget, filterLaptopsByAdvanced, normalizeLaptop } from '../utils/laptopApi'
+import { filterLaptopsByBudget, filterLaptopsByAdvanced, normalizeLaptop, deduplicateLaptops } from '../utils/laptopApi'
 
 // Mock laptop data
 const mockLaptops: Laptop[] = [
@@ -257,5 +257,44 @@ describe('normalizeLaptop', () => {
     const result = normalizeLaptop(laptop)
     expect(result.Brand).toBe('HP')
     expect(result.Title).toBe('Notebook HP 15s-fq5040nl')
+  })
+})
+
+describe('deduplicateLaptops', () => {
+  it('filters out duplicates and keeps the cheaper model', () => {
+    const laptops: Laptop[] = [
+      {
+        ...mockLaptops[0],
+        Title: 'Laptop A v1',
+        Price: 1200
+      },
+      {
+        ...mockLaptops[0],
+        Title: 'Laptop A v2',
+        Price: 999
+      }
+    ]
+    const deduplicated = deduplicateLaptops(laptops)
+    expect(deduplicated).toHaveLength(1)
+    expect(deduplicated[0].Price).toBe(999)
+  })
+
+  it('handles unique configurations separately', () => {
+    const laptops: Laptop[] = [
+      {
+        ...mockLaptops[0],
+        Title: 'Laptop A',
+        RAM: '8',
+        Price: 800
+      },
+      {
+        ...mockLaptops[0],
+        Title: 'Laptop B',
+        RAM: '16',
+        Price: 1000
+      }
+    ]
+    const deduplicated = deduplicateLaptops(laptops)
+    expect(deduplicated).toHaveLength(2)
   })
 })

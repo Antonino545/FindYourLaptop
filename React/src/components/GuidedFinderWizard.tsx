@@ -4,11 +4,11 @@ import type { Laptop } from '../types/Laptop';
 import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByAdvanced, filterLaptopsByBudget } from '../utils/laptopApi';
 import BudgetSelector from './BudgetSelector';
 import AdvancedFiltersPanel from './GuidedFinderWizard/AdvancedFiltersPanel';
-import IntentSummary from './GuidedFinderWizard/IntentSummary';
 import SearchCta from './GuidedFinderWizard/SearchCta';
 import SearchModeSection from './GuidedFinderWizard/SearchModeSection';
-import { detectSemanticFilters, getDetectedTags, detectBudgetFilter } from './GuidedFinderWizard/semanticQuery';
+import { detectSemanticFilters, getDetectedTags, detectBudgetFilter, stripBudgetFromQuery, stripFilterFromQuery } from './GuidedFinderWizard/semanticQuery';
 import type { GuidedFinderWizardProps } from './GuidedFinderWizard/types';
+import { getDisplayValue } from '../lib/displayMaps';
 
 const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     selectedCategories,
@@ -22,6 +22,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     setSearchMode,
     triggerSearch,
     loading,
+    hasSearched = false,
     osOptions,
     ramOptions,
     storageOptions,
@@ -81,6 +82,50 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             btn.setAttribute('data-active-tags', JSON.stringify(activeTags.map(t => t.label)));
         }
         triggerSearch();
+    };
+
+    const filterLabel = (filterType: string, value: string) => {
+        if (filterType === 'budgetMax') return `Max Budget: ${value}€`;
+        if (filterType === 'os') return getDisplayValue('os', value, t);
+        if (filterType === 'ram') return `${value}GB RAM`;
+        if (filterType === 'storage') return value.toUpperCase();
+        if (filterType === 'processor') return value.replace('ryzen', 'Ryzen ').replace(/^i/, 'Intel i');
+        if (filterType === 'gpuType') return value === 'dedicated' ? 'Dedicated GPU' : 'Integrated GPU';
+        return value.charAt(0).toUpperCase() + value.slice(1);
+    };
+
+    const activeFilters = [
+        ...Object.entries({
+            os: filters.os,
+            ram: filters.ram,
+            storage: filters.storage,
+            processor: filters.processor,
+            brand: filters.brand,
+            gpuType: filters.gpuType
+        })
+        .filter(([, value]) => value)
+        .map(([type, value]) => ({
+            type,
+            value,
+            label: filterLabel(type, value)
+        })),
+        ...(filters.budget.max < 3000 ? [{
+            type: 'budgetMax',
+            value: filters.budget.max.toString(),
+            label: `Max Budget: ${filters.budget.max}€`
+        }] : [])
+    ];
+
+    const handleRemoveFilter = (filterType: string, value: string) => {
+        if (filterType === 'budgetMax') {
+            handleBudgetChange('max', '3000');
+            const newQuery = stripBudgetFromQuery(semanticQuery);
+            setSemanticQuery(newQuery);
+        } else {
+            handleFilterChange(filterType, '');
+            const newQuery = stripFilterFromQuery(semanticQuery, filterType, value);
+            setSemanticQuery(newQuery);
+        }
     };
 
     const isIntentValid = searchMode === 'semantic'
@@ -284,19 +329,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     onRemoveTag={handleRemoveTag}
                     onAddTag={handleAddTag}
                     onSubmit={handleSearchSubmit}
+                    activeFilters={activeFilters}
+                    onRemoveFilter={handleRemoveFilter}
                 />
-
-                {searchMode === 'semantic' && isBudgetVisible && (
-                    <IntentSummary
-                        language={language}
-                        t={t}
-                        semanticQuery={semanticQuery}
-                        setSemanticQuery={setSemanticQuery}
-                        filters={filters}
-                        handleFilterChange={handleFilterChange}
-                        handleBudgetChange={handleBudgetChange}
-                    />
-                )}
 
                 <div
                     className={`transition-all duration-300 ease-out transform ${
@@ -345,6 +380,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     loading={loading}
                     resetSpecs={resetSpecs}
                     triggerSearch={handleSearchSubmit}
+                    hasSearched={hasSearched}
                 />
             </div>
         </div>

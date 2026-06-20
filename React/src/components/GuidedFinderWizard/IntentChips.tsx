@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
 
 export interface Tag {
     id: string;
@@ -6,16 +7,26 @@ export interface Tag {
     emoji: string;
 }
 
+export interface ActiveFilter {
+    type: string;
+    value: string;
+    label: string;
+}
+
 export interface IntentChipsProps {
     detectedTags: Tag[];
     onRemoveTag: (id: string) => void;
     onAddTag: () => void;
+    activeFilters?: ActiveFilter[];
+    onRemoveFilter?: (type: string, value: string) => void;
 }
 
 export const IntentChips = ({
     detectedTags,
     onRemoveTag,
-    onAddTag
+    onAddTag,
+    activeFilters = [],
+    onRemoveFilter
 }: IntentChipsProps) => {
     const [removingIds, setRemovingIds] = useState<string[]>([]);
 
@@ -24,7 +35,10 @@ export const IntentChips = ({
         setRemovingIds((prev) => prev.filter((id) => detectedTags.some((tag) => tag.id === id)));
     }, [detectedTags]);
 
-    if (!detectedTags || detectedTags.length === 0) {
+    const hasTags = detectedTags && detectedTags.length > 0;
+    const hasFilters = activeFilters && activeFilters.length > 0;
+
+    if (!hasTags && !hasFilters) {
         return null;
     }
 
@@ -87,6 +101,20 @@ export const IntentChips = ({
                           </svg>
                         </button>
                     </div>
+                );
+            })}
+            {activeFilters.map((filter) => {
+                return (
+                    <button
+                        key={`filter-${filter.type}`}
+                        type="button"
+                        onClick={() => onRemoveFilter && onRemoveFilter(filter.type, filter.value)}
+                        className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#313244]/60 hover:bg-[#45475a]/60 text-[#cdd6f4] border border-[#45475a]/50 hover:border-[#f38ba8]/40 text-xs font-semibold transition-all duration-150 cursor-pointer"
+                        aria-label={`Remove filter ${filter.label}`}
+                    >
+                        <span>{filter.label}</span>
+                        <X className="w-3 h-3 text-[#a6adc8] group-hover:text-[#f38ba8] transition-colors" />
+                    </button>
                 );
             })}
             <button

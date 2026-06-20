@@ -2,6 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from '../context/LanguageContext';
 
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "./ui/select";
+
 const Navbar: React.FC = () => {
     const { language, setLanguage } = useLanguage();
     
@@ -23,25 +31,34 @@ const Navbar: React.FC = () => {
 
                 {/* Controls - Language Selection */}
                 <div className="flex items-center gap-4">
-                    <div className="relative">
-                        <select
-                            value={language}
-                            onChange={e => setLanguage(e.target.value as any)}
-                            className="bg-[#313244]/80 text-[#cdd6f4] text-sm sm:text-base font-bold border border-[#45475a] hover:border-[#cba6f7] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] outline-none rounded-xl px-3.5 py-2 cursor-pointer transition-all duration-300 shadow-sm appearance-none pr-8"
+                    <Select
+                        value={language}
+                        onValueChange={(val) => setLanguage(val as any)}
+                    >
+                        <SelectTrigger 
+                            className="bg-[#313244]/80 text-[#cdd6f4] text-xs sm:text-sm font-bold border border-[#45475a] hover:border-[#cba6f7] focus:border-[#cba6f7] focus:ring-1 focus:ring-[#cba6f7] rounded-xl px-3 py-1.5 cursor-pointer transition-all duration-300 shadow-sm w-[90px] sm:w-[100px] h-[36px]"
                             aria-label="Language selection"
                         >
-                            <option value="it" className="bg-[#1e1e2e] text-[#cdd6f4]">🇮🇹 IT</option>
-                            <option value="en" className="bg-[#1e1e2e] text-[#cdd6f4]">🇬🇧 EN</option>
-                            <option value="es" className="bg-[#1e1e2e] text-[#cdd6f4]">🇪🇸 ES</option>
-                            <option value="fr" className="bg-[#1e1e2e] text-[#cdd6f4]">🇫🇷 FR</option>
-                            <option value="de" className="bg-[#1e1e2e] text-[#cdd6f4]">🇩🇪 DE</option>
-                        </select>
-                        <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-[#a6adc8]">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </div>
-                    </div>
+                            <SelectValue placeholder="Language" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[#1e1e2e] border border-[#313244] text-[#cdd6f4] rounded-xl shadow-2xl z-50">
+                            <SelectItem value="it" className="focus:bg-[#313244] focus:text-[#cba6f7] text-[#cdd6f4] font-bold py-1.5 cursor-pointer">
+                                🇮🇹 IT
+                            </SelectItem>
+                            <SelectItem value="en" className="focus:bg-[#313244] focus:text-[#cba6f7] text-[#cdd6f4] font-bold py-1.5 cursor-pointer">
+                                🇬🇧 EN
+                            </SelectItem>
+                            <SelectItem value="es" className="focus:bg-[#313244] focus:text-[#cba6f7] text-[#cdd6f4] font-bold py-1.5 cursor-pointer">
+                                🇪🇸 ES
+                            </SelectItem>
+                            <SelectItem value="fr" className="focus:bg-[#313244] focus:text-[#cba6f7] text-[#cdd6f4] font-bold py-1.5 cursor-pointer">
+                                🇫🇷 FR
+                            </SelectItem>
+                            <SelectItem value="de" className="focus:bg-[#313244] focus:text-[#cba6f7] text-[#cdd6f4] font-bold py-1.5 cursor-pointer">
+                                🇩🇪 DE
+                            </SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
 
             </nav>

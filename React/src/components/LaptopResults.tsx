@@ -5,6 +5,7 @@ import LaptopCard from './LaptopCard';
 import FeedbackForm from './FeedbackForm';
 import type { Laptop } from '../types/Laptop';
 import { ChevronDown, SlidersHorizontal, ArrowUpDown, MessageSquare } from 'lucide-react';
+import { getDetectedTags } from './GuidedFinderWizard/semanticQuery';
 
 interface LaptopResultsProps {
   comparisonList: Laptop[];
@@ -24,6 +25,16 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   const { laptops, loading } = useAppState();
   const { language } = useLanguage();
   const [showFeedback, setShowFeedback] = useState(false);
+
+  const activeTags = useMemo(() => {
+    return getDetectedTags(semanticQuery).map(tag => {
+      const match = tag.label.match(/^([^\p{L}\p{N}\s]+)\s+(.+)$/u);
+      const emoji = match ? match[1] : '';
+      const label = match ? match[2] : tag.label;
+      const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      return { id, label, emoji };
+    });
+  }, [semanticQuery]);
 
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>('score');
@@ -220,20 +231,22 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
         </div>
 
         {/* Controls layout */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-2 gap-2 w-full md:flex md:flex-wrap md:items-center md:gap-3 md:w-auto">
           
           {/* Brand Selection Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          <div className="relative w-full md:w-auto" ref={dropdownRef}>
             <button
               onClick={() => setShowBrandDropdown(prev => !prev)}
-              className="flex items-center space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer"
+              className="flex items-center justify-between md:justify-start space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full"
               type="button"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#cba6f7]" />
-              <span>
-                {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'} 
-                {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
-              </span>
+              <div className="flex items-center space-x-2">
+                <SlidersHorizontal className="w-4 h-4 text-[#cba6f7]" />
+                <span>
+                  {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'} 
+                  {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
+                </span>
+              </div>
               <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
             </button>
 
@@ -280,8 +293,8 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           </div>
 
           {/* Sort Selection */}
-          <div className="flex items-center space-x-2">
-            <span className="text-xs font-semibold text-[#a6adc8] hidden sm:inline">
+          <div className="flex items-center space-x-2 w-full md:w-auto">
+            <span className="text-xs font-semibold text-[#a6adc8] hidden md:inline">
               {language === 'it' 
                 ? 'Ordino per:' 
                 : language === 'es' 
@@ -292,11 +305,11 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                 ? 'Sortieren nach:' 
                 : 'Sort by:'}
             </span>
-            <div className="relative">
+            <div className="relative w-full">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="appearance-none bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] text-[#cdd6f4] pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#cba6f7] transition-all cursor-pointer shadow-sm"
+                className="appearance-none bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] text-[#cdd6f4] pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#cba6f7] transition-all cursor-pointer shadow-sm w-full"
               >
                 <option value="score">
                   {language === 'it' 
@@ -363,7 +376,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           {/* On Sale Only Toggle */}
           <button
             onClick={() => setOnSaleOnly(prev => !prev)}
-            className={`flex items-center gap-2 border px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer ${
+            className={`flex items-center justify-center gap-2 border px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
               onSaleOnly
                 ? 'bg-[#f38ba8]/15 border-[#f38ba8] text-[#f38ba8]'
                 : 'bg-[#313244] border-[#45475a] text-[#cdd6f4] hover:border-[#f38ba8]'
@@ -372,7 +385,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             title={language === 'it' ? 'Mostra solo offerte' : 'Show sale items only'}
           >
             <span>🏷️</span>
-            <span className="hidden sm:inline">
+            <span>
               {language === 'it' ? 'In Offerta' : language === 'es' ? 'En Oferta' : language === 'fr' ? 'En Promo' : language === 'de' ? 'Im Angebot' : 'On Sale'}
             </span>
             {onSaleOnly && (
@@ -385,7 +398,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           {/* Feedback Toggle Button */}
           <button
             onClick={() => setShowFeedback(prev => !prev)}
-            className={`flex items-center space-x-2 bg-[#313244] border hover:border-[#cba6f7] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer ${
+            className={`flex items-center justify-center space-x-2 bg-[#313244] border hover:border-[#cba6f7] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
               showFeedback 
                 ? 'border-[#cba6f7] text-[#cba6f7] bg-[#cba6f7]/10' 
                 : 'border-[#45475a] text-[#cdd6f4]'
@@ -393,7 +406,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             type="button"
           >
             <MessageSquare className="w-4 h-4 text-[#cba6f7]" />
-            <span className="hidden sm:inline">
+            <span>
               {language === 'it' ? 'Feedback?' : language === 'es' ? '¿Comentarios?' : language === 'fr' ? 'Commentaires ?' : language === 'de' ? 'Feedback?' : 'Feedback?'}
             </span>
           </button>
@@ -445,22 +458,6 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
         </div>
       ) : (
         <>
-          {/* Affiliate & Data Disclosure Banner */}
-          <div className="mb-6 px-4 py-2.5 rounded-xl bg-[#1e1e2e]/30 border border-[#313244]/40 flex items-center justify-between gap-3 text-[10px] text-[#a6adc8] leading-relaxed select-none">
-            <span className="flex items-center gap-1.5">
-              📢 {language === 'it' 
-                ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
-                : language === 'es'
-                ? "Afiliación: Como socio afiliado, podemos ganar una comisión por compras elegibles a través de nuestros enlaces, sin costo adicional."
-                : language === 'fr'
-                ? "Affiliation : En tant que partenaire affilié, nous pouvons recevoir une commission pour les achats éligibles via nos liens, sans frais supplémentaires."
-                : language === 'de'
-                ? "Partnerprogramm: Als Partner können wir an qualifizierten Käufen über unsere Links eine Provision verdienen, ohne zusätzliche Kosten."
-                : "Affiliate Disclosure: As an affiliate partner, we may earn a commission on qualifying purchases made through our links, at no extra cost to you."
-              }
-            </span>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleEntries.map(([title, group]) => (
               <LaptopCard
@@ -468,6 +465,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                 key={title}
                 comparisonList={comparisonList}
                 onToggleCompare={onToggleCompare}
+                activeTags={activeTags}
               />
             ))}
           </div>
@@ -476,6 +474,20 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
               <div className="w-8 h-8 border-2 border-t-transparent border-[#cba6f7] rounded-full animate-spin"></div>
             </div>
           )}
+
+          {/* Affiliate & Data Disclosure Footnote */}
+          <div className="mt-8 px-4 py-3 rounded-xl bg-[#1e1e2e]/25 border border-[#313244]/35 text-[10px] text-[#a6adc8] leading-relaxed text-center select-none">
+            📢 {language === 'it' 
+              ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
+              : language === 'es'
+              ? "Afiliación: Como socio afiliado, podemos ganar una comisión por compras elegibles a través de nuestros enlaces, sin costo adicional."
+              : language === 'fr'
+              ? "Affiliation : En tant que partenaire affilié, nous pouvons recevoir une commission pour les achats éligibles via nos liens, sans frais supplémentaires."
+              : language === 'de'
+              ? "Partnerprogramm: Als Partner können wir an qualifizierten Käufen über unsere Links eine Provision verdienen, ohne zusätzliche Kosten."
+              : "Affiliate Disclosure: As an affiliate partner, we may earn a commission on qualifying purchases made through our links, at no extra cost to you."
+            }
+          </div>
         </>
       )}
     </div>
