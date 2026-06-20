@@ -40,6 +40,8 @@ _DB_PATH      = _DATA_DIR / "intermediate" / "laptops.db"
 _PARQUET_PATH = _DATA_DIR / "LaptopDataCleanedCategory.parquet"
 _EMBED_PATH   = _DATA_DIR / "laptop_embeddings.npy"
 _EMBED_SCRIPT = _PYTHON_DIR / "src" / "classifier" / "generate_embeddings.py"
+_FEEDS_SCRIPT = _PYTHON_DIR / "pipeline" / "download_awin_feeds.py"
+_DOWNLOAD_SCRIPT = _PYTHON_DIR / "pipeline" / "download_laptop_spec.py"
 
 # Map store name → (ingest function, source file)
 _STORE_SOURCES: dict[str, Path] = {
@@ -105,6 +107,33 @@ def _run_standardize() -> None:
     standardize(_DB_PATH, _PARQUET_PATH)
 
 
+def _run_download_specs() -> None:
+    # Step A: Download and clean Awin feeds
+    if _FEEDS_SCRIPT.exists():
+        print(f"[Specs Update] Running {_FEEDS_SCRIPT} to download Awin feeds...")
+        result = subprocess.run(
+            [sys.executable, str(_FEEDS_SCRIPT)],
+            cwd=str(_PYTHON_DIR),
+        )
+        if result.returncode != 0:
+            print("[Specs Update] Warning: Awin feed downloader exited with errors.")
+    else:
+        print(f"[Specs Update] Downloader script not found at {_FEEDS_SCRIPT} — skipping feed download.")
+
+    # Step B: Match and download specifications from Icecat
+    if _DOWNLOAD_SCRIPT.exists():
+        print(f"[Specs Update] Running {_DOWNLOAD_SCRIPT} to extract specifications...")
+        result = subprocess.run(
+            [sys.executable, str(_DOWNLOAD_SCRIPT)],
+            cwd=str(_PYTHON_DIR),
+        )
+        if result.returncode != 0:
+            print("[Specs Update] Error: spec download script exited with errors.")
+            sys.exit(1)
+    else:
+        print(f"[Specs Update] Spec matching script not found at {_DOWNLOAD_SCRIPT} — skipping.")
+
+
 def _run_embeddings() -> None:
     if not _EMBED_SCRIPT.exists():
         print(f"[Embeddings] Script not found at {_EMBED_SCRIPT} — skipping.")
@@ -144,9 +173,14 @@ def main() -> None:
         action="store_true",
         help="Skip embedding regeneration",
     )
+    parser.add_argument(
+        "--update-specs",
+        action="store_true",
+        help="Download Awin feeds and run spec extraction before ingesting",
+    )
     args = parser.parse_args()
 
-    total_steps = 3 - args.skip_ingest - args.skip_embeddings
+    total_steps = 3 - args.skip_ingest - args.skip_embeddings + int(args.update_specs)
     step = 0
     overall_start = time.time()
 
@@ -155,6 +189,14 @@ def main() -> None:
     print("║         FindYourLaptop — Data Pipeline                  ║")
     print("╚══════════════════════════════════════════════════════════╝")
     print()
+
+    if args.update_specs:
+        step += 1
+        _step(step, total_steps, "Download Feeds & Specs")
+        t = time.time()
+        _run_download_specs()
+        print(f"  ✓ Specs update complete in {_elapsed(t)}")
+        print()
 
     if not args.skip_ingest:
         step += 1

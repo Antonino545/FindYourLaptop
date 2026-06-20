@@ -116,6 +116,14 @@ def _write_to_db(df: pd.DataFrame, db_path: str) -> None:
     cursor.execute(_CREATE_TABLE_SQL)
     conn.commit()
 
+    # Migration check: if OldPrice is not in the table, add it
+    cursor.execute("PRAGMA table_info(laptops);")
+    columns = [row[1] for row in cursor.fetchall()]
+    if columns and "OldPrice" not in columns:
+        print("[Migration] Adding missing column 'OldPrice' to 'laptops' table...")
+        cursor.execute("ALTER TABLE laptops ADD COLUMN OldPrice REAL;")
+        conn.commit()
+
     stores_to_delete = df["Store"].dropna().unique().tolist()
     if stores_to_delete:
         placeholders_del = ", ".join(["?"] * len(stores_to_delete))
