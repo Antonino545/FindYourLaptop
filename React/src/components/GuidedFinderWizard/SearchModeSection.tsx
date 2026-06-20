@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Monitor, Search } from 'lucide-react';
-import { INSPIRING_PROMPTS } from '@/lib/InspiringPrompts.ts';
+import { Monitor, Search, ArrowUp } from 'lucide-react';
 import CategorySelector from '../CategorySelector';
 import { PLACEHOLDERS, toSupportedLanguage } from './constants';
 import type { SearchMode, SelectedCategories } from './types';
@@ -20,6 +19,7 @@ interface SearchModeSectionProps {
     detectedTags: Array<{ id: string; label: string; emoji: string }>;
     onRemoveTag: (id: string) => void;
     onAddTag: (tag: { id: string; label: string; emoji: string }) => void;
+    onSubmit: () => void;
 }
 
 const titleByLanguage = {
@@ -28,14 +28,6 @@ const titleByLanguage = {
     fr: 'Trouvez le portable parfait',
     de: 'Finde den perfekten Laptop',
     en: 'Find the perfect laptop'
-};
-
-const helperByLanguage = {
-    it: 'Descrivi liberamente le tue esigenze',
-    en: 'Describe your needs freely',
-    es: 'Describe libremente tus necesidades',
-    fr: 'Décrivez librement vos besoins',
-    de: 'Beschreibe deine Anforderungen frei'
 };
 
 const ALL_TAGS = [
@@ -53,6 +45,49 @@ const ALL_TAGS = [
     { id: 'everyday', label: 'Everyday', emoji: '☕' }
 ];
 
+const suggestionsByLanguage: Record<string, Array<{ emoji: string; query: string; label: string }>> = {
+    it: [
+        { emoji: "🎮", query: "laptop da gaming utilizzabile in ufficio", label: "Gaming per ufficio" },
+        { emoji: "✈️", query: "portatile leggero ed economico per viaggiare con buona batteria", label: "Leggero da viaggio" },
+        { emoji: "🎨", query: "computer ad alte prestazioni per montaggio video e grafica", label: "Grafica e video" },
+        { emoji: "💻", query: "computer semplice per netflix e studio economico", label: "Netflix e studio" },
+        { emoji: "🚀", query: "portatile potente per programmazione e compilazione", label: "Programmazione & Dev" },
+        { emoji: "🏷️", query: "miglior pc sotto i 500 euro per lavoro", label: "Budget sotto 500€" }
+    ],
+    en: [
+        { emoji: "🎮", query: "gaming laptop that I can use in office", label: "Gaming for office" },
+        { emoji: "✈️", query: "cheap lightweight travel laptop with good battery life", label: "Light travel laptop" },
+        { emoji: "🎨", query: "high performance computer for video editing and graphics", label: "Graphics & video" },
+        { emoji: "💻", query: "simple cheap laptop for netflix and studying", label: "Netflix & studying" },
+        { emoji: "🚀", query: "powerful laptop for programming and compilations", label: "Programming & dev" },
+        { emoji: "🏷️", query: "best laptop under 500 euros for office work", label: "Budget under 500$" }
+    ],
+    es: [
+        { emoji: "🎮", query: "portátil de gaming para uso en oficina", label: "Gaming de oficina" },
+        { emoji: "✈️", query: "portátil ligera y económica para viajar con buena batería", label: "Viaje ligero" },
+        { emoji: "🎨", query: "ordenador de alto rendimiento para edición de vídeo y gráficos", label: "Vídeo y gráficos" },
+        { emoji: "💻", query: "dispositivo sencillo para netflix y estudiar económico", label: "Netflix y estudio" },
+        { emoji: "🚀", query: "portátil potente para programación y desarrollo", label: "Programación y dev" },
+        { emoji: "🏷️", query: "mejor portátil por menos de 500 euros para oficina", label: "Presupuesto bajo 500€" }
+    ],
+    fr: [
+        { emoji: "🎮", query: "ordinateur portable de gaming utilisable au bureau", label: "Gaming pour bureau" },
+        { emoji: "✈️", query: "ordinateur portable léger et économique pour voyage avec bonne batterie", label: "Voyage léger" },
+        { emoji: "🎨", query: "ordinateur haute performance pour montage vidéo et graphisme", label: "Graphisme & vidéo" },
+        { emoji: "💻", query: "appareil simple pour netflix et études pas cher", label: "Netflix & études" },
+        { emoji: "🚀", query: "ordinateur portable puissant pour programmation et développement", label: "Programmation & dev" },
+        { emoji: "🏷️", query: "meilleur ordinateur portable à moins de 500 euros pour bureau", label: "Budget moins de 500€" }
+    ],
+    de: [
+        { emoji: "🎮", query: "gaming laptop fürs büro nutzbar", label: "Gaming im Büro" },
+        { emoji: "✈️", query: "leichter und günstiger reise laptop mit gutem akku", label: "Leichter Reise-Laptop" },
+        { emoji: "🎨", query: "hochleistungscomputer für videoschnitt und grafikdesign", label: "Grafik & Videoschnitt" },
+        { emoji: "💻", query: "einfaches gerät für netflix und studium günstig", label: "Netflix & Studium" },
+        { emoji: "🚀", query: "leistungsstarker laptop für programmierung und entwicklung", label: "Programmierung & Dev" },
+        { emoji: "🏷️", query: "bester laptop unter 500 euro für büroarbeit", label: "Budget unter 500€" }
+    ]
+};
+
 const SearchModeSection = ({
     language,
     t,
@@ -66,13 +101,15 @@ const SearchModeSection = ({
     handleCategorySelect,
     detectedTags,
     onRemoveTag,
-    onAddTag
+    onAddTag,
+    onSubmit
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
     const [showAddTagDropdown, setShowAddTagDropdown] = useState(false);
     const availableTags = ALL_TAGS.filter(
         (tag) => !detectedTags.some((active) => active.id === tag.id)
     );
+    const suggestions = suggestionsByLanguage[supportedLanguage] || suggestionsByLanguage['en'];
 
     return (
         <div className="space-y-4">
@@ -133,22 +170,32 @@ const SearchModeSection = ({
                             value={semanticQuery}
                             onChange={(event) => setSemanticQuery(event.target.value)}
                         />
-                        {semanticQuery && (
+                        <div className="flex items-center gap-1.5 mb-0.5 shrink-0">
+                            {semanticQuery && (
+                                <button
+                                    onClick={() => setSemanticQuery('')}
+                                    className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#313244]/80 transition-all hover:rotate-90 cursor-pointer border-0"
+                                    type="button"
+                                    aria-label="Clear search"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            )}
                             <button
-                                onClick={() => setSemanticQuery('')}
-                                className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#313244]/80 transition-all hover:rotate-90 cursor-pointer mb-0.5 border-0"
+                                onClick={onSubmit}
+                                className="rounded-full p-1.5 bg-[#cba6f7] text-[#1e1e2e] hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
                                 type="button"
+                                aria-label="Submit search"
                             >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
+                                <ArrowUp className="w-4 h-4" />
                             </button>
-                        )}
+                        </div>
                     </div>
 
-                    <div className="flex justify-between items-center px-2 text-xs md:text-sm text-[#cdd6f4] select-none mt-2">
-                        <span className="font-extrabold">{semanticQuery.length}/500</span>
-                        <span className="font-medium">{helperByLanguage[supportedLanguage]}</span>
+                    <div className="flex justify-start items-center px-2 select-none mt-2">
+                        <span className="text-[#585b70] text-xs font-semibold">{semanticQuery.length}/500</span>
                     </div>
 
                     <div className="relative">
@@ -190,28 +237,28 @@ const SearchModeSection = ({
                         )}
                     </div>
 
-                    <div className="flex flex-col items-center">
-                        <span className="text-[10px] text-[#a6adc8] font-extrabold mb-3.5 uppercase tracking-widest">{t('trySearching')}</span>
-                        <div className="w-full overflow-hidden relative py-1 bg-[#1e1e2e]/30 rounded-xl border border-[#313244]/40">
-                            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#181825] to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#181825] to-transparent z-10 pointer-events-none" />
-
-                            <div className="flex items-center space-x-2.5 animate-scroll-right whitespace-nowrap">
-                                {[...INSPIRING_PROMPTS, ...INSPIRING_PROMPTS].map((prompt, index) => {
-                                    const queryText = language === 'it' ? prompt.queryIT : prompt.queryEN;
-                                    return (
-                                        <button
-                                            key={`wizard-prompt-${index}`}
-                                            type="button"
-                                            onClick={() => setSemanticQuery(queryText)}
-                                            className="px-3.5 py-2 rounded-full text-xs font-bold bg-[#313244]/60 border border-[#45475a]/50 text-[#cdd6f4] hover:bg-[#313244] hover:border-[#cba6f7]/50 hover:text-[#cba6f7] hover:scale-105 transition-all duration-300 flex items-center space-x-1.5 shrink-0 cursor-pointer"
-                                        >
-                                            <span>{prompt.emoji}</span>
-                                            <span>{t(prompt.textKey)}</span>
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                    <div className="flex flex-col items-start w-full space-y-3">
+                        <span className="text-[10px] text-[#a6adc8] font-semibold uppercase tracking-widest select-none">
+                            {t('trySearching')}
+                        </span>
+                        
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full">
+                            {suggestions.map((prompt, index) => (
+                                <button
+                                    key={`wizard-prompt-${index}`}
+                                    type="button"
+                                    onClick={() => setSemanticQuery(prompt.query)}
+                                    className="p-2.5 sm:p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 hover:bg-[#313244]/40 hover:border-[#cba6f7]/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0"
+                                >
+                                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                        <span className="text-sm select-none">{prompt.emoji}</span>
+                                        <span className="truncate">{prompt.label}</span>
+                                    </div>
+                                    <span className="hidden sm:block text-[11px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                        {prompt.query}
+                                    </span>
+                                </button>
+                            ))}
                         </div>
                     </div>
                 </div>

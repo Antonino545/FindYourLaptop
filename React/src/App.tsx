@@ -349,6 +349,7 @@ function MainApp() {
                                         />
                                     )}
 
+                                    <div className="w-full h-px bg-[#313244]/60 my-8" />
                                     <SEOContent />
                                     <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
