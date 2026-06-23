@@ -74,7 +74,7 @@ export const IntentChips = ({
 
     return (
         <div className="flex flex-wrap items-center gap-2 mt-2">
-            <span className="text-[#585b70] text-xs font-medium select-none">
+            <span className="text-[#a6adc8] text-xs font-medium select-none">
                 Detected &rarr;
             </span>
             {detectedTags.map((tag) => {
@@ -87,8 +87,9 @@ export const IntentChips = ({
                             isRemoving ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'
                         }`}
                     >
-                        <span>
-                            {tag.emoji} {tag.label}
+                        <span className="flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                            <span>{tag.label}</span>
                         </span>
                         <button
                           type="button"
@@ -120,7 +121,7 @@ export const IntentChips = ({
             <button
                 type="button"
                 onClick={onAddTag}
-                className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/50 text-[#585b70] hover:border-[#cba6f7]/40 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
+                className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/80 text-[#a6adc8] hover:border-[#cba6f7]/60 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
             >
                 + Add
             </button>

@@ -40,7 +40,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                         <button
                             key={category.id}
                             type="button"
-                            className={`relative flex flex-col items-center justify-center p-5 rounded-xl border transition-all duration-300 transform hover:scale-[1.03] cursor-pointer text-center select-none ${borderClass}`}
+                            className={`relative flex flex-col items-center justify-center p-5 rounded-xl border transition-all duration-300 transform hover:scale-[1.03] cursor-pointer text-center select-none group ${borderClass}`}
                             onClick={() => handleCategorySelect(category.id)}
                         >
                             {(isPrimary || isSecondary) && (

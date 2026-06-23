@@ -18,11 +18,12 @@ import {
     ShoppingCart,
     ExternalLink,
     CheckCircle2,
-    AlertTriangle
+    AlertTriangle,
+    ChevronDown,
+    ChevronUp
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import {useLanguage} from "@/context/LanguageContext.tsx";
-import { getSimpleSpecExplanations, getSimpleModeLabels } from '../utils/simpleSpecs';
 import { StoreModal } from './StoreModal';
 
 interface Props {
@@ -50,8 +51,7 @@ const isSpecAvailable = (val: any): boolean => {
 
 const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleCompare, activeTags = [] }) => {
     const { t, language } = useLanguage();
-    const [simpleMode, setSimpleMode] = useState(false);
-    const modeLabels = getSimpleModeLabels(language);
+    const [showAllSpecs, setShowAllSpecs] = useState(false);
     const [showStores, setShowStores] = useState(false);
     // State for selected configuration
     const [selectedIdx, setSelectedIdx] = useState(0);
@@ -106,6 +106,22 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         if (language === 'de') return '⚠️ Integriert - Gaming-Limit';
         return '⚠️ Integrated - Gaming Limit';
     }, [language]);
+
+    const toggleLabel = useMemo(() => {
+        if (showAllSpecs) {
+            if (language === 'it') return 'Mostra meno';
+            if (language === 'es') return 'Mostrar menos';
+            if (language === 'fr') return 'Montrer moins';
+            if (language === 'de') return 'Weniger anzeigen';
+            return 'Show less';
+        } else {
+            if (language === 'it') return 'Mostra tutte le specifiche';
+            if (language === 'es') return 'Mostrar todas las especificaciones';
+            if (language === 'fr') return 'Montrer toutes les spécifications';
+            if (language === 'de') return 'Alle Spezifikationen anzeigen';
+            return 'Show all specs';
+        }
+    }, [showAllSpecs, language]);
 
 
     /**
@@ -458,7 +474,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
     const renderLaptopImage = () => {
         const displayScore = Math.round(score);
         return (
-            <div className="relative flex justify-center items-center bg-[#181825] rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55)] min-h-[120px] transition-all duration-300 hover:shadow-md group">
+            <div className="relative flex justify-center items-center bg-[#181825] rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55)] min-h-[100px] sm:min-h-[120px] transition-all duration-300 hover:shadow-md group">
                 {score >= 60 ? (
                     <div className={`absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none ${getScoreBadgeClasses(score)}`}>
                         <span>{displayScore}%</span>
@@ -474,7 +490,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     <img
                         src={laptop.Images}
                         alt={laptop.Title}
-                        className="max-h-24 w-auto object-contain transition-all duration-500 ease-out cursor-pointer filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.15)] group-hover:scale-110 group-hover:-rotate-1 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
+                        className="max-h-20 sm:max-h-24 w-auto object-contain transition-all duration-500 ease-out cursor-pointer filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.15)] group-hover:scale-110 group-hover:-rotate-1 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
                         loading="lazy"
                         onLoad={() => setImageLoaded(true)}
                         onError={() => setImageLoaded(true)}
@@ -620,9 +636,17 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
 
     const renderSpecsGrid = () => {
         const availableSpecs = specs.filter(spec => isSpecAvailable(laptop[spec.key]));
-        const cpuSpec = availableSpecs.find(spec => spec.key === 'CPU');
-        const gpuSpec = availableSpecs.find(spec => spec.key === 'GPU');
-        const otherSpecs = availableSpecs.filter(spec => spec.key !== 'CPU' && spec.key !== 'GPU');
+        const primaryKeys = ['CPU', 'RAM', 'GPU', 'Storage', 'ScreenSize', 'ItemWeightKg'];
+        const primarySpecsAvailable = availableSpecs.filter(spec => primaryKeys.includes(String(spec.key))).length;
+        const hasHiddenSpecs = availableSpecs.length > primarySpecsAvailable;
+
+        const visibleSpecs = showAllSpecs
+            ? availableSpecs
+            : availableSpecs.filter(spec => primaryKeys.includes(String(spec.key)));
+
+        const cpuSpec = visibleSpecs.find(spec => spec.key === 'CPU');
+        const gpuSpec = visibleSpecs.find(spec => spec.key === 'GPU');
+        const otherSpecs = visibleSpecs.filter(spec => spec.key !== 'CPU' && spec.key !== 'GPU');
 
         const renderSpec = (spec: SpecItem, wide = false, key?: string) => {
             if (!spec) return null;
@@ -672,7 +696,7 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
             return (
                 <div
                     key={key}
-                    className={`relative bg-[#11111b]/35 border rounded-xl p-3 backdrop-blur-sm transition-all duration-300 ${
+                    className={`relative bg-[#11111b]/35 border rounded-xl p-2 sm:p-3 backdrop-blur-sm transition-all duration-300 ${
                         isElevated
                             ? "border-[#cba6f7]/50 bg-[#cba6f7]/5 shadow-[0_0_12px_rgba(203,166,247,0.05)]"
                             : "border-[#313244]/50 hover:border-[#45475a]/60"
@@ -705,76 +729,27 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
         };
 
         return (
-            <div className="grid grid-cols-2 gap-3">
-                {cpuSpec && renderSpec(cpuSpec, true, 'CPU')}
-                {gpuSpec && renderSpec(gpuSpec, true, 'GPU')}
-                {otherSpecs.map(spec => {
-                    const isElevated = elevatedSpecKeys.has(spec.key);
-                    return renderSpec(spec, isElevated, spec.key);
-                })}
-            </div>
-        );
-    };
-
-    const renderSimpleSpecs = () => {
-        const simpleExplanations = getSimpleSpecExplanations(laptop, language);
-        
-        const simpleItems = [
-            {
-                key: 'CPU',
-                icon: Cpu,
-                iconColor: 'text-[#cba6f7]'
-            },
-            {
-                key: 'RAM',
-                icon: Zap,
-                iconColor: 'text-[#a6e3a1]'
-            },
-            {
-                key: 'GPU',
-                icon: Cpu,
-                iconColor: 'text-[#89b4fa]'
-            },
-            {
-                key: 'Storage',
-                icon: HardDrive,
-                iconColor: 'text-[#f5c2e7]'
-            },
-            {
-                key: 'Weight',
-                icon: Weight,
-                iconColor: 'text-[#eba0ac]'
-            }
-        ];
-
-        return (
-            <div className="flex flex-col gap-3.5 bg-[#11111b]/35 border border-[#313244]/50 rounded-2xl p-4">
-                {simpleItems.map((item, idx) => {
-                    const data = simpleExplanations[item.key];
-                    if (!data) return null;
-                    const IconComponent = item.icon;
-
-                    return (
-                        <div
-                            key={item.key}
-                            className={`flex gap-3 ${idx !== 0 ? 'border-t border-[#313244]/40 pt-3.5' : ''}`}
-                        >
-                            <div className="flex-shrink-0 mt-0.5">
-                                <div className="p-1.5 rounded-lg bg-[#313244]/30 border border-[#45475a]/30">
-                                    <IconComponent className={`w-3.5 h-3.5 ${item.iconColor}`} />
-                                </div>
-                            </div>
-                            <div className="min-w-0 flex-1">
-                                <h4 className="text-[10px] font-bold text-[#a6adc8] uppercase tracking-wider mb-0.5">
-                                    {data.label}
-                                </h4>
-                                <p className="text-xs font-semibold text-[#cdd6f4] leading-relaxed">
-                                    {data.value}
-                                </p>
-                            </div>
-                        </div>
-                    );
-                })}
+            <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                    {cpuSpec && renderSpec(cpuSpec, true, 'CPU')}
+                    {gpuSpec && renderSpec(gpuSpec, true, 'GPU')}
+                    {otherSpecs.map(spec => {
+                        const isElevated = elevatedSpecKeys.has(spec.key);
+                        return renderSpec(spec, isElevated, spec.key);
+                    })}
+                </div>
+                {hasHiddenSpecs && (
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowAllSpecs(!showAllSpecs)}
+                        className="w-full text-xs font-bold text-[#cba6f7] hover:text-[#b4befe] hover:bg-[#cba6f7]/10 transition-colors py-1.5 rounded-xl border border-[#cba6f7]/20 hover:border-[#cba6f7]/40 cursor-pointer mt-1 flex items-center justify-center gap-1"
+                    >
+                        <span>{toggleLabel}</span>
+                        {showAllSpecs ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    </Button>
+                )}
             </div>
         );
     };
@@ -810,50 +785,14 @@ const LaptopCard: React.FC<Props> = ({ laptopGroup, comparisonList, onToggleComp
                     </span>
                     <span>{t('compareLabel')}</span>
                 </button>
-                <CardContent className="flex flex-col flex-1 pt-14 px-6 pb-6 gap-5">
+                <CardContent className="flex flex-col flex-1 pt-14 px-4 pb-4 gap-3.5 sm:px-6 sm:pb-6 sm:gap-5">
                     {renderLaptopImage()}
 
                     {renderTitle()}
                     {renderPriceAndActionRow()}
                     {renderMatchExplanation()}
 
-                    {/* Specifications Mode Toggle */}
-                    {(() => {
-                        const availableTechSpecsCount = specs.filter(spec => isSpecAvailable(laptop[spec.key])).length;
-                        const extraSpecsCount = availableTechSpecsCount - 5;
-                        const techLabelToDisplay = (simpleMode && extraSpecsCount > 0)
-                            ? `${modeLabels.tech} (+${extraSpecsCount})`
-                            : modeLabels.tech;
-
-                        return (
-                            <div className="flex justify-center p-0.5 rounded-xl bg-[#11111b]/55 border border-[#313244]/50 select-none mt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setSimpleMode(true)}
-                                    className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
-                                        simpleMode 
-                                            ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
-                                            : 'text-[#bac2de] hover:text-[#cdd6f4]'
-                                    }`}
-                                >
-                                    {modeLabels.simple}
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setSimpleMode(false)}
-                                    className={`flex-1 text-center py-1.5 rounded-lg text-[11px] font-extrabold transition-all duration-300 cursor-pointer ${
-                                        !simpleMode 
-                                            ? 'bg-[#cba6f7] text-[#1e1e2e] shadow-md' 
-                                            : 'text-[#bac2de] hover:text-[#cdd6f4]'
-                                    }`}
-                                >
-                                    {techLabelToDisplay}
-                                </button>
-                            </div>
-                        );
-                    })()}
-
-                    {simpleMode ? renderSimpleSpecs() : renderSpecsGrid()}
+                    {renderSpecsGrid()}
                 </CardContent>
             </Card>
             <StoreModal isOpen={showStores} onClose={() => setShowStores(false)} laptop={laptop} />

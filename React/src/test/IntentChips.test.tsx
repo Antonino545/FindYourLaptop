@@ -34,9 +34,9 @@ describe('IntentChips', () => {
         );
 
         expect(screen.getByText(/Detected/i)).toBeInTheDocument();
-        expect(screen.getByText('🎮 Gaming')).toBeInTheDocument();
-        expect(screen.getByText('📁 Office & Business')).toBeInTheDocument();
-        expect(screen.getByText('🌟 Some custom tag')).toBeInTheDocument();
+        expect(screen.getByText('Gaming')).toBeInTheDocument();
+        expect(screen.getByText('Office & Business')).toBeInTheDocument();
+        expect(screen.getByText('Some custom tag')).toBeInTheDocument();
         expect(screen.getByText('+ Add')).toBeInTheDocument();
     });
 
@@ -50,19 +50,19 @@ describe('IntentChips', () => {
         );
 
         // Gaming tag should have purple classes
-        const gamingTag = screen.getByText('🎮 Gaming').closest('div');
+        const gamingTag = screen.getByText('Gaming').closest('div');
         expect(gamingTag).toHaveClass('bg-[#cba6f7]/15');
         expect(gamingTag).toHaveClass('border-[#cba6f7]/40');
         expect(gamingTag).toHaveClass('text-[#cba6f7]');
 
         // Office tag should have blue classes
-        const officeTag = screen.getByText('📁 Office & Business').closest('div');
+        const officeTag = screen.getByText('Office & Business').closest('div');
         expect(officeTag).toHaveClass('bg-[#89b4fa]/15');
         expect(officeTag).toHaveClass('border-[#89b4fa]/40');
         expect(officeTag).toHaveClass('text-[#89b4fa]');
 
         // Unknown tag should have fallback classes
-        const unknownTag = screen.getByText('🌟 Some custom tag').closest('div');
+        const unknownTag = screen.getByText('Some custom tag').closest('div');
         expect(unknownTag).toHaveClass('bg-[#313244]/60');
         expect(unknownTag).toHaveClass('border-[#45475a]/50');
         expect(unknownTag).toHaveClass('text-[#cdd6f4]');
@@ -92,7 +92,7 @@ describe('IntentChips', () => {
             />
         );
 
-        const gamingTagContainer = screen.getByText('🎮 Gaming').closest('div');
+        const gamingTagContainer = screen.getByText('Gaming').closest('div');
         const removeButtons = screen.getAllByRole('button');
         // The remove button is the SVG parent button inside each tag
         const removeGamingBtn = removeButtons.find(btn => btn.getAttribute('aria-label') === 'Remove Gaming');
