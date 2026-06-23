@@ -154,4 +154,26 @@ describe('GuidedFinderWizard', () => {
       }
     })
   })
+
+  it('calls setSemanticQuery and triggerSearch after a delay when a search suggestion is clicked', async () => {
+    const setQuery = vi.fn()
+    const trigger = vi.fn()
+    renderWizard({
+      searchMode: 'semantic',
+      setSemanticQuery: setQuery,
+      triggerSearch: trigger,
+    })
+
+    const suggestionBtns = screen.getAllByRole('button', { name: /gaming per ufficio|gaming for office/i })
+    expect(suggestionBtns.length).toBeGreaterThan(0)
+    const suggestionBtn = suggestionBtns[0]
+
+    fireEvent.click(suggestionBtn)
+
+    expect(setQuery).toHaveBeenCalledWith(expect.stringMatching(/laptop da gaming utilizzabile in ufficio|gaming laptop that I can use in office/i))
+
+    await waitFor(() => {
+      expect(trigger).toHaveBeenCalled()
+    })
+  })
 })

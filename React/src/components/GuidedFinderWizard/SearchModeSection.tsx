@@ -118,7 +118,7 @@ const SearchModeSection = ({
     return (
         <div className="space-y-4">
             <div className="text-center">
-                <h2 className="text-2xl font-semibold text-white">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#cdd6f4] via-[#cba6f7] to-[#89b4fa] tracking-tight drop-shadow-sm">
                     {titleByLanguage[supportedLanguage]}
                 </h2>
             </div>
@@ -167,6 +167,9 @@ const SearchModeSection = ({
                         </div>
                         <textarea
                             ref={textareaRef}
+                            id="semantic-search-textarea"
+                            name="semantic-query"
+                            aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
                             rows={1}
                             maxLength={500}
                             className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
@@ -199,7 +202,7 @@ const SearchModeSection = ({
                     </div>
 
                     <div className="flex justify-start items-center px-2 select-none mt-2">
-                        <span className="text-[#585b70] text-xs font-semibold">{semanticQuery.length}/500</span>
+                        <span className="text-[#a6adc8] text-xs font-semibold">{semanticQuery.length}/500</span>
                     </div>
 
                     <div className="relative">
@@ -226,9 +229,9 @@ const SearchModeSection = ({
                                                     onAddTag(tag);
                                                     setShowAddTagDropdown(false);
                                                 }}
-                                                className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2 cursor-pointer border-0 bg-transparent"
+                                                className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
                                             >
-                                                <span>{tag.emoji}</span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
                                                 <span>{tag.label}</span>
                                             </button>
                                         ))}
@@ -248,19 +251,79 @@ const SearchModeSection = ({
                             {t('trySearching')}
                         </span>
                         
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full">
+                        {/* Mobile Only: Moving Marquee (Right to Left) */}
+                        <div className="block sm:hidden w-full overflow-hidden relative -mx-4 px-4">
+                            {/* Gradient fading edges */}
+                            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                            
+                            <div className="animate-marquee flex gap-2.5 pb-2">
+                                {/* First set */}
+                                {suggestions.map((prompt, index) => (
+                                    <button
+                                        key={`wizard-prompt-mob-1-${index}`}
+                                        type="button"
+                                        onClick={() => {
+                                            setSemanticQuery(prompt.query);
+                                            setTimeout(() => {
+                                                onSubmit();
+                                            }, 50);
+                                        }}
+                                        className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
+                                    >
+                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                            <span className="truncate">{prompt.label}</span>
+                                            <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
+                                        </div>
+                                        <span className="block text-[10px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                            {prompt.query}
+                                        </span>
+                                    </button>
+                                ))}
+                                {/* Duplicate set for seamless looping */}
+                                {suggestions.map((prompt, index) => (
+                                    <button
+                                        key={`wizard-prompt-mob-2-${index}`}
+                                        type="button"
+                                        onClick={() => {
+                                            setSemanticQuery(prompt.query);
+                                            setTimeout(() => {
+                                                onSubmit();
+                                            }, 50);
+                                        }}
+                                        className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
+                                    >
+                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                            <span className="truncate">{prompt.label}</span>
+                                            <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
+                                        </div>
+                                        <span className="block text-[10px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                            {prompt.query}
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Desktop Only: Static Grid */}
+                        <div className="hidden sm:grid sm:grid-cols-3 sm:gap-2.5 sm:w-full">
                             {suggestions.map((prompt, index) => (
                                 <button
-                                    key={`wizard-prompt-${index}`}
+                                    key={`wizard-prompt-desk-${index}`}
                                     type="button"
-                                    onClick={() => setSemanticQuery(prompt.query)}
-                                    className="p-2.5 sm:p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 hover:bg-[#313244]/40 hover:border-[#cba6f7]/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0"
+                                    onClick={() => {
+                                        setSemanticQuery(prompt.query);
+                                        setTimeout(() => {
+                                            onSubmit();
+                                        }, 50);
+                                    }}
+                                    className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 hover:bg-[#313244]/40 hover:border-[#cba6f7]/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0"
                                 >
-                                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
-                                        <span className="text-sm select-none">{prompt.emoji}</span>
+                                    <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
                                         <span className="truncate">{prompt.label}</span>
+                                        <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
                                     </div>
-                                    <span className="hidden sm:block text-[11px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                    <span className="block text-[11px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
                                         {prompt.query}
                                     </span>
                                 </button>

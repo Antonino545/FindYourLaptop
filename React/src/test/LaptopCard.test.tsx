@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import LaptopCard from '../components/LaptopCard'
 import { LanguageProvider } from '../context/LanguageContext'
@@ -103,12 +103,30 @@ describe('LaptopCard', () => {
     expect(screen.getAllByText(/8\s*GB/i).length).toBeGreaterThan(0)
   })
 
-  it('shows the "Simple mode" toggle button', () => {
+  it('toggles the display of secondary specs when the collapse/expand button is clicked', () => {
     renderCard([baseLaptop])
-    // The mode toggle button is present (labels come from getSimpleModeLabels)
-    // It should be one of the mode label buttons
-    const buttons = screen.getAllByRole('button')
-    expect(buttons.length).toBeGreaterThan(0)
+
+    // "Windows" is OS, which is a secondary spec (should be hidden initially)
+    expect(screen.queryByText('Windows')).not.toBeInTheDocument()
+
+    // Find the toggle button
+    const toggleBtn = screen.getByRole('button', { name: /mostra tutte le specifiche|show all specs/i })
+    expect(toggleBtn).toBeInTheDocument()
+
+    // Click it to expand
+    fireEvent.click(toggleBtn)
+
+    // Now secondary specs like OS ("Windows") should be visible
+    expect(screen.getByText('Windows')).toBeInTheDocument()
+
+    // The toggle button text should change to "Mostra meno" or "Show less"
+    expect(screen.getByRole('button', { name: /mostra meno|show less/i })).toBeInTheDocument()
+
+    // Click it again to collapse
+    fireEvent.click(toggleBtn)
+
+    // Secondary specs like OS ("Windows") should be hidden again
+    expect(screen.queryByText('Windows')).not.toBeInTheDocument()
   })
 
   it('renders MatchReasons section when provided', () => {
