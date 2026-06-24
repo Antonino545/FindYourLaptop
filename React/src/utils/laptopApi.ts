@@ -73,6 +73,7 @@ async function retryRequest<T>(
     try {
         return await fn();
     } catch (err) {
+        if (axios.isCancel(err)) throw err;
         if (retries <= 0) throw err;
 
         if (retries < 3) {
@@ -85,7 +86,8 @@ async function retryRequest<T>(
 
 export async function fetchLaptops(
     category1: string,
-    category2?: string | null
+    category2?: string | null,
+    signal?: AbortSignal
 ): Promise<Laptop[]> {
     const API_BASE_URL = import.meta.env.DEV ? '/ClassifiedLaptop/' : (import.meta.env.VITE_API_URL || '') + '/ClassifiedLaptop/';
     const filename = category2 ? `${category1.trim()}_${category2.trim()}` : category1.trim();
@@ -98,7 +100,8 @@ export async function fetchLaptops(
                 {
                     timeout: 10000,
                     // Pass the token inside the headers configuration
-                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {}
+                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {},
+                    signal
                 }
             )
         );
@@ -108,7 +111,8 @@ export async function fetchLaptops(
         }
         const laptops = Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
         return deduplicateLaptops(laptops);
-    } catch {
+    } catch (err) {
+        if (axios.isCancel(err)) throw err;
         return [];
     }
 }
@@ -128,6 +132,7 @@ export async function fetchLaptopsSemantic(
     query: string,
     filters: any,
     tags: string[],
+    signal?: AbortSignal
 ): Promise<Laptop[]> {
     const API_BASE_URL = import.meta.env.DEV ? '/SemanticSearch' : (import.meta.env.VITE_API_URL || '') + '/SemanticSearch';
     const language = getLanguageOrDefault();
@@ -140,7 +145,8 @@ export async function fetchLaptopsSemantic(
                 {
                     timeout: 15000,
                     // Pass the token inside the headers configuration
-                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {}
+                    headers: HF_TOKEN ? { Authorization: `Bearer ${HF_TOKEN}` } : {},
+                    signal
                 }
             )
         );
@@ -150,7 +156,8 @@ export async function fetchLaptopsSemantic(
         }
         const laptops = Array.isArray(response.data) ? response.data.map((l: Laptop) => normalizeLaptop(l)) : [];
         return deduplicateLaptops(laptops);
-    } catch {
+    } catch (err) {
+        if (axios.isCancel(err)) throw err;
         return [];
     }
 }
