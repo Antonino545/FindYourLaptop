@@ -22,6 +22,7 @@ interface SearchModeSectionProps {
     onSubmit: () => void;
     activeFilters?: Array<{ type: string; value: string; label: string }>;
     onRemoveFilter?: (type: string, value: string) => void;
+    onSelectSuggestion?: (query: string) => void;
 }
 
 const titleByLanguage = {
@@ -106,7 +107,8 @@ const SearchModeSection = ({
     onAddTag,
     onSubmit,
     activeFilters = [],
-    onRemoveFilter
+    onRemoveFilter,
+    onSelectSuggestion
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
     const [showAddTagDropdown, setShowAddTagDropdown] = useState(false);
@@ -264,10 +266,14 @@ const SearchModeSection = ({
                                         key={`wizard-prompt-mob-1-${index}`}
                                         type="button"
                                         onClick={() => {
-                                            setSemanticQuery(prompt.query);
-                                            setTimeout(() => {
-                                                onSubmit();
-                                            }, 50);
+                                            if (onSelectSuggestion) {
+                                                onSelectSuggestion(prompt.query);
+                                            } else {
+                                                setSemanticQuery(prompt.query);
+                                                setTimeout(() => {
+                                                    onSubmit();
+                                                }, 50);
+                                            }
                                         }}
                                         className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
                                     >
@@ -286,10 +292,14 @@ const SearchModeSection = ({
                                         key={`wizard-prompt-mob-2-${index}`}
                                         type="button"
                                         onClick={() => {
-                                            setSemanticQuery(prompt.query);
-                                            setTimeout(() => {
-                                                onSubmit();
-                                            }, 50);
+                                            if (onSelectSuggestion) {
+                                                onSelectSuggestion(prompt.query);
+                                            } else {
+                                                setSemanticQuery(prompt.query);
+                                                setTimeout(() => {
+                                                    onSubmit();
+                                                }, 50);
+                                            }
                                         }}
                                         className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
                                     >
@@ -312,10 +322,14 @@ const SearchModeSection = ({
                                     key={`wizard-prompt-desk-${index}`}
                                     type="button"
                                     onClick={() => {
-                                        setSemanticQuery(prompt.query);
-                                        setTimeout(() => {
-                                            onSubmit();
-                                        }, 50);
+                                        if (onSelectSuggestion) {
+                                            onSelectSuggestion(prompt.query);
+                                        } else {
+                                            setSemanticQuery(prompt.query);
+                                            setTimeout(() => {
+                                                onSubmit();
+                                            }, 50);
+                                        }
                                     }}
                                     className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 hover:bg-[#313244]/40 hover:border-[#cba6f7]/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0"
                                 >

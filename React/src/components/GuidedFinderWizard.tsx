@@ -299,6 +299,26 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         handleFilterChange('store', '');
     };
 
+    const handleSelectSuggestion = (query: string) => {
+        setRemovedTagIds([]);
+        setManuallyAddedTags([]);
+        handleFilterChange('os', '');
+        handleFilterChange('ram', '');
+        handleFilterChange('storage', '');
+        handleFilterChange('processor', '');
+        handleFilterChange('brand', '');
+        handleFilterChange('gpuType', '');
+        handleFilterChange('screenSize', '');
+        handleFilterChange('feature', '');
+        handleFilterChange('store', '');
+        handleBudgetChange('min', '1');
+        handleBudgetChange('max', '3000');
+        setSemanticQuery(query);
+        setTimeout(() => {
+            handleSearchSubmit();
+        }, 50);
+    };
+
     const hasActiveSpecs = filters.os !== ''
         || filters.ram !== ''
         || filters.storage !== ''
@@ -331,6 +351,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     onSubmit={handleSearchSubmit}
                     activeFilters={activeFilters}
                     onRemoveFilter={handleRemoveFilter}
+                    onSelectSuggestion={handleSelectSuggestion}
                 />
 
                 <div
