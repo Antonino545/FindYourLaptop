@@ -13,10 +13,13 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from dotenv import load_dotenv
 
-# --- CONFIGURATION ---
-USERNAME = "antonino54"
-load_dotenv()
+# --- CONFIGURATION & UTILITIES ---
+# BASE_DIR is Python/pipeline/
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# .env is in Python/ (one directory up)
+load_dotenv(os.path.abspath(os.path.join(BASE_DIR, "..", ".env")))
 
+USERNAME = os.getenv("ICECAT_USERNAME", "antonino54")
 PASSWORD = os.getenv("ICECAT_PASSWORD")
 if not PASSWORD:
     raise ValueError("ICECAT_PASSWORD non trovata nel file .env")
@@ -24,10 +27,9 @@ if not PASSWORD:
 LAPTOP_CATEGORY_ID = "151"
 
 # File paths
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INDEX_FILE_PATH = os.path.join(BASE_DIR, "files.index.csv.gz")
-AWIN_CSV_PATH = os.path.join("../data/raw", "Acer.csv")
-OUTPUT_PARQUET_PATH = os.path.join("../data/raw", "laptops_specs_multiple_stores.parquet")
+INDEX_FILE_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "files.index.csv.gz"))
+AWIN_CSV_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "data", "raw", "Acer.csv"))
+OUTPUT_PARQUET_PATH = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "data", "raw", "laptops_specs_multiple_stores.parquet"))
 
 # ==========================================
 # PRE-COMPILE REGEX FOR SPEED
@@ -67,7 +69,7 @@ def safe(x):
 
 
 def extract_overrides_from_title(title):
-    """Estrae RAM, Storage e GPU direttamente dal titolo Awin."""
+    """Extracts RAM, Storage, and GPU directly from the Awin title."""
     title_upper = str(title).upper()
 
     ram_m = re.search(r'\b(\d{1,3})\s*GB\b(?!\s*(?:SSD|HDD|NVME))', title_upper)
@@ -90,6 +92,43 @@ def extract_overrides_from_title(title):
             break
 
     return {"ram": ram, "storage": storage, "gpu": gpu}
+
+
+def download_icecat_index(username, password, save_path):
+    url = "https://data.icecat.biz/export/freexml/IT/files.index.csv.gz"
+    print(f"[Icecat Index] File missing. Downloading from {url} ...")
+    try:
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+        response = requests.get(url, auth=HTTPBasicAuth(username, password), headers=headers, stream=True, timeout=120)
+        response.raise_for_status()
+        
+        total_size = int(response.headers.get('content-length', 0))
+        downloaded_size = 0
+        
+        temp_path = save_path + ".tmp"
+        with open(temp_path, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=65536):
+                if chunk:
+                    f.write(chunk)
+                    downloaded_size += len(chunk)
+                    if total_size > 0:
+                        percent = (downloaded_size / total_size) * 100
+                        done = int(40 * downloaded_size / total_size)
+                        bar = '█' * done + '░' * (40 - done)
+                        print(f"\r[Icecat Index] Download: {bar} {percent:5.1f}% ({downloaded_size / (1024*1024):.1f}/{total_size / (1024*1024):.1f} MB)", end="", flush=True)
+                    else:
+                        print(f"\r[Icecat Index] Download: {downloaded_size / (1024*1024):.1f} MB", end="", flush=True)
+        print()  # Newline when done
+        
+        if os.path.exists(save_path):
+            os.remove(save_path)
+        os.rename(temp_path, save_path)
+        print(f"[Icecat Index] Download complete. Saved to {save_path}")
+        return True
+    except Exception as e:
+        print(f"\n[-] Error downloading Icecat index file: {e}")
+        return False
 
 
 STOPWORDS = {
@@ -244,18 +283,48 @@ def parse_icecat_xml_with_pandas(xml_content):
 # ==========================================
 if __name__ == "__main__":
 
-    print("[0] Loading awin.csv...")
-    if not os.path.exists(AWIN_CSV_PATH):
-        print(f"[-] Error: '{AWIN_CSV_PATH}' not found. Aborting.")
-        exit()
+    # Locate all cleaned Awin feed CSV files in data/raw
+    raw_dir = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "data", "raw"))
+    awin_files = []
+    if os.path.exists(raw_dir):
+        for f in os.listdir(raw_dir):
+            if f.endswith(".csv") and f not in ("AmazonLaptopData.csv", "laptops_specs_multiple_stores.parquet.csv", "laptops_specs_multiple_stores.csv"):
+                awin_files.append(os.path.join(raw_dir, f))
 
-    awin_df = pd.read_csv(AWIN_CSV_PATH)
+    # Fallback to default Acer.csv if no other files found
+    if not awin_files and os.path.exists(AWIN_CSV_PATH):
+        awin_files.append(AWIN_CSV_PATH)
+
+    if not awin_files:
+        print(f"[-] Error: No Awin CSV files found in {raw_dir}. Please run download_awin_feeds.py first. Aborting.")
+        exit(1)
+
+    print(f"[0] Loading {len(awin_files)} Awin CSV files: {[os.path.basename(f) for f in awin_files]}")
+    dfs = []
+    for filepath in awin_files:
+        try:
+            df = pd.read_csv(filepath)
+            # Ensure merchant_name exists so we can map it to Store in the database
+            if "merchant_name" not in df.columns:
+                store_basename = os.path.basename(filepath).replace(".csv", "")
+                df["merchant_name"] = store_basename
+            dfs.append(df)
+        except Exception as e:
+            print(f"[-] Error reading {filepath}: {e}")
+
+    if not dfs:
+        print("[-] Error: Failed to load any valid Awin CSV. Aborting.")
+        exit(1)
+
+    awin_df = pd.concat(dfs, ignore_index=True)
     print(f"[+] Loaded {len(awin_df)} awin products.")
 
     print("[1] Gathering laptop data from the icecat index file...")
     if not os.path.exists(INDEX_FILE_PATH):
-        print(f"[-] Error: '{INDEX_FILE_PATH}' not found.")
-        exit()
+        success = download_icecat_index(USERNAME, PASSWORD, INDEX_FILE_PATH)
+        if not success:
+            print(f"[-] Error: '{INDEX_FILE_PATH}' could not be downloaded. Aborting.")
+            exit(1)
 
     rows_index = []
     with gzip.open(INDEX_FILE_PATH, mode="rt", encoding="utf-8") as f:
@@ -306,9 +375,9 @@ if __name__ == "__main__":
         else:
             unmatched_queue.append(a)
             mpn_err = a.get("merchant_product_id", a.get("mpn", "N/A"))
-            print(f" [!] Nessun match Icecat trovato per MPN: {mpn_err} | Nome: {a.get('product_name')[:50]}")
+            print(f" [!] No Icecat match found for MPN: {mpn_err} | Name: {a.get('product_name')[:50]}")
 
-    print(f"\n[+] RISULTATO MATCHING: {len(matched_queue)} Icecat | {len(unmatched_queue)} Solo Awin.")
+    print(f"\n[+] MATCHING RESULT: {len(matched_queue)} Icecat | {len(unmatched_queue)} Awin Only.")
 
     processed_awin_mpns = set()
     if os.path.exists(OUTPUT_PARQUET_PATH):
@@ -316,7 +385,7 @@ if __name__ == "__main__":
             existing_df = pd.read_parquet(OUTPUT_PARQUET_PATH)
             if "awin_mpn" in existing_df.columns:
                 processed_awin_mpns = set(existing_df["awin_mpn"].dropna().astype(str))
-            print(f"[+] File Parquet esistente. Salto {len(processed_awin_mpns)} prodotti Awin già elaborati.")
+            print(f"[+] Existing Parquet file found. Skipping {len(processed_awin_mpns)} Awin products already processed.")
         except Exception as e:
             pass
 
@@ -326,7 +395,7 @@ if __name__ == "__main__":
     session.mount("https://",
                   HTTPAdapter(max_retries=Retry(total=5, backoff_factor=1, status_forcelist=[500, 502, 503, 504])))
 
-    print(f"\n[2] Elaborazione e download dei dati XML in memoria...")
+    print(f"\n[2] Processing and downloading XML data into memory...")
     processed_count = 0
     new_rows_list = []
     xml_memory_cache = {}
@@ -343,7 +412,7 @@ if __name__ == "__main__":
 
         if file_name in xml_memory_cache:
             print(
-                f" [~] Clone in memoria per XML: {file_name} -> Riga creata per: {awin_row.get('product_name', '?')[:35]}")
+                f" [~] Memory clone for XML: {file_name} -> Row created for: {awin_row.get('product_name', '?')[:35]}")
             df_laptop_base = xml_memory_cache[file_name].copy()
         else:
             url = f"https://data.icecat.biz/export/freexml/IT/{file_name}"
@@ -358,9 +427,9 @@ if __name__ == "__main__":
                             df_parsed["Year"] = item["Year"]
                             xml_memory_cache[file_name] = df_parsed.copy()
                             df_laptop_base = df_parsed.copy()
-                            print(f" -> [SCARICATO] {file_name} | {awin_row.get('product_name', '?')[:35]}")
+                            print(f" -> [DOWNLOADED] {file_name} | {awin_row.get('product_name', '?')[:35]}")
                         else:
-                            print(f" [!] XML Vuoto o non valido: {file_name}")
+                            print(f" [!] Empty or invalid XML: {file_name}")
                         success = True
                         time.sleep(random.uniform(0.5, 1.2))
                     elif response.status_code == 429:
@@ -378,12 +447,12 @@ if __name__ == "__main__":
             awin_title = awin_row.get("product_name", "")
             overrides = extract_overrides_from_title(awin_title)
 
-            # Applica Overrides
+            # Apply Overrides
             if overrides["ram"]: df_final_row["RAM"] = overrides["ram"]
             if overrides["storage"]: df_final_row["Storage"] = overrides["storage"]
             if overrides["gpu"]: df_final_row["GPU"] = overrides["gpu"]
 
-            # --- FORZA L'IMMAGINE AWIN ---
+            # --- FORCE AWIN IMAGE ---
             awin_image = awin_row.get("merchant_image_url")
             if pd.notna(awin_image) and str(awin_image).strip() != "":
                 df_final_row["Images"] = str(awin_image).strip()
@@ -392,6 +461,7 @@ if __name__ == "__main__":
             df_final_row["awin_mpn"] = awin_mpn
             df_final_row["awin_product_name"] = awin_title
             df_final_row["awin_price"] = awin_row.get("search_price")
+            df_final_row["awin_old_price"]= awin_row.get("product_price_old")
             df_final_row["awin_currency"] = awin_row.get("currency")
             df_final_row["awin_url"] = awin_row.get("aw_deep_link")
             df_final_row["awin_delivery_cost"] = awin_row.get("delivery_cost")
@@ -404,7 +474,7 @@ if __name__ == "__main__":
 
     # --- PROCESS UNMATCHED (ONLY AWIN) LAPTOPS ---
     if unmatched_queue:
-        print(f"\n[2b] Recupero portatili senza Icecat usando il titolo Awin...")
+        print(f"\n[2b] Retrieving laptops without Icecat using Awin title...")
         for awin_row in unmatched_queue:
             awin_mpn = str(awin_row.get("merchant_product_id", awin_row.get("mpn", "")))
 
@@ -413,7 +483,7 @@ if __name__ == "__main__":
             awin_title = awin_row.get("product_name", "")
             awin_image = awin_row.get("merchant_image_url")
 
-            # Creiamo la riga usando merchant_image_url per "Images"
+            # Create the row using merchant_image_url for "Images"
             df_final_row = pd.DataFrame([{
                 "xml_id": "NO_ICECAT",
                 "Year": None,
@@ -442,6 +512,7 @@ if __name__ == "__main__":
             df_final_row.at[0, "awin_mpn"] = awin_mpn
             df_final_row.at[0, "awin_product_name"] = awin_title
             df_final_row.at[0, "awin_price"] = awin_row.get("search_price")
+            df_final_row.at[0, "awin_old_price"] = awin_row.get("product_price_old")
             df_final_row.at[0, "awin_currency"] = awin_row.get("currency")
             df_final_row.at[0, "awin_url"] = awin_row.get("merchant_deep_link", awin_row.get("aw_deep_link"))
             df_final_row.at[0, "awin_delivery_cost"] = awin_row.get("delivery_cost")
@@ -451,11 +522,11 @@ if __name__ == "__main__":
             new_rows_list.append(df_final_row[cols])
             processed_awin_mpns.add(awin_mpn)
             processed_count += 1
-            print(f" -> [SOLO AWIN] Aggiunto usando estrazione titolo: {awin_mpn} | {awin_title[:35]}")
+            print(f" -> [AWIN ONLY] Added using title extraction: {awin_mpn} | {awin_title[:35]}")
 
     # --- FINAL SAVE ---
     if new_rows_list:
-        print("\n[3] Salvataggio dei dati in Parquet...")
+        print("\n[3] Saving data to Parquet...")
         df_new_batch = pd.concat(new_rows_list, ignore_index=True)
 
         if os.path.exists(OUTPUT_PARQUET_PATH):
@@ -472,6 +543,6 @@ if __name__ == "__main__":
         df_final.to_csv(csv_path, index=False)
 
         print(
-            f"[+] Operazione completata. Salvate/Aggiornate {processed_count} specifiche in '{OUTPUT_PARQUET_PATH}' e in CSV.")
+            f"[+] Operation completed. Saved/Updated {processed_count} specifications in '{OUTPUT_PARQUET_PATH}' and in CSV.")
     else:
-        print("\n[+] Nessuna nuova riga da salvare.")
+        print("\n[+] No new rows to save.")

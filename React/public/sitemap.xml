@@ -84,4 +84,67 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Semantic Search Queries (Italian) -->
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=miglior+pc+portatile+per+studenti&amp;lang=it</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=laptop+per+programmare&amp;lang=it</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=miglior+computer+per+video+editing&amp;lang=it</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=laptop+da+gaming+economico&amp;lang=it</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=notebook+leggero+da+viaggio&amp;lang=it</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Semantic Search Queries (English) -->
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=best+laptop+for+students&amp;lang=en</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=laptop+for+programming&amp;lang=en</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=best+computer+for+video+editing&amp;lang=en</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=cheap+gaming+laptop&amp;lang=en</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://findyourlaptop.onrender.com/?q=lightweight+travel+laptop&amp;lang=en</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

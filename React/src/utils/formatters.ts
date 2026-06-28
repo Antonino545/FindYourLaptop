@@ -74,9 +74,59 @@ export const formatCPUName = (cpu: string): string => {
         }).join(' ').replace('Snapdragon', 'Qualcomm Snapdragon');
     }
 
-    return cpu
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    // Fallback: apply global replacements for messy multi-CPU strings using non-duplicating patterns
+    s = s.replace(/\b(?:intel\s+core\s+ultra\s+)?iu([3579])-?(\w+)\b/g, (_, gen, model) => {
+        return `intel core ultra ${gen} ${model}`;
+    });
+    s = s.replace(/\b(?:intel\s+core\s+ultra\s+)?iu([3579])\b/g, (_, gen) => {
+        return `intel core ultra ${gen}`;
+    });
+    s = s.replace(/\b(?:intel\s+core\s+)?i([3579])-?(\w+)\b/g, (_, gen, model) => {
+        return `intel core i${gen} ${model}`;
+    });
+    s = s.replace(/\b(?:intel\s+core\s+)?i([3579])\b/g, (_, gen) => {
+        return `intel core i${gen}`;
+    });
+    s = s.replace(/\b(?:amd\s+ryzen\s+)?r([3579])-?(\w+)\b/g, (_, gen, model) => {
+        return `amd ryzen ${gen} ${model}`;
+    });
+    s = s.replace(/\b(?:amd\s+ryzen\s+)?r([3579])\b/g, (_, gen) => {
+        return `amd ryzen ${gen}`;
+    });
+    s = s.replace(/\b(?:intel\s+)?xeon-?(\w+)?\b/g, (_, model) => {
+        return `intel xeon ${model || ""}`.trim();
+    });
+    s = s.replace(/\b(?:intel\s+)?celeron-?(\w+)?\b/g, (_, model) => {
+        return `intel celeron ${model || ""}`.trim();
+    });
+    s = s.replace(/\b(?:intel\s+)?pentium-?(\w+)?\b/g, (_, model) => {
+        return `intel pentium ${model || ""}`.trim();
+    });
+    s = s.replace(/\b(?:amd\s+)?athlon-?(\w+)?\b/g, (_, model) => {
+        return `amd athlon ${model || ""}`.trim();
+    });
+
+    return s
+        .split(/[\s-]+/)
+        .map(word => {
+            if (!word) return "";
+            if (/^[ir][3579]$/i.test(word)) {
+                return word.charAt(0).toLowerCase() + word.slice(1);
+            }
+            const lower = word.toLowerCase();
+            if (["intel", "core", "ultra", "amd", "ryzen", "apple", "plus", "xeon", "celeron", "pentium", "athlon", "snapdragon"].includes(lower)) {
+                if (lower === "amd") return "AMD";
+                return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            }
+            if (/[a-zA-Z]/.test(word) && /\d/.test(word)) {
+                return word.toUpperCase();
+            }
+            if (/^[a-zA-Z]{1,2}$/.test(word) && !["co", "de", "la", "in", "to", "at"].includes(lower)) {
+                return word.toUpperCase();
+            }
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        })
+        .filter(Boolean)
         .join(' ');
 };
 

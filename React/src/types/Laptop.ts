@@ -18,6 +18,7 @@ export interface Laptop {
   Touchscreen: boolean;
   Category: string;
   Price: number;
+  OldPrice?: number;
   Store: string;
   Product_code: string;
   Affiliate_link: string;

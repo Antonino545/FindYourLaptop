@@ -147,6 +147,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
                 {/* Feedback Textarea */}
                 <div>
                     <textarea
+                        id="feedback-textarea"
+                        name="feedback-text"
+                        aria-label={t('feedbackPlaceholder')}
                         value={feedbackText}
                         onChange={(e) => setFeedbackText(e.target.value)}
                         placeholder={t('feedbackPlaceholder')}

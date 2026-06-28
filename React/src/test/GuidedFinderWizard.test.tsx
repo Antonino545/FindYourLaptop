@@ -101,16 +101,16 @@ describe('GuidedFinderWizard', () => {
     renderWizard({ searchMode: 'semantic', semanticQuery: 'laptop' }) // 6 chars
 
     // triggerSearch CTA button should not be visible
-    expect(screen.queryByRole('button', { name: /trova|find|buscar|trouver|suchen/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /cerca portatili|search laptops|buscar portátiles|rechercher des ordinateurs|laptops suchen/i })).not.toBeInTheDocument()
   })
 
   it('shows the CTA button when semantic query is long enough (>= 10 chars)', async () => {
     renderWizard({ searchMode: 'semantic', semanticQuery: 'laptop gaming potente' }) // >10 chars
 
-    // CTA button renders something like "Trova N portatili →"
+    // CTA button renders something like "Cerca portatili →"
     await waitFor(() => {
       const buttons = screen.getAllByRole('button')
-      const cta = buttons.find(b => /trova|find my|buscar|trouver|finde/i.test(b.textContent ?? ''))
+      const cta = buttons.find(b => /cerca portatili|search laptops|buscar portátiles|rechercher des ordinateurs|laptops suchen|perfeziona|refine results|refinar|affiner les|ergebnisse verfeinern/i.test(b.textContent ?? ''))
       expect(cta).toBeInTheDocument()
     })
   })
@@ -130,7 +130,7 @@ describe('GuidedFinderWizard', () => {
     })
 
     const buttons = screen.getAllByRole('button')
-    const cta = buttons.find(b => /trova|find my|buscar|trouver|finde/i.test(b.textContent ?? ''))
+    const cta = buttons.find(b => /cerca portatili|search laptops|buscar portátiles|rechercher des ordinateurs|laptops suchen|perfeziona|refine results|refinar|affiner les|ergebnisse verfeinern/i.test(b.textContent ?? ''))
     expect(cta).toBeInTheDocument()
   })
 
@@ -144,7 +144,7 @@ describe('GuidedFinderWizard', () => {
 
     await waitFor(() => {
       const buttons = screen.getAllByRole('button')
-      const cta = buttons.find(b => /trova|find my|buscar|trouver|finde/i.test(b.textContent ?? ''))
+      const cta = buttons.find(b => /cerca portatili|search laptops|buscar portátiles|rechercher des ordinateurs|laptops suchen|perfeziona|refine results|refinar|affiner les|ergebnisse verfeinern/i.test(b.textContent ?? ''))
       if (cta) {
         fireEvent.click(cta)
         expect(trigger).toHaveBeenCalledTimes(1)
@@ -152,6 +152,28 @@ describe('GuidedFinderWizard', () => {
         // CTA not yet rendered — test environment constraint
         expect(true).toBe(true)
       }
+    })
+  })
+
+  it('calls setSemanticQuery and triggerSearch after a delay when a search suggestion is clicked', async () => {
+    const setQuery = vi.fn()
+    const trigger = vi.fn()
+    renderWizard({
+      searchMode: 'semantic',
+      setSemanticQuery: setQuery,
+      triggerSearch: trigger,
+    })
+
+    const suggestionBtns = screen.getAllByRole('button', { name: /gaming per ufficio|gaming for office/i })
+    expect(suggestionBtns.length).toBeGreaterThan(0)
+    const suggestionBtn = suggestionBtns[0]
+
+    fireEvent.click(suggestionBtn)
+
+    expect(setQuery).toHaveBeenCalledWith(expect.stringMatching(/laptop da gaming utilizzabile in ufficio|gaming laptop that I can use in office/i))
+
+    await waitFor(() => {
+      expect(trigger).toHaveBeenCalled()
     })
   })
 })

@@ -54,6 +54,7 @@ export interface GuidedFinderWizardProps {
     setSearchMode: (mode: SearchMode) => void;
     triggerSearch: () => void;
     loading: boolean;
+    hasSearched?: boolean;
     osOptions: FilterOption[];
     ramOptions: NumericFilterOption[];
     storageOptions: FilterOption[];

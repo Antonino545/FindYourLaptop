@@ -4,11 +4,11 @@ import type { Laptop } from '../types/Laptop';
 import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByAdvanced, filterLaptopsByBudget } from '../utils/laptopApi';
 import BudgetSelector from './BudgetSelector';
 import AdvancedFiltersPanel from './GuidedFinderWizard/AdvancedFiltersPanel';
-import IntentSummary from './GuidedFinderWizard/IntentSummary';
 import SearchCta from './GuidedFinderWizard/SearchCta';
 import SearchModeSection from './GuidedFinderWizard/SearchModeSection';
-import { detectSemanticFilters, getDetectedTagLabels } from './GuidedFinderWizard/semanticQuery';
+import { detectSemanticFilters, getDetectedTags, detectBudgetFilter, stripBudgetFromQuery, stripFilterFromQuery } from './GuidedFinderWizard/semanticQuery';
 import type { GuidedFinderWizardProps } from './GuidedFinderWizard/types';
+import { getDisplayValue } from '../lib/displayMaps';
 
 const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     selectedCategories,
@@ -22,6 +22,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     setSearchMode,
     triggerSearch,
     loading,
+    hasSearched = false,
     osOptions,
     ramOptions,
     storageOptions,
@@ -39,6 +40,93 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     const [placeholderIndex, setPlaceholderIndex] = useState(0);
     const [liveCount, setLiveCount] = useState<number | null>(null);
     const [isCounting, setIsCounting] = useState(false);
+
+    const [removedTagIds, setRemovedTagIds] = useState<string[]>([]);
+    const [manuallyAddedTags, setManuallyAddedTags] = useState<Array<{ id: string; label: string; emoji: string }>>([]);
+
+    useEffect(() => {
+        if (!semanticQuery.trim()) {
+            setRemovedTagIds([]);
+            setManuallyAddedTags([]);
+        }
+    }, [semanticQuery]);
+
+    // Parse detected tags dynamically
+    const detectedTagsRaw = getDetectedTags(semanticQuery);
+    const parsedDetectedTags = detectedTagsRaw.map(tag => {
+        const match = tag.label.match(/^([^\p{L}\p{N}\s]+)\s+(.+)$/u);
+        const emoji = match ? match[1] : '';
+        const label = match ? match[2] : tag.label;
+        const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        return { id, label, emoji };
+    });
+
+    const activeTags = [
+        ...parsedDetectedTags.filter(tag => !removedTagIds.includes(tag.id)),
+        ...manuallyAddedTags
+    ].filter((tag, index, self) => self.findIndex(t => t.id === tag.id) === index);
+
+    const handleRemoveTag = (tagId: string) => {
+        setRemovedTagIds(prev => [...prev, tagId]);
+        setManuallyAddedTags(prev => prev.filter(t => t.id !== tagId));
+    };
+
+    const handleAddTag = (tag: { id: string; label: string; emoji: string }) => {
+        setRemovedTagIds(prev => prev.filter(id => id !== tag.id));
+        setManuallyAddedTags(prev => [...prev, tag]);
+    };
+
+    const handleSearchSubmit = () => {
+        const btn = document.getElementById('find-laptop-button');
+        if (btn) {
+            btn.setAttribute('data-active-tags', JSON.stringify(activeTags.map(t => t.label)));
+        }
+        triggerSearch();
+    };
+
+    const filterLabel = (filterType: string, value: string) => {
+        if (filterType === 'budgetMax') return `Max Budget: ${value}€`;
+        if (filterType === 'os') return getDisplayValue('os', value, t);
+        if (filterType === 'ram') return `${value}GB RAM`;
+        if (filterType === 'storage') return value.toUpperCase();
+        if (filterType === 'processor') return value.replace('ryzen', 'Ryzen ').replace(/^i/, 'Intel i');
+        if (filterType === 'gpuType') return value === 'dedicated' ? 'Dedicated GPU' : 'Integrated GPU';
+        return value.charAt(0).toUpperCase() + value.slice(1);
+    };
+
+    const activeFilters = [
+        ...Object.entries({
+            os: filters.os,
+            ram: filters.ram,
+            storage: filters.storage,
+            processor: filters.processor,
+            brand: filters.brand,
+            gpuType: filters.gpuType
+        })
+        .filter(([, value]) => value)
+        .map(([type, value]) => ({
+            type,
+            value,
+            label: filterLabel(type, value)
+        })),
+        ...(filters.budget.max < 3000 ? [{
+            type: 'budgetMax',
+            value: filters.budget.max.toString(),
+            label: `Max Budget: ${filters.budget.max}€`
+        }] : [])
+    ];
+
+    const handleRemoveFilter = (filterType: string, value: string) => {
+        if (filterType === 'budgetMax') {
+            handleBudgetChange('max', '3000');
+            const newQuery = stripBudgetFromQuery(semanticQuery);
+            setSemanticQuery(newQuery);
+        } else {
+            handleFilterChange(filterType, '');
+            const newQuery = stripFilterFromQuery(semanticQuery, filterType, value);
+            setSemanticQuery(newQuery);
+        }
+    };
 
     const isIntentValid = searchMode === 'semantic'
         ? semanticQuery.trim().length > 0
@@ -75,7 +163,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
                 if (searchMode === 'semantic') {
                     const finalQuery = semanticQuery.trim() || 'laptop';
-                    laptops = await fetchLaptopsSemantic(finalQuery, filters, getDetectedTagLabels(semanticQuery));
+                    laptops = await fetchLaptopsSemantic(finalQuery, filters, activeTags.map(t => t.label));
                     laptops = filterLaptopsByAdvanced(laptops, filters);
                 } else if (selectedCategories.primary) {
                     laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);
@@ -110,7 +198,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         selectedCategories.primary,
         selectedCategories.secondary,
         filters,
-        isProgressiveVisible
+        isProgressiveVisible,
+        removedTagIds,
+        manuallyAddedTags
     ]);
 
     useEffect(() => {
@@ -123,13 +213,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
             event.preventDefault();
             if (isProgressiveVisible && (liveCount === null || liveCount > 0)) {
-                triggerSearch();
+                handleSearchSubmit();
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isProgressiveVisible, liveCount, triggerSearch]);
+    }, [isProgressiveVisible, liveCount, handleSearchSubmit]);
 
     useEffect(() => {
         const textarea = textareaRef.current;
@@ -163,6 +253,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                 handleFilterChange(filterType, value);
             }
         }
+
+        const detectedBudget = detectBudgetFilter(semanticQuery);
+        if (detectedBudget !== null && detectedBudget !== filters.budget.max) {
+            handleBudgetChange('max', detectedBudget.toString());
+        } else if (detectedBudget === null && !semanticQuery.trim() && filters.budget.max !== 3000) {
+            handleBudgetChange('max', '3000');
+        }
     }, [
         semanticQuery,
         searchMode,
@@ -172,7 +269,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         filters.processor,
         filters.brand,
         filters.gpuType,
-        handleFilterChange
+        filters.budget.max,
+        handleFilterChange,
+        handleBudgetChange
     ]);
 
     useEffect(() => {
@@ -210,16 +309,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         || filters.feature !== ''
         || filters.store !== '';
 
-    const handleAdvancedSearchClick = (event: React.MouseEvent) => {
-        event.preventDefault();
-        setShowAdvancedSpecs(true);
-        setTimeout(() => {
-            advancedFiltersRef.current?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }, 150);
-    };
+
 
     return (
         <div className="w-full max-w-xl md:max-w-3xl lg:max-w-4xl mx-auto py-8 sm:py-8 mobile:py-4 px-4 min-h-screen md:min-h-0 flex flex-col justify-start">
@@ -235,18 +325,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     textareaRef={textareaRef}
                     selectedCategories={selectedCategories}
                     handleCategorySelect={handleCategorySelect}
-                    onAdvancedSearchClick={handleAdvancedSearchClick}
+                    detectedTags={activeTags}
+                    onRemoveTag={handleRemoveTag}
+                    onAddTag={handleAddTag}
+                    onSubmit={handleSearchSubmit}
+                    activeFilters={activeFilters}
+                    onRemoveFilter={handleRemoveFilter}
                 />
-
-                {searchMode === 'semantic' && isBudgetVisible && (
-                    <IntentSummary
-                        language={language}
-                        t={t}
-                        semanticQuery={semanticQuery}
-                        filters={filters}
-                        handleFilterChange={handleFilterChange}
-                    />
-                )}
 
                 <div
                     className={`transition-all duration-300 ease-out transform ${
@@ -294,7 +379,8 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     isCounting={isCounting}
                     loading={loading}
                     resetSpecs={resetSpecs}
-                    triggerSearch={triggerSearch}
+                    triggerSearch={handleSearchSubmit}
+                    hasSearched={hasSearched}
                 />
             </div>
         </div>
