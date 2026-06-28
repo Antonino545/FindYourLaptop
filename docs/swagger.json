@@ -1,0 +1,172 @@
+{
+  "definitions": {
+    "FeedbackRequest": {
+      "properties": {
+        "feedback": {
+          "description": "Feedback text detail.",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "feedbackReason": {
+          "description": "Categorized reason.",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "filters": {
+          "description": "Active filters.",
+          "type": "object"
+        },
+        "query": {
+          "description": "The user query string.",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "results": {
+          "description": "Displayed results subset.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "searchMode": {
+          "description": "Search mode.",
+          "enum": [
+            "classic",
+            "semantic"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "feedback"
+      ]
+    },
+    "SemanticSearchRequest": {
+      "properties": {
+        "filters": {
+          "description": "Spec filters (budget, OS, RAM, etc.).",
+          "type": "object"
+        },
+        "lang": {
+          "default": "en",
+          "description": "ISO language code for explanations.",
+          "enum": [
+            "en",
+            "it",
+            "es",
+            "fr",
+            "de"
+          ],
+          "type": "string"
+        },
+        "query": {
+          "description": "The natural language search query.",
+          "maxLength": 500,
+          "type": "string"
+        },
+        "tags": {
+          "description": "Feature tags.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "developer@example.com",
+      "responsibleDeveloper": "Developer",
+      "responsibleOrganization": "FindYourLaptop Team",
+      "url": "https://github.com/Antonino54/FindYourLaptop"
+    },
+    "description": "API for FindYourLaptop, an intelligent laptop recommendation system. Includes endpoints for classified laptop categories, semantic search powered by sentence transformers, and feedback recording.",
+    "title": "FindYourLaptop API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/ClassifiedLaptop/{name}": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The name of the laptop category (e.g. gaming, office, creative).",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON array of classified laptops."
+          },
+          "400": {
+            "description": "Invalid category name."
+          },
+          "503": {
+            "description": "Dataset not loaded."
+          }
+        },
+        "summary": "Get classified laptops by category name."
+      }
+    },
+    "/SemanticSearch": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SemanticSearchRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ranked array of matching laptops."
+          },
+          "400": {
+            "description": "Validation or parameter error."
+          },
+          "503": {
+            "description": "Search engine unavailable."
+          }
+        },
+        "summary": "Perform a semantic search for laptops using natural language."
+      }
+    },
+    "/SubmitFeedback": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FeedbackRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feedback recorded successfully."
+          },
+          "400": {
+            "description": "Validation or parameter error."
+          }
+        },
+        "summary": "Submit user search feedback and save it persistently."
+      }
+    }
+  },
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "swagger": "2.0"
+}
