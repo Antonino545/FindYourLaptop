@@ -19,6 +19,7 @@ import type { Laptop } from './types/Laptop';
 import GuidedFinderWizard from './components/GuidedFinderWizard';
 import LoadingSpinner from './components/LoadingSpinner';
 import SEOContent from './components/SEOContent';
+import ScrollToTop from './components/ui/ScrollToTop';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -377,6 +378,7 @@ function MainApp() {
                         handleToggleCompare={handleToggleCompare}
                     />
                 )}
+                <ScrollToTop />
             </BrowserRouter>
         </>
     );

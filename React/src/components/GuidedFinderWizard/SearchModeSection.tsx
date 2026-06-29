@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Monitor, Search, ArrowUp } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Monitor, Search, ArrowUp, Mic, MicOff } from 'lucide-react';
 import CategorySelector from '../CategorySelector';
 import { PLACEHOLDERS, toSupportedLanguage } from './constants';
 import type { SearchMode, SelectedCategories } from './types';
@@ -47,6 +47,21 @@ const ALL_TAGS = [
     { id: 'professional', label: 'Professional', emoji: '💼' },
     { id: 'everyday', label: 'Everyday', emoji: '☕' }
 ];
+
+const KEYWORD_MAP: Record<string, string[]> = {
+    gaming: ['gaming', 'gioco', 'giocare', 'games', 'game', 'play', 'graphics', 'grafica', 'scheda video', 'gpu'],
+    'dev-cad': ['dev', 'cad', 'developer', 'programmare', 'programmazione', 'coding', 'code', 'compilare', 'compilazione', 'sviluppo', 'matlab', 'autocad'],
+    'design-editing': ['design', 'editing', 'grafica', 'foto', 'video', 'rendering', 'photoshop', 'illustrator', 'premiere', 'montaggio'],
+    'office-business': ['office', 'business', 'ufficio', 'lavoro', 'documenti', 'work', 'excel', 'word', 'powerpoint', 'pdf'],
+    study: ['study', 'studio', 'studiare', 'scuola', 'università', 'school', 'university', 'college', 'homework', 'lezioni', 'slide'],
+    'travel-battery': ['travel', 'battery', 'viaggio', 'viaggiare', 'batteria', 'autonomia', 'leggero', 'portabile', 'lightweight', 'peso', 'sottile'],
+    'media-entertainment': ['media', 'entertainment', 'netflix', 'film', 'serie', 'streaming', 'youtube', 'musica', 'music', 'video', 'schermo'],
+    'budget-friendly': ['budget', 'friendly', 'economico', 'risparmio', 'cheap', 'prezzo basso', 'low price', 'sotto', 'risparmiare'],
+    'high-performance': ['high', 'performance', 'prestazioni', 'potente', 'veloce', 'powerful', 'fast', 'heavy', 'i7', 'i9', 'ryzen', 'compilation'],
+    'touch-2-in-1': ['touch', '2-in-1', '2in1', 'convertibile', 'convertible', 'schermo touch', 'penna', 'pen', 'tavoletta'],
+    professional: ['professional', 'professionale', 'business professional', 'professionisti', 'lavoro'],
+    everyday: ['everyday', 'quotidiano', 'giorno', 'casa', 'home', 'navigare', 'browser', 'web', 'social', 'facebook', 'instagram', 'mail']
+};
 
 const suggestionsByLanguage: Record<string, Array<{ emoji: string; query: string; label: string }>> = {
     it: [
@@ -117,6 +132,93 @@ const SearchModeSection = ({
     );
     const suggestions = suggestionsByLanguage[supportedLanguage] || suggestionsByLanguage['en'];
 
+    const [isListening, setIsListening] = useState(false);
+    const [speechSupported, setSpeechSupported] = useState(false);
+    const recognitionRef = useRef<any>(null);
+
+    useEffect(() => {
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        setSpeechSupported(!!SpeechRecognition);
+    }, []);
+
+    const getSpeechLocale = (lang: string) => {
+        switch (lang) {
+            case 'it': return 'it-IT';
+            case 'es': return 'es-ES';
+            case 'fr': return 'fr-FR';
+            case 'de': return 'de-DE';
+            default: return 'en-US';
+        }
+    };
+
+    const toggleListening = () => {
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        if (!SpeechRecognition) return;
+
+        if (isListening) {
+            if (recognitionRef.current) {
+                recognitionRef.current.stop();
+            }
+            setIsListening(false);
+        } else {
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = getSpeechLocale(language);
+
+            recognition.onstart = () => {
+                setIsListening(true);
+            };
+
+            recognition.onresult = (event: any) => {
+                const transcript = event.results[0][0].transcript;
+                if (transcript) {
+                    setSemanticQuery(semanticQuery ? `${semanticQuery.trim()} ${transcript}` : transcript);
+                }
+            };
+
+            recognition.onerror = (event: any) => {
+                console.error('Speech recognition error:', event.error);
+                setIsListening(false);
+            };
+
+            recognition.onend = () => {
+                setIsListening(false);
+            };
+
+            recognitionRef.current = recognition;
+            recognition.start();
+        }
+    };
+
+    useEffect(() => {
+        return () => {
+            if (recognitionRef.current) {
+                recognitionRef.current.stop();
+            }
+        };
+    }, []);
+
+    const suggestedTags = (() => {
+        if (!semanticQuery.trim() || semanticQuery.length < 2) return [];
+        const queryLower = semanticQuery.toLowerCase();
+        const words = queryLower.split(/\s+/).filter(w => w.length >= 2);
+        
+        return ALL_TAGS.filter(tag => {
+            const isActive = detectedTags.some(active => active.id === tag.id);
+            if (isActive) return false;
+            
+            if (tag.label.toLowerCase().includes(queryLower) || tag.id.toLowerCase().includes(queryLower)) {
+                return true;
+            }
+            
+            const keywords = KEYWORD_MAP[tag.id] || [];
+            return keywords.some(keyword => 
+                words.some(word => keyword.includes(word) || word.includes(keyword))
+            );
+        });
+    })();
+
     return (
         <div className="space-y-4">
             <div className="text-center">
@@ -163,89 +265,136 @@ const SearchModeSection = ({
 
             {searchMode === 'semantic' ? (
                 <div className="space-y-4">
-                    <div className="grid grid-cols-[auto_1fr_auto] items-end bg-[#1e1e2e]/60 border border-[#313244]/80 focus-within:border-[#cba6f7]/80 rounded-[20px] px-4 py-3 shadow-inner focus-within:shadow-[0_0_20px_rgba(203,166,247,0.08)] transition-all duration-300 backdrop-blur-md">
-                        <div className="shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] mb-1">
-                            <Search className="w-5 h-5" />
-                        </div>
-                        <textarea
-                            ref={textareaRef}
-                            id="semantic-search-textarea"
-                            name="semantic-query"
-                            aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
-                            rows={1}
-                            maxLength={500}
-                            className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
-                            placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
-                            value={semanticQuery}
-                            onChange={(event) => setSemanticQuery(event.target.value)}
-                        />
-                        <div className="flex items-center gap-1.5 mb-0.5 shrink-0">
-                            {semanticQuery && (
+                    <div className="relative w-full">
+                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-[#1e1e2e]/60 border border-[#313244]/80 focus-within:border-[#cba6f7]/80 rounded-[20px] px-4 py-3 shadow-inner focus-within:shadow-[0_0_20px_rgba(203,166,247,0.08)] transition-all duration-300 backdrop-blur-md">
+                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] mb-1">
+                                <Search className="w-5 h-5" />
+                            </div>
+                            <textarea
+                                ref={textareaRef}
+                                id="semantic-search-textarea"
+                                name="semantic-query"
+                                aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
+                                rows={1}
+                                maxLength={500}
+                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
+                                placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
+                                value={semanticQuery}
+                                onChange={(event) => setSemanticQuery(event.target.value)}
+                            />
+                            <div className="flex items-center gap-1.5 mb-0.5 shrink-0">
+                                {speechSupported && (
+                                    <button
+                                        onClick={toggleListening}
+                                        className={`p-1.5 rounded-full transition-all duration-300 cursor-pointer border-0 flex items-center justify-center shrink-0 w-[28px] h-[28px] ${
+                                            isListening
+                                                ? 'bg-[#f38ba8]/20 text-[#f38ba8] border border-[#f38ba8]/45 shadow-[0_0_12px_rgba(243,139,168,0.35)] animate-pulse'
+                                                : 'text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244]/80'
+                                        }`}
+                                        type="button"
+                                        aria-label={isListening ? "Stop listening" : "Start voice search"}
+                                        title={isListening ? "Stop listening" : "Start voice search"}
+                                    >
+                                        {isListening ? <MicOff className="w-4 h-4 text-[#f38ba8]" /> : <Mic className="w-4 h-4" />}
+                                    </button>
+                                )}
+                                {semanticQuery && (
+                                    <button
+                                        onClick={() => setSemanticQuery('')}
+                                        className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#313244]/80 transition-all hover:rotate-90 cursor-pointer border-0"
+                                        type="button"
+                                        aria-label="Clear search"
+                                    >
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                )}
                                 <button
-                                    onClick={() => setSemanticQuery('')}
-                                    className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#313244]/80 transition-all hover:rotate-90 cursor-pointer border-0"
+                                    onClick={onSubmit}
+                                    className="rounded-full p-1.5 bg-[#cba6f7] text-[#1e1e2e] hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
                                     type="button"
-                                    aria-label="Clear search"
+                                    aria-label="Submit search"
                                 >
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
+                                    <ArrowUp className="w-4 h-4" />
                                 </button>
-                            )}
-                            <button
-                                onClick={onSubmit}
-                                className="rounded-full p-1.5 bg-[#cba6f7] text-[#1e1e2e] hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
-                                type="button"
-                                aria-label="Submit search"
-                            >
-                                <ArrowUp className="w-4 h-4" />
-                            </button>
+                            </div>
                         </div>
+                        {/* Live Tag Suggestions Panel */}
+                        {suggestedTags.length > 0 && (
+                            <div className="w-full mt-3 bg-[#181825]/45 border border-[#313244]/60 rounded-2xl p-2.5 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
+                                <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                                    {language === 'it' ? 'Aggiungi Tag Correlati' : language === 'es' ? 'Añadir Etiquetas Relacionadas' : language === 'fr' ? 'Ajouter des Tags Associés' : language === 'de' ? 'Relevante Tags hinzufügen' : 'Add Related Tags'}
+                                </div>
+                                <div className="flex flex-wrap gap-2 p-1.5 max-h-36 overflow-y-auto scrollbar-thin">
+                                    {suggestedTags.map(tag => (
+                                        <button
+                                            key={tag.id}
+                                            type="button"
+                                            onClick={() => {
+                                                onAddTag(tag);
+                                                textareaRef.current?.focus();
+                                            }}
+                                            className="px-3 py-1.5 rounded-xl bg-[#313244]/60 border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] hover:text-[#cba6f7] transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                        >
+                                            <span>{tag.emoji}</span>
+                                            <span>{tag.label}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     <div className="flex justify-start items-center px-2 select-none mt-2">
                         <span className="text-[#a6adc8] text-xs font-semibold">{semanticQuery.length}/500</span>
                     </div>
 
-                    <div className="relative">
+                    <div>
                         <IntentChips
                             detectedTags={detectedTags}
                             onRemoveTag={onRemoveTag}
                             onAddTag={() => setShowAddTagDropdown(true)}
                             activeFilters={activeFilters}
                             onRemoveFilter={onRemoveFilter}
-                        />
-                        {showAddTagDropdown && (
-                            <>
-                                <div className="fixed inset-0 z-10" onClick={() => setShowAddTagDropdown(false)} />
-                                <div className="absolute left-0 mt-1 z-20 w-56 rounded-xl border border-[#313244] bg-[#181825]/95 p-1.5 shadow-2xl backdrop-blur-md">
-                                    <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
-                                        Select tag to add
-                                    </div>
-                                    <div className="max-h-48 overflow-y-auto space-y-0.5 mt-1 scrollbar-thin">
-                                        {availableTags.map((tag) => (
-                                            <button
-                                                key={tag.id}
-                                                type="button"
-                                                onClick={() => {
-                                                    onAddTag(tag);
-                                                    setShowAddTagDropdown(false);
-                                                }}
-                                                className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
-                                            >
-                                                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
-                                                <span>{tag.label}</span>
-                                            </button>
-                                        ))}
-                                        {availableTags.length === 0 && (
-                                            <div className="px-2.5 py-2 text-xs font-medium text-[#585b70] italic">
-                                                All tags active
+                            addTagDropdown={
+                                showAddTagDropdown && (
+                                    <>
+                                        <div className="fixed inset-0 z-10" onClick={() => setShowAddTagDropdown(false)} />
+                                        <div className="absolute left-0 mt-1.5 z-20 w-56 rounded-xl border border-[#313244] bg-[#181825]/95 p-1.5 shadow-2xl backdrop-blur-md text-left">
+                                            <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                                                Select tag to add
                                             </div>
-                                        )}
-                                    </div>
-                                </div>
-                            </>
-                        )}
+                                            <div className="max-h-48 overflow-y-auto space-y-0.5 mt-1 scrollbar-thin">
+                                                {availableTags.map((tag) => (
+                                                    <button
+                                                        key={tag.id}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            onAddTag(tag);
+                                                            setShowAddTagDropdown(false);
+                                                        }}
+                                                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
+                                                    >
+                                                        {tag.emoji ? (
+                                                            <span className="text-sm select-none">{tag.emoji}</span>
+                                                        ) : (
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                                                        )}
+                                                        <span>{tag.label}</span>
+                                                    </button>
+                                                ))}
+                                                {availableTags.length === 0 && (
+                                                    <div className="px-2.5 py-2 text-xs font-medium text-[#585b70] italic">
+                                                        All tags active
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </>
+                                )
+                            }
+                        />
                     </div>
 
                     <div className="flex flex-col items-start w-full space-y-3">
