@@ -19,6 +19,7 @@ export interface IntentChipsProps {
     onAddTag: () => void;
     activeFilters?: ActiveFilter[];
     onRemoveFilter?: (type: string, value: string) => void;
+    addTagDropdown?: React.ReactNode;
 }
 
 export const IntentChips = ({
@@ -26,7 +27,8 @@ export const IntentChips = ({
     onRemoveTag,
     onAddTag,
     activeFilters = [],
-    onRemoveFilter
+    onRemoveFilter,
+    addTagDropdown
 }: IntentChipsProps) => {
     const [removingIds, setRemovingIds] = useState<string[]>([]);
 
@@ -88,7 +90,11 @@ export const IntentChips = ({
                         }`}
                     >
                         <span className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                            {tag.emoji ? (
+                                <span className="text-sm select-none">{tag.emoji}</span>
+                            ) : (
+                                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                            )}
                             <span>{tag.label}</span>
                         </span>
                         <button
@@ -118,13 +124,16 @@ export const IntentChips = ({
                     </button>
                 );
             })}
-            <button
-                type="button"
-                onClick={onAddTag}
-                className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/80 text-[#a6adc8] hover:border-[#cba6f7]/60 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
-            >
-                + Add
-            </button>
+            <div className="relative inline-block">
+                <button
+                    type="button"
+                    onClick={onAddTag}
+                    className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/80 text-[#a6adc8] hover:border-[#cba6f7]/60 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
+                >
+                    + Add
+                </button>
+                {addTagDropdown}
+            </div>
         </div>
     );
 };

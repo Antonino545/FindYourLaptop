@@ -81,6 +81,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         if (btn) {
             btn.setAttribute('data-active-tags', JSON.stringify(activeTags.map(t => t.label)));
         }
+        if (textareaRef.current) {
+            textareaRef.current.blur();
+        }
         triggerSearch();
     };
 
