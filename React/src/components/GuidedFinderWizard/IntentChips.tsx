@@ -15,22 +15,23 @@ export interface ActiveFilter {
 
 export interface IntentChipsProps {
     detectedTags: Tag[];
+    availableTags: Tag[];
     onRemoveTag: (id: string) => void;
-    onAddTag: () => void;
+    onAddTag: (tag: Tag) => void;
     activeFilters?: ActiveFilter[];
     onRemoveFilter?: (type: string, value: string) => void;
-    addTagDropdown?: React.ReactNode;
 }
 
 export const IntentChips = ({
     detectedTags,
+    availableTags,
     onRemoveTag,
     onAddTag,
     activeFilters = [],
-    onRemoveFilter,
-    addTagDropdown
+    onRemoveFilter
 }: IntentChipsProps) => {
     const [removingIds, setRemovingIds] = useState<string[]>([]);
+    const [showDropdown, setShowDropdown] = useState(false);
 
     // Clear any IDs that are no longer in detectedTags to avoid memory leaks or stale state
     useEffect(() => {
@@ -127,12 +128,51 @@ export const IntentChips = ({
             <div className="relative inline-block">
                 <button
                     type="button"
-                    onClick={onAddTag}
+                    onClick={() => setShowDropdown(prev => !prev)}
                     className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/80 text-[#a6adc8] hover:border-[#cba6f7]/60 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
                 >
                     + Add
                 </button>
-                {addTagDropdown}
+                {showDropdown && (
+                    <>
+                        <button
+                            type="button"
+                            aria-label="Close dropdown overlay"
+                            className="fixed inset-0 z-10 cursor-default bg-transparent border-0 w-full h-full"
+                            onClick={() => setShowDropdown(false)}
+                        />
+                        <div className="absolute left-0 mt-1.5 z-20 w-56 rounded-xl border border-[#313244] bg-[#181825]/95 p-1.5 shadow-2xl backdrop-blur-md text-left">
+                            <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                                Select tag to add
+                            </div>
+                            <div className="max-h-48 overflow-y-auto space-y-0.5 mt-1 scrollbar-thin">
+                                {availableTags.map((tag) => (
+                                    <button
+                                        key={tag.id}
+                                        type="button"
+                                        onClick={() => {
+                                            onAddTag(tag);
+                                            setShowDropdown(false);
+                                        }}
+                                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
+                                    >
+                                        {tag.emoji ? (
+                                            <span className="text-sm select-none">{tag.emoji}</span>
+                                        ) : (
+                                            <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+                                        )}
+                                        <span>{tag.label}</span>
+                                    </button>
+                                ))}
+                                {availableTags.length === 0 && (
+                                    <div className="px-2.5 py-2 text-xs font-medium text-[#585b70] italic">
+                                        All tags active
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </>
+                )}
             </div>
         </div>
     );

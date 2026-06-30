@@ -28,6 +28,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(base_dir, '..'))
 print("DEBUG sys.path:", sys.path)
 print("DEBUG cwd:", os.getcwd())
 try:
@@ -544,7 +545,7 @@ def SubmitFeedback():
 
 if __name__ == '__main__':
     load_dotenv()
-    port = int(os.environ.get("PORT", 5001))
+    port = int(os.environ.get("PORT", 5000))
     is_debug = os.environ.get("FLASK_DEBUG") == "1" or os.environ.get("DEBUG") == "1"
     logger.info("Starting Flask server on port %d (debug=%s)", port, is_debug)
     app.run(debug=is_debug, port=port)

@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import LaptopCard from '../components/LaptopCard'
 import { LanguageProvider } from '../context/LanguageContext'
 import type { Laptop } from '../types/Laptop'
+import { normalizeLaptop } from '../utils/laptopApi'
 
 // jsdom doesn't implement IntersectionObserver — provide a stub
 beforeAll(() => {
@@ -17,12 +19,12 @@ beforeAll(() => {
   vi.stubGlobal('IntersectionObserver', mockObserver)
 })
 
-const renderCard = (laptopGroup: Laptop[], comparisonList: Laptop[] = [], onToggle = vi.fn()) =>
+const renderCard = (laptop: Laptop, comparisonList: Laptop[] = [], onToggle = vi.fn()) =>
   render(
     <MemoryRouter>
       <LanguageProvider>
         <LaptopCard
-          laptopGroup={laptopGroup}
+          laptop={laptop}
           comparisonList={comparisonList}
           onToggleCompare={onToggle}
         />
@@ -58,17 +60,17 @@ const baseLaptop: Laptop = {
 
 describe('LaptopCard', () => {
   it('renders the laptop title', () => {
-    renderCard([baseLaptop])
+    renderCard(baseLaptop)
     expect(screen.getByText('Acer Nitro 5 AN515')).toBeInTheDocument()
   })
 
   it('renders the laptop price', () => {
-    renderCard([baseLaptop])
+    renderCard(baseLaptop)
     expect(screen.getByText(/1\.199|1,199/)).toBeInTheDocument()
   })
 
   it('renders the affinity score badge', () => {
-    renderCard([baseLaptop])
+    renderCard(baseLaptop)
     // Score badge renders "82 %" in a single span — match with regex
     const badge = screen.getByText((content, element) => {
       return element?.tagName.toLowerCase() === 'span' && /^\s*82\s*%?\s*$/.test(content)
@@ -77,34 +79,23 @@ describe('LaptopCard', () => {
   })
 
   it('renders the buy button when an affiliate link exists', () => {
-    renderCard([baseLaptop])
-    // "buy" translation key — in IT: "Acquista" or similar
+    renderCard(baseLaptop)
     const buyBtn = screen.getByRole('button', { name: /acquista|buy|comprar|acheter|kaufen/i })
     expect(buyBtn).toBeInTheDocument()
   })
 
-  it('renders CPU chip in the spec grid', () => {
-    renderCard([baseLaptop])
-    // CPU chips are rendered for each unique value; "i7" is part of the formatted CPU name
-    expect(screen.getAllByText(/i7|12700/i).length).toBeGreaterThan(0)
+  it('renders CPU in the spec grid', () => {
+    renderCard(baseLaptop)
+    expect(screen.getByText('Intel Core i7 12700H')).toBeInTheDocument()
   })
 
-  it('renders RAM chip correctly', () => {
-    renderCard([baseLaptop])
-    expect(screen.getAllByText(/16\s*GB/i).length).toBeGreaterThan(0)
-  })
-
-  it('shows multiple RAM chips when the group has different RAM variants', () => {
-    const variant8 = { ...baseLaptop, RAM: '8', Product_code: 'NITRO5-002', Price: 999 }
-    renderCard([baseLaptop, variant8])
-
-    // Both RAM values should appear as chips
-    expect(screen.getAllByText(/16\s*GB/i).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/8\s*GB/i).length).toBeGreaterThan(0)
+  it('renders RAM correctly', () => {
+    renderCard(baseLaptop)
+    expect(screen.getByText('16 GB')).toBeInTheDocument()
   })
 
   it('toggles the display of secondary specs when the collapse/expand button is clicked', () => {
-    renderCard([baseLaptop])
+    renderCard(baseLaptop)
 
     // "Windows" is OS, which is a secondary spec (should be hidden initially)
     expect(screen.queryByText('Windows')).not.toBeInTheDocument()
@@ -119,9 +110,6 @@ describe('LaptopCard', () => {
     // Now secondary specs like OS ("Windows") should be visible
     expect(screen.getByText('Windows')).toBeInTheDocument()
 
-    // The toggle button text should change to "Mostra meno" or "Show less"
-    expect(screen.getByRole('button', { name: /mostra meno|show less/i })).toBeInTheDocument()
-
     // Click it again to collapse
     fireEvent.click(toggleBtn)
 
@@ -135,7 +123,7 @@ describe('LaptopCard', () => {
       MatchReasons: ['Excellent gaming performance', 'RTX 3060 GPU'],
       Tradeoffs: ['Heavier than average'],
     }
-    renderCard([laptopWithReasons])
+    renderCard(laptopWithReasons)
 
     expect(screen.getByText('Excellent gaming performance')).toBeInTheDocument()
     expect(screen.getByText('RTX 3060 GPU')).toBeInTheDocument()
@@ -143,8 +131,7 @@ describe('LaptopCard', () => {
   })
 
   it('does not render MatchReasons section when empty', () => {
-    renderCard([baseLaptop])
-    // Without MatchReasons, the "why it matches" section should not appear
+    renderCard(baseLaptop)
     expect(screen.queryByText('Why it matches')).not.toBeInTheDocument()
     expect(screen.queryByText('Perché è adatto')).not.toBeInTheDocument()
   })

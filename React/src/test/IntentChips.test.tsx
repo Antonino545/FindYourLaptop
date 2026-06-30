@@ -17,6 +17,7 @@ describe('IntentChips', () => {
         const { container } = render(
             <IntentChips
                 detectedTags={[]}
+                availableTags={[]}
                 onRemoveTag={mockOnRemoveTag}
                 onAddTag={mockOnAddTag}
             />
@@ -28,6 +29,7 @@ describe('IntentChips', () => {
         render(
             <IntentChips
                 detectedTags={sampleTags}
+                availableTags={[]}
                 onRemoveTag={mockOnRemoveTag}
                 onAddTag={mockOnAddTag}
             />
@@ -44,6 +46,7 @@ describe('IntentChips', () => {
         render(
             <IntentChips
                 detectedTags={sampleTags}
+                availableTags={[]}
                 onRemoveTag={mockOnRemoveTag}
                 onAddTag={mockOnAddTag}
             />
@@ -68,18 +71,32 @@ describe('IntentChips', () => {
         expect(unknownTag).toHaveClass('text-[#cdd6f4]');
     });
 
-    it('calls onAddTag when "+ Add" button is clicked', () => {
+    it('opens the dropdown when "+ Add" is clicked and calls onAddTag when a tag option is selected', () => {
+        const availableTags = [
+            { id: 'design-editing', label: 'Design & Editing', emoji: '🎨' }
+        ];
         render(
             <IntentChips
                 detectedTags={sampleTags}
+                availableTags={availableTags}
                 onRemoveTag={mockOnRemoveTag}
                 onAddTag={mockOnAddTag}
             />
         );
 
+        // Click "+ Add" to open dropdown
         const addButton = screen.getByText('+ Add');
         fireEvent.click(addButton);
-        expect(mockOnAddTag).toHaveBeenCalledTimes(1);
+
+        // Dropdown option should be visible
+        const tagOption = screen.getByText('Design & Editing');
+        expect(tagOption).toBeInTheDocument();
+
+        // Click the option
+        fireEvent.click(tagOption);
+
+        // Expect onAddTag to be called with the selected tag
+        expect(mockOnAddTag).toHaveBeenCalledWith({ id: 'design-editing', label: 'Design & Editing', emoji: '🎨' });
     });
 
     it('triggers removal animation and calls onRemoveTag after 150ms', () => {
@@ -87,6 +104,7 @@ describe('IntentChips', () => {
         render(
             <IntentChips
                 detectedTags={sampleTags}
+                availableTags={[]}
                 onRemoveTag={mockOnRemoveTag}
                 onAddTag={mockOnAddTag}
             />

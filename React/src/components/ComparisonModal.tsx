@@ -462,7 +462,7 @@ export default function ComparisonModal({
                                                                     
                                                                     if (row.renderCustom) {
                                                                         return (
-                                                                            <td key={idx} className={`p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px] ${isBest ? 'bg-[#a6e3a1]/10 border-l-2 border-l-[#a6e3a1]/80' : ''}`}>
+                                                                            <td key={item.Product_code} className={`p-3 text-xs sm:text-sm border-l border-[#313244]/50 vertical-align-middle min-w-[200px] ${isBest ? 'bg-[#a6e3a1]/10 border-l-2 border-l-[#a6e3a1]/80' : ''}`}>
                                                                                 <div className="flex items-center justify-start w-full">
                                                                                     {row.renderCustom(item, idx, isBest, isDifferent)}
                                                                                 </div>
@@ -481,7 +481,7 @@ export default function ComparisonModal({
                                                                     }
 
                                                                     return (
-                                                                        <td key={idx} className={`p-3 text-center text-xs sm:text-sm border-l border-[#313244]/50 ${cellBgClass} ${cellColorClass}`}>
+                                                                        <td key={item.Product_code} className={`p-3 text-center text-xs sm:text-sm border-l border-[#313244]/50 ${cellBgClass} ${cellColorClass}`}>
                                                                             <div className="flex items-center justify-center gap-1">
                                                                                 <span>{row.getValue(item)}</span>
                                                                                 {isBest && (
@@ -621,7 +621,7 @@ export default function ComparisonModal({
 
                                                                     return (
                                                                         <div 
-                                                                            key={idx} 
+                                                                            key={item.Product_code} 
                                                                             className={`flex flex-col bg-[#1e1e2e]/45 p-2 rounded-lg border ${isBest ? 'border-[#a6e3a1]/40 bg-[#a6e3a1]/10 border-l-2 border-l-[#a6e3a1]/80' : 'border-[#313244]/30'} min-w-0`}
                                                                         >
                                                                             <span className={`font-bold text-[9px] mb-0.5 flex items-center gap-1 ${badge.text}`}>
