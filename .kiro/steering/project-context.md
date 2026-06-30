@@ -208,7 +208,7 @@ comparisonList: Laptop[]             // max 3 (desktop), max 2 (mobile)
 cd Python
 pip install -r requirements.txt
 python pipeline/run_pipeline.py          # one-time: builds Parquet + embeddings
-cd webapp && python app.py               # starts Flask on http://127.0.0.1:5001
+cd webapp && python app.py               # starts Flask on http://127.0.0.1:5000
 
 # Frontend
 cd React

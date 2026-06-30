@@ -188,21 +188,10 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
     return list;
   }, [filteredLaptops, sortBy]);
 
-  // Group sorted/filtered laptops by title
-  const groupedLaptops: Record<string, typeof sortedLaptops> = {};
-  sortedLaptops.forEach(laptop => {
-    const key = laptop.Title || laptop.Product_code || "Unknown";
-    if (!groupedLaptops[key]) groupedLaptops[key] = [];
-    groupedLaptops[key].push(laptop);
-  });
-
-  const groupedEntries = useMemo(() => {
-    return Object.entries(groupedLaptops);
-  }, [groupedLaptops]);
-
-  const visibleEntries = useMemo(() => {
-    return groupedEntries.slice(0, displayLimit);
-  }, [groupedEntries, displayLimit]);
+  // Slice the sorted laptops directly to render individual cards
+  const visibleLaptops = useMemo(() => {
+    return sortedLaptops.slice(0, displayLimit);
+  }, [sortedLaptops, displayLimit]);
 
   // Early return if loading or no results (must be declared AFTER all hook calls)
   if (loading || laptops.length === 0) return null;
@@ -427,7 +416,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
       )}
 
       {/* Laptops Grid */}
-      {Object.keys(groupedLaptops).length === 0 ? (
+      {sortedLaptops.length === 0 ? (
         <div className="bg-[#181825] border border-[#313244] rounded-2xl p-12 text-center text-[#a6adc8]">
           <p className="text-lg font-medium mb-2">
             {language === 'it' 
@@ -459,17 +448,17 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleEntries.map(([title, group]) => (
+            {visibleLaptops.map((laptop) => (
               <LaptopCard
-                laptopGroup={group}
-                key={title}
+                laptop={laptop}
+                key={laptop.Product_code || laptop.id}
                 comparisonList={comparisonList}
                 onToggleCompare={onToggleCompare}
                 activeTags={activeTags}
               />
             ))}
           </div>
-          {displayLimit < groupedEntries.length && (
+          {displayLimit < sortedLaptops.length && (
             <div ref={sentinelRef} className="flex justify-center items-center py-12">
               <div className="w-8 h-8 border-2 border-t-transparent border-[#cba6f7] rounded-full animate-spin"></div>
             </div>

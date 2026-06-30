@@ -26,7 +26,7 @@ python pipeline/run_pipeline.py
 # After pipeline completes, start the Flask server
 cd Python/webapp
 python app.py
-# Server runs on http://127.0.0.1:5001
+# Server runs on http://127.0.0.1:5000
 ```
 
 ### Frontend (React)

@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 
+const scrollToTop = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+};
+
 const ScrollToTop: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -15,18 +22,11 @@ const ScrollToTop: React.FC = () => {
 
     // Set the scroll event listener
     useEffect(() => {
-        window.addEventListener('scroll', toggleVisibility);
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
         return () => {
             window.removeEventListener('scroll', toggleVisibility);
         };
     }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    };
 
     return (
         <div className="fixed bottom-6 right-6 z-50">
