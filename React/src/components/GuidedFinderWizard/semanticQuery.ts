@@ -37,62 +37,62 @@ const stripTagEmoji = (label: string) => label.replace(/[^\p{L}\p{N}&+\s-]/gu, '
 const tagDictionary: TagMapping[] = [
     {
         label: '🎮 Gaming',
-        color: 'bg-[#f38ba8]/15 text-[#f38ba8] border-[#f38ba8]/30',
+        color: 'bg-[#ef4444]/15 text-[#ef4444] border-[#ef4444]/30',
         keywords: ['gaming', 'giocare', 'videogiochi', 'fortnite', 'minecraft', 'cyberpunk', 'playstation', 'steam', 'jugar', 'jeux', 'jouer', 'spielen', 'jogar', 'jogos']
     },
     {
         label: '💻 Dev & CAD',
-        color: 'bg-[#a6e3a1]/15 text-[#a6e3a1] border-[#a6e3a1]/30',
+        color: 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/30',
         keywords: ['workstation', 'rendering', 'sviluppo', 'compile', 'compilazione', 'programmazione', 'coding', 'develop', 'development', 'software', 'matlab', 'python', 'docker', 'programar', 'desarrollo', 'développement', 'programmieren', 'desenvolvimento', 'desenvolvedor', 'backend', 'frontend', 'fullstack', 'github', 'vscode', 'intellij']
     },
     {
         label: '🎨 Design & Editing',
-        color: 'bg-[#cba6f7]/15 text-[#cba6f7] border-[#cba6f7]/30',
+        color: 'bg-primary/15 text-primary border-primary/30',
         keywords: ['grafica', 'graphic design', 'video', 'video editing', 'montaggio', 'photoshop', 'premiere', 'creative', 'editing', 'disegnare', 'musica', 'illustrator', 'indesign', 'diseño', 'dessin', 'disegno', 'zeichnen', 'edicion', 'édition', 'bearbeitung', 'edição', 'da vinci', 'lightroom', 'blender']
     },
     {
         label: '📁 Office & Business',
-        color: 'bg-[#89b4fa]/15 text-[#89b4fa] border-[#89b4fa]/30',
+        color: 'bg-[#3b82f6]/15 text-[#3b82f6] border-[#3b82f6]/30',
         keywords: ['office', 'ufficio', 'excel', 'scrivere', 'lavoro', 'business', 'documenti', 'oficina', 'trabajo', 'bureau', 'travail', 'arbeit', 'escritorio', 'trabalho', 'documentos', 'powerpoint', 'escribir', 'écrire', 'schreiben', 'escrever']
     },
     {
         label: '🎓 Study',
-        color: 'bg-[#94e2d5]/15 text-[#94e2d5] border-[#94e2d5]/30',
+        color: 'bg-[#14b8a6]/15 text-[#14b8a6] border-[#14b8a6]/30',
         keywords: ['studio', 'studente', 'student', 'università', 'university', 'scuola', 'school', 'college', 'tesi', 'thesis', 'appunti', 'lezione', 'lecture', 'homework', 'estudio', 'estudiante', 'universidad', 'colegio', 'deberes', 'tarea', 'etude', 'étudiant', 'université', 'devoirs', 'studium', 'studieren', 'schule', 'hausaufgaben', 'universidade', 'lição']
     },
     {
         label: '🔋 Travel & Battery',
-        color: 'bg-[#89dceb]/15 text-[#89dceb] border-[#89dceb]/30',
+        color: 'bg-[#0ea5e9]/15 text-[#0ea5e9] border-[#0ea5e9]/30',
         keywords: ['batteria', 'leggero', 'portabile', 'viaggio', 'battery', 'travel', 'portable', 'autonomia', 'sottile', 'bateria', 'ligero', 'viaje', 'portátil', 'léger', 'voyage', 'reise', 'leicht', 'tragbar', 'akku', 'viagem']
     },
     {
         label: '🎬 Media & Entertainment',
-        color: 'bg-[#f5c2e7]/15 text-[#f5c2e7] border-[#f5c2e7]/30',
+        color: 'bg-[#ec4899]/15 text-[#ec4899] border-[#ec4899]/30',
         keywords: ['netflix', 'streaming', 'movie', 'youtube', 'entertainment', 'intrattenimento', 'serie', 'videochiamate', 'pelicula', 'unterhaltung', 'entretenimiento', 'divertimento']
     },
     {
         label: '🏷️ Budget Friendly',
-        color: 'bg-[#fab387]/15 text-[#fab387] border-[#fab387]/30',
+        color: 'bg-[#f97316]/15 text-[#f97316] border-[#f97316]/30',
         keywords: ['economico', 'economica', 'risparmio', 'budget', 'lowcost', 'poca spesa', 'cheap', 'affordable', 'barato', 'pascher', 'günstig', 'billig', 'oferta', 'desconto']
     },
     {
         label: '🚀 High Performance',
-        color: 'bg-[#f9e2af]/15 text-[#f9e2af] border-[#f9e2af]/30',
+        color: 'bg-[#f59e0b]/15 text-[#f59e0b] border-[#f59e0b]/30',
         keywords: ['potente', 'prestazioni', 'veloce', 'massimo', 'premium', 'potenza', 'high-end', 'beast', 'monster', 'potencia', 'rendimiento', 'rapido', 'performer', 'puissant', 'leistung', 'schnell', 'desempenho', 'high performance', 'performance', 'high end']
     },
     {
         label: '✍️ Touch & 2-in-1',
-        color: 'bg-[#eba0ac]/15 text-[#eba0ac] border-[#eba0ac]/30',
+        color: 'bg-[#e11d48]/15 text-[#e11d48] border-[#e11d48]/30',
         keywords: ['touchscreen', 'convertible', 'convertibile', 'stylus', 'penna', 'tablet', 'flip', '360', 'táctil', 'tactile', 'lápiz', 'stylet', 'stift', 'caneta', 'telatouch']
     },
     {
         label: '💼 Professional',
-        color: 'bg-[#b4befe]/15 text-[#b4befe] border-[#b4befe]/30',
+        color: 'bg-primary/80/15 text-primary border-primary/30',
         keywords: ['professional', 'professionale', 'enterprise', 'corporate', 'azienda', 'company', 'thinkpad', 'latitude', 'elitebook', 'profesional', 'empresa', 'professionnel', 'unternehmen', 'firma']
     },
     {
         label: '☕ Everyday',
-        color: 'bg-[#cdd6f4]/15 text-[#cdd6f4] border-[#cdd6f4]/30',
+        color: 'bg-foreground/15 text-foreground border-foreground/30',
         keywords: ['everyday', 'quotidiano', 'uso comune', 'uso quotidiano', 'tuttofare', 'generico', 'semplice', 'simple', 'browser', 'diario', 'cotidiano', 'tous les jours', 'alltag', 'täglich', 'diaadia', 'navegar']
     }
 ];

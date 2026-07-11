@@ -199,10 +199,10 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   return (
     <div id="results-section" className="mt-8">
       {/* Results Header / Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1e1e2e]/60 backdrop-blur border border-[#313244] p-4 rounded-2xl mb-6 shadow-md relative z-30">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-background/60 backdrop-blur border border-border p-4 rounded-2xl mb-6 shadow-md relative z-30">
         
         {/* Results count label */}
-        <div className="text-sm font-medium text-[#a6adc8]">
+        <div className="text-sm font-medium text-muted-foreground">
           {language === 'it' 
             ? `Ho trovato ${filteredLaptops.length} portatili` 
             : language === 'es'
@@ -213,7 +213,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             ? `Ich habe ${filteredLaptops.length} Laptops gefunden`
             : `I found ${filteredLaptops.length} laptops`}
           {selectedBrands.length > 0 && (
-            <span className="text-xs text-[#cba6f7] ml-2">
+            <span className="text-xs text-primary ml-2">
               ({language === 'it' ? 'filtrati' : language === 'es' ? 'filtrados' : language === 'fr' ? 'filtrés' : language === 'de' ? 'gefiltert' : 'filtered'})
             </span>
           )}
@@ -226,11 +226,11 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           <div className="relative w-full md:w-auto" ref={dropdownRef}>
             <button
               onClick={() => setShowBrandDropdown(prev => !prev)}
-              className="flex items-center justify-between md:justify-start space-x-2 bg-[#313244] border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full"
+              className="flex items-center justify-between md:justify-start space-x-2 bg-border border border-input hover:border-primary text-foreground px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full"
               type="button"
             >
               <div className="flex items-center space-x-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#cba6f7]" />
+                <SlidersHorizontal className="w-4 h-4 text-primary" />
                 <span>
                   {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'} 
                   {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
@@ -240,15 +240,15 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             </button>
 
             {showBrandDropdown && (
-              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-[#1e1e2e] border border-[#313244] rounded-2xl shadow-2xl z-50 p-3 max-h-72 overflow-y-auto">
-                <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#313244]">
-                  <span className="text-xs font-bold text-[#cba6f7] uppercase tracking-wider">
+              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-background border border-border rounded-2xl shadow-2xl z-50 p-3 max-h-72 overflow-y-auto">
+                <div className="flex justify-between items-center mb-2 pb-2 border-b border-border">
+                  <span className="text-xs font-bold text-primary uppercase tracking-wider">
                     {language === 'it' ? 'Filtra per marca' : language === 'es' ? 'Filtrar por marca' : language === 'fr' ? 'Filtrer par marque' : language === 'de' ? 'Marken filtern' : 'Filter Brands'}
                   </span>
                   {selectedBrands.length > 0 && (
                     <button
                       onClick={handleClearBrands}
-                      className="text-[10px] font-bold text-[#f38ba8] hover:underline cursor-pointer"
+                      className="text-[10px] font-bold text-[#ef4444] hover:underline cursor-pointer"
                       type="button"
                     >
                       {language === 'it' ? 'Azzera' : language === 'es' ? 'Borrar' : language === 'fr' ? 'Effacer' : language === 'de' ? 'Löschen' : 'Clear'}
@@ -256,7 +256,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                   )}
                 </div>
                 {availableBrands.length === 0 ? (
-                  <div className="text-xs text-[#a6adc8] py-2 text-center">
+                  <div className="text-xs text-muted-foreground py-2 text-center">
                     {language === 'it' ? 'Nessuna marca disponibile' : language === 'es' ? 'No hay marcas disponibles' : language === 'fr' ? 'Aucune marque disponible' : language === 'de' ? 'Keine Marken verfügbar' : 'No brands available'}
                   </div>
                 ) : (
@@ -264,13 +264,13 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                     {availableBrands.map(brand => (
                       <label 
                         key={brand} 
-                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-[#313244]/50 rounded-lg cursor-pointer text-sm text-[#cdd6f4] transition-colors"
+                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-border/50 rounded-lg cursor-pointer text-sm text-foreground transition-colors"
                       >
                         <input
                           type="checkbox"
                           checked={selectedBrands.includes(brand)}
                           onChange={() => handleBrandToggle(brand)}
-                          className="rounded text-[#cba6f7] focus:ring-[#cba6f7] bg-[#313244] border-[#45475a] h-4 w-4"
+                          className="rounded text-primary focus:ring-primary bg-border border-input h-4 w-4"
                         />
                         <span className="truncate">{brand}</span>
                       </label>
@@ -283,7 +283,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
 
           {/* Sort Selection */}
           <div className="flex items-center space-x-2 w-full md:w-auto">
-            <span className="text-xs font-semibold text-[#a6adc8] hidden md:inline">
+            <span className="text-xs font-semibold text-muted-foreground hidden md:inline">
               {language === 'it' 
                 ? 'Ordino per:' 
                 : language === 'es' 
@@ -298,7 +298,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="appearance-none bg-[#313244] border border-[#45475a] focus:border-[#cba6f7] text-[#cdd6f4] pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#cba6f7] transition-all cursor-pointer shadow-sm w-full"
+                className="appearance-none bg-border border border-input focus:border-primary text-foreground pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-primary transition-all cursor-pointer shadow-sm w-full"
               >
                 <option value="score">
                   {language === 'it' 
@@ -356,7 +356,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                     : '🏷️ Biggest Discount'}
                 </option>
               </select>
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#cba6f7]">
+              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
                 <ArrowUpDown className="w-4 h-4" />
               </div>
             </div>
@@ -367,8 +367,8 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             onClick={() => setOnSaleOnly(prev => !prev)}
             className={`flex items-center justify-center gap-2 border px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
               onSaleOnly
-                ? 'bg-[#f38ba8]/15 border-[#f38ba8] text-[#f38ba8]'
-                : 'bg-[#313244] border-[#45475a] text-[#cdd6f4] hover:border-[#f38ba8]'
+                ? 'bg-[#ef4444]/15 border-[#ef4444] text-[#ef4444]'
+                : 'bg-border border-input text-foreground hover:border-[#ef4444]'
             }`}
             type="button"
             title={language === 'it' ? 'Mostra solo offerte' : 'Show sale items only'}
@@ -378,7 +378,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
               {language === 'it' ? 'In Offerta' : language === 'es' ? 'En Oferta' : language === 'fr' ? 'En Promo' : language === 'de' ? 'Im Angebot' : 'On Sale'}
             </span>
             {onSaleOnly && (
-              <span className="bg-[#f38ba8] text-[#1e1e2e] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
+              <span className="bg-[#ef4444] text-background text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
                 ON
               </span>
             )}
@@ -387,14 +387,14 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           {/* Feedback Toggle Button */}
           <button
             onClick={() => setShowFeedback(prev => !prev)}
-            className={`flex items-center justify-center space-x-2 bg-[#313244] border hover:border-[#cba6f7] px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
+            className={`flex items-center justify-center space-x-2 bg-border border hover:border-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
               showFeedback 
-                ? 'border-[#cba6f7] text-[#cba6f7] bg-[#cba6f7]/10' 
-                : 'border-[#45475a] text-[#cdd6f4]'
+                ? 'border-primary text-primary bg-primary/10' 
+                : 'border-input text-foreground'
             }`}
             type="button"
           >
-            <MessageSquare className="w-4 h-4 text-[#cba6f7]" />
+            <MessageSquare className="w-4 h-4 text-primary" />
             <span>
               {language === 'it' ? 'Feedback?' : language === 'es' ? '¿Comentarios?' : language === 'fr' ? 'Commentaires ?' : language === 'de' ? 'Feedback?' : 'Feedback?'}
             </span>
@@ -417,7 +417,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
 
       {/* Laptops Grid */}
       {sortedLaptops.length === 0 ? (
-        <div className="bg-[#181825] border border-[#313244] rounded-2xl p-12 text-center text-[#a6adc8]">
+        <div className="bg-card border border-border rounded-2xl p-12 text-center text-muted-foreground">
           <p className="text-lg font-medium mb-2">
             {language === 'it' 
               ? 'Nessun computer corrisponde alle marche selezionate.' 
@@ -431,7 +431,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           </p>
           <button
             onClick={handleClearBrands}
-            className="text-sm text-[#cba6f7] hover:underline font-semibold cursor-pointer"
+            className="text-sm text-primary hover:underline font-semibold cursor-pointer"
             type="button"
           >
             {language === 'it' 
@@ -460,12 +460,12 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           </div>
           {displayLimit < sortedLaptops.length && (
             <div ref={sentinelRef} className="flex justify-center items-center py-12">
-              <div className="w-8 h-8 border-2 border-t-transparent border-[#cba6f7] rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-2 border-t-transparent border-primary rounded-full animate-spin"></div>
             </div>
           )}
 
           {/* Affiliate & Data Disclosure Footnote */}
-          <div className="mt-8 px-4 py-3 rounded-xl bg-[#1e1e2e]/25 border border-[#313244]/35 text-[10px] text-[#a6adc8] leading-relaxed text-center select-none">
+          <div className="mt-8 px-4 py-3 rounded-xl bg-background/25 border border-border/35 text-[10px] text-muted-foreground leading-relaxed text-center select-none">
             📢 {language === 'it' 
               ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
               : language === 'es'

@@ -61,7 +61,7 @@ const SearchCta = ({
             {isVisible && (
                 <>
                     {liveCount === 0 && (
-                        <div className="p-4 bg-[#f38ba8]/10 border border-[#f38ba8]/30 rounded-2xl text-[#f38ba8] text-xs sm:text-sm font-bold text-center w-full animate-fade-in select-none">
+                        <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-2xl text-[#ef4444] text-xs sm:text-sm font-bold text-center w-full animate-fade-in select-none">
                             <p>{t('empty_results_wizard')}</p>
                             <button
                                 type="button"
@@ -77,7 +77,7 @@ const SearchCta = ({
                         onClick={triggerSearch}
                         disabled={loading || liveCount === 0}
                         type="button"
-                        className="w-full py-3 rounded-xl font-bold text-base flex items-center justify-center space-x-2 bg-[#cba6f7] text-[#1e1e2e] hover:brightness-110 border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition-all shadow-lg shadow-[#cba6f7]/25"
+                        className="w-full py-3 rounded-xl font-bold text-base flex items-center justify-center space-x-2 bg-primary text-background hover:brightness-110 border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition-all shadow-lg shadow-primary/25"
                     >
                         <Search className="w-5 h-5" />
                         <span>

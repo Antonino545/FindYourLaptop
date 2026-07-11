@@ -3,13 +3,13 @@ import { Separator } from "@/components/ui/separator";
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => void;
+  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => void;
 }
 
 const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
   const { t } = useLanguage();
 
-  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
+  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => {
     if (onShowTab) {
       onShowTab(tab);
     }
@@ -19,46 +19,54 @@ const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
 
   return (
     <footer className="w-full mt-16 bg-transparent">
-      <Separator className="bg-[#313244]/50" />
+      <Separator className="bg-border/50" />
       <div className="max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-4">
         
         {/* Legal Links */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-[#a6adc8]">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-muted-foreground">
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
+            onClick={() => handleLinkClick('about')}
+          >
+            {t('termsTabAbout')}
+          </button>
+          <span className="text-border select-none">•</span>
+          <button
+            type="button"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
             onClick={() => handleLinkClick('terms')}
           >
             {t('termsTabTerms')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
+          <span className="text-border select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
             onClick={() => handleLinkClick('privacy')}
           >
             {t('termsTabPrivacy')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
+          <span className="text-border select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
             onClick={() => handleLinkClick('cookies')}
           >
             {t('termsTabCookies')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
+          <span className="text-border select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
             onClick={() => handleLinkClick('affiliate')}
           >
             {t('termsTabAffiliate')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
+          <span className="text-border select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-border hover:decoration-primary underline-offset-4"
             onClick={() => handleLinkClick('contact')}
           >
             {t('termsTabContact')}
@@ -66,7 +74,7 @@ const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
         </div>
 
         {/* Affiliate disclaimer footnote */}
-        <p className="text-center text-[11px] text-[#a6adc8] leading-relaxed font-sans max-w-2xl mt-2">
+        <p className="text-center text-[11px] text-muted-foreground leading-relaxed font-sans max-w-2xl mt-2">
           &copy; {currentYear} Antonino Incorvaia. {t('termsAffiliationText').replace(/\\n/g, ' ')}
         </p>
 

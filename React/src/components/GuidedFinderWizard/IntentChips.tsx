@@ -55,29 +55,29 @@ export const IntentChips = ({
     const getTagColors = (id: string, label: string) => {
         const identifier = `${id} ${label}`.toLowerCase();
         if (identifier.includes('gaming')) {
-            return 'bg-[#cba6f7]/15 border-[#cba6f7]/40 text-[#cba6f7]';
+            return 'bg-primary/15 border-primary/40 text-primary';
         }
         if (identifier.includes('office')) {
-            return 'bg-[#89b4fa]/15 border-[#89b4fa]/40 text-[#89b4fa]';
+            return 'bg-[#3b82f6]/15 border-[#3b82f6]/40 text-[#3b82f6]';
         }
         if (identifier.includes('travel')) {
-            return 'bg-[#a6e3a1]/15 border-[#a6e3a1]/40 text-[#a6e3a1]';
+            return 'bg-[#10b981]/15 border-[#10b981]/40 text-[#10b981]';
         }
         if (identifier.includes('budget')) {
-            return 'bg-[#f9e2af]/15 border-[#f9e2af]/40 text-[#f9e2af]';
+            return 'bg-[#f59e0b]/15 border-[#f59e0b]/40 text-[#f59e0b]';
         }
         if (identifier.includes('design')) {
-            return 'bg-[#f5c2e7]/15 border-[#f5c2e7]/40 text-[#f5c2e7]';
+            return 'bg-[#ec4899]/15 border-[#ec4899]/40 text-[#ec4899]';
         }
         if (identifier.includes('performance')) {
-            return 'bg-[#fab387]/15 border-[#fab387]/40 text-[#fab387]';
+            return 'bg-[#f97316]/15 border-[#f97316]/40 text-[#f97316]';
         }
-        return 'bg-[#313244]/60 border-[#45475a]/50 text-[#cdd6f4]';
+        return 'bg-border/60 border-input/50 text-foreground';
     };
 
     return (
         <div className="flex flex-wrap items-center gap-2 mt-2">
-            <span className="text-[#a6adc8] text-xs font-medium select-none">
+            <span className="text-muted-foreground text-xs font-medium select-none">
                 Detected &rarr;
             </span>
             {detectedTags.map((tag) => {
@@ -117,11 +117,11 @@ export const IntentChips = ({
                         key={`filter-${filter.type}`}
                         type="button"
                         onClick={() => onRemoveFilter && onRemoveFilter(filter.type, filter.value)}
-                        className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#313244]/60 hover:bg-[#45475a]/60 text-[#cdd6f4] border border-[#45475a]/50 hover:border-[#f38ba8]/40 text-xs font-semibold transition-all duration-150 cursor-pointer"
+                        className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-border/60 hover:bg-input/60 text-foreground border border-input/50 hover:border-[#ef4444]/40 text-xs font-semibold transition-all duration-150 cursor-pointer"
                         aria-label={`Remove filter ${filter.label}`}
                     >
                         <span>{filter.label}</span>
-                        <X className="w-3 h-3 text-[#a6adc8] group-hover:text-[#f38ba8] transition-colors" />
+                        <X className="w-3 h-3 text-muted-foreground group-hover:text-[#ef4444] transition-colors" />
                     </button>
                 );
             })}
@@ -129,7 +129,7 @@ export const IntentChips = ({
                 <button
                     type="button"
                     onClick={() => setShowDropdown(prev => !prev)}
-                    className="inline-flex items-center rounded-full border border-dashed border-[#45475a]/80 text-[#a6adc8] hover:border-[#cba6f7]/60 hover:text-[#cba6f7] px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
+                    className="inline-flex items-center rounded-full border border-dashed border-input/80 text-muted-foreground hover:border-primary/60 hover:text-primary px-3 py-1 text-xs font-semibold transition-all cursor-pointer bg-transparent focus:outline-none"
                 >
                     + Add
                 </button>
@@ -141,8 +141,8 @@ export const IntentChips = ({
                             className="fixed inset-0 z-10 cursor-default bg-transparent border-0 w-full h-full"
                             onClick={() => setShowDropdown(false)}
                         />
-                        <div className="absolute left-0 mt-1.5 z-20 w-56 rounded-xl border border-[#313244] bg-[#181825]/95 p-1.5 shadow-2xl backdrop-blur-md text-left">
-                            <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                        <div className="absolute left-0 mt-1.5 z-20 w-56 rounded-xl border border-border bg-card/95 p-1.5 shadow-2xl backdrop-blur-md text-left">
+                            <div className="px-2.5 py-1 text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider select-none">
                                 Select tag to add
                             </div>
                             <div className="max-h-48 overflow-y-auto space-y-0.5 mt-1 scrollbar-thin">
@@ -154,7 +154,7 @@ export const IntentChips = ({
                                             onAddTag(tag);
                                             setShowDropdown(false);
                                         }}
-                                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#cdd6f4] hover:bg-[#313244]/80 hover:text-[#cba6f7] transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
+                                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-foreground hover:bg-border/80 hover:text-primary transition-all flex items-center gap-2.5 cursor-pointer border-0 bg-transparent"
                                     >
                                         {tag.emoji ? (
                                             <span className="text-sm select-none">{tag.emoji}</span>
@@ -165,7 +165,7 @@ export const IntentChips = ({
                                     </button>
                                 ))}
                                 {availableTags.length === 0 && (
-                                    <div className="px-2.5 py-2 text-xs font-medium text-[#585b70] italic">
+                                    <div className="px-2.5 py-2 text-xs font-medium text-muted-foreground italic">
                                         All tags active
                                     </div>
                                 )}

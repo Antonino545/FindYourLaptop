@@ -41,9 +41,9 @@ interface SpecItem {
 }
 
 const getScoreBadgeClasses = (scoreNum: number): string => {
-    if (scoreNum >= 75) return "bg-[#11111b]/85 text-[#a6e3a1] border-[#a6e3a1]/30 hover:border-[#a6e3a1]/55 transition-colors";
-    if (scoreNum >= 50) return "bg-[#11111b]/85 text-[#f9e2af] border-[#f9e2af]/30 hover:border-[#f9e2af]/55 transition-colors";
-    return "bg-[#11111b]/85 text-[#f38ba8] border-[#f38ba8]/30 hover:border-[#f38ba8]/55 transition-colors";
+    if (scoreNum >= 75) return "bg-background/85 text-[#10b981] border-[#10b981]/30 hover:border-[#10b981]/55 transition-colors";
+    if (scoreNum >= 50) return "bg-background/85 text-[#f59e0b] border-[#f59e0b]/30 hover:border-[#f59e0b]/55 transition-colors";
+    return "bg-background/85 text-[#ef4444] border-[#ef4444]/30 hover:border-[#ef4444]/55 transition-colors";
 };
 
 const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, activeTags = [] }) => {
@@ -180,8 +180,8 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     const isCompared = comparisonList.some(item => isSameLaptop(item, laptop));
 
     // === BUTTON COLORS ===
-    const primaryButtonClass = "bg-[#cba6f7] hover:bg-[#b4befe] text-[#1e1e2e] font-bold shadow-md border-0";
-    const disabledButtonClass = "bg-[#313244] text-[#a6adc8] cursor-not-allowed border-0";
+    const primaryButtonClass = "bg-gradient-to-r from-primary to-primary/80 hover:brightness-110 text-background font-extrabold shadow-md hover:shadow-[0_0_15px_rgba(203,166,247,0.5)] transition-all duration-300 transform hover:scale-105 border-0";
+    const disabledButtonClass = "bg-border text-muted-foreground cursor-not-allowed border-0";
 
     // === SPECS ===
     const specs: SpecItem[] = [
@@ -190,91 +190,91 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
             icon: Cpu,
             label: "CPU",
             value: formatCPUName(laptop.CPU),
-            iconColor: "text-[#cba6f7]"
+            iconColor: "text-primary"
         },
         {
             key: 'RAM',
             icon: Zap,
             label: t('ramLabel'),
             value: laptop.RAM ? `${parseFloat(String(laptop.RAM))} GB` : t('notAvailable'),
-            iconColor: "text-[#a6e3a1]"
+            iconColor: "text-[#10b981]"
         },
         {
             key: 'GPU',
             icon: Cpu,
             label: t('gpu'),
             value: formatGPUName(laptop.GPU, t('gpuIntegrated')),
-            iconColor: "text-[#89b4fa]"
+            iconColor: "text-[#3b82f6]"
         },
         {
             key: 'Storage',
             icon: HardDrive,
             label: t('storage'),
             value: formatStorageName(laptop.Storage),
-            iconColor: "text-[#f5c2e7]"
+            iconColor: "text-[#ec4899]"
         },
         {
             key: 'ScreenSize',
             icon: Monitor,
             label: t('screen'),
             value: laptop.ScreenSize != null ? String(parseFloat(Number(laptop.ScreenSize).toFixed(1))).replace('"', '') : t('notAvailable'),
-            iconColor: "text-[#89dceb]"
+            iconColor: "text-[#0ea5e9]"
         },
         {
             key: 'OS',
             icon: LaptopIcon,
             label: t('os'),
             value: formatOSName(laptop.OS),
-            iconColor: "text-[#94e2d5]"
+            iconColor: "text-[#14b8a6]"
         },
         {
             key: 'Year',
             icon: Calendar,
             label: t('year'),
             value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : t('notAvailable'),
-            iconColor: "text-[#f9e2af]"
+            iconColor: "text-[#f59e0b]"
         },
         {
             key: 'Brand',
             icon: Tag,
             label: t('brand'),
             value: String(laptop.Brand),
-            iconColor: "text-[#fab387]"
+            iconColor: "text-[#f97316]"
         },
         {
             key: 'ItemWeightKg',
             icon: Weight,
             label: t('weight'),
             value: laptop.ItemWeightKg ? `${parseFloat(Number(laptop.ItemWeightKg).toFixed(2))} kg` : t('notAvailable'),
-            iconColor: "text-[#eba0ac]"
+            iconColor: "text-[#e11d48]"
         },
         {
             key: 'Resolution',
             icon: Maximize,
             label: t('resolution'),
             value: laptop.Resolution ? String(laptop.Resolution) : t('notAvailable'),
-            iconColor: "text-[#b4befe]"
+            iconColor: "text-primary"
         },
         {
             key: 'Touchscreen',
             icon: Hand,
             label: t('touchscreen'),
             value: laptop.Touchscreen ? t('yes') : t('no'),
-            iconColor: "text-[#f38ba8]"
+            iconColor: "text-[#ef4444]"
         },
         {
             key: 'Convertible',
             icon: RotateCcw,
             label: t('convertible'),
             value: laptop.Convertible ? t('yes') : t('no'),
-            iconColor: "text-[#f2cdcd]"
+            iconColor: "text-[#fb7185]"
         },
     ];
 
     const renderTitle = () => {
         return (
             <div className="flex flex-col justify-between min-h-[64px]">
-                <h3 className="text-base font-bold text-[#cdd6f4] leading-snug">
+                <h3 className="text-base font-bold text-foreground leading-snug">
                     {laptop.Title}
                 </h3>
             </div>
@@ -291,15 +291,15 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                 <div className="flex flex-col shrink-0">
                     {hasDiscount && (
                         <div className="flex items-center gap-2 mb-0.5">
-                            <span className="text-[#a6adc8] line-through text-sm">
+                            <span className="text-muted-foreground line-through text-sm">
                                 €{laptop.OldPrice!.toLocaleString()}
                             </span>
-                            <span className="bg-[#f38ba8]/20 text-[#f38ba8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#f38ba8]/40">
+                            <span className="bg-[#ef4444]/20 text-[#ef4444] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#ef4444]/40">
                                 -{discountPct}%
                             </span>
                         </div>
                     )}
-                    <span className="text-[#f9e2af] font-extrabold text-xl">
+                    <span className="text-[#f59e0b] font-extrabold text-xl">
                         {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
                     </span>
                 </div>
@@ -315,7 +315,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                                 size="sm"
                                 className={`w-full flex items-center justify-center gap-2 ${primaryButtonClass}`}
                             >
-                                <ExternalLink className="w-4 h-4 text-[#1e1e2e]" />
+                                <ExternalLink className="w-4 h-4 text-background" />
                                 {t('searchGoogle')}
                             </Button>
                         </a>
@@ -325,7 +325,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                             size="sm"
                             className={`flex-1 max-w-[160px] flex items-center justify-center gap-2 ${primaryButtonClass}`}
                         >
-                            <ShoppingCart className="w-4 h-4 text-[#1e1e2e]" />
+                            <ShoppingCart className="w-4 h-4 text-background" />
                             {t('buy')}
                         </Button>
                     )
@@ -342,7 +342,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
         <div className="h-full">
             <Card 
                 ref={cardRef}
-                className={`relative flex flex-col h-full shadow-lg rounded-2xl overflow-hidden border bg-[#1e1e2e]/80 backdrop-blur-md border-[#313244]/80 hover:scale-[1.01] hover:border-[#cba6f7]/40 hover:shadow-2xl hover:shadow-[#cba6f7]/5 transition-all duration-500 transform ${
+                className={`group relative flex flex-col h-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl overflow-hidden border bg-background/70 backdrop-blur-xl border-primary/20 hover-glow transition-all duration-500 transform hover:-translate-y-1 ${
                     (imageLoaded && isVisible) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
                 }`}
             >
@@ -355,8 +355,8 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                     }}
                     className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border cursor-pointer ${
                         isCompared
-                            ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-md'
-                            : 'bg-[#313244]/85 backdrop-blur-sm text-[#cdd6f4] border-[#45475a] hover:border-[#cba6f7] hover:text-[#cba6f7] hover:bg-[#313244]'
+                            ? 'bg-primary text-background border-primary shadow-md'
+                            : 'bg-border/85 backdrop-blur-sm text-foreground border-input hover:border-primary hover:text-primary hover:bg-border'
                     }`}
                 >
                     <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center transition-all">

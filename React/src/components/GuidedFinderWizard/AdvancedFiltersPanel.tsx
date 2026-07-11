@@ -32,36 +32,36 @@ interface AdvancedFiltersPanelProps {
 
 const colors = {
     os: {
-        active: 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/80'
+        active: 'bg-primary text-background border-primary shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-primary/50 hover:bg-border/80'
     },
     ram: {
-        active: 'bg-[#a6e3a1] text-[#1e1e2e] border-[#a6e3a1] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#a6e3a1]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#10b981] text-background border-[#10b981] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#10b981]/50 hover:bg-border/80'
     },
     storage: {
-        active: 'bg-[#f5c2e7] text-[#1e1e2e] border-[#f5c2e7] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f5c2e7]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#ec4899] text-background border-[#ec4899] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#ec4899]/50 hover:bg-border/80'
     },
     processor: {
-        active: 'bg-[#f9e2af] text-[#1e1e2e] border-[#f9e2af] shadow-[0_0_10px_rgba(249,226,175,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#f9e2af]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#f59e0b] text-background border-[#f59e0b] shadow-[0_0_10px_rgba(249,226,175,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#f59e0b]/50 hover:bg-border/80'
     },
     gpuType: {
-        active: 'bg-[#89b4fa] text-[#1e1e2e] border-[#89b4fa] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89b4fa]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#3b82f6] text-background border-[#3b82f6] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#3b82f6]/50 hover:bg-border/80'
     },
     graphics: {
-        active: 'bg-[#fab387] text-[#1e1e2e] border-[#fab387] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#fab387]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#f97316] text-background border-[#f97316] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#f97316]/50 hover:bg-border/80'
     },
     screen: {
-        active: 'bg-[#89dceb] text-[#1e1e2e] border-[#89dceb] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#89dceb]/50 hover:bg-[#313244]/80'
+        active: 'bg-[#0ea5e9] text-background border-[#0ea5e9] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#0ea5e9]/50 hover:bg-border/80'
     },
     brand: {
-        active: 'bg-[#b4befe] text-[#1e1e2e] border-[#b4befe] shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-[#313244]/40 border-[#45475a]/45 text-[#cdd6f4] hover:border-[#b4befe]/50 hover:bg-[#313244]/80'
+        active: 'bg-primary/80 text-background border-primary shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold',
+        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-primary/50 hover:bg-border/80'
     }
 } satisfies Record<string, FilterColor>;
 
@@ -93,7 +93,7 @@ interface FilterRowProps {
 }
 
 const FilterRow = ({ icon: Icon, iconClassName, label, children, isLast = false }: FilterRowProps) => (
-    <div className={`grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 ${isLast ? 'pb-2' : 'pb-3 md:pb-4 border-b border-[#313244]/40'}`}>
+    <div className={`grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 ${isLast ? 'pb-2' : 'pb-3 md:pb-4 border-b border-border/40'}`}>
         <div className={`flex items-center gap-2 font-bold text-xs uppercase tracking-wider md:pt-2 select-none ${iconClassName}`}>
             <Icon className="w-4 h-4 shrink-0" />
             <span>{label}</span>
@@ -103,8 +103,8 @@ const FilterRow = ({ icon: Icon, iconClassName, label, children, isLast = false 
 );
 
 const renderScreenSizeIcon = (value: string, isActive: boolean) => {
-    const colorClass = isActive ? 'border-[#1e1e2e] bg-[#1e1e2e]/25' : 'border-[#89dceb] bg-[#89dceb]/10';
-    const hingeColor = isActive ? 'border-b-[#1e1e2e]' : 'border-b-[#89dceb]';
+    const colorClass = isActive ? 'border-background bg-background/25' : 'border-[#0ea5e9] bg-[#0ea5e9]/10';
+    const hingeColor = isActive ? 'border-b-background' : 'border-b-[#0ea5e9]';
 
     if (!value) {
         return (
@@ -167,25 +167,25 @@ const AdvancedFiltersPanel = ({
         }`}
     >
         {isVisible && (
-            <div className="border-t border-[#313244]/40 pt-6">
+            <div className="border-t border-border/40 pt-6">
                 <button
                     type="button"
                     onClick={() => setShowAdvancedSpecs(!showAdvancedSpecs)}
-                    className="w-full flex items-center justify-between p-3.5 bg-[#1e1e2e]/40 hover:bg-[#1e1e2e]/75 border border-[#313244]/80 rounded-2xl text-xs sm:text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
+                    className="w-full flex items-center justify-between p-3.5 bg-background/40 hover:bg-background/75 border border-border/80 rounded-2xl text-xs sm:text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
                 >
                     <div className="flex items-center gap-2">
-                        <Sliders className="w-4 h-4 text-[#cba6f7]" />
+                        <Sliders className="w-4 h-4 text-primary" />
                         <span>{t('advancedFilters')} ({t('optional') || 'Opzionale'})</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <ChevronDown className={`w-4 h-4 text-[#cba6f7] transition-transform duration-300 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-4 h-4 text-primary transition-transform duration-300 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
                     </div>
                 </button>
 
                 {showAdvancedSpecs && (
-                    <div className="mt-3.5 p-3.5 sm:p-5 bg-[#1e1e2e]/25 border border-[#313244]/60 rounded-2xl animate-slide-in">
-                        <div className="space-y-3.5 md:space-y-5 bg-[#1e1e2e]/30 border border-[#313244]/85 p-3.5 md:p-6 rounded-2xl max-h-[220px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
-                            <FilterRow icon={Laptop} iconClassName="text-[#cba6f7]" label={t('osLabel')}>
+                    <div className="mt-3.5 p-3.5 sm:p-5 bg-background/25 border border-border/60 rounded-2xl animate-slide-in">
+                        <div className="space-y-3.5 md:space-y-5 bg-background/30 border border-border/85 p-3.5 md:p-6 rounded-2xl max-h-[220px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
+                            <FilterRow icon={Laptop} iconClassName="text-primary" label={t('osLabel')}>
                                 <OptionButton isActive={filters.os === ''} color={colors.os} onClick={() => handleFilterChange('os', '')}>
                                     {t('osAll')}
                                 </OptionButton>
@@ -196,7 +196,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Zap} iconClassName="text-[#a6e3a1]" label="RAM">
+                            <FilterRow icon={Zap} iconClassName="text-[#10b981]" label="RAM">
                                 <OptionButton isActive={filters.ram === ''} color={colors.ram} onClick={() => handleFilterChange('ram', '')}>
                                     {t('ramAll')}
                                 </OptionButton>
@@ -207,7 +207,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={HardDrive} iconClassName="text-[#f5c2e7]" label={t('storage')}>
+                            <FilterRow icon={HardDrive} iconClassName="text-[#ec4899]" label={t('storage')}>
                                 <OptionButton isActive={filters.storage === ''} color={colors.storage} onClick={() => handleFilterChange('storage', '')}>
                                     {t('storageAll')}
                                 </OptionButton>
@@ -218,7 +218,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Cpu} iconClassName="text-[#f9e2af]" label={t('processorLabel')}>
+                            <FilterRow icon={Cpu} iconClassName="text-[#f59e0b]" label={t('processorLabel')}>
                                 <OptionButton isActive={filters.processor === ''} color={colors.processor} onClick={() => handleFilterChange('processor', '')}>
                                     {t('processorAll') || 'Tutti'}
                                 </OptionButton>
@@ -229,7 +229,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Cpu} iconClassName="text-[#89b4fa]" label="GPU">
+                            <FilterRow icon={Cpu} iconClassName="text-[#3b82f6]" label="GPU">
                                 <OptionButton isActive={filters.gpuType === ''} color={colors.gpuType} onClick={() => handleFilterChange('gpuType', '')}>
                                     {t('gpuAll')}
                                 </OptionButton>
@@ -240,7 +240,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Sliders} iconClassName="text-[#fab387]" label={t('graphicsLabel') || 'Brand GPU'}>
+                            <FilterRow icon={Sliders} iconClassName="text-[#f97316]" label={t('graphicsLabel') || 'Brand GPU'}>
                                 <OptionButton isActive={filters.graphics === ''} color={colors.graphics} onClick={() => handleFilterChange('graphics', '')}>
                                     {t('gpuAll') || 'Qualsiasi GPU'}
                                 </OptionButton>
@@ -251,7 +251,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Monitor} iconClassName="text-[#89dceb]" label={t('screen')}>
+                            <FilterRow icon={Monitor} iconClassName="text-[#0ea5e9]" label={t('screen')}>
                                 <OptionButton isActive={filters.screenSize === ''} color={colors.screen} onClick={() => handleFilterChange('screenSize', '')}>
                                     <div className="flex items-center gap-1.5">
                                         {renderScreenSizeIcon('', filters.screenSize === '')}
@@ -268,7 +268,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Sliders} iconClassName="text-[#fab387]" label={t('specialFeaturesLabel')}>
+                            <FilterRow icon={Sliders} iconClassName="text-[#f97316]" label={t('specialFeaturesLabel')}>
                                 <OptionButton isActive={filters.feature === ''} color={colors.graphics} onClick={() => handleFilterChange('feature', '')}>
                                     {t('specialFeaturesAll')}
                                 </OptionButton>
@@ -279,7 +279,7 @@ const AdvancedFiltersPanel = ({
                                 ))}
                             </FilterRow>
 
-                            <FilterRow icon={Tag} iconClassName="text-[#b4befe]" label={t('brandLabel')} isLast>
+                            <FilterRow icon={Tag} iconClassName="text-primary" label={t('brandLabel')} isLast>
                                 <OptionButton isActive={filters.brand === ''} color={colors.brand} onClick={() => handleFilterChange('brand', '')}>
                                     {t('brandAll')}
                                 </OptionButton>
@@ -296,7 +296,7 @@ const AdvancedFiltersPanel = ({
                                 <button
                                     type="button"
                                     onClick={resetSpecs}
-                                    className="text-[#f38ba8] hover:underline font-bold text-xs flex items-center gap-1.5 cursor-pointer bg-transparent border-0"
+                                    className="text-[#ef4444] hover:underline font-bold text-xs flex items-center gap-1.5 cursor-pointer bg-transparent border-0"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
                                     {t('resetFilters')}

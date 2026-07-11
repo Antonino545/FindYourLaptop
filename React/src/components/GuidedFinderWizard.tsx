@@ -365,7 +365,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     }`}
                 >
                     {isBudgetVisible && (
-                        <div className="border-t border-[#313244]/40 pt-6">
+                        <div className="border-t border-border/40 pt-6">
                             <BudgetSelector
                                 filters={filters}
                                 handleBudgetChange={handleBudgetChange}

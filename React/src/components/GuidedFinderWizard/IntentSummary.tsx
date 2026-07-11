@@ -99,9 +99,9 @@ const IntentSummary = ({
     }
 
     return (
-        <div className="mt-6 p-4 md:p-5 rounded-2xl border border-[#313244]/80 bg-[#1e1e2e]/45 shadow-lg shadow-black/5">
+        <div className="mt-6 p-4 md:p-5 rounded-2xl border border-border/80 bg-background/45 shadow-lg shadow-black/5">
             <div className="flex items-start gap-3">
-                <div className="p-2 rounded-xl bg-[#89dceb]/15 border border-[#89dceb]/25 text-[#89dceb] shrink-0">
+                <div className="p-2 rounded-xl bg-[#0ea5e9]/15 border border-[#0ea5e9]/25 text-[#0ea5e9] shrink-0">
                     <Brain className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -109,12 +109,12 @@ const IntentSummary = ({
                     <div className="mt-3 space-y-3">
                         {detectedEntries.length > 0 && (
                             <div>
-                                <div className="text-[10px] uppercase tracking-wider text-[#a6adc8] font-extrabold mb-2">{copy.specs}</div>
+                                <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-extrabold mb-2">{copy.specs}</div>
                                 <div className="flex flex-wrap gap-2">
                                     {detectedEntries.map(([filterType, value]) => (
                                         <span
                                             key={`detected-${filterType}`}
-                                            className="px-2.5 py-1 rounded-lg bg-[#a6e3a1]/12 text-[#a6e3a1] border border-[#a6e3a1]/25 text-[10px] sm:text-xs font-extrabold"
+                                            className="px-2.5 py-1 rounded-lg bg-[#10b981]/12 text-[#10b981] border border-[#10b981]/25 text-[10px] sm:text-xs font-extrabold"
                                         >
                                             {filterLabel(filterType, value, t)}
                                         </span>
@@ -125,7 +125,7 @@ const IntentSummary = ({
 
                         {activeEntries.length > 0 && (
                             <div>
-                                <div className="text-[10px] uppercase tracking-wider text-[#a6adc8] font-extrabold mb-2">{copy.filtered}</div>
+                                <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-extrabold mb-2">{copy.filtered}</div>
                                 <div className="flex flex-wrap gap-2">
                                     {activeEntries.map(([filterType, value]) => (
                                         <button
@@ -142,11 +142,11 @@ const IntentSummary = ({
                                                     setSemanticQuery(newQuery);
                                                 }
                                             }}
-                                            className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#313244]/70 hover:bg-[#45475a]/70 text-[#cdd6f4] border border-[#45475a]/60 hover:border-[#f38ba8]/40 text-[10px] sm:text-xs font-extrabold transition-colors cursor-pointer"
+                                            className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-border/70 hover:bg-input/70 text-foreground border border-input/60 hover:border-[#ef4444]/40 text-[10px] sm:text-xs font-extrabold transition-colors cursor-pointer"
                                             aria-label={`${copy.remove} ${filterType}`}
                                         >
                                             <span>{filterLabel(filterType, value, t)}</span>
-                                            <X className="w-3 h-3 text-[#a6adc8] group-hover:text-[#f38ba8]" />
+                                            <X className="w-3 h-3 text-muted-foreground group-hover:text-[#ef4444]" />
                                         </button>
                                     ))}
                                 </div>
