@@ -34,7 +34,7 @@ const ScrollToTop: React.FC = () => {
                 <button
                     onClick={scrollToTop}
                     type="button"
-                    className="p-3 bg-[#cba6f7] hover:bg-[#b4befe] text-[#1e1e2e] rounded-full shadow-2xl border-none transition-all duration-300 hover:scale-110 hover:shadow-[#cba6f7]/20 active:scale-95 cursor-pointer flex items-center justify-center animate-in fade-in slide-in-from-bottom-5 duration-300"
+                    className="p-3 bg-primary hover:bg-primary text-background rounded-full shadow-2xl border-none transition-all duration-300 hover:scale-110 hover:shadow-primary/20 active:scale-95 cursor-pointer flex items-center justify-center animate-in fade-in slide-in-from-bottom-5 duration-300"
                     aria-label="Scroll to top"
                 >
                     <ArrowUp className="w-5 h-5" />

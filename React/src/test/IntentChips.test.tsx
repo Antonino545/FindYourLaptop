@@ -54,21 +54,21 @@ describe('IntentChips', () => {
 
         // Gaming tag should have purple classes
         const gamingTag = screen.getByText('Gaming').closest('div');
-        expect(gamingTag).toHaveClass('bg-[#cba6f7]/15');
-        expect(gamingTag).toHaveClass('border-[#cba6f7]/40');
-        expect(gamingTag).toHaveClass('text-[#cba6f7]');
+        expect(gamingTag).toHaveClass('bg-primary/15');
+        expect(gamingTag).toHaveClass('border-primary/40');
+        expect(gamingTag).toHaveClass('text-primary');
 
         // Office tag should have blue classes
         const officeTag = screen.getByText('Office & Business').closest('div');
-        expect(officeTag).toHaveClass('bg-[#89b4fa]/15');
-        expect(officeTag).toHaveClass('border-[#89b4fa]/40');
-        expect(officeTag).toHaveClass('text-[#89b4fa]');
+        expect(officeTag).toHaveClass('bg-[#3b82f6]/15');
+        expect(officeTag).toHaveClass('border-[#3b82f6]/40');
+        expect(officeTag).toHaveClass('text-[#3b82f6]');
 
         // Unknown tag should have fallback classes
         const unknownTag = screen.getByText('Some custom tag').closest('div');
-        expect(unknownTag).toHaveClass('bg-[#313244]/60');
-        expect(unknownTag).toHaveClass('border-[#45475a]/50');
-        expect(unknownTag).toHaveClass('text-[#cdd6f4]');
+        expect(unknownTag).toHaveClass('bg-border/60');
+        expect(unknownTag).toHaveClass('border-input/50');
+        expect(unknownTag).toHaveClass('text-foreground');
     });
 
     it('opens the dropdown when "+ Add" is clicked and calls onAddTag when a tag option is selected', () => {

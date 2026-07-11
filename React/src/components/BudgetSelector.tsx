@@ -98,10 +98,10 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
-                <h3 className="text-base font-medium text-[#a6adc8]">
+                <h3 className="text-base font-medium text-muted-foreground">
                     {t('budgetQuestion')}
                 </h3>
-                <span className="text-base font-bold text-[#cba6f7] bg-[#cba6f7]/10 px-3 py-1 rounded-lg">
+                <span className="text-base font-bold text-primary bg-primary/10 px-3 py-1 rounded-lg">
                     {getBudgetLabel(filters.budget.max)}
                 </span>
             </div>
@@ -117,7 +117,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                         handleBudgetChange('min', '1');
                         handleBudgetChange('max', e.target.value);
                     }}
-                    className="w-full h-1.5 bg-[#313244] rounded-lg appearance-none cursor-pointer accent-[#cba6f7]"
+                    className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-primary"
                 />
             </div>
 
@@ -138,8 +138,8 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                                 // Updated Button: Take full grid cell width on mobile, auto width on larger screens
                                 className={`w-full sm:w-auto text-center px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
                                     isActive
-                                        ? 'bg-[#cba6f7] text-[#1e1e2e] border-[#cba6f7] font-bold shadow-md shadow-[#cba6f7]/25'
-                                        : 'bg-[#313244]/40 border-[#45475a]/50 text-[#cdd6f4] hover:border-[#cba6f7]/50 hover:bg-[#313244]/85'
+                                        ? 'bg-primary text-background border-primary font-bold shadow-md shadow-primary/25'
+                                        : 'bg-border/40 border-input/50 text-foreground hover:border-primary/50 hover:bg-border/85'
                                 }`}
                             >
                                 {label}
@@ -149,7 +149,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
                 </div>
 
                 {activePresetKey && (
-                    <p className="text-xs text-[#a6adc8] italic mt-2 animate-fade-in pl-1">
+                    <p className="text-xs text-muted-foreground italic mt-2 animate-fade-in pl-1">
                         {CHIP_DESCRIPTIONS[activePresetKey][language] || CHIP_DESCRIPTIONS[activePresetKey]['en']}
                     </p>
                 )}

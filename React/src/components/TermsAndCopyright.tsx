@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "../context/LanguageContext";
-import { FileText, Shield, Cookie, Percent, Mail, X } from 'lucide-react';
+import { FileText, Shield, Cookie, Percent, Mail, X, Info } from 'lucide-react';
 
 interface TermsAndCopyrightModalProps {
     isOpen: boolean;
     onClose: () => void;
-    defaultTab?: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact';
+    defaultTab?: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about';
 }
 
-type TabType = 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact';
+type TabType = 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about';
 
 const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
     isOpen,
@@ -55,7 +55,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                     parts.push(trimmed.substring(cursor, match.index));
                 }
                 parts.push(
-                    <strong key={match.index} className="font-bold text-[#cba6f7]">
+                    <strong key={match.index} className="font-bold text-primary">
                         {match[1]}
                     </strong>
                 );
@@ -68,7 +68,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
 
             if (isListItem) {
                 return (
-                    <li key={index} className="ml-6 list-disc text-sm text-[#a6adc8] mb-2 leading-relaxed">
+                    <li key={index} className="ml-6 list-disc text-sm text-muted-foreground mb-2 leading-relaxed">
                         {parts}
                     </li>
                 );
@@ -79,7 +79,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
             }
 
             return (
-                <p key={index} className="text-sm leading-relaxed text-[#a6adc8] mb-3">
+                <p key={index} className="text-sm leading-relaxed text-muted-foreground mb-3">
                     {parts}
                 </p>
             );
@@ -87,6 +87,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
     };
 
     const tabsList = [
+        { id: 'about' as TabType, label: t('termsTabAbout') || 'Chi Siamo', icon: Info },
         { id: 'terms' as TabType, label: t('termsTabTerms') || 'Terms', icon: FileText },
         { id: 'privacy' as TabType, label: t('termsTabPrivacy') || 'Privacy', icon: Shield },
         { id: 'cookies' as TabType, label: t('termsTabCookies') || 'Cookies', icon: Cookie },
@@ -96,46 +97,57 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
 
     const renderTabContent = () => {
         switch (activeTab) {
+            case 'about':
+                return (
+                    <div className="space-y-4">
+                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
+                            🎓 {t('termsAboutTitle')}
+                        </h2>
+                        <div className="text-sm leading-relaxed text-muted-foreground">
+                            {renderMarkdown(t('termsAboutText') || '')}
+                        </div>
+                    </div>
+                );
             case 'terms':
                 return (
                     <div className="space-y-6">
                         <div>
-                            <h2 className="text-lg font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                                 📊 {t('termsDataOriginTitle')}
                             </h2>
-                            <div className="text-sm leading-relaxed text-[#a6adc8]">
+                            <div className="text-sm leading-relaxed text-muted-foreground">
                                 {renderMarkdown(t('termsDataOriginText'))}
                             </div>
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                                 ⚖️ {t('termsCopyrightTitle')}
                             </h2>
-                            <div className="text-sm leading-relaxed text-[#a6adc8]">
+                            <div className="text-sm leading-relaxed text-muted-foreground">
                                 {renderMarkdown(t('termsCopyrightText'))}
                             </div>
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                                 ⚠️ {t('termsLiabilityTitle')}
                             </h2>
-                            <div className="text-sm leading-relaxed text-[#a6adc8]">
+                            <div className="text-sm leading-relaxed text-muted-foreground">
                                 {renderMarkdown(t('termsLiabilityText'))}
                             </div>
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                                 🏷️ {t('termsTrademarksTitle')}
                             </h2>
-                            <div className="text-sm leading-relaxed text-[#a6adc8]">
+                            <div className="text-sm leading-relaxed text-muted-foreground">
                                 {renderMarkdown(t('termsTrademarksText'))}
                             </div>
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                                 🏛️ {t('termsLawTitle')}
                             </h2>
-                            <div className="text-sm leading-relaxed text-[#a6adc8]">
+                            <div className="text-sm leading-relaxed text-muted-foreground">
                                 {renderMarkdown(t('termsLawText'))}
                             </div>
                         </div>
@@ -144,10 +156,10 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
             case 'privacy':
                 return (
                     <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                             🛡️ {t('termsPrivacyTitle')}
                         </h2>
-                        <div className="text-sm leading-relaxed text-[#a6adc8]">
+                        <div className="text-sm leading-relaxed text-muted-foreground">
                             {renderMarkdown(t('termsPrivacyText'))}
                         </div>
                     </div>
@@ -155,10 +167,10 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
             case 'cookies':
                 return (
                     <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                             🍪 {t('termsTabCookies')}
                         </h2>
-                        <div className="text-sm leading-relaxed text-[#a6adc8]">
+                        <div className="text-sm leading-relaxed text-muted-foreground">
                             {renderMarkdown(t('termsCookieText') || '')}
                         </div>
                     </div>
@@ -166,10 +178,10 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
             case 'affiliate':
                 return (
                     <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                             🤝 {t('termsTabAffiliate')}
                         </h2>
-                        <div className="text-sm leading-relaxed text-[#a6adc8]">
+                        <div className="text-sm leading-relaxed text-muted-foreground">
                             {renderMarkdown(t('termsAffiliateText') || '')}
                         </div>
                     </div>
@@ -177,10 +189,10 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
             case 'contact':
                 return (
                     <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#f5c2e7] mb-2 flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
                             ✉️ {t('termsTabContact')}
                         </h2>
-                        <div className="text-sm leading-relaxed text-[#a6adc8]">
+                        <div className="text-sm leading-relaxed text-muted-foreground">
                             {renderMarkdown(t('termsContactText') || '')}
                         </div>
                     </div>
@@ -191,21 +203,21 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
     };
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-[#11111b]/80 backdrop-blur-md transition-all duration-300 animate-in fade-in">
-            <div className="bg-[#1e1e2e]/95 border border-[#313244] rounded-2xl shadow-2xl w-full max-w-4xl mx-auto relative flex flex-col md:flex-row h-[90vh] md:h-[75vh] overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/80 backdrop-blur-md transition-all duration-300 animate-in fade-in">
+            <div className="bg-background/95 border border-border rounded-2xl shadow-2xl w-full max-w-4xl mx-auto relative flex flex-col md:flex-row h-[90vh] md:h-[75vh] overflow-hidden animate-in zoom-in-95 duration-200">
                 
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 text-[#a6adc8] hover:text-[#cba6f7] text-2xl font-bold transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#313244]/50 z-10"
+                    className="absolute top-4 right-4 text-muted-foreground hover:text-primary text-2xl font-bold transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-border/50 z-10"
                     aria-label={t('termsClose')}
                 >
                     <X className="w-5 h-5" />
                 </button>
 
                 {/* Sidebar Navigation - Desktop */}
-                <div className="hidden md:flex flex-col w-64 bg-[#11111b]/40 border-r border-[#313244] p-5 shrink-0 pt-16">
-                    <h2 className="text-[#cba6f7] text-xs font-bold uppercase tracking-wider mb-6 px-3">
+                <div className="hidden md:flex flex-col w-64 bg-background/40 border-r border-border p-5 shrink-0 pt-16">
+                    <h2 className="text-primary text-xs font-bold uppercase tracking-wider mb-6 px-3">
                         {t('title') || 'FindYourLaptop'}
                     </h2>
                     <nav className="space-y-1">
@@ -218,11 +230,11 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`w-full flex items-center space-x-3 px-3 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
                                         isActive
-                                            ? 'bg-gradient-to-r from-[#cba6f7]/15 to-[#89b4fa]/5 text-[#cba6f7] border-l-4 border-[#cba6f7]'
-                                            : 'text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244]/40 border-l-4 border-transparent'
+                                            ? 'bg-gradient-to-r from-primary/15 to-[#3b82f6]/5 text-primary border-l-4 border-primary'
+                                            : 'text-muted-foreground hover:text-foreground hover:bg-border/40 border-l-4 border-transparent'
                                     }`}
                                 >
-                                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#cba6f7]' : 'text-[#a6adc8]'}`} />
+                                    <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
                                     <span>{tab.label}</span>
                                 </button>
                             );
@@ -231,7 +243,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                 </div>
 
                 {/* Horizontal navigation - Mobile */}
-                <div className="md:hidden flex overflow-x-auto border-b border-[#313244] bg-[#11111b]/20 p-2 pt-12 shrink-0 scrollbar-none space-x-1">
+                <div className="md:hidden flex overflow-x-auto border-b border-border bg-background/20 p-2 pt-12 shrink-0 scrollbar-none space-x-1">
                     {tabsList.map(tab => {
                         const Icon = tab.icon;
                         const isActive = activeTab === tab.id;
@@ -241,8 +253,8 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
                                     isActive
-                                        ? 'bg-[#cba6f7] text-[#11111b] shadow-md'
-                                        : 'bg-[#313244]/50 text-[#a6adc8] hover:text-[#cdd6f4]'
+                                        ? 'bg-primary text-popover shadow-md'
+                                        : 'bg-border/50 text-muted-foreground hover:text-foreground'
                                 }`}
                             >
                                 <Icon className="w-3.5 h-3.5" />
@@ -255,27 +267,27 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                 {/* Main Content Area */}
                 <div className="flex-1 flex flex-col min-h-0 bg-transparent">
                     {/* Header */}
-                    <div className="p-6 md:p-8 border-b border-[#313244]/50 pb-4 hidden md:block">
-                        <h1 className="text-2xl font-extrabold text-[#cba6f7]">
+                    <div className="p-6 md:p-8 border-b border-border/50 pb-4 hidden md:block">
+                        <h1 className="text-2xl font-extrabold text-primary">
                             {tabsList.find(t => t.id === activeTab)?.label}
                         </h1>
                     </div>
 
                     {/* Scrollable text content */}
-                    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin scrollbar-thumb-[#313244] scrollbar-track-transparent">
+                    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
                         {renderTabContent()}
                     </div>
 
                     {/* Footer */}
-                    <div className="p-4 md:px-8 border-t border-[#313244]/50 flex items-center justify-between shrink-0 bg-[#11111b]/10">
-                        <span className="text-[#a6adc8] text-xs font-medium">
+                    <div className="p-4 md:px-8 border-t border-border/50 flex items-center justify-between shrink-0 bg-background/10">
+                        <span className="text-muted-foreground text-xs font-medium">
                             {t('termsLastUpdate')}
                         </span>
                         <Button
                             variant="default"
                             size="sm"
                             onClick={onClose}
-                            className="bg-[#cba6f7] hover:bg-[#b4befe] text-[#1e1e2e] font-bold px-6 py-2 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                            className="bg-primary hover:bg-primary text-background font-bold px-6 py-2 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
                         >
                             {t('close') || 'Close'}
                         </Button>

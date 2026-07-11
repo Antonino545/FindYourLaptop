@@ -220,16 +220,20 @@ const SearchModeSection = ({
     })();
 
     return (
-        <div className="space-y-4">
+        <div className="relative space-y-4">
+            {/* Animated Background Orbs */}
+            <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[80px] -z-10 animate-orb pointer-events-none" />
+            <div className="absolute top-1/4 right-1/4 w-48 h-48 bg-[#3b82f6]/20 rounded-full blur-[60px] -z-10 animate-orb-delayed pointer-events-none" />
+            
             <div className="text-center">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#cdd6f4] via-[#cba6f7] to-[#89b4fa] tracking-tight drop-shadow-sm">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground via-primary to-[#3b82f6] tracking-tight drop-shadow-sm">
                     {titleByLanguage[supportedLanguage]}
                 </h2>
             </div>
 
-            <div className="bg-[#181825]/90 p-1 rounded-full flex items-center border border-[#313244]/80 shadow-lg relative w-full h-[48px] select-none">
+            <div className="bg-card/90 p-1 rounded-full flex items-center border border-border/80 shadow-lg relative w-full h-[48px] select-none">
                 <div
-                    className={`absolute top-1 bottom-1 rounded-full bg-[#cba6f7] transition-all duration-300 ease-in-out ${
+                    className={`absolute top-1 bottom-1 rounded-full bg-primary transition-all duration-300 ease-in-out ${
                         searchMode === 'semantic'
                             ? 'left-1 w-[calc(50%-6px)]'
                             : 'left-[calc(50%+2px)] w-[calc(50%-6px)]'
@@ -241,8 +245,8 @@ const SearchModeSection = ({
                     onClick={() => setSearchMode('semantic')}
                     className={`flex-1 h-full z-10 font-bold text-sm transition-all duration-300 flex items-center justify-center space-x-1.5 cursor-pointer border-0 bg-transparent outline-none focus:outline-none ${
                         searchMode === 'semantic'
-                            ? 'text-[#1e1e2e]'
-                            : 'text-[#a6adc8] hover:text-[#cdd6f4]'
+                            ? 'text-background'
+                            : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
                     <Search className="w-4 h-4" />
@@ -254,8 +258,8 @@ const SearchModeSection = ({
                     onClick={() => setSearchMode('classic')}
                     className={`flex-1 h-full z-10 font-bold text-sm transition-all duration-300 flex items-center justify-center space-x-1.5 cursor-pointer border-0 bg-transparent outline-none focus:outline-none ${
                         searchMode === 'classic'
-                            ? 'text-[#1e1e2e]'
-                            : 'text-[#a6adc8] hover:text-[#cdd6f4]'
+                            ? 'text-background'
+                            : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
                     <Monitor className="w-4 h-4" />
@@ -266,8 +270,8 @@ const SearchModeSection = ({
             {searchMode === 'semantic' ? (
                 <div className="space-y-4">
                     <div className="relative w-full">
-                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-[#1e1e2e]/60 border border-[#313244]/80 focus-within:border-[#cba6f7]/80 rounded-[20px] px-4 py-3 shadow-inner focus-within:shadow-[0_0_20px_rgba(203,166,247,0.08)] transition-all duration-300 backdrop-blur-md">
-                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-[#cba6f7] mb-1">
+                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-background/40 border border-primary/30 focus-within:border-primary rounded-[20px] px-4 py-3 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] focus-within:shadow-[0_0_30px_rgba(203,166,247,0.25)] transition-all duration-500 backdrop-blur-xl">
+                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-primary mb-1">
                                 <Search className="w-5 h-5" />
                             </div>
                             <textarea
@@ -277,7 +281,7 @@ const SearchModeSection = ({
                                 aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
                                 rows={1}
                                 maxLength={500}
-                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-[#cdd6f4] placeholder-[#a6adc8]/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
+                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-foreground placeholder-muted-foreground/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
                                 placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
                                 value={semanticQuery}
                                 onChange={(event) => setSemanticQuery(event.target.value)}
@@ -288,20 +292,20 @@ const SearchModeSection = ({
                                         onClick={toggleListening}
                                         className={`p-1.5 rounded-full transition-all duration-300 cursor-pointer border-0 flex items-center justify-center shrink-0 w-[28px] h-[28px] ${
                                             isListening
-                                                ? 'bg-[#f38ba8]/20 text-[#f38ba8] border border-[#f38ba8]/45 shadow-[0_0_12px_rgba(243,139,168,0.35)] animate-pulse'
-                                                : 'text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244]/80'
+                                                ? 'bg-[#ef4444]/20 text-[#ef4444] border border-[#ef4444]/45 shadow-[0_0_12px_rgba(243,139,168,0.35)] animate-pulse'
+                                                : 'text-muted-foreground hover:text-primary hover:bg-border/80'
                                         }`}
                                         type="button"
                                         aria-label={isListening ? "Stop listening" : "Start voice search"}
                                         title={isListening ? "Stop listening" : "Start voice search"}
                                     >
-                                        {isListening ? <MicOff className="w-4 h-4 text-[#f38ba8]" /> : <Mic className="w-4 h-4" />}
+                                        {isListening ? <MicOff className="w-4 h-4 text-[#ef4444]" /> : <Mic className="w-4 h-4" />}
                                     </button>
                                 )}
                                 {semanticQuery && (
                                     <button
                                         onClick={() => setSemanticQuery('')}
-                                        className="p-1.5 text-[#a6adc8] hover:text-[#f38ba8] rounded-full hover:bg-[#313244]/80 transition-all hover:rotate-90 cursor-pointer border-0"
+                                        className="p-1.5 text-muted-foreground hover:text-[#ef4444] rounded-full hover:bg-border/80 transition-all hover:rotate-90 cursor-pointer border-0"
                                         type="button"
                                         aria-label="Clear search"
                                     >
@@ -312,7 +316,7 @@ const SearchModeSection = ({
                                 )}
                                 <button
                                     onClick={onSubmit}
-                                    className="rounded-full p-1.5 bg-[#cba6f7] text-[#1e1e2e] hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
+                                    className="rounded-full p-1.5 bg-primary text-background hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
                                     type="button"
                                     aria-label="Submit search"
                                 >
@@ -322,8 +326,8 @@ const SearchModeSection = ({
                         </div>
                         {/* Live Tag Suggestions Panel */}
                         {suggestedTags.length > 0 && (
-                            <div className="w-full mt-3 bg-[#181825]/45 border border-[#313244]/60 rounded-2xl p-2.5 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
-                                <div className="px-2.5 py-1 text-[10px] font-extrabold text-[#585b70] uppercase tracking-wider select-none">
+                            <div className="w-full mt-3 bg-card/45 border border-border/60 rounded-2xl p-2.5 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
+                                <div className="px-2.5 py-1 text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider select-none">
                                     {language === 'it' ? 'Aggiungi Tag Correlati' : language === 'es' ? 'Añadir Etiquetas Relacionadas' : language === 'fr' ? 'Ajouter des Tags Associés' : language === 'de' ? 'Relevante Tags hinzufügen' : 'Add Related Tags'}
                                 </div>
                                 <div className="flex flex-wrap gap-2 p-1.5 max-h-36 overflow-y-auto scrollbar-thin">
@@ -335,7 +339,7 @@ const SearchModeSection = ({
                                                 onAddTag(tag);
                                                 textareaRef.current?.focus();
                                             }}
-                                            className="px-3 py-1.5 rounded-xl bg-[#313244]/60 border border-[#45475a] hover:border-[#cba6f7] text-[#cdd6f4] hover:text-[#cba6f7] transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                            className="px-3 py-1.5 rounded-xl bg-border/60 border border-input hover:border-primary text-foreground hover:text-primary transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                                         >
                                             <span>{tag.emoji}</span>
                                             <span>{tag.label}</span>
@@ -347,7 +351,7 @@ const SearchModeSection = ({
                     </div>
 
                     <div className="flex justify-start items-center px-2 select-none mt-2">
-                        <span className="text-[#a6adc8] text-xs font-semibold">{semanticQuery.length}/500</span>
+                        <span className="text-muted-foreground text-xs font-semibold">{semanticQuery.length}/500</span>
                     </div>
 
                     <div>
@@ -362,15 +366,15 @@ const SearchModeSection = ({
                     </div>
 
                     <div className="flex flex-col items-start w-full space-y-3">
-                        <span className="text-[10px] text-[#a6adc8] font-semibold uppercase tracking-widest select-none">
+                        <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest select-none">
                             {t('trySearching')}
                         </span>
                         
                         {/* Mobile Only: Moving Marquee (Right to Left) */}
                         <div className="block sm:hidden w-full overflow-hidden relative -mx-4 px-4">
                             {/* Gradient fading edges */}
-                            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#1e1e2e] to-transparent z-10 pointer-events-none" />
+                            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+                            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
                             
                             <div className="animate-marquee flex gap-2.5 pb-2">
                                 {/* First set */}
@@ -388,13 +392,13 @@ const SearchModeSection = ({
                                                 }, 50);
                                             }
                                         }}
-                                        className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
+                                        className="p-3 rounded-xl border border-border/60 bg-background/45 active:bg-border/40 active:border-primary/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-primary/50 focus:ring-0 cursor-pointer"
                                     >
-                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
                                             <span className="truncate">{prompt.label}</span>
-                                            <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
+                                            <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
                                         </div>
-                                        <span className="block text-[10px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                        <span className="block text-[10px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
                                             {prompt.query}
                                         </span>
                                     </button>
@@ -414,13 +418,13 @@ const SearchModeSection = ({
                                                 }, 50);
                                             }
                                         }}
-                                        className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 active:bg-[#313244]/40 active:border-[#cba6f7]/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0 cursor-pointer"
+                                        className="p-3 rounded-xl border border-border/60 bg-background/45 active:bg-border/40 active:border-primary/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-primary/50 focus:ring-0 cursor-pointer"
                                     >
-                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
                                             <span className="truncate">{prompt.label}</span>
-                                            <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
+                                            <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
                                         </div>
-                                        <span className="block text-[10px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                        <span className="block text-[10px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
                                             {prompt.query}
                                         </span>
                                     </button>
@@ -444,13 +448,13 @@ const SearchModeSection = ({
                                             }, 50);
                                         }
                                     }}
-                                    className="p-3 rounded-xl border border-[#313244]/60 bg-[#1e1e2e]/45 hover:bg-[#313244]/40 hover:border-[#cba6f7]/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-[#cba6f7]/50 focus:ring-0"
+                                    className="p-3 rounded-xl border border-border/60 bg-background/45 hover:bg-border/40 hover:border-primary/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-primary/50 focus:ring-0"
                                 >
-                                    <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-[#cdd6f4] w-full">
+                                    <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
                                         <span className="truncate">{prompt.label}</span>
-                                        <Search className="w-3.5 h-3.5 text-[#cba6f7] opacity-80 shrink-0" />
+                                        <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
                                     </div>
-                                    <span className="block text-[11px] text-[#a6adc8]/80 leading-normal line-clamp-2 mt-1">
+                                    <span className="block text-[11px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
                                         {prompt.query}
                                     </span>
                                 </button>

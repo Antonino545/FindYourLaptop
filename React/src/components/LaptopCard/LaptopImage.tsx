@@ -21,14 +21,14 @@ export const LaptopImage: React.FC<LaptopImageProps> = ({
 }) => {
     const displayScore = Math.round(score);
     return (
-        <div className="relative flex justify-center items-center bg-[#181825] rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55)] min-h-[100px] sm:min-h-[120px] transition-all duration-300 hover:shadow-md group">
+        <div className="relative flex justify-center items-center bg-card rounded-2xl p-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.55)] min-h-[100px] sm:min-h-[120px] transition-all duration-300 hover:shadow-md group">
             {score >= 60 ? (
                 <div className={`absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none ${scoreBadgeClasses}`}>
                     <span>{displayScore}%</span>
                     <span className="text-[8px] opacity-85 uppercase tracking-wider font-extrabold">{affinityScoreLabel}</span>
                 </div>
             ) : (
-                <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none bg-[#11111b]/85 text-[#a6adc8] border-[#313244]/55 hover:border-[#a6adc8]/35 transition-colors">
+                <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm flex items-center gap-1.5 z-10 border backdrop-blur-xs select-none bg-background/85 text-muted-foreground border-border/55 hover:border-muted-foreground/35 transition-colors">
                     <span>{seeWhyItMatchesLabel}</span>
                 </div>
             )}

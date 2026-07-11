@@ -29,7 +29,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                 {CategoryData.categories.map(category => {
                     const isPrimary = selectedCategories.primary === category.id;
                     const isSecondary = selectedCategories.secondary === category.id;
-                    let borderClass = 'border-[#313244]/80 bg-[#1e1e2e]/30 text-[#cdd6f4] hover:border-[#45475a]/80 hover:bg-[#1e1e2e]/60';
+                    let borderClass = 'border-border/80 bg-background/30 text-foreground hover:border-input/80 hover:bg-background/60';
                     if (isPrimary) {
                         borderClass = 'border-yellow-400 bg-yellow-500/10 shadow-[0_0_15px_rgba(250,204,21,0.15)] ring-2 ring-yellow-400/20 text-white';
                     } else if (isSecondary) {
@@ -44,7 +44,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                             onClick={() => handleCategorySelect(category.id)}
                         >
                             {(isPrimary || isSecondary) && (
-                                <span className={`absolute top-2 right-2 px-1.5 py-0.5 text-[8px] font-extrabold rounded-full text-[#1e1e2e] uppercase tracking-wider ${
+                                <span className={`absolute top-2 right-2 px-1.5 py-0.5 text-[8px] font-extrabold rounded-full text-background uppercase tracking-wider ${
                                     isPrimary ? 'bg-yellow-400' : 'bg-blue-400'
                                 }`}>
                                     {isPrimary ? '1st' : '2nd'}
@@ -52,7 +52,7 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                             )}
                             <span className="text-3.5xl mb-2 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">{category.emoji}</span>
                             <span className="text-sm font-bold mb-1 leading-tight">{t(category.titleKey)}</span>
-                            <span className="text-[10px] text-[#a6adc8] leading-tight line-clamp-1">{t(category.descriptionKey)}</span>
+                            <span className="text-[10px] text-muted-foreground leading-tight line-clamp-1">{t(category.descriptionKey)}</span>
                         </button>
                     );
                 })}
