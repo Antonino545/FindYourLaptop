@@ -147,10 +147,10 @@ const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
     >
       <summary 
         onClick={handleToggle}
-        className="flex items-start justify-between text-xs sm:text-base font-semibold text-[#cdd6f4] hover:text-[#89b4fa] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#89b4fa]"
+        className="flex items-start justify-between text-xs sm:text-base font-semibold text-foreground hover:text-[#3b82f6] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#3b82f6]"
       >
         <span className="pr-4 leading-snug font-semibold">{q}</span>
-        <span className={`shrink-0 text-[#a6adc8] transition-transform duration-300 pt-0.5 ${isOpen ? 'rotate-180' : ''}`}>
+        <span className={`shrink-0 text-muted-foreground transition-transform duration-300 pt-0.5 ${isOpen ? 'rotate-180' : ''}`}>
           <svg className="w-4 h-4 sm:w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
           </svg>
@@ -163,7 +163,7 @@ const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="mt-2 text-[#a6adc8] leading-relaxed text-[11px] sm:text-sm pl-1 pr-6 pb-2">
+          <p className="mt-2 text-muted-foreground leading-relaxed text-[11px] sm:text-sm pl-1 pr-6 pb-2">
             {a}
           </p>
         </div>
@@ -214,15 +214,15 @@ const SEOContent: React.FC = () => {
   return (
     <section className="mt-12 mb-6 sm:mb-8 px-4 sm:px-6 max-w-3xl mx-auto transition-all duration-300">
       <div className="text-center mb-6 sm:mb-8">
-        <h2 className="text-lg sm:text-2xl font-extrabold text-[#cba6f7] tracking-wide uppercase mb-2">
+        <h2 className="text-lg sm:text-2xl font-extrabold text-primary tracking-wide uppercase mb-2">
           {data.title}
         </h2>
-        <p className="text-[#a6adc8] text-[11px] sm:text-sm">
+        <p className="text-muted-foreground text-[11px] sm:text-sm">
           {data.subtitle}
         </p>
       </div>
 
-      <div className="border-t border-[#313244]/80 divide-y divide-[#313244]/80">
+      <div className="border-t border-border/80 divide-y divide-border/80">
         {data.faqs.map((faq, index) => (
           <FaqItem key={index} q={faq.q} a={faq.a} />
         ))}

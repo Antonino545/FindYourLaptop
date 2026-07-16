@@ -1,15 +1,14 @@
 import React from 'react';
-import { Separator } from "@/components/ui/separator";
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => void;
+  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => void;
 }
 
 const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
   const { t } = useLanguage();
 
-  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
+  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => {
     if (onShowTab) {
       onShowTab(tab);
     }
@@ -18,58 +17,59 @@ const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full mt-16 bg-transparent">
-      <Separator className="bg-[#313244]/50" />
-      <div className="max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-4">
+    <footer className="w-full mt-16 bg-transparent pt-6 pb-8 border-t border-border">
+      <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-2">
+          <span className="font-display font-semibold text-foreground text-xs tracking-tight">find_your_laptop</span>
+          <span className="text-border select-none">|</span>
+          <span>&copy; {currentYear} Antonino Incorvaia</span>
+        </div>
         
         {/* Legal Links */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-[#a6adc8]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
+            onClick={() => handleLinkClick('about')}
+          >
+            {t('termsTabAbout')}
+          </button>
+          <button
+            type="button"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
             onClick={() => handleLinkClick('terms')}
           >
             {t('termsTabTerms')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
             onClick={() => handleLinkClick('privacy')}
           >
             {t('termsTabPrivacy')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
             onClick={() => handleLinkClick('cookies')}
           >
             {t('termsTabCookies')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
             onClick={() => handleLinkClick('affiliate')}
           >
             {t('termsTabAffiliate')}
           </button>
-          <span className="text-[#313244] select-none">•</span>
           <button
             type="button"
-            className="hover:text-[#cba6f7] transition-colors bg-transparent border-none cursor-pointer p-0 underline decoration-[#313244] hover:decoration-[#cba6f7] underline-offset-4"
+            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
             onClick={() => handleLinkClick('contact')}
           >
             {t('termsTabContact')}
           </button>
         </div>
-
-        {/* Affiliate disclaimer footnote */}
-        <p className="text-center text-[11px] text-[#a6adc8] leading-relaxed font-sans max-w-2xl mt-2">
-          &copy; {currentYear} Antonino Incorvaia. {t('termsAffiliationText').replace(/\\n/g, ' ')}
-        </p>
-
       </div>
     </footer>
   );

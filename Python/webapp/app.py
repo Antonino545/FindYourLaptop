@@ -28,6 +28,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(base_dir, '..'))
 print("DEBUG sys.path:", sys.path)
 print("DEBUG cwd:", os.getcwd())
 try:
@@ -78,8 +79,22 @@ def add_security_headers(response):
     response.headers['X-Frame-Options'] = 'DENY'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
-    response.headers['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none';"
+    
+    # Relax CSP only for Swagger documentation UI and assets to allow inline styles/scripts and Google Fonts
+    if request.path.startswith('/docs') or request.path.startswith('/flasgger_static') or request.path == '/apispec_1.json':
+        response.headers['Content-Security-Policy'] = (
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' data: https://fonts.gstatic.com; "
+            "img-src 'self' data:; "
+            "frame-ancestors 'none'; "
+            "object-src 'none';"
+        )
+    else:
+        response.headers['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none';"
     return response
+
 
 # Initialize rate limiter (default limits: 100 per hour, 20 per minute globally)
 limiter = Limiter(
@@ -97,8 +112,43 @@ def handle_rate_limit_exceeded(e):
         "description": str(e.description)
     }), 429
 
+# Configure Flasgger custom options and metadata
+swagger_config = {
+    "headers": [],
+    "specs": [
+        {
+            "endpoint": "apispec_1",
+            "route": "/apispec_1.json",
+            "rule_filter": lambda rule: True,
+            "model_filter": lambda tag: True,
+        }
+    ],
+    "static_url_path": "/flasgger_static",
+    "specs_route": "/docs/",
+}
+
+swagger_template = {
+    "swagger": "2.0",
+    "info": {
+        "title": "FindYourLaptop API",
+        "description": "API for FindYourLaptop, an intelligent laptop recommendation system. Includes endpoints for classified laptop categories, semantic search powered by sentence transformers, and feedback recording.",
+        "contact": {
+            "responsibleOrganization": "FindYourLaptop Team",
+            "responsibleDeveloper": "Developer",
+            "email": "developer@example.com",
+            "url": "https://github.com/Antonino54/FindYourLaptop"
+        },
+        "version": "1.0.0"
+    },
+    "schemes": [
+        "http",
+        "https"
+    ]
+}
+
 # Initialize Swagger documentation UI
-swagger = Swagger(app)
+swagger = Swagger(app, config=swagger_config, template=swagger_template)
+
 
 # Define Pydantic request models
 class SemanticSearchRequestModel(BaseModel):
@@ -496,7 +546,7 @@ def SubmitFeedback():
 
 if __name__ == '__main__':
     load_dotenv()
-    port = int(os.environ.get("PORT", 5001))
+    port = int(os.environ.get("PORT", 5000))
     is_debug = os.environ.get("FLASK_DEBUG") == "1" or os.environ.get("DEBUG") == "1"
     logger.info("Starting Flask server on port %d (debug=%s)", port, is_debug)
     app.run(debug=is_debug, port=port)

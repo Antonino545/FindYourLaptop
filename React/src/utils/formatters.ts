@@ -215,9 +215,9 @@ export const getCpuPerformance = (cpu: string, category?: string): CpuPerformanc
             score: 0,
             labelKey: 'cpuBasicLabel',
             descKey: 'cpuBasicDesc',
-            color: 'from-[#f9e2af] to-[#fab387]',
-            bgClass: 'bg-[#f9e2af]/10',
-            borderClass: 'border-[#f9e2af]/30'
+            color: 'from-[#f59e0b] to-[#f97316]',
+            bgClass: 'bg-[#f59e0b]/10',
+            borderClass: 'border-[#f59e0b]/30'
         };
     }
     
@@ -239,9 +239,9 @@ export const getCpuPerformance = (cpu: string, category?: string): CpuPerformanc
             score: 100,
             labelKey: 'cpuExtremeLabel',
             descKey: 'cpuExtremeDesc',
-            color: 'from-[#cba6f7] to-[#f5c2e7]',
-            bgClass: 'bg-[#cba6f7]/10',
-            borderClass: 'border-[#cba6f7]/30'
+            color: 'from-primary to-[#ec4899]',
+            bgClass: 'bg-primary/10',
+            borderClass: 'border-primary/30'
         };
     }
 
@@ -258,9 +258,9 @@ export const getCpuPerformance = (cpu: string, category?: string): CpuPerformanc
             score: isLightUse ? 100 : 75,
             labelKey: 'cpuHighLabel',
             descKey: 'cpuHighDesc',
-            color: 'from-[#89b4fa] to-[#b4befe]',
-            bgClass: 'bg-[#89b4fa]/10',
-            borderClass: 'border-[#89b4fa]/30'
+            color: 'from-[#3b82f6] to-primary/80',
+            bgClass: 'bg-[#3b82f6]/10',
+            borderClass: 'border-[#3b82f6]/30'
         };
     }
 
@@ -274,9 +274,9 @@ export const getCpuPerformance = (cpu: string, category?: string): CpuPerformanc
             score: isLightUse ? 100 : 50,
             labelKey: 'cpuStandardLabel',
             descKey: 'cpuStandardDesc',
-            color: 'from-[#a6e3a1] to-[#94e2d5]',
-            bgClass: 'bg-[#a6e3a1]/10',
-            borderClass: 'border-[#a6e3a1]/30'
+            color: 'from-[#10b981] to-[#14b8a6]',
+            bgClass: 'bg-[#10b981]/10',
+            borderClass: 'border-[#10b981]/30'
         };
     }
 
@@ -286,9 +286,9 @@ export const getCpuPerformance = (cpu: string, category?: string): CpuPerformanc
         score: isLightUse ? (isBasicRyzen ? 90 : 80) : 25,
         labelKey: 'cpuBasicLabel',
         descKey: 'cpuBasicDesc',
-        color: 'from-[#f9e2af] to-[#fab387]',
-        bgClass: 'bg-[#f9e2af]/10',
-        borderClass: 'border-[#f9e2af]/30'
+        color: 'from-[#f59e0b] to-[#f97316]',
+        bgClass: 'bg-[#f59e0b]/10',
+        borderClass: 'border-[#f59e0b]/30'
     };
 };
 
@@ -307,9 +307,9 @@ export const getGpuPerformance = (gpu: string, category?: string): GpuPerformanc
             score: 0,
             labelKey: 'gpuBasicLabel',
             descKey: 'gpuBasicDesc',
-            color: 'from-[#f9e2af] to-[#fab387]',
-            bgClass: 'bg-[#f9e2af]/10',
-            borderClass: 'border-[#f9e2af]/30'
+            color: 'from-[#f59e0b] to-[#f97316]',
+            bgClass: 'bg-[#f59e0b]/10',
+            borderClass: 'border-[#f59e0b]/30'
         };
     }
     
@@ -329,9 +329,9 @@ export const getGpuPerformance = (gpu: string, category?: string): GpuPerformanc
             score: 100,
             labelKey: 'gpuExtremeLabel',
             descKey: 'gpuExtremeDesc',
-            color: 'from-[#cba6f7] to-[#f5c2e7]',
-            bgClass: 'bg-[#cba6f7]/10',
-            borderClass: 'border-[#cba6f7]/30'
+            color: 'from-primary to-[#ec4899]',
+            bgClass: 'bg-primary/10',
+            borderClass: 'border-primary/30'
         };
     }
 
@@ -352,9 +352,9 @@ export const getGpuPerformance = (gpu: string, category?: string): GpuPerformanc
             score: isLightUse ? 100 : 75,
             labelKey: 'gpuHighLabel',
             descKey: 'gpuHighDesc',
-            color: 'from-[#89b4fa] to-[#b4befe]',
-            bgClass: 'bg-[#89b4fa]/10',
-            borderClass: 'border-[#89b4fa]/30'
+            color: 'from-[#3b82f6] to-primary/80',
+            bgClass: 'bg-[#3b82f6]/10',
+            borderClass: 'border-[#3b82f6]/30'
         };
     }
 
@@ -371,9 +371,9 @@ export const getGpuPerformance = (gpu: string, category?: string): GpuPerformanc
             score: isLightUse ? 100 : 50,
             labelKey: 'gpuStandardLabel',
             descKey: 'gpuStandardDesc',
-            color: 'from-[#a6e3a1] to-[#94e2d5]',
-            bgClass: 'bg-[#a6e3a1]/10',
-            borderClass: 'border-[#a6e3a1]/30'
+            color: 'from-[#10b981] to-[#14b8a6]',
+            bgClass: 'bg-[#10b981]/10',
+            borderClass: 'border-[#10b981]/30'
         };
     }
 
@@ -382,9 +382,9 @@ export const getGpuPerformance = (gpu: string, category?: string): GpuPerformanc
         score: isLightUse ? 100 : 25,
         labelKey: 'gpuBasicLabel',
         descKey: 'gpuBasicDesc',
-        color: 'from-[#f9e2af] to-[#fab387]',
-        bgClass: 'bg-[#f9e2af]/10',
-        borderClass: 'border-[#f9e2af]/30'
+        color: 'from-[#f59e0b] to-[#f97316]',
+        bgClass: 'bg-[#f59e0b]/10',
+        borderClass: 'border-[#f59e0b]/30'
     };
 };
 

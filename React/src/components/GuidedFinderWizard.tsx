@@ -81,6 +81,9 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         if (btn) {
             btn.setAttribute('data-active-tags', JSON.stringify(activeTags.map(t => t.label)));
         }
+        if (textareaRef.current) {
+            textareaRef.current.blur();
+        }
         triggerSearch();
     };
 
@@ -299,6 +302,26 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         handleFilterChange('store', '');
     };
 
+    const handleSelectSuggestion = (query: string) => {
+        setRemovedTagIds([]);
+        setManuallyAddedTags([]);
+        handleFilterChange('os', '');
+        handleFilterChange('ram', '');
+        handleFilterChange('storage', '');
+        handleFilterChange('processor', '');
+        handleFilterChange('brand', '');
+        handleFilterChange('gpuType', '');
+        handleFilterChange('screenSize', '');
+        handleFilterChange('feature', '');
+        handleFilterChange('store', '');
+        handleBudgetChange('min', '1');
+        handleBudgetChange('max', '3000');
+        setSemanticQuery(query);
+        setTimeout(() => {
+            handleSearchSubmit();
+        }, 50);
+    };
+
     const hasActiveSpecs = filters.os !== ''
         || filters.ram !== ''
         || filters.storage !== ''
@@ -331,6 +354,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     onSubmit={handleSearchSubmit}
                     activeFilters={activeFilters}
                     onRemoveFilter={handleRemoveFilter}
+                    onSelectSuggestion={handleSelectSuggestion}
                 />
 
                 <div
@@ -341,7 +365,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
                     }`}
                 >
                     {isBudgetVisible && (
-                        <div className="border-t border-[#313244]/40 pt-6">
+                        <div className="border-t border-border/40 pt-6">
                             <BudgetSelector
                                 filters={filters}
                                 handleBudgetChange={handleBudgetChange}

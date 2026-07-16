@@ -80,7 +80,7 @@ describe('BudgetSelector', () => {
 
     const chip = screen.getByText('Economico')
     // Active chip has the purple background class
-    expect(chip.className).toContain('bg-[#cba6f7]')
+    expect(chip.className).toContain('bg-primary')
   })
 
   it('shows the description text for the active preset', () => {

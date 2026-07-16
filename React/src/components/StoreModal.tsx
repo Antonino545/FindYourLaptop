@@ -158,8 +158,8 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                 {/* Mobile Layout - Ultra compact to prevent any scrolling */}
                 <div className="flex flex-col items-center md:hidden w-full">
                     {/* Store Logo and Price Side-by-Side */}
-                    <div className="w-full flex items-center justify-between gap-4 mb-4 mt-1 bg-[#313244]/20 border border-[#313244]/40 p-3 rounded-2xl">
-                        <div className="bg-white px-4 py-2.5 rounded-xl border border-[#313244]/20 flex items-center justify-center h-12 w-28 shrink-0">
+                    <div className="w-full flex items-center justify-between gap-4 mb-4 mt-1 bg-border/20 border border-border/40 p-3 rounded-2xl">
+                        <div className="bg-white px-4 py-2.5 rounded-xl border border-border/20 flex items-center justify-center h-12 w-28 shrink-0">
                             {store.logoUrl ? (
                                 <img
                                     src={store.logoUrl}
@@ -171,10 +171,10 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                             )}
                         </div>
                         <div className="text-right">
-                            <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider block mb-0.5">
+                            <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider block mb-0.5">
                                 {t('price')}
                             </span>
-                            <span className="text-[#f9e2af] text-2xl font-extrabold">
+                            <span className="text-[#f59e0b] text-2xl font-extrabold">
                                 €{store.price.toLocaleString()}
                             </span>
                         </div>
@@ -188,15 +188,15 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                         className="w-full group"
                     >
                         <button
-                            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-extrabold text-sm shadow-lg shadow-[#cba6f7]/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-1.5 cursor-pointer border-0"
+                            className="w-full py-3 rounded-xl bg-gradient-to-r from-primary via-[#3b82f6] to-primary/80 hover:from-primary hover:to-primary text-background font-extrabold text-sm shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-1.5 cursor-pointer border-0"
                         >
                             <span>{trans.proceedButton}</span>
-                            <ExternalLink className="w-4 h-4 text-[#1e1e2e] transition-transform duration-300 group-hover:translate-x-0.5" />
+                            <ExternalLink className="w-4 h-4 text-background transition-transform duration-300 group-hover:translate-x-0.5" />
                         </button>
                     </a>
 
                     {/* Footnote */}
-                    <p className="text-[9px] text-[#585b70] text-center mt-3 leading-normal max-w-sm">
+                    <p className="text-[9px] text-muted-foreground text-center mt-3 leading-normal max-w-sm">
                         {trans.affiliateNotice}
                     </p>
                 </div>
@@ -204,9 +204,9 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                 {/* Desktop Layout - Re-designed 2-column view to prevent scrolling and "sidebar" appearance */}
                 <div className="hidden md:flex md:flex-row md:gap-6 items-stretch w-full">
                     {/* Left Column: Branding and Price */}
-                    <div className="w-[45%] flex flex-col items-center justify-center bg-[#313244]/20 border border-[#313244]/40 rounded-2xl p-5">
+                    <div className="w-[45%] flex flex-col items-center justify-center bg-border/20 border border-border/40 rounded-2xl p-5">
                         {/* Store Branding Logo Frame */}
-                        <div className="bg-white px-6 py-4 rounded-xl border border-[#313244]/20 flex items-center justify-center min-h-[72px] w-full max-w-[180px] transition-transform duration-300 hover:scale-[1.03] mb-4 shadow-sm">
+                        <div className="bg-white px-6 py-4 rounded-xl border border-border/20 flex items-center justify-center min-h-[72px] w-full max-w-[180px] transition-transform duration-300 hover:scale-[1.03] mb-4 shadow-sm">
                             {store.logoUrl ? (
                                 <img
                                     src={store.logoUrl}
@@ -220,28 +220,28 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
 
                         {/* Verified Trusted Badge */}
                         {store.trusted && (
-                            <div className="flex items-center gap-1.5 bg-[#a6e3a1]/10 border border-[#a6e3a1]/30 text-[#a6e3a1] px-3 py-1 rounded-full text-[10px] font-bold mb-4 select-none animate-pulse">
+                            <div className="flex items-center gap-1.5 bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] px-3 py-1 rounded-full text-[10px] font-bold mb-4 select-none animate-pulse">
                                 <ShieldCheck className="w-3.5 h-3.5" />
                                 <span>{t('verified')}</span>
                             </div>
                         )}
 
                         {/* Price Display */}
-                        <div className="text-center bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3 w-full max-w-[180px]">
-                            <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider block mb-1">
+                        <div className="text-center bg-border/40 border border-border/80 rounded-xl p-3 w-full max-w-[180px]">
+                            <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider block mb-1">
                                 {t('price')}
                             </span>
                             {store.oldPrice && store.oldPrice > store.price && (
                                 <div className="flex items-center justify-center gap-2 mb-1">
-                                    <span className="text-[#a6adc8] line-through text-xs">
+                                    <span className="text-muted-foreground line-through text-xs">
                                         €{store.oldPrice.toLocaleString()}
                                     </span>
-                                    <span className="bg-[#f38ba8]/20 text-[#f38ba8] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#f38ba8]/40">
+                                    <span className="bg-[#ef4444]/20 text-[#ef4444] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#ef4444]/40">
                                         -{Math.round(((store.oldPrice - store.price) / store.oldPrice) * 100)}%
                                     </span>
                                 </div>
                             )}
-                            <span className="text-[#f9e2af] text-2xl font-extrabold block">
+                            <span className="text-[#f59e0b] text-2xl font-extrabold block">
                                 €{store.price.toLocaleString()}
                             </span>
                         </div>
@@ -252,44 +252,44 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                         {/* Details Grid */}
                         <div className="grid grid-cols-2 gap-3 mb-4">
                             {/* Availability Cell */}
-                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center">
-                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
-                                    <CheckCircle2 className="w-3 h-3 text-[#a6e3a1]" />
+                            <div className="bg-border/40 border border-border/80 rounded-xl p-3.5 flex flex-col justify-center">
+                                <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <CheckCircle2 className="w-3 h-3 text-[#10b981]" />
                                     {trans.availabilityLabel}
                                 </span>
-                                <span className="text-[#a6e3a1] text-xs font-bold truncate">
+                                <span className="text-[#10b981] text-xs font-bold truncate">
                                     {trans.availabilityVal}
                                 </span>
                             </div>
 
                             {/* Shipping Cell */}
-                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center">
-                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
-                                    <Truck className="w-3 h-3 text-[#cba6f7]" />
+                            <div className="bg-border/40 border border-border/80 rounded-xl p-3.5 flex flex-col justify-center">
+                                <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <Truck className="w-3 h-3 text-primary" />
                                     {trans.shippingLabel}
                                 </span>
-                                <span className="text-[#cba6f7] text-xs font-bold truncate">
+                                <span className="text-primary text-xs font-bold truncate">
                                     {trans.shippingVal}
                                 </span>
                             </div>
 
                             {/* Delivery Cell */}
-                            <div className="bg-[#313244]/40 border border-[#313244]/80 rounded-xl p-3.5 flex flex-col justify-center col-span-2">
-                                <span className="text-[9px] text-[#a6adc8] font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
-                                    <Clock className="w-3.5 h-3.5 text-[#89b4fa]" />
+                            <div className="bg-border/40 border border-border/80 rounded-xl p-3.5 flex flex-col justify-center col-span-2">
+                                <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-wider mb-1 flex items-center gap-1 select-none">
+                                    <Clock className="w-3.5 h-3.5 text-[#3b82f6]" />
                                     {trans.deliveryLabel}
                                 </span>
-                                <span className="text-[#89b4fa] text-xs font-bold">
+                                <span className="text-[#3b82f6] text-xs font-bold">
                                     {trans.deliveryVal}
                                 </span>
                             </div>
                         </div>
 
                         {/* Redirect Animation / Security Notice */}
-                        <div className="w-full flex items-center justify-center gap-2 text-[10px] text-[#a6adc8] mb-4 bg-[#313244]/20 py-2 px-3 rounded-xl border border-[#313244]/40">
+                        <div className="w-full flex items-center justify-center gap-2 text-[10px] text-muted-foreground mb-4 bg-border/20 py-2 px-3 rounded-xl border border-border/40">
                             <span className="relative flex h-1.5 w-1.5 shrink-0">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a6e3a1] opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#a6e3a1]"></span>
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10b981]"></span>
                             </span>
                             <span className="truncate">{trans.secureRedirect}</span>
                         </div>
@@ -302,15 +302,15 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                             className="w-full group"
                         >
                             <button
-                                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#b4befe] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-extrabold text-xs tracking-wider shadow-lg shadow-[#cba6f7]/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-1.5 cursor-pointer border-0"
+                                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary via-[#3b82f6] to-primary/80 hover:from-primary hover:to-primary text-background font-extrabold text-xs tracking-wider shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.01] hover:shadow-xl flex items-center justify-center gap-1.5 cursor-pointer border-0"
                             >
                                 <span>{trans.proceedButton}</span>
-                                <ExternalLink className="w-4 h-4 text-[#1e1e2e] transition-transform duration-300 group-hover:translate-x-0.5" />
+                                <ExternalLink className="w-4 h-4 text-background transition-transform duration-300 group-hover:translate-x-0.5" />
                             </button>
                         </a>
 
                         {/* Footnote */}
-                        <p className="text-[9px] text-[#585b70] text-center mt-3 leading-normal">
+                        <p className="text-[9px] text-muted-foreground text-center mt-3 leading-normal">
                             {trans.affiliateNotice}
                         </p>
                     </div>
@@ -325,11 +325,11 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                 {stores.map((store, index) => (
                     <div
                         key={index}
-                        className="bg-[#313244]/40 hover:bg-[#313244]/70 border border-[#313244] hover:border-[#45475a] rounded-2xl p-4 transition-all duration-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 group"
+                        className="bg-border/40 hover:bg-border/70 border border-border hover:border-input rounded-2xl p-4 transition-all duration-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 group"
                     >
                         <div className="flex items-center space-x-3.5">
                             {/* Logo */}
-                            <div className="bg-white p-2 rounded-xl border border-[#313244]/20 flex items-center justify-center h-11 w-24 shrink-0 shadow-xs">
+                            <div className="bg-white p-2 rounded-xl border border-border/20 flex items-center justify-center h-11 w-24 shrink-0 shadow-xs">
                                 {store.logoUrl ? (
                                     <img
                                         src={store.logoUrl}
@@ -343,29 +343,29 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                             
                             <div>
                                 <div className="flex items-center space-x-2 mb-0.5">
-                                    <h4 className="font-bold text-[#cdd6f4] text-sm">{store.name}</h4>
+                                    <h4 className="font-bold text-foreground text-sm">{store.name}</h4>
                                     {store.trusted && (
-                                        <span className="bg-[#a6e3a1]/10 text-[#a6e3a1] px-2 py-0.5 rounded-full text-[9px] font-bold border border-[#a6e3a1]/20">
+                                        <span className="bg-[#10b981]/10 text-[#10b981] px-2 py-0.5 rounded-full text-[9px] font-bold border border-[#10b981]/20">
                                             {t('verified')}
                                         </span>
                                     )}
                                 </div>
-                                <div className="flex items-center gap-3 text-[10px] text-[#a6adc8]">
+                                <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
                                     <span className="flex items-center gap-1">
-                                        <Truck className="w-3 h-3 text-[#cba6f7]" />
+                                        <Truck className="w-3 h-3 text-primary" />
                                         {store.shipping === "Gratuita" ? "Free" : store.shipping}
                                     </span>
                                     <span className="flex items-center gap-1">
-                                        <Clock className="w-3 h-3 text-[#89b4fa]" />
+                                        <Clock className="w-3 h-3 text-[#3b82f6]" />
                                         {store.deliveryTime || "1-3d"}
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between sm:justify-end gap-3.5 shrink-0 pt-2.5 sm:pt-0 border-t border-[#313244]/20 sm:border-t-0">
+                        <div className="flex items-center justify-between sm:justify-end gap-3.5 shrink-0 pt-2.5 sm:pt-0 border-t border-border/20 sm:border-t-0">
                             <div className="text-left sm:text-right">
-                                <div className="text-lg font-extrabold text-[#f9e2af]">
+                                <div className="text-lg font-extrabold text-[#f59e0b]">
                                     €{store.price.toLocaleString()}
                                 </div>
                             </div>
@@ -377,10 +377,10 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                                 className="shrink-0"
                             >
                                 <button
-                                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#89b4fa] hover:to-[#cba6f7] text-[#1e1e2e] font-bold text-xs flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] border-0 cursor-pointer"
+                                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-[#3b82f6] hover:from-[#3b82f6] hover:to-primary text-background font-bold text-xs flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] border-0 cursor-pointer"
                                 >
                                     <span>{t('buy')}</span>
-                                    <ExternalLink className="w-3.5 h-3.5 text-[#1e1e2e]" />
+                                    <ExternalLink className="w-3.5 h-3.5 text-background" />
                                 </button>
                             </a>
                         </div>
@@ -391,20 +391,20 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
     };
 
     return (
-        <div className="fixed inset-0 bg-[#11111b]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300">
-            <div className={`bg-[#1e1e2e]/95 rounded-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-[#313244] flex flex-col transform transition-transform animate-[zoomIn_0.2s_ease-out] ${isSingle ? 'max-w-md md:max-w-2xl' : 'max-w-md'}`}>
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300">
+            <div className={`bg-background/95 rounded-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-border flex flex-col transform transition-transform animate-[zoomIn_0.2s_ease-out] ${isSingle ? 'max-w-md md:max-w-2xl' : 'max-w-md'}`}>
                 
                 {/* Header */}
-                <div className="sticky top-0 bg-[#1e1e2e]/90 backdrop-blur-sm p-5 border-b border-[#313244]/60 flex justify-between items-center rounded-t-3xl z-10">
+                <div className="sticky top-0 bg-background/90 backdrop-blur-sm p-5 border-b border-border/60 flex justify-between items-center rounded-t-3xl z-10">
                     <div className="flex items-center gap-2">
-                        <ShoppingCart className="w-5 h-5 text-[#cba6f7]" />
-                        <h3 className="text-lg font-extrabold text-[#cdd6f4] tracking-wide">
+                        <ShoppingCart className="w-5 h-5 text-primary" />
+                        <h3 className="text-lg font-extrabold text-foreground tracking-wide">
                             {isSingle ? t('buy') : t('whereToBuy')}
                         </h3>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl text-[#a6adc8] hover:text-[#f38ba8] hover:bg-[#313244]/50 transition-all duration-200 cursor-pointer border-0 bg-transparent"
+                        className="p-2 rounded-xl text-muted-foreground hover:text-[#ef4444] hover:bg-border/50 transition-all duration-200 cursor-pointer border-0 bg-transparent"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -414,15 +414,15 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                 <div className="p-6 flex-1">
                     <p className="text-[#bac2de] mb-4 text-sm leading-relaxed">
                         {isSingle ? t('buy') : t('comparePricesFor')}{" "}
-                        <strong className="text-[#cba6f7] block mt-1 text-base font-bold">
+                        <strong className="text-primary block mt-1 text-base font-bold">
                             {laptop.Title}
                         </strong>
                     </p>
 
                     {/* Specs & Pricing Disclaimer */}
-                    <div className="mb-6 p-3.5 bg-[#f9e2af]/10 border border-[#f9e2af]/20 rounded-2xl flex gap-2.5 items-start">
-                        <span className="text-[#f9e2af] text-base leading-none select-none mt-0.5">⚠️</span>
-                        <p className="text-[11px] text-[#f9e2af] leading-relaxed font-semibold">
+                    <div className="mb-6 p-3.5 bg-[#f59e0b]/10 border border-[#f59e0b]/20 rounded-2xl flex gap-2.5 items-start">
+                        <span className="text-[#f59e0b] text-base leading-none select-none mt-0.5">⚠️</span>
+                        <p className="text-[11px] text-[#f59e0b] leading-relaxed font-semibold">
                             {trans.specDisclaimer}
                         </p>
                     </div>
@@ -434,7 +434,7 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose, laptop 
                     )}
 
                     {/* General Legal Footnote */}
-                    <p className="text-[9px] text-[#585b70] text-center mt-5 leading-normal">
+                    <p className="text-[9px] text-muted-foreground text-center mt-5 leading-normal">
                         {trans.legalNotes}
                     </p>
                 </div>

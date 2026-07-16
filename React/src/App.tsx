@@ -19,6 +19,7 @@ import type { Laptop } from './types/Laptop';
 import GuidedFinderWizard from './components/GuidedFinderWizard';
 import LoadingSpinner from './components/LoadingSpinner';
 import SEOContent from './components/SEOContent';
+import ScrollToTop from './components/ui/ScrollToTop';
 
 function MainApp() {
     const { t } = useLanguage();
@@ -40,7 +41,7 @@ function MainApp() {
         budget: { min: 1, max: 3000 }
     });
     const [showTermsModal, setShowTermsModal] = useState(false);
-    const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact'>('terms');
+    const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about'>('terms');
     const [semanticQuery, setSemanticQuery] = useState('');
     const [searchMode, setSearchMode] = useState<'classic' | 'semantic'>('semantic');
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
@@ -91,7 +92,7 @@ function MainApp() {
         };
     }, []);
 
-    const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact') => {
+    const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => {
         setTermsTab(tab);
         setShowTermsModal(true);
     };
@@ -268,7 +269,7 @@ function MainApp() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={
-                        <main className="bg-[#1e1e2e]">
+                        <main className="bg-background">
                             <Navbar />
                             <div className="min-h-screen">
                                 <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
@@ -350,7 +351,7 @@ function MainApp() {
                                         />
                                     )}
 
-                                    <div className="w-full h-px bg-[#313244]/60 my-8" />
+                                    <div className="w-full h-px bg-border/60 my-8" />
                                     <SEOContent />
                                     <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
@@ -377,17 +378,22 @@ function MainApp() {
                         handleToggleCompare={handleToggleCompare}
                     />
                 )}
+                <ScrollToTop />
             </BrowserRouter>
         </>
     );
 }
 
+import { ThemeProvider } from './context/ThemeContext';
+
 export default function App() {
     return (
-        <LanguageProvider>
-            <AppStateProvider>
-                <MainApp />
-            </AppStateProvider>
-        </LanguageProvider>
+        <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+            <LanguageProvider>
+                <AppStateProvider>
+                    <MainApp />
+                </AppStateProvider>
+            </LanguageProvider>
+        </ThemeProvider>
     );
 }

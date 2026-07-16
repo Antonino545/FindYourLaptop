@@ -1,10 +1,13 @@
 import React from 'react';
+import axios from 'axios';
 import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getDetectedTags } from '../components/GuidedFinderWizard/semanticQuery';
 import LoadingSpinner from "./LoadingSpinner";
+
+let activeAbortController: AbortController | null = null;
 
 interface SearchButtonProps {
     selectedCategories: {
@@ -57,7 +60,15 @@ const SearchButton: React.FC<SearchButtonProps> = ({
 
     const handleClick = async () => {
         if (onSearchStart) onSearchStart();
-        console.log(searchMode)
+        
+        // Abort any active search request before starting a new one
+        if (activeAbortController) {
+            activeAbortController.abort();
+        }
+        const controller = new AbortController();
+        activeAbortController = controller;
+        const signal = controller.signal;
+
         if (searchMode === 'semantic') {
             const queryToSearch = semanticQuery && semanticQuery.trim().length > 0 ? semanticQuery : "laptop";
             
@@ -72,17 +83,27 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             
             try {
                 const tags = activeTagsList || getDetectedTags(queryToSearch).map(tag => tag.label);
-                let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags);
+                let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags, signal);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
-                if (setLaptops) setLaptops(laptops);
-                if (laptops.length === 0) {
-                    setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                
+                if (activeAbortController === controller) {
+                    if (setLaptops) setLaptops(laptops);
+                    if (laptops.length === 0) {
+                        setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                    }
                 }
             } catch (error) {
+                if (axios.isCancel(error)) {
+                    return; // Ignore cancellation errors
+                }
                 console.error(error);
-                setAlert('Errore durante il caricamento dei dati.');
+                if (activeAbortController === controller) {
+                    setAlert('Errore durante il caricamento dei dati.');
+                }
             } finally {
-                if (setLoading) setLoading(false);
+                if (activeAbortController === controller) {
+                    if (setLoading) setLoading(false);
+                }
             }
         } else {
             // Classic category search
@@ -106,32 +127,41 @@ const SearchButton: React.FC<SearchButtonProps> = ({
                 // Pass a fallback string or handle null in your fetchLaptops API if secondary is missing
                 let laptops = await fetchLaptops(
                     selectedCategories.primary,
-                    selectedCategories.secondary || ''
+                    selectedCategories.secondary || '',
+                    signal
                 );
                 laptops = filterLaptopsByBudget(laptops, filters.budget);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 laptops.sort((a, b) => b.Score - a.Score);
 
-                if (setLaptops) setLaptops(laptops);
-
-                if (laptops.length === 0) {
-                    setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                if (activeAbortController === controller) {
+                    if (setLaptops) setLaptops(laptops);
+                    if (laptops.length === 0) {
+                        setAlert(t('noLaptopsFound') || 'Nessun laptop trovato con i criteri selezionati o server non raggiungibile.');
+                    }
                 }
             } catch (error) {
+                if (axios.isCancel(error)) {
+                    return; // Ignore cancellation errors
+                }
                 console.error(error);
-                setAlert('Errore durante il caricamento dei dati.');
+                if (activeAbortController === controller) {
+                    setAlert('Errore durante il caricamento dei dati.');
+                }
             } finally {
-                if (setLoading) setLoading(false);
+                if (activeAbortController === controller) {
+                    if (setLoading) setLoading(false);
+                }
             }
-        }}
+        }
+    };
 
     return (
         <div className="text-center">
             <button
                 id="find-laptop-button"
-                className={`bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] hover:from-[#b4befe] hover:to-[#cba6f7] text-[#1e1e2e] font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl disabled:bg-[#313244] disabled:cursor-not-allowed`}
+                className={`bg-gradient-to-r from-primary to-[#3b82f6] hover:from-primary hover:to-primary text-background font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl ${loading ? 'opacity-80 cursor-wait' : ''}`}
                 onClick={handleClick}
-                disabled={loading}
             >
                 {t('findLaptop')}
             </button>
