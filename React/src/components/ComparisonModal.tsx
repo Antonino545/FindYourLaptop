@@ -87,7 +87,7 @@ export default function ComparisonModal({
     const laptopBadges = [
                         { text: 'text-primary', bg: 'bg-primary/10', border: 'border-primary/30' },
                         { text: 'text-[#3b82f6]', bg: 'bg-[#3b82f6]/10', border: 'border-[#3b82f6]/30' },
-                        { text: 'text-[#10b981]', bg: 'bg-[#10b981]/10', border: 'border-[#10b981]/30' }
+                        { text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' }
                     ];
 
                     const specRows: {
@@ -106,20 +106,19 @@ export default function ComparisonModal({
                             renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
                                 const priceVal = item.Price || 0;
                                 const affordability = priceVal ? Math.max(8, Math.min(100, 100 - (priceVal / 2500) * 100)) : 0;
-                                const colorClass = isBest ? 'from-[#10b981] to-[#14b8a6]' : 'from-[#3b82f6] to-primary/80';
                                 return (
                                     <div className="flex flex-col w-full text-left">
                                         <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-[#10b981]' : 'text-[#f59e0b]'}>
+                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-primary'}>
                                                 {item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable')}
                                             </span>
                                             <span className="text-[10px] text-muted-foreground font-normal">
                                                 {t('affordabilityLabel') || 'Affordability'}: {Math.round(affordability)}%
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden mt-1 border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${affordability}%` }}
                                             />
                                         </div>
@@ -134,20 +133,19 @@ export default function ComparisonModal({
                             highlight: true,
                             renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
                                 const scoreVal = parseFloat(Number(item.Score).toFixed(2));
-                                const colorClass = isBest ? 'from-[#10b981] to-primary' : 'from-[#3b82f6] to-primary';
                                 return (
                                     <div className="flex flex-col w-full text-left">
                                         <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-[#10b981]' : 'text-foreground'}>
+                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
                                                 {scoreVal}%
                                             </span>
                                             <span className="text-[10px] text-muted-foreground font-normal">
                                                 {t('affinityScore')}
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden mt-1 border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${scoreVal}%` }}
                                             />
                                         </div>
@@ -167,16 +165,16 @@ export default function ComparisonModal({
                                             {formattedName}
                                         </div>
                                         <div className="flex flex-wrap items-center gap-1.5">
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${perf.bgClass} ${perf.borderClass} text-transparent bg-clip-text bg-gradient-to-r ${perf.color}`}>
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-semibold border ${perf.bgClass} ${perf.borderClass} text-primary`}>
                                                 {t(perf.labelKey)}
                                             </span>
                                             <span className="text-[9px] text-muted-foreground font-medium leading-none">
                                                 {Math.round(perf.score)}% Power
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${perf.color} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${perf.score}%` }}
                                             />
                                         </div>
@@ -201,20 +199,19 @@ export default function ComparisonModal({
                                     );
                                 }
                                 const pct = Math.min(100, (ramGb / 32) * 100);
-                                const colorClass = isBest ? 'from-[#10b981] to-[#3b82f6]' : 'from-[#3b82f6] to-[#74c7ec]';
                                 return (
                                     <div className="flex flex-col w-full text-left">
                                         <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-[#10b981]' : 'text-foreground'}>
+                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
                                                 {ramGb ? `${ramGb} GB` : t('notAvailable')}
                                             </span>
                                             <span className="text-[10px] text-muted-foreground font-normal">
                                                 RAM
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden mt-1 border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${pct}%` }}
                                             />
                                         </div>
@@ -231,21 +228,21 @@ export default function ComparisonModal({
                                 const formattedName = formatGPUName(item.GPU, t('gpuIntegrated'));
                                 return (
                                     <div className="flex flex-col w-full text-left gap-1">
-                                        <div className={`text-xs sm:text-sm font-bold leading-tight ${isBest ? 'text-[#10b981]' : 'text-foreground'}`}>
+                                        <div className={`text-xs sm:text-sm font-bold leading-tight ${isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}`}>
                                             {formattedName}
                                             {isBest && <span className="ml-1 text-xs" title="Best GPU">🏆</span>}
                                         </div>
                                         <div className="flex flex-wrap items-center gap-1.5">
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${perf.bgClass} ${perf.borderClass} text-transparent bg-clip-text bg-gradient-to-r ${perf.color}`}>
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-semibold border ${perf.bgClass} ${perf.borderClass} text-primary`}>
                                                 {t(perf.labelKey)}
                                             </span>
                                             <span className="text-[9px] text-muted-foreground font-medium leading-none">
                                                 {Math.round(perf.score)}% Power
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${perf.color} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${perf.score}%` }}
                                             />
                                         </div>
@@ -271,20 +268,19 @@ export default function ComparisonModal({
                                 }
                                 const storageGb = parseStorageToGb(item.Storage);
                                 const pct = Math.min(100, (storageGb / 1024) * 100);
-                                const colorClass = isBest ? 'from-[#10b981] to-primary/80' : 'from-[#3b82f6] to-primary/80';
                                 return (
                                     <div className="flex flex-col w-full text-left">
                                         <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-[#10b981]' : 'text-foreground'}>
+                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
                                                 {formatted}
                                             </span>
                                             <span className="text-[10px] text-muted-foreground font-normal">
                                                 {t('storage')}
                                             </span>
                                         </div>
-                                        <div className="w-full bg-border/60 rounded-full h-1.5 overflow-hidden mt-1 border border-border/20">
+                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
                                             <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${colorClass} transition-all duration-500`}
+                                                className="h-full bg-primary transition-all duration-300"
                                                 style={{ width: `${pct}%` }}
                                             />
                                         </div>
@@ -329,17 +325,17 @@ export default function ComparisonModal({
                     ];
 
                     return (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md transition-all duration-300 animate-in fade-in">
-                            <div className="bg-background/95 border border-border rounded-2xl shadow-2xl w-full max-w-5xl mx-auto relative max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md transition-all duration-200 animate-in fade-in">
+                            <div className="bg-background border border-border rounded-md shadow-lg w-full max-w-5xl mx-auto relative max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
                                 
                                 {/* Modal Header */}
                                 <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
-                                    <h2 className="text-xl md:text-2xl font-extrabold text-primary">
+                                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground font-display">
                                         {t('comparisonTitle')}
                                     </h2>
                                     <button
                                         onClick={() => setShowComparisonModal(false)}
-                                        className="text-muted-foreground hover:text-primary text-2xl font-bold transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-border/50"
+                                        className="text-muted-foreground hover:text-primary text-xl font-bold transition-colors w-7 h-7 flex items-center justify-center rounded-sm hover:bg-muted border border-transparent hover:border-border cursor-pointer"
                                         aria-label={t('termsClose')}
                                     >
                                         ×
@@ -350,7 +346,7 @@ export default function ComparisonModal({
                                 <div ref={modalBodyRef} className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
                                     {/* Controls bar (Only if comparing multiple laptops) */}
                                     {comparisonList.length > 1 && (
-                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 bg-border/15 border border-border/30 rounded-xl p-3">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 bg-card border border-border rounded-md p-3 font-mono">
                                             <div className="text-xs sm:text-sm text-muted-foreground">
                                                 {t('comparingCount')?.replace('{count}', String(comparisonList.length)) || `Confronto tra ${comparisonList.length} laptop`}
                                             </div>
@@ -364,8 +360,8 @@ export default function ComparisonModal({
                                                         {t('showOnlyDiffs') || 'Mostra solo differenze'}
                                                     </span>
                                                     <div className="relative">
-                                                        <div className={`w-9 h-5 rounded-full transition-colors duration-200 ${showOnlyDiffs ? 'bg-primary' : 'bg-input'}`} />
-                                                        <div className={`absolute left-0.5 top-0.5 bg-background w-4 h-4 rounded-full transition-transform duration-200 ${showOnlyDiffs ? 'transform translate-x-4' : ''}`} />
+                                                        <div className={`w-9 h-5 rounded-md border border-border transition-colors duration-150 ${showOnlyDiffs ? 'bg-primary' : 'bg-transparent'}`} />
+                                                        <div className={`absolute left-0.5 top-0.5 bg-foreground w-4 h-4 rounded-sm transition-transform duration-150 ${showOnlyDiffs ? 'transform translate-x-4 bg-primary-foreground' : ''}`} />
                                                     </div>
                                                 </button>
                                                 <button
@@ -377,8 +373,8 @@ export default function ComparisonModal({
                                                         {language === 'it' ? 'Evidenzia migliori' : language === 'es' ? 'Destacar mejores' : language === 'fr' ? 'Surligner les meilleurs' : language === 'de' ? 'Beste hervorheben' : 'Highlight Best'}
                                                     </span>
                                                     <div className="relative">
-                                                        <div className={`w-9 h-5 rounded-full transition-colors duration-200 ${highlightBestSpecs ? 'bg-primary' : 'bg-input'}`} />
-                                                        <div className={`absolute left-0.5 top-0.5 bg-background w-4 h-4 rounded-full transition-transform duration-200 ${highlightBestSpecs ? 'transform translate-x-4' : ''}`} />
+                                                        <div className={`w-9 h-5 rounded-md border border-border transition-colors duration-150 ${highlightBestSpecs ? 'bg-primary' : 'bg-transparent'}`} />
+                                                        <div className={`absolute left-0.5 top-0.5 bg-foreground w-4 h-4 rounded-sm transition-transform duration-150 ${highlightBestSpecs ? 'transform translate-x-4 bg-primary-foreground' : ''}`} />
                                                     </div>
                                                 </button>
                                             </div>
@@ -406,7 +402,7 @@ export default function ComparisonModal({
                                                                 <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded text-[10px] font-bold border mb-1 ${laptopBadges[idx % laptopBadges.length].text} ${laptopBadges[idx % laptopBadges.length].bg} ${laptopBadges[idx % laptopBadges.length].border}`}>
                                                                     #{idx + 1}
                                                                 </span>
-                                                                <div className="w-24 h-16 bg-white p-2 rounded-lg flex items-center justify-center border border-border">
+                                                                <div className="w-24 h-16 bg-white p-2 rounded-sm flex items-center justify-center border border-border">
                                                                     <img src={item.Images} alt={item.Title} className="max-w-full max-h-full object-contain" />
                                                                 </div>
                                                                 <span className="text-xs font-bold text-muted-foreground">{item.Brand}</span>
@@ -438,7 +434,7 @@ export default function ComparisonModal({
 
                                                     return (
                                                         <tr key={rIdx} className={`border-b border-border/50 ${rIdx % 2 === 0 ? 'bg-border/15' : 'bg-transparent'}`}>
-                                                            <td className={`p-3 text-xs font-bold ${isDifferent ? 'text-[#f59e0b]' : 'text-foreground'} flex items-center gap-1.5`}>
+                                                            <td className={`p-3 text-xs font-bold ${isDifferent ? 'text-primary' : 'text-foreground'} flex items-center gap-1.5`}>
                                                                 <span>{row.label}</span>
                                                                 {isDifferent && (
                                                                     <span className="text-[9px] bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30 px-1 rounded-md font-medium uppercase tracking-wider">
@@ -462,7 +458,7 @@ export default function ComparisonModal({
                                                                     
                                                                     if (row.renderCustom) {
                                                                         return (
-                                                                            <td key={item.Product_code} className={`p-3 text-xs sm:text-sm border-l border-border/50 vertical-align-middle min-w-[200px] ${isBest ? 'bg-[#10b981]/10 border-l-2 border-l-[#10b981]/80' : ''}`}>
+                                                                            <td key={item.Product_code} className={`p-3 text-xs sm:text-sm border-l border-border/50 vertical-align-middle min-w-[200px] ${isBest ? 'bg-emerald-500/10 border-l-2 border-l-emerald-500' : ''}`}>
                                                                                 <div className="flex items-center justify-start w-full">
                                                                                     {row.renderCustom(item, idx, isBest, isDifferent)}
                                                                                 </div>
@@ -470,18 +466,16 @@ export default function ComparisonModal({
                                                                         );
                                                                     }
 
-                                                                    let cellBgClass = '';
                                                                     let cellColorClass = 'text-muted-foreground';
                                                                     if (row.highlight) {
-                                                                        cellColorClass = 'text-[#f59e0b] font-bold';
+                                                                        cellColorClass = 'text-primary font-bold';
                                                                     }
                                                                     if (isBest) {
-                                                                        cellColorClass = 'text-[#10b981] font-extrabold';
-                                                                        cellBgClass = 'bg-[#10b981]/10 border-l-2 border-l-[#10b981]/80';
+                                                                        cellColorClass = 'text-emerald-600 dark:text-emerald-400 font-extrabold';
                                                                     }
 
                                                                     return (
-                                                                        <td key={item.Product_code} className={`p-3 text-center text-xs sm:text-sm border-l border-border/50 ${cellBgClass} ${cellColorClass}`}>
+                                                                        <td key={item.Product_code} className={`p-3 text-center text-xs sm:text-sm border-l border-border/50 ${isBest ? 'bg-emerald-500/10 border-l-2 border-l-emerald-500' : ''} ${cellColorClass}`}>
                                                                             <div className="flex items-center justify-center gap-1">
                                                                                 <span>{row.getValue(item)}</span>
                                                                                 {isBest && (
@@ -504,7 +498,7 @@ export default function ComparisonModal({
                                                                     href={item.Affiliate_link}
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
-                                                                    className="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-primary via-[#3b82f6] to-primary/80 hover:from-primary hover:to-primary text-background font-bold text-xs py-2 px-4 rounded-xl shadow-md transition duration-200 transform hover:scale-[1.02]"
+                                                                    className="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs py-2 px-4 rounded-md transition duration-150"
                                                                 >
                                                                     <span>{t('buy')}</span>
                                                                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -528,7 +522,7 @@ export default function ComparisonModal({
                                             {comparisonList.map((item, idx) => {
                                                 const badge = laptopBadges[idx % laptopBadges.length];
                                                 return (
-                                                    <div key={idx} className="bg-border/15 border border-border/50 rounded-xl p-2.5 flex flex-col justify-between relative min-w-0">
+                                                    <div key={idx} className="bg-card border border-border rounded-md p-2.5 flex flex-col justify-between relative min-w-0">
                                                         <button
                                                             onClick={() => handleToggleCompare(item)}
                                                             className="absolute top-1.5 right-1.5 text-muted-foreground hover:text-[#ef4444] transition-colors"
@@ -539,7 +533,7 @@ export default function ComparisonModal({
                                                             </svg>
                                                         </button>
                                                         <div className="flex items-center gap-2 mb-2 pr-3">
-                                                            <div className="w-9 h-9 bg-white p-0.5 rounded flex items-center justify-center border border-border shrink-0">
+                                                            <div className="w-9 h-9 bg-white p-0.5 rounded-sm flex items-center justify-center border border-border shrink-0">
                                                                 <img src={item.Images} alt={item.Title} className="max-w-full max-h-full object-contain" />
                                                             </div>
                                                             <div className="min-w-0 flex-1">
@@ -555,7 +549,7 @@ export default function ComparisonModal({
                                                                 href={item.Affiliate_link}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="inline-flex items-center justify-center gap-1 bg-gradient-to-r from-primary via-[#3b82f6] to-primary/80 text-background font-extrabold text-xs py-1.5 px-2 rounded-lg shadow-sm w-full text-center"
+                                                                className="inline-flex items-center justify-center gap-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs py-1.5 px-2 rounded-md w-full text-center transition duration-150"
                                                             >
                                                                 <span>{t('buy')}</span>
                                                                 <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -571,7 +565,7 @@ export default function ComparisonModal({
                                         </div>
 
                                         {/* Spec List */}
-                                        <div className="bg-border/10 border border-border/30 rounded-2xl divide-y divide-border/20 overflow-hidden">
+                                        <div className="bg-card border border-border rounded-md divide-y divide-border overflow-hidden">
                                             {specRows
                                                 .filter(row => {
                                                     if (showOnlyDiffs) {
@@ -591,7 +585,7 @@ export default function ComparisonModal({
 
                                                 return (
                                                     <div key={rIdx} className="p-3">
-                                                        <h3 className={`text-xs font-extrabold mb-1.5 flex items-center justify-between uppercase tracking-wider ${isDifferent ? 'text-[#f59e0b]' : 'text-primary'}`}>
+                                                        <h3 className={`text-xs font-extrabold mb-1.5 flex items-center justify-between uppercase tracking-wider ${isDifferent ? 'text-primary' : 'text-primary'}`}>
                                                             <span>{row.label}</span>
                                                             {isDifferent && (
                                                                 <span className="text-[9px] bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30 px-1.5 rounded font-medium uppercase tracking-normal">Diff</span>
@@ -622,7 +616,7 @@ export default function ComparisonModal({
                                                                     return (
                                                                         <div 
                                                                             key={item.Product_code} 
-                                                                            className={`flex flex-col bg-background/45 p-2 rounded-lg border ${isBest ? 'border-[#10b981]/40 bg-[#10b981]/10 border-l-2 border-l-[#10b981]/80' : 'border-border/30'} min-w-0`}
+                                                                            className={`flex flex-col bg-background/45 p-2 rounded-sm border ${isBest ? 'border-emerald-500/40 bg-emerald-500/10 border-l-2 border-l-emerald-500' : 'border-border'} min-w-0`}
                                                                         >
                                                                             <span className={`font-bold text-[9px] mb-0.5 flex items-center gap-1 ${badge.text}`}>
                                                                                 <span className={`w-1.5 h-1.5 rounded-full ${badge.text.replace('text-', 'bg-')}`} />

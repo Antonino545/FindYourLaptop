@@ -221,58 +221,20 @@ const SearchModeSection = ({
 
     return (
         <div className="relative space-y-4">
-            {/* Animated Background Orbs */}
-            <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[80px] -z-10 animate-orb pointer-events-none" />
-            <div className="absolute top-1/4 right-1/4 w-48 h-48 bg-[#3b82f6]/20 rounded-full blur-[60px] -z-10 animate-orb-delayed pointer-events-none" />
-            
-            <div className="text-center">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground via-primary to-[#3b82f6] tracking-tight drop-shadow-sm">
+            <div className="text-center py-2">
+                <h2 className="text-2xl sm:text-3xl font-semibold font-display text-foreground tracking-tight">
                     {titleByLanguage[supportedLanguage]}
                 </h2>
             </div>
 
-            <div className="bg-card/90 p-1 rounded-full flex items-center border border-border/80 shadow-lg relative w-full h-[48px] select-none">
-                <div
-                    className={`absolute top-1 bottom-1 rounded-full bg-primary transition-all duration-300 ease-in-out ${
-                        searchMode === 'semantic'
-                            ? 'left-1 w-[calc(50%-6px)]'
-                            : 'left-[calc(50%+2px)] w-[calc(50%-6px)]'
-                    }`}
-                />
 
-                <button
-                    type="button"
-                    onClick={() => setSearchMode('semantic')}
-                    className={`flex-1 h-full z-10 font-bold text-sm transition-all duration-300 flex items-center justify-center space-x-1.5 cursor-pointer border-0 bg-transparent outline-none focus:outline-none ${
-                        searchMode === 'semantic'
-                            ? 'text-background'
-                            : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                >
-                    <Search className="w-4 h-4" />
-                    <span>{language === 'it' ? 'Ricerca AI' : language === 'es' ? 'Búsqueda AI' : language === 'fr' ? 'Recherche IA' : language === 'de' ? 'KI-Suche' : 'AI Search'}</span>
-                </button>
-
-                <button
-                    type="button"
-                    onClick={() => setSearchMode('classic')}
-                    className={`flex-1 h-full z-10 font-bold text-sm transition-all duration-300 flex items-center justify-center space-x-1.5 cursor-pointer border-0 bg-transparent outline-none focus:outline-none ${
-                        searchMode === 'classic'
-                            ? 'text-background'
-                            : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                >
-                    <Monitor className="w-4 h-4" />
-                    <span>{language === 'it' ? 'Categorie' : language === 'es' ? 'Categorías' : language === 'fr' ? 'Catégories' : language === 'de' ? 'Kategorien' : 'Categories'}</span>
-                </button>
-            </div>
 
             {searchMode === 'semantic' ? (
                 <div className="space-y-4">
                     <div className="relative w-full">
-                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-background/40 border border-primary/30 focus-within:border-primary rounded-[20px] px-4 py-3 shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] focus-within:shadow-[0_0_30px_rgba(203,166,247,0.25)] transition-all duration-500 backdrop-blur-xl">
-                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-primary mb-1">
-                                <Search className="w-5 h-5" />
+                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-background/50 border border-border focus-within:border-primary rounded-md px-3.5 py-2.5 transition-colors duration-200">
+                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-muted-foreground mb-1">
+                                <Search className="w-4 h-4" />
                             </div>
                             <textarea
                                 ref={textareaRef}
@@ -281,7 +243,7 @@ const SearchModeSection = ({
                                 aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
                                 rows={1}
                                 maxLength={500}
-                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-foreground placeholder-muted-foreground/50 text-base resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
+                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-foreground placeholder-muted-foreground/50 text-sm resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
                                 placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
                                 value={semanticQuery}
                                 onChange={(event) => setSemanticQuery(event.target.value)}
@@ -461,12 +423,35 @@ const SearchModeSection = ({
                             ))}
                         </div>
                     </div>
+                    
+                    {/* Hallmark Typographic Link CTA for switching to classic mode */}
+                    <div className="flex justify-center pt-2">
+                        <button
+                            type="button"
+                            onClick={() => setSearchMode('classic')}
+                            className="text-muted-foreground hover:text-foreground text-sm font-medium inline-flex items-center gap-1 cursor-pointer transition-colors bg-transparent border-0 outline-none"
+                        >
+                            {language === 'it' ? 'Oppure sfoglia per categoria' : language === 'es' ? 'O buscar por categoría' : language === 'fr' ? 'Ou parcourir par catégorie' : language === 'de' ? 'Oder nach Kategorie durchsuchen' : 'Or browse by category'} <span className="text-primary ml-1 transition-transform group-hover:translate-x-1">→</span>
+                        </button>
+                    </div>
                 </div>
             ) : (
-                <CategorySelector
-                    selectedCategories={selectedCategories}
-                    handleCategorySelect={handleCategorySelect}
-                />
+                <div className="space-y-4">
+                    <CategorySelector
+                        selectedCategories={selectedCategories}
+                        handleCategorySelect={handleCategorySelect}
+                    />
+                    {/* Hallmark Typographic Link CTA for switching back to AI mode */}
+                    <div className="flex justify-center pt-2">
+                        <button
+                            type="button"
+                            onClick={() => setSearchMode('semantic')}
+                            className="text-muted-foreground hover:text-foreground text-sm font-medium inline-flex items-center gap-1 cursor-pointer transition-colors bg-transparent border-0 outline-none"
+                        >
+                            <span className="text-primary mr-1 transition-transform group-hover:-translate-x-1">←</span> {language === 'it' ? 'Torna alla Ricerca AI' : language === 'es' ? 'Volver a la Búsqueda AI' : language === 'fr' ? 'Retour à la Recherche IA' : language === 'de' ? 'Zurück zur KI-Suche' : 'Back to AI Search'}
+                        </button>
+                    </div>
+                </div>
             )}
 
         </div>

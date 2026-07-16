@@ -199,10 +199,10 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   return (
     <div id="results-section" className="mt-8">
       {/* Results Header / Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-background/60 backdrop-blur border border-border p-4 rounded-2xl mb-6 shadow-md relative z-30">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/60 backdrop-blur-md border border-border p-4 rounded-md mb-6 relative z-30">
         
         {/* Results count label */}
-        <div className="text-sm font-medium text-muted-foreground">
+        <div className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
           {language === 'it' 
             ? `Ho trovato ${filteredLaptops.length} portatili` 
             : language === 'es'
@@ -213,7 +213,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             ? `Ich habe ${filteredLaptops.length} Laptops gefunden`
             : `I found ${filteredLaptops.length} laptops`}
           {selectedBrands.length > 0 && (
-            <span className="text-xs text-primary ml-2">
+            <span className="text-[10px] text-primary ml-2 lowercase font-sans">
               ({language === 'it' ? 'filtrati' : language === 'es' ? 'filtrados' : language === 'fr' ? 'filtrés' : language === 'de' ? 'gefiltert' : 'filtered'})
             </span>
           )}
@@ -226,51 +226,51 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           <div className="relative w-full md:w-auto" ref={dropdownRef}>
             <button
               onClick={() => setShowBrandDropdown(prev => !prev)}
-              className="flex items-center justify-between md:justify-start space-x-2 bg-border border border-input hover:border-primary text-foreground px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full"
+              className="flex items-center justify-between md:justify-start space-x-2 bg-transparent border border-border hover:border-primary/50 text-foreground px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full"
               type="button"
             >
               <div className="flex items-center space-x-2">
-                <SlidersHorizontal className="w-4 h-4 text-primary" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
                 <span>
-                  {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'} 
+                  {language === 'it' ? 'MARCA' : language === 'es' ? 'MARCA' : language === 'fr' ? 'MARQUE' : language === 'de' ? 'MARKE' : 'BRAND'} 
                   {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
                 </span>
               </div>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
             </button>
 
             {showBrandDropdown && (
-              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-background border border-border rounded-2xl shadow-2xl z-50 p-3 max-h-72 overflow-y-auto">
+              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-background border border-border rounded-md shadow-lg z-50 p-3 max-h-72 overflow-y-auto">
                 <div className="flex justify-between items-center mb-2 pb-2 border-b border-border">
-                  <span className="text-xs font-bold text-primary uppercase tracking-wider">
-                    {language === 'it' ? 'Filtra per marca' : language === 'es' ? 'Filtrar por marca' : language === 'fr' ? 'Filtrer par marque' : language === 'de' ? 'Marken filtern' : 'Filter Brands'}
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider font-mono">
+                    {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'}
                   </span>
                   {selectedBrands.length > 0 && (
                     <button
                       onClick={handleClearBrands}
-                      className="text-[10px] font-bold text-[#ef4444] hover:underline cursor-pointer"
+                      className="text-[10px] font-mono font-medium text-destructive hover:underline cursor-pointer"
                       type="button"
                     >
-                      {language === 'it' ? 'Azzera' : language === 'es' ? 'Borrar' : language === 'fr' ? 'Effacer' : language === 'de' ? 'Löschen' : 'Clear'}
+                      {language === 'it' ? 'CLEAR' : language === 'es' ? 'LIMPIAR' : language === 'fr' ? 'EFFACER' : language === 'de' ? 'LEER' : 'CLEAR'}
                     </button>
                   )}
                 </div>
                 {availableBrands.length === 0 ? (
-                  <div className="text-xs text-muted-foreground py-2 text-center">
-                    {language === 'it' ? 'Nessuna marca disponibile' : language === 'es' ? 'No hay marcas disponibles' : language === 'fr' ? 'Aucune marque disponible' : language === 'de' ? 'Keine Marken verfügbar' : 'No brands available'}
+                  <div className="text-xs font-mono text-muted-foreground py-2 text-center">
+                    {language === 'it' ? 'Nessuna marca' : language === 'es' ? 'No marcas' : language === 'fr' ? 'Pas de marques' : language === 'de' ? 'Keine Marken' : 'No brands'}
                   </div>
                 ) : (
                   <div className="space-y-1.5 py-1">
                     {availableBrands.map(brand => (
                       <label 
                         key={brand} 
-                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-border/50 rounded-lg cursor-pointer text-sm text-foreground transition-colors"
+                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-muted rounded-sm cursor-pointer text-xs font-mono text-foreground transition-colors"
                       >
                         <input
                           type="checkbox"
                           checked={selectedBrands.includes(brand)}
                           onChange={() => handleBrandToggle(brand)}
-                          className="rounded text-primary focus:ring-primary bg-border border-input h-4 w-4"
+                          className="rounded-sm text-primary focus:ring-0 bg-transparent border-border h-3.5 w-3.5"
                         />
                         <span className="truncate">{brand}</span>
                       </label>
@@ -298,7 +298,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="appearance-none bg-border border border-input focus:border-primary text-foreground pl-9 pr-8 py-2 rounded-xl text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-primary transition-all cursor-pointer shadow-sm w-full"
+                className="appearance-none bg-transparent border border-border focus:border-primary/50 text-foreground pl-9 pr-8 py-2 rounded-md text-xs font-mono font-medium focus:outline-none transition-all cursor-pointer w-full"
               >
                 <option value="score">
                   {language === 'it' 
@@ -346,18 +346,18 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                 </option>
                 <option value="discount">
                   {language === 'it'
-                    ? '🏷️ Sconto Maggiore'
+                    ? 'Sconto Maggiore'
                     : language === 'es'
-                    ? '🏷️ Mayor Descuento'
+                    ? 'Mayor Descuento'
                     : language === 'fr'
-                    ? '🏷️ Remise Maximale'
+                    ? 'Remise Maximale'
                     : language === 'de'
-                    ? '🏷️ Größter Rabatt'
-                    : '🏷️ Biggest Discount'}
+                    ? 'Größter Rabatt'
+                    : 'Biggest Discount'}
                 </option>
               </select>
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
-                <ArrowUpDown className="w-4 h-4" />
+                <ArrowUpDown className="w-3.5 h-3.5" />
               </div>
             </div>
           </div>
@@ -365,20 +365,19 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           {/* On Sale Only Toggle */}
           <button
             onClick={() => setOnSaleOnly(prev => !prev)}
-            className={`flex items-center justify-center gap-2 border px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
+            className={`flex items-center justify-center gap-2 border px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full md:w-auto ${
               onSaleOnly
-                ? 'bg-[#ef4444]/15 border-[#ef4444] text-[#ef4444]'
-                : 'bg-border border-input text-foreground hover:border-[#ef4444]'
+                ? 'bg-destructive/10 border-destructive text-destructive'
+                : 'bg-transparent border-border text-foreground hover:border-destructive'
             }`}
             type="button"
             title={language === 'it' ? 'Mostra solo offerte' : 'Show sale items only'}
           >
-            <span>🏷️</span>
             <span>
-              {language === 'it' ? 'In Offerta' : language === 'es' ? 'En Oferta' : language === 'fr' ? 'En Promo' : language === 'de' ? 'Im Angebot' : 'On Sale'}
+              {language === 'it' ? 'IN OFFERTA' : language === 'es' ? 'EN OFERTA' : language === 'fr' ? 'EN PROMO' : language === 'de' ? 'IM ANGEBOT' : 'ON SALE'}
             </span>
             {onSaleOnly && (
-              <span className="bg-[#ef4444] text-background text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
+              <span className="bg-destructive text-primary-foreground text-[9px] font-semibold px-1 rounded-sm">
                 ON
               </span>
             )}
@@ -387,16 +386,16 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           {/* Feedback Toggle Button */}
           <button
             onClick={() => setShowFeedback(prev => !prev)}
-            className={`flex items-center justify-center space-x-2 bg-border border hover:border-primary px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm focus:outline-none cursor-pointer w-full md:w-auto ${
+            className={`flex items-center justify-center space-x-2 border px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full md:w-auto ${
               showFeedback 
                 ? 'border-primary text-primary bg-primary/10' 
-                : 'border-input text-foreground'
+                : 'border-border bg-transparent text-foreground hover:border-primary/50'
             }`}
             type="button"
           >
-            <MessageSquare className="w-4 h-4 text-primary" />
+            <MessageSquare className="w-3.5 h-3.5 text-primary" />
             <span>
-              {language === 'it' ? 'Feedback?' : language === 'es' ? '¿Comentarios?' : language === 'fr' ? 'Commentaires ?' : language === 'de' ? 'Feedback?' : 'Feedback?'}
+              {language === 'it' ? 'FEEDBACK?' : language === 'es' ? '¿COMENTARIOS?' : language === 'fr' ? 'COMMENTAIRES ?' : language === 'de' ? 'FEEDBACK?' : 'FEEDBACK?'}
             </span>
           </button>
 
@@ -417,8 +416,8 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
 
       {/* Laptops Grid */}
       {sortedLaptops.length === 0 ? (
-        <div className="bg-card border border-border rounded-2xl p-12 text-center text-muted-foreground">
-          <p className="text-lg font-medium mb-2">
+        <div className="bg-card border border-border rounded-md p-12 text-center text-muted-foreground font-mono text-xs">
+          <p className="font-semibold mb-2">
             {language === 'it' 
               ? 'Nessun computer corrisponde alle marche selezionate.' 
               : language === 'es'
@@ -451,7 +450,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             {visibleLaptops.map((laptop) => (
               <LaptopCard
                 laptop={laptop}
-                key={laptop.Product_code || laptop.id}
+                key={laptop.Product_code}
                 comparisonList={comparisonList}
                 onToggleCompare={onToggleCompare}
                 activeTags={activeTags}
@@ -465,7 +464,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
           )}
 
           {/* Affiliate & Data Disclosure Footnote */}
-          <div className="mt-8 px-4 py-3 rounded-xl bg-background/25 border border-border/35 text-[10px] text-muted-foreground leading-relaxed text-center select-none">
+          <div className="mt-8 px-4 py-3 rounded-md bg-card/45 border border-border text-[10px] text-muted-foreground leading-relaxed text-center select-none font-mono">
             📢 {language === 'it' 
               ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
               : language === 'es'
