@@ -41,9 +41,9 @@ interface SpecItem {
 }
 
 const getScoreBadgeClasses = (scoreNum: number): string => {
-    if (scoreNum >= 75) return "bg-background/85 text-[#10b981] border-[#10b981]/30 hover:border-[#10b981]/55 transition-colors";
-    if (scoreNum >= 50) return "bg-background/85 text-[#f59e0b] border-[#f59e0b]/30 hover:border-[#f59e0b]/55 transition-colors";
-    return "bg-background/85 text-[#ef4444] border-[#ef4444]/30 hover:border-[#ef4444]/55 transition-colors";
+    if (scoreNum >= 75) return "bg-background text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
+    if (scoreNum >= 50) return "bg-background text-amber-600 dark:text-amber-400 border border-amber-500/20";
+    return "bg-background text-destructive border border-destructive/20";
 };
 
 const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, activeTags = [] }) => {
@@ -180,8 +180,8 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     const isCompared = comparisonList.some(item => isSameLaptop(item, laptop));
 
     // === BUTTON COLORS ===
-    const primaryButtonClass = "bg-gradient-to-r from-primary to-primary/80 hover:brightness-110 text-background font-extrabold shadow-md hover:shadow-[0_0_15px_rgba(203,166,247,0.5)] transition-all duration-300 transform hover:scale-105 border-0";
-    const disabledButtonClass = "bg-border text-muted-foreground cursor-not-allowed border-0";
+    const primaryButtonClass = "bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-md border-0 transition-colors duration-150";
+    const disabledButtonClass = "bg-muted text-muted-foreground cursor-not-allowed border border-border rounded-md";
 
     // === SPECS ===
     const specs: SpecItem[] = [
@@ -274,7 +274,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     const renderTitle = () => {
         return (
             <div className="flex flex-col justify-between min-h-[64px]">
-                <h3 className="text-base font-bold text-foreground leading-snug">
+                <h3 className="text-base font-bold text-foreground leading-snug line-clamp-2" title={laptop.Title}>
                     {laptop.Title}
                 </h3>
             </div>
@@ -294,12 +294,12 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                             <span className="text-muted-foreground line-through text-sm">
                                 €{laptop.OldPrice!.toLocaleString()}
                             </span>
-                            <span className="bg-[#ef4444]/20 text-[#ef4444] text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-[#ef4444]/40">
+                            <span className="bg-destructive/10 text-destructive text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-sm border border-destructive/20">
                                 -{discountPct}%
                             </span>
                         </div>
                     )}
-                    <span className="text-[#f59e0b] font-extrabold text-xl">
+                    <span className="text-primary font-semibold text-lg font-display">
                         {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
                     </span>
                 </div>
@@ -315,7 +315,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                                 size="sm"
                                 className={`w-full flex items-center justify-center gap-2 ${primaryButtonClass}`}
                             >
-                                <ExternalLink className="w-4 h-4 text-background" />
+                                <ExternalLink className="w-4 h-4 text-primary-foreground" />
                                 {t('searchGoogle')}
                             </Button>
                         </a>
@@ -325,7 +325,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                             size="sm"
                             className={`flex-1 max-w-[160px] flex items-center justify-center gap-2 ${primaryButtonClass}`}
                         >
-                            <ShoppingCart className="w-4 h-4 text-background" />
+                            <ShoppingCart className="w-4 h-4 text-primary-foreground" />
                             {t('buy')}
                         </Button>
                     )
@@ -342,7 +342,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
         <div className="h-full">
             <Card 
                 ref={cardRef}
-                className={`group relative flex flex-col h-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl overflow-hidden border bg-background/70 backdrop-blur-xl border-primary/20 hover-glow transition-all duration-500 transform hover:-translate-y-1 ${
+                className={`group relative flex flex-col h-full rounded-md overflow-hidden border bg-card/40 border-border hover:border-primary/50 transition-all duration-300 ${
                     (imageLoaded && isVisible) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
                 }`}
             >
@@ -353,10 +353,10 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                         e.preventDefault();
                         onToggleCompare(laptop);
                     }}
-                    className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border cursor-pointer ${
+                    className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-150 border cursor-pointer ${
                         isCompared
-                            ? 'bg-primary text-background border-primary shadow-md'
-                            : 'bg-border/85 backdrop-blur-sm text-foreground border-input hover:border-primary hover:text-primary hover:bg-border'
+                            ? 'bg-primary text-primary-foreground border-primary'
+                            : 'bg-background/80 text-foreground border-border hover:border-primary/50 hover:text-primary'
                     }`}
                 >
                     <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center transition-all">

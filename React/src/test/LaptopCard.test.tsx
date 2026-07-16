@@ -1,11 +1,9 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import LaptopCard from '../components/LaptopCard'
 import { LanguageProvider } from '../context/LanguageContext'
 import type { Laptop } from '../types/Laptop'
-import { normalizeLaptop } from '../utils/laptopApi'
 
 // jsdom doesn't implement IntersectionObserver — provide a stub
 beforeAll(() => {
