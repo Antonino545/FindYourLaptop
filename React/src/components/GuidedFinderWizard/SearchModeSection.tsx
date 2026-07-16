@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Monitor, Search, ArrowUp, Mic, MicOff } from 'lucide-react';
+import { Search, ArrowUp, Mic, MicOff } from 'lucide-react';
 import CategorySelector from '../CategorySelector';
 import { PLACEHOLDERS, toSupportedLanguage } from './constants';
 import type { SearchMode, SelectedCategories } from './types';
