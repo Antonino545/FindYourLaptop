@@ -1,4 +1,5 @@
 import logging
+import concurrent.futures
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 from dataclasses import dataclass
@@ -7,6 +8,7 @@ import numpy as np
 from tqdm import tqdm
 from src.classifier.ScoreClassifier import ScoreClassifier
 from src.cocos.CocosReader import read_cocos_with_scene, logger
+from src.prototype.Conf import HARDWARE_TIERS
 
 
 @dataclass
@@ -30,19 +32,20 @@ class ProcessingStats:
             self.inconsistent_files = []
 
 
+def _process_single_cocos(args):
+    """
+    Top-level helper for parallel execution of classify_single.
+    """
+    classifier_config, cocos_file, laptop_path = args
+    classifier = LaptopClassifier(classifier_config)
+    name = cocos_file.stem
+    return classifier.classify_single(cocos_file, name, laptop_path)
+
+
 class LaptopClassifier:
     """
     Enhanced laptop classifier with hardware capability index (HCI) ranking adjustments.
     """
-
-    # Constants for better maintainability
-    CREATIVE_GPU_KEYWORDS = [
-        'Radeon Pro', 'Intel Arc', 'RTX', 'RX', 'GTX'
-    ]
-
-    CREATIVE_CPU_KEYWORDS = [
-        'i7', 'i9', 'H', 'HX', 'HK', 'Ryzen 7', 'Ryzen 9', 'r5', 'r9', 'r7'
-    ]
 
     SUPPORTED_FILE_FORMATS = {'.parquet', '.csv'}
     APPLE_M_SERIES_YEAR_THRESHOLD = 2020
@@ -50,9 +53,6 @@ class LaptopClassifier:
     def __init__(self, config: ScoreClassifier):
         """
         Initialize the classifier with configuration.
-
-        Args:
-            config: ScoreClassifier configuration object
         """
         self.config = config
         self.logger = logging.getLogger(__name__)
@@ -189,12 +189,12 @@ class LaptopClassifier:
                 (df['Year'] >= self.APPLE_M_SERIES_YEAR_THRESHOLD)
         )
 
-        cpu_pattern = '|'.join(self.CREATIVE_CPU_KEYWORDS)
+        cpu_pattern = '|'.join(HARDWARE_TIERS['CategoryKeywords']['creative_cpu'])
         is_creative_cpu = df['CPU'].str.contains(
             cpu_pattern, case=False, na=False, regex=True
         )
 
-        gpu_pattern = '|'.join(self.CREATIVE_GPU_KEYWORDS)
+        gpu_pattern = '|'.join(HARDWARE_TIERS['CategoryKeywords']['creative_gpu'])
         is_creative_gpu = df['GPU'].str.contains(
             gpu_pattern, case=False, na=False, regex=True
         )
@@ -222,22 +222,19 @@ class LaptopClassifier:
         # Initialize hardware capability index
         hci = pd.Series(0.0, index=df.index)
         
-        # 1. CPU Capability Tiers (max 3 points)
-        cpu_t5 = cpu.str.contains('i9|ryzen-9|r9|iu9|m3-max|m2-max|m1-max|threadripper|xeon', na=False)
-        cpu_t4 = cpu.str.contains('i7|ryzen-7|r7|iu7|m3-pro|m2-pro|m1-pro', na=False)
-        cpu_t3 = cpu.str.contains('i5|ryzen-5|r5|iu5|m3|m2|m1', na=False)
-        cpu_t2 = cpu.str.contains('i3|ryzen-3|r3|iu3', na=False)
+        # 1. CPU Capability Tiers
+        cpu_t5 = cpu.str.contains(HARDWARE_TIERS['CPU']['T5'], na=False)
+        cpu_t4 = cpu.str.contains(HARDWARE_TIERS['CPU']['T4'], na=False)
+        cpu_t3 = cpu.str.contains(HARDWARE_TIERS['CPU']['T3'], na=False)
+        cpu_t2 = cpu.str.contains(HARDWARE_TIERS['CPU']['T2'], na=False)
         
         cpu_score = np.where(cpu_t5, 3.0, np.where(cpu_t4, 2.5, np.where(cpu_t3, 2.0, np.where(cpu_t2, 1.0, 0.5))))
         
-        # Apply CPU Generation Penalties (for older generations)
-        # Intel pre-10th gen Core
-        intel_gen9_8 = cpu.str.contains(r'i[3579]-[89]\d{3}', na=False)
-        intel_gen7_6 = cpu.str.contains(r'i[3579]-[67]\d{3}', na=False)
-        intel_gen_older = cpu.str.contains(r'i[3579]-[2345]\d{3}|i[3579]-\d{3}\b', na=False)
-        
-        # Ryzen pre-4000 series
-        ryzen_old = cpu.str.contains(r'ryzen-[3579]-[123]\d{3}|r[3579]-[123]\d{3}|ryzen\s*[3579]\s*[123]\d{3}', na=False)
+        # CPU Generation Penalties
+        intel_gen_older = cpu.str.contains(HARDWARE_TIERS['CPU']['GEN_PENALTIES']['intel_gen_older'], na=False)
+        intel_gen7_6 = cpu.str.contains(HARDWARE_TIERS['CPU']['GEN_PENALTIES']['intel_gen7_6'], na=False)
+        intel_gen9_8 = cpu.str.contains(HARDWARE_TIERS['CPU']['GEN_PENALTIES']['intel_gen9_8'], na=False)
+        ryzen_old = cpu.str.contains(HARDWARE_TIERS['CPU']['GEN_PENALTIES']['ryzen_old'], na=False)
         
         cpu_penalty = np.where(intel_gen_older, -1.0,
                                np.where(intel_gen7_6, -0.7,
@@ -247,25 +244,21 @@ class LaptopClassifier:
         cpu_score = np.maximum(0.2, cpu_score + cpu_penalty)
         hci += cpu_score
         
-        # 2. RAM Capability Tiers (max 2 points)
+        # 2. RAM Capability Tiers
         hci += np.where(ram >= 64, 2.0, np.where(ram >= 32, 1.8, np.where(ram >= 16, 1.5, np.where(ram >= 8, 1.0, 0.5))))
         
-        # 3. GPU Capability Tiers (max 3 points)
-        gpu_high = gpu.str.contains('rtx-4090|rtx-4080|rtx-3080|rtx-4070|rtx-3070', na=False)
-        gpu_mid = gpu.str.contains('rtx-4060|rtx-3060|rtx-4050|rtx-3050|rtx-2060|gtx-1660', na=False)
-        gpu_entry = gpu.str.contains('gtx-1650|gtx-1050|mx-', na=False)
+        # 3. GPU Capability Tiers
+        gpu_high = gpu.str.contains(HARDWARE_TIERS['GPU']['high'], na=False)
+        gpu_mid = gpu.str.contains(HARDWARE_TIERS['GPU']['mid'], na=False)
+        gpu_entry = gpu.str.contains(HARDWARE_TIERS['GPU']['entry'], na=False)
         
         gpu_score = np.where(gpu_high, 3.0, np.where(gpu_mid, 2.2, np.where(gpu_entry, 1.5, 0.5)))
         
-        # Apply GPU Generation Penalties
-        # RTX 20-series
-        gpu_rtx20 = gpu.str.contains('rtx-20', na=False)
-        # GTX 16-series
-        gpu_gtx16 = gpu.str.contains('gtx-16', na=False)
-        # GTX 10-series
-        gpu_gtx10 = gpu.str.contains('gtx-10', na=False)
-        # GTX 9-series and older
-        gpu_gtx_older = gpu.str.contains('gtx-9|gtx-8|gtx-7|gtx-6|geforce-9|geforce-8|geforce-7', na=False)
+        # GPU Generation Penalties
+        gpu_gtx_older = gpu.str.contains(HARDWARE_TIERS['GPU']['GEN_PENALTIES']['gtx_older'], na=False)
+        gpu_gtx10 = gpu.str.contains(HARDWARE_TIERS['GPU']['GEN_PENALTIES']['gtx10'], na=False)
+        gpu_gtx16 = gpu.str.contains(HARDWARE_TIERS['GPU']['GEN_PENALTIES']['gtx16'], na=False)
+        gpu_rtx20 = gpu.str.contains(HARDWARE_TIERS['GPU']['GEN_PENALTIES']['rtx20'], na=False)
         
         gpu_penalty = np.where(gpu_gtx_older, -1.0,
                                np.where(gpu_gtx10, -0.7,
@@ -276,10 +269,10 @@ class LaptopClassifier:
         gpu_score = np.where(dedicated, gpu_score, 0.8)  # Integrated GPUs capped at 0.8 points
         hci += gpu_score
         
-        # 4. Storage Capability Tiers (max 2 points)
+        # 4. Storage Capability Tiers
         storage = df['Storage'].fillna('').astype(str).str.lower()
-        storage_high = storage.str.contains('2tb|4tb|512gb\\+1tb|256gb\\+1tb', na=False)
-        storage_mid = storage.str.contains('1tb|512gb', na=False)
+        storage_high = storage.str.contains(HARDWARE_TIERS['Storage']['high'], na=False)
+        storage_mid = storage.str.contains(HARDWARE_TIERS['Storage']['mid'], na=False)
         hci += np.where(storage_high, 2.0, np.where(storage_mid, 1.5, 0.8))
         
         # Category specific adjustments
@@ -292,7 +285,7 @@ class LaptopClassifier:
         elif "creative" in category_name:
             category_score = hci.copy()
             res = df['Resolution'].fillna('').astype(str)
-            is_high_res = res.str.contains('3840|4k|3200|3000|2880|2560', na=False)
+            is_high_res = res.str.contains(HARDWARE_TIERS['CategoryKeywords']['creative_high_res'], na=False)
             category_score += np.where(is_high_res, 1.5, 0.5)
             is_apple_m = cpu.str.contains('m1|m2|m3|m4', na=False) & df['Brand'].str.contains('Apple', case=False, na=False)
             category_score += np.where(dedicated | is_apple_m, 1.5, 0.0)
@@ -303,7 +296,7 @@ class LaptopClassifier:
             travel_score += np.where(weight <= 1.1, 3.0, np.where(weight <= 1.4, 2.2, np.where(weight <= 1.6, 1.2, 0.2)))
             travel_score += np.where(screen <= 13.5, 2.0, np.where(screen <= 14.5, 1.5, np.where(screen <= 15.5, 0.8, 0.2)))
             travel_score += np.where(~dedicated, 1.5, 0.0)
-            is_efficient_cpu = cpu.str.contains('u-series|p-series|m1|m2|m3|snapdragon|celeron|pentium', na=False)
+            is_efficient_cpu = cpu.str.contains(HARDWARE_TIERS['CategoryKeywords']['travel_efficient_cpu'], na=False)
             travel_score += np.where(is_efficient_cpu, 1.5, 0.5)
             return np.maximum(0.0, travel_score / 13.0)
             
@@ -393,22 +386,8 @@ class LaptopClassifier:
         else:
             balanced_mask = df['total_score'] > thresh
 
-        if name == "Creative_Everyday" or name == "Creative_Education":
-            df['Classification'] = np.where(df['MultiCategories'].str.contains('creative', case=False, na=False) , name, 'not classified')
-        elif name == "Gaming_Everyday" or name == "Gaming_Education":
-            df['Classification'] = np.where(df['MultiCategories'].str.contains('gaming', case=False, na=False) , name, 'not classified')
-        elif name == "Everyday_Gaming":
-            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & df['MultiCategories'].str.contains('gaming', case=False, na=False) , name, 'not classified')
-        elif name == "Everyday_Creative":
-            df['Classification'] = np.where(df['MultiCategories'].str.contains('everyday', case=False, na=False) & (df['Score'] >= 70) , name, 'not classified')
-        elif name in ["Creative_Gaming", "Gaming_Creative"]:
-            df['Classification'] = np.where(
-                df['MultiCategories'].str.contains('gaming', case=False, na=False) &
-                df['MultiCategories'].str.contains('creative', case=False, na=False),
-                name, 'not classified'
-            )
-        else:
-            df['Classification'] = np.where(balanced_mask, name, 'not classified')
+        # Remove hardcoded category brittle rules, use universal balancing mask
+        df['Classification'] = np.where(balanced_mask, name, 'not classified')
 
     def classify_single(self, cocos_path: Union[str, Path], name: str,
                         laptop_path: Union[str, Path, pd.DataFrame]) -> ClassificationResult:
@@ -491,30 +470,35 @@ class LaptopClassifier:
     def classify_batch(self, prototype_dir: Union[str, Path], laptop_path: Union[str, Path],
                        balanced: bool = True, max_workers: int = None) -> Tuple[pd.DataFrame, ProcessingStats]:
         """
-        Classify all cocos files in a directory.
+        Classify all cocos files in a directory using parallel processing.
         """
         prototype_dir = Path(prototype_dir)
 
         if not prototype_dir.is_dir():
             raise ValueError(f"Invalid directory: {prototype_dir}")
 
-        cocos_files = list(prototype_dir.glob("*.txt"))
+        cocos_files = list(prototype_dir.glob("*.json"))
         stats = ProcessingStats(total_files=len(cocos_files))
 
         self.logger.info(f"Found {len(cocos_files)} cocos files in {prototype_dir}")
         self.logger.info(f"Using {'balanced' if balanced else 'unbalanced'} classification")
 
         all_results = []
+        
+        args_list = [(self.config, cocos_file, laptop_path) for cocos_file in cocos_files]
+        
+        import multiprocessing
+        workers = max_workers if max_workers else multiprocessing.cpu_count()
 
-        with tqdm(cocos_files, desc="Processing files", unit="file") as pbar:
-            for cocos_file in pbar:
-                name = cocos_file.stem
-                result = self.classify_single(cocos_file, name, laptop_path)
-
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as executor:
+            # We use list to force evaluation and tqdm for progress bar
+            results = list(tqdm(executor.map(_process_single_cocos, args_list), total=len(args_list), desc="Processing files", unit="file"))
+            
+            for result in results:
                 if result.error:
                     stats.failed_files += 1
-                    stats.inconsistent_files.append(str(cocos_file))
-                    self.logger.warning(f"Failed to process {cocos_file}: {result.error}")
+                    stats.inconsistent_files.append(result.name)
+                    self.logger.warning(f"Failed to process {result.name}: {result.error}")
                 elif result.df is not None:
                     all_results.append(result.df)
                     stats.successful_files += 1

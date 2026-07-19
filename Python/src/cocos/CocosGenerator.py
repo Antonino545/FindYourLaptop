@@ -1,6 +1,6 @@
-import asyncio
 import json
 import os
+import itertools
 from src.common import logger
 
 def read_json(file_path):
@@ -72,7 +72,7 @@ def create_cocos_json(head_file, modifier_file, output_dir='../../../data/cocos'
     logger.info(f"Created cocos JSON prototype: {output_file}")
     return cocos_json
 
-async def process_prototypes(prototype_dir: str) -> None:
+def process_prototypes(prototype_dir: str) -> None:
     logger.info(f"Processing prototypes in {prototype_dir}")
     if not os.path.isdir(prototype_dir):
         logger.error(f"Invalid directory: {prototype_dir}")
@@ -81,14 +81,13 @@ async def process_prototypes(prototype_dir: str) -> None:
     json_files = [os.path.join(prototype_dir, file) for file in os.listdir(prototype_dir) if file.endswith('.json')]
     logger.info(f"Found {len(json_files)} Category files in {prototype_dir}")
 
-    for i, file1 in enumerate(json_files, 1):
-        for j, file2 in enumerate(json_files, 1):
-            if file1 != file2:
-                create_cocos_json(file1, file2)
+    # Generate all ordered pairs of prototypes cleanly using itertools.permutations
+    for file1, file2 in itertools.permutations(json_files, 2):
+        create_cocos_json(file1, file2)
 
 def main():
     prototype_dir = '../../../data/prototypes'
-    asyncio.run(process_prototypes(prototype_dir))
+    process_prototypes(prototype_dir)
 
 def test():
     result = create_cocos_json('../../../data/prototypes/Creative.json', '../../../data/prototypes/Gaming.json')
