@@ -17,7 +17,7 @@ export interface WizardFilters {
     gpuType: string;
     screenSize: string;
     feature: string;
-    store: string;
+    store?: string;
     budget: { min: number; max: number };
 }
 
@@ -64,5 +64,5 @@ export interface GuidedFinderWizardProps {
     gpuTypeOptions: FilterOption[];
     screenSizeOptions: FilterOption[];
     featureOptions: FilterOption[];
-    storeOptions: FilterOption[];
+    storeOptions?: FilterOption[];
 }

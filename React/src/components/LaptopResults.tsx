@@ -40,7 +40,6 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   const [sortBy, setSortBy] = useState<string>('score');
   const [showBrandDropdown, setShowBrandDropdown] = useState<boolean>(false);
   const [displayLimit, setDisplayLimit] = useState<number>(9);
-  const [onSaleOnly, setOnSaleOnly] = useState<boolean>(false);
   
   const dropdownRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -108,7 +107,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   // Reset display limit when sorting or brand filters change
   useEffect(() => {
     setDisplayLimit(9);
-  }, [sortBy, selectedBrands, onSaleOnly]);
+  }, [sortBy, selectedBrands]);
 
   // Infinite scroll logic using IntersectionObserver
   useEffect(() => {
@@ -152,19 +151,16 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
     setSelectedBrands([]);
   };
 
-  // Filter laptops by selected brands and on-sale toggle
+  // Filter laptops by selected brands
   const filteredLaptops = useMemo(() => {
     return laptops.filter(laptop => {
       if (selectedBrands.length > 0) {
         const brand = normalizeBrand(laptop.Brand || '');
         if (!selectedBrands.includes(brand)) return false;
       }
-      if (onSaleOnly) {
-        if (!laptop.OldPrice || laptop.OldPrice <= laptop.Price || laptop.Price <= 0) return false;
-      }
       return true;
     });
-  }, [laptops, selectedBrands, onSaleOnly]);
+  }, [laptops, selectedBrands]);
 
   // Sort laptops
   const sortedLaptops = useMemo(() => {
@@ -175,12 +171,6 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
       list.sort((a, b) => (b.Price || 0) - (a.Price || 0));
     } else if (sortBy === 'year') {
       list.sort((a, b) => (b.Year || 0) - (a.Year || 0));
-    } else if (sortBy === 'discount') {
-      list.sort((a, b) => {
-        const discA = a.OldPrice && a.OldPrice > a.Price ? ((a.OldPrice - a.Price) / a.OldPrice) : 0;
-        const discB = b.OldPrice && b.OldPrice > b.Price ? ((b.OldPrice - b.Price) / b.OldPrice) : 0;
-        return discB - discA;
-      });
     } else {
       // score (default)
       list.sort((a, b) => b.Score - a.Score);
@@ -344,44 +334,12 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
                     ? 'Jahr: Neueste' 
                     : 'Year: Newest'}
                 </option>
-                <option value="discount">
-                  {language === 'it'
-                    ? 'Sconto Maggiore'
-                    : language === 'es'
-                    ? 'Mayor Descuento'
-                    : language === 'fr'
-                    ? 'Remise Maximale'
-                    : language === 'de'
-                    ? 'Größter Rabatt'
-                    : 'Biggest Discount'}
-                </option>
               </select>
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
                 <ArrowUpDown className="w-3.5 h-3.5" />
               </div>
             </div>
           </div>
-
-          {/* On Sale Only Toggle */}
-          <button
-            onClick={() => setOnSaleOnly(prev => !prev)}
-            className={`flex items-center justify-center gap-2 border px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full md:w-auto ${
-              onSaleOnly
-                ? 'bg-destructive/10 border-destructive text-destructive'
-                : 'bg-transparent border-border text-foreground hover:border-destructive'
-            }`}
-            type="button"
-            title={language === 'it' ? 'Mostra solo offerte' : 'Show sale items only'}
-          >
-            <span>
-              {language === 'it' ? 'IN OFFERTA' : language === 'es' ? 'EN OFERTA' : language === 'fr' ? 'EN PROMO' : language === 'de' ? 'IM ANGEBOT' : 'ON SALE'}
-            </span>
-            {onSaleOnly && (
-              <span className="bg-destructive text-primary-foreground text-[9px] font-semibold px-1 rounded-sm">
-                ON
-              </span>
-            )}
-          </button>
 
           {/* Feedback Toggle Button */}
           <button
@@ -463,17 +421,17 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             </div>
           )}
 
-          {/* Affiliate & Data Disclosure Footnote */}
+          {/* Academic Prototype Footnote */}
           <div className="mt-8 px-4 py-3 rounded-md bg-card/45 border border-border text-[10px] text-muted-foreground leading-relaxed text-center select-none font-mono">
-            📢 {language === 'it' 
-              ? "Affiliazione: In qualità di partner, potremmo ricevere una commissione per gli acquisti idonei tramite i nostri link, senza costi aggiuntivi." 
+            🎓 {language === 'it' 
+              ? "Prototipo Accademico (Tesi 2025): Dimostrazione non commerciale basata sul catalogo storico Amazon aggiornato al 2023. Specifiche e prezzi d'archivio sono conservati a fini di ricerca e benchmarking." 
               : language === 'es'
-              ? "Afiliación: Como socio afiliado, podemos ganar una comisión por compras elegibles a través de nuestros enlaces, sin costo adicional."
+              ? "Prototipo Académico (Tesis 2025): Demostración no comercial basada en el catálogo histórico de Amazon actualizado a 2023. Las especificaciones y precios de archivo se conservan para investigación."
               : language === 'fr'
-              ? "Affiliation : En tant que partenaire affilié, nous pouvons recevoir une commission pour les achats éligibles via nos liens, sans frais supplémentaires."
+              ? "Prototype Académique (Thèse 2025) : Démonstration non commerciale basée sur le catalogue historique Amazon mis à jour en 2023. Les spécifications et prix d'archive sont conservés à des fins d'évaluation."
               : language === 'de'
-              ? "Partnerprogramm: Als Partner können wir an qualifizierten Käufen über unsere Links eine Provision verdienen, ohne zusätzliche Kosten."
-              : "Affiliate Disclosure: As an affiliate partner, we may earn a commission on qualifying purchases made through our links, at no extra cost to you."
+              ? "Akademischer Prototyp (Bachelorarbeit 2025): Nicht-kommerzielle Demonstration basierend auf dem historischen Amazon-Katalog (Stand: 2023). Spezifikationen und Archivpreise dienen Evaluierungszwecken."
+              : "Academic Prototype (2025 Thesis): Non-commercial demonstration utilizing the historical Amazon laptop catalog updated to 2023. Specifications and archival prices are retained for evaluation and research purposes."
             }
           </div>
         </>

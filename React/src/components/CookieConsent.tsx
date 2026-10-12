@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface CookieConsentProps {
-  onOpenTab: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => void;
+  onOpenTab: (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => void;
 }
 
 const CookieConsent: React.FC<CookieConsentProps> = ({ onOpenTab }) => {

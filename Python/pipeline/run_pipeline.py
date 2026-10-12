@@ -40,13 +40,10 @@ _DB_PATH      = _DATA_DIR / "intermediate" / "laptops.db"
 _PARQUET_PATH = _DATA_DIR / "LaptopDataCleanedCategory.parquet"
 _EMBED_PATH   = _DATA_DIR / "laptop_embeddings.npy"
 _EMBED_SCRIPT = _PYTHON_DIR / "src" / "classifier" / "generate_embeddings.py"
-_FEEDS_SCRIPT = _PYTHON_DIR / "pipeline" / "download_awin_feeds.py"
-_DOWNLOAD_SCRIPT = _PYTHON_DIR / "pipeline" / "download_laptop_spec.py"
 
 # Map store name → (ingest function, source file)
 _STORE_SOURCES: dict[str, Path] = {
     "amazon": _RAW_DIR / "AmazonLaptopData.csv",
-    "icecat": _RAW_DIR / "laptops_specs_multiple_stores.parquet",
 }
 
 
@@ -93,8 +90,6 @@ def _run_ingest(store: str) -> None:
     # Dynamic import so we don't import unused stores
     if store == "amazon":
         from pipeline.stores.amazon import ingest
-    elif store == "icecat":
-        from pipeline.stores.ingest_awin_icecat import ingest
     else:
         print(f"[Error] No ingestor implemented for store '{store}'.")
         sys.exit(1)
@@ -105,33 +100,6 @@ def _run_ingest(store: str) -> None:
 def _run_standardize() -> None:
     from pipeline.standardize import standardize
     standardize(_DB_PATH, _PARQUET_PATH)
-
-
-def _run_download_specs() -> None:
-    # Step A: Download and clean Awin feeds
-    if _FEEDS_SCRIPT.exists():
-        print(f"[Specs Update] Running {_FEEDS_SCRIPT} to download Awin feeds...")
-        result = subprocess.run(
-            [sys.executable, str(_FEEDS_SCRIPT)],
-            cwd=str(_PYTHON_DIR),
-        )
-        if result.returncode != 0:
-            print("[Specs Update] Warning: Awin feed downloader exited with errors.")
-    else:
-        print(f"[Specs Update] Downloader script not found at {_FEEDS_SCRIPT} — skipping feed download.")
-
-    # Step B: Match and download specifications from Icecat
-    if _DOWNLOAD_SCRIPT.exists():
-        print(f"[Specs Update] Running {_DOWNLOAD_SCRIPT} to extract specifications...")
-        result = subprocess.run(
-            [sys.executable, str(_DOWNLOAD_SCRIPT)],
-            cwd=str(_PYTHON_DIR),
-        )
-        if result.returncode != 0:
-            print("[Specs Update] Error: spec download script exited with errors.")
-            sys.exit(1)
-    else:
-        print(f"[Specs Update] Spec matching script not found at {_DOWNLOAD_SCRIPT} — skipping.")
 
 
 def _run_embeddings() -> None:
@@ -153,15 +121,15 @@ def _run_embeddings() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="FindYourLaptop data pipeline",
+        description="FindYourLaptop data pipeline (Amazon Catalog updated to 2023)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
     parser.add_argument(
         "--store",
-        default="all",
+        default="amazon",
         choices=["all"] + list(_STORE_SOURCES.keys()),
-        help="Which store to ingest (default: all)",
+        help="Which store to ingest (default: amazon)",
     )
     parser.add_argument(
         "--skip-ingest",
@@ -173,14 +141,9 @@ def main() -> None:
         action="store_true",
         help="Skip embedding regeneration",
     )
-    parser.add_argument(
-        "--update-specs",
-        action="store_true",
-        help="Download Awin feeds and run spec extraction before ingesting",
-    )
     args = parser.parse_args()
 
-    total_steps = 3 - args.skip_ingest - args.skip_embeddings + int(args.update_specs)
+    total_steps = 3 - args.skip_ingest - args.skip_embeddings
     step = 0
     overall_start = time.time()
 
@@ -189,14 +152,6 @@ def main() -> None:
     print("║         FindYourLaptop — Data Pipeline                  ║")
     print("╚══════════════════════════════════════════════════════════╝")
     print()
-
-    if args.update_specs:
-        step += 1
-        _step(step, total_steps, "Download Feeds & Specs")
-        t = time.time()
-        _run_download_specs()
-        print(f"  ✓ Specs update complete in {_elapsed(t)}")
-        print()
 
     if not args.skip_ingest:
         step += 1

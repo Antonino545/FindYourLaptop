@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "../context/LanguageContext";
-import { FileText, Shield, Cookie, Percent, Mail, X, Info } from 'lucide-react';
+import { FileText, Shield, Cookie, Mail, X, Info } from 'lucide-react';
 
 interface TermsAndCopyrightModalProps {
     isOpen: boolean;
     onClose: () => void;
-    defaultTab?: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about';
+    defaultTab?: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about';
 }
 
-type TabType = 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about';
+type TabType = 'terms' | 'privacy' | 'cookies' | 'contact' | 'about';
 
 const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
     isOpen,
@@ -91,7 +91,6 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
         { id: 'terms' as TabType, label: t('termsTabTerms') || 'Terms', icon: FileText },
         { id: 'privacy' as TabType, label: t('termsTabPrivacy') || 'Privacy', icon: Shield },
         { id: 'cookies' as TabType, label: t('termsTabCookies') || 'Cookies', icon: Cookie },
-        { id: 'affiliate' as TabType, label: t('termsTabAffiliate') || 'Affiliation', icon: Percent },
         { id: 'contact' as TabType, label: t('termsTabContact') || 'Contacts', icon: Mail },
     ];
 
@@ -172,17 +171,6 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                         </h2>
                         <div className="text-sm leading-relaxed text-muted-foreground">
                             {renderMarkdown(t('termsCookieText') || '')}
-                        </div>
-                    </div>
-                );
-            case 'affiliate':
-                return (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                            🤝 {t('termsTabAffiliate')}
-                        </h2>
-                        <div className="text-sm leading-relaxed text-muted-foreground">
-                            {renderMarkdown(t('termsAffiliateText') || '')}
                         </div>
                     </div>
                 );

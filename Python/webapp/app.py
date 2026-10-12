@@ -272,11 +272,6 @@ def ClassifiedLaptop(name):
             logger.debug("Classification result empty for %s", safe_name)
             return 'Nodata'
         df = df.copy()
-        # Exclude Amazon results (no affiliate links & old dataset)
-        if 'Store' in df.columns:
-            df = df[df['Store'].astype(str).str.lower() != 'amazon']
-        if df.empty:
-            return 'Nodata'
         df.drop(columns=['CPU_raw', 'GPU_raw'], inplace=True, errors='ignore')
         return df.to_json(orient='records')
     except HTTPException as e:

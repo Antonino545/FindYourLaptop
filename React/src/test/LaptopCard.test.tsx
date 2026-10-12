@@ -76,10 +76,10 @@ describe('LaptopCard', () => {
     expect(badge).toBeInTheDocument()
   })
 
-  it('renders the buy button when an affiliate link exists', () => {
+  it('renders the details button to inspect laptop specs', () => {
     renderCard(baseLaptop)
-    const buyBtn = screen.getByRole('button', { name: /acquista|buy|comprar|acheter|kaufen/i })
-    expect(buyBtn).toBeInTheDocument()
+    const detailsBtn = screen.getByRole('button', { name: /dettagli|details|detalles/i })
+    expect(detailsBtn).toBeInTheDocument()
   })
 
   it('renders CPU in the spec grid', () => {

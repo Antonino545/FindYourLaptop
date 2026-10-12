@@ -307,9 +307,6 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
         "Width", "Length", "Height", "ItemWeight", "BatteryLife", "Store", "Product_code",
         "Year", "LaptopMeasurements", "ItemWeightKg", "MultiCategories"
     ]
-    # Include OldPrice only if it was present in the source data (Awin discount field)
-    if "OldPrice" in df.columns:
-        target_cols.append("OldPrice")
     df = df[target_cols]
 
     # ---- Filter rows with excessive unknown/NaN data ------------------------

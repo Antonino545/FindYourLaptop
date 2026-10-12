@@ -37,11 +37,10 @@ function MainApp() {
         gpuType: '',
         screenSize: '',
         feature: '',
-        store: '',
         budget: { min: 1, max: 3000 }
     });
     const [showTermsModal, setShowTermsModal] = useState(false);
-    const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about'>('terms');
+    const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'contact' | 'about'>('terms');
     const [semanticQuery, setSemanticQuery] = useState('');
     const [searchMode, setSearchMode] = useState<'classic' | 'semantic'>('semantic');
     const [comparisonList, setComparisonList] = useState<Laptop[]>([]);
@@ -92,7 +91,7 @@ function MainApp() {
         };
     }, []);
 
-    const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => {
+    const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => {
         setTermsTab(tab);
         setShowTermsModal(true);
     };
@@ -221,11 +220,6 @@ function MainApp() {
         { value: 'ryzen7', label: 'AMD Ryzen 7' },
         { value: 'ryzen9', label: 'AMD Ryzen 9' }
     ];
-    const storeOptions = [
-        { value: 'google', label: 'Google' },
-        { value: 'euronics', label: 'Euronics' },
-        { value: 'acer', label: 'Acer IT' }
-    ];
 
     const brandOptions = [
         { value: 'acer', label: 'Acer' },
@@ -296,7 +290,6 @@ function MainApp() {
                                         gpuTypeOptions={gpuTypeOptions}
                                         screenSizeOptions={screenSizeOptions}
                                         featureOptions={featureOptions}
-                                        storeOptions={storeOptions}
                                     />
 
                                     {/* Alert Container */}

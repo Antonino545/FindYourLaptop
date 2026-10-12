@@ -15,12 +15,11 @@ import {
     Maximize,
     Hand,
     RotateCcw,
-    ShoppingCart,
-    ExternalLink
+    Info
 } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import { useLanguage } from "@/context/LanguageContext.tsx";
-import { StoreModal } from './StoreModal';
+import { LaptopDetailsModal } from './LaptopDetailsModal';
 import { MatchExplanation } from './LaptopCard/MatchExplanation';
 import { LaptopImage } from './LaptopCard/LaptopImage';
 import { SpecsGrid } from './LaptopCard/SpecsGrid';
@@ -49,7 +48,7 @@ const getScoreBadgeClasses = (scoreNum: number): string => {
 const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, activeTags = [] }) => {
     const { t, language } = useLanguage();
     const [showAllSpecs, setShowAllSpecs] = useState(false);
-    const [showStores, setShowStores] = useState(false);
+    const [showDetails, setShowDetails] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
 
@@ -181,7 +180,6 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
 
     // === BUTTON COLORS ===
     const primaryButtonClass = "bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-md border-0 transition-colors duration-150";
-    const disabledButtonClass = "bg-muted text-muted-foreground cursor-not-allowed border border-border rounded-md";
 
     // === SPECS ===
     const specs: SpecItem[] = [
@@ -282,58 +280,26 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     };
 
     const renderPriceAndActionRow = () => {
-        const hasDiscount = laptop.OldPrice && laptop.OldPrice > laptop.Price && laptop.Price > 0;
-        const discountPct = hasDiscount
-            ? Math.round(((laptop.OldPrice! - laptop.Price) / laptop.OldPrice!) * 100)
-            : 0;
         return (
             <div className="flex justify-between items-center gap-4 mt-1">
-                <div className="flex flex-col shrink-0">
-                    {hasDiscount && (
-                        <div className="flex items-center gap-2 mb-0.5">
-                            <span className="text-muted-foreground line-through text-sm">
-                                €{laptop.OldPrice!.toLocaleString()}
-                            </span>
-                            <span className="bg-destructive/10 text-destructive text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-sm border border-destructive/20">
-                                -{discountPct}%
-                            </span>
-                        </div>
-                    )}
-                    <span className="text-primary font-semibold text-lg font-display">
-                        {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
-                    </span>
+                <div className="flex flex-col shrink-0" title={language === 'it' ? "Prezzo d'archivio dal catalogo Amazon storico (aggiornato al 2023)" : "Archival price from historical Amazon catalog (updated to 2023)"}>
+                    <div className="flex items-baseline gap-1">
+                        <span className="text-primary font-semibold text-lg font-display">
+                            {laptop.Price ? `€${laptop.Price.toLocaleString()}*` : t('notAvailable')}
+                        </span>
+                        <span className="text-[10px] font-mono text-muted-foreground select-none">
+                            (2023)
+                        </span>
+                    </div>
                 </div>
-                {laptop.Affiliate_link ? (
-                    laptop.Store && laptop.Store.toLowerCase() === "google" ? (
-                        <a
-                            href={laptop.Affiliate_link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 max-w-[160px]"
-                        >
-                            <Button
-                                size="sm"
-                                className={`w-full flex items-center justify-center gap-2 ${primaryButtonClass}`}
-                            >
-                                <ExternalLink className="w-4 h-4 text-primary-foreground" />
-                                {t('searchGoogle')}
-                            </Button>
-                        </a>
-                    ) : (
-                        <Button
-                            onClick={() => setShowStores(true)}
-                            size="sm"
-                            className={`flex-1 max-w-[160px] flex items-center justify-center gap-2 ${primaryButtonClass}`}
-                        >
-                            <ShoppingCart className="w-4 h-4 text-primary-foreground" />
-                            {t('buy')}
-                        </Button>
-                    )
-                ) : (
-                    <Button className={`flex-1 max-w-[160px] ${disabledButtonClass}`} variant="secondary" disabled>
-                        {t('notAvailable')}
-                    </Button>
-                )}
+                <Button
+                    onClick={() => setShowDetails(true)}
+                    size="sm"
+                    className={`flex-1 max-w-[160px] flex items-center justify-center gap-2 ${primaryButtonClass}`}
+                >
+                    <Info className="w-4 h-4 text-primary-foreground" />
+                    {language === 'it' ? 'Dettagli' : language === 'es' ? 'Detalles' : language === 'fr' ? 'Détails' : language === 'de' ? 'Details' : 'Details'}
+                </Button>
             </div>
         );
     };
@@ -397,7 +363,7 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
                     />
                 </CardContent>
             </Card>
-            <StoreModal isOpen={showStores} onClose={() => setShowStores(false)} laptop={laptop} />
+            <LaptopDetailsModal isOpen={showDetails} onClose={() => setShowDetails(false)} laptop={laptop} />
         </div>
     );
 };

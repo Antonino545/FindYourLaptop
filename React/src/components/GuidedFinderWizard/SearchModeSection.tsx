@@ -33,6 +33,14 @@ const titleByLanguage = {
     en: 'Find the perfect laptop'
 };
 
+const subtitleByLanguage: Record<string, string> = {
+    it: 'Prototipo accademico di raccomandazione & ricerca semantica (Tesi 2025 · Dataset Amazon aggiornato al 2023)',
+    en: 'Academic recommendation & semantic search prototype (2025 Thesis · Amazon Catalog updated to 2023)',
+    es: 'Prototipo académico de recomendación y búsqueda semántica (Tesis 2025 · Catálogo de Amazon actualizado a 2023)',
+    fr: 'Prototype académique de recommandation et recherche sémantique (Thèse 2025 · Catalogue Amazon mis à jour en 2023)',
+    de: 'Akademischer Prototyp für Empfehlungen & semantische Suche (Thesis 2025 · Amazon-Katalog aktualisiert bis 2023)'
+};
+
 const ALL_TAGS = [
     { id: 'gaming', label: 'Gaming', emoji: '🎮' },
     { id: 'dev-cad', label: 'Dev & CAD', emoji: '💻' },
@@ -221,10 +229,13 @@ const SearchModeSection = ({
 
     return (
         <div className="relative space-y-4">
-            <div className="text-center py-2">
+            <div className="text-center py-2 space-y-1.5">
                 <h2 className="text-2xl sm:text-3xl font-semibold font-display text-foreground tracking-tight">
                     {titleByLanguage[supportedLanguage]}
                 </h2>
+                <p className="text-xs sm:text-sm font-sans text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                    {subtitleByLanguage[supportedLanguage]}
+                </p>
             </div>
 
 

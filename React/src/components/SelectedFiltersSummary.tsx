@@ -19,7 +19,7 @@ export interface SelectedFiltersSummaryProps {
         gpuType: string;
         screenSize: string;
         feature: string;
-        store: string;
+        store?: string;
         budget: { min: number; max: number };
     };
 }

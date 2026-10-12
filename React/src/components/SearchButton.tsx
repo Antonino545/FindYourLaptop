@@ -24,7 +24,7 @@ interface SearchButtonProps {
         gpuType: string;
         screenSize: string;
         feature: string;
-        store: string;
+        store?: string;
         budget: { min: number; max: number };
     };
     setLoading?: (loading: boolean) => void;

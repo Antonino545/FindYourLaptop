@@ -23,8 +23,8 @@ const seoData: Record<string, {
         a: "Se usi il computer per scrivere, navigare o lavorare su fogli di calcolo, la GPU integrata (Intel Iris o AMD Radeon) è ideale perché consuma meno e aumenta l'autonomia della batteria. Se invece fai gaming 3D, modellazione 3D o montaggio video professionale, una GPU dedicata (NVIDIA RTX) è indispensabile."
       },
       {
-        q: "Come viene garantita la qualità delle raccomandazioni?",
-        a: "Il nostro motore estrae i dati tecnici dei laptop in tempo reale e applica regole di coerenza (ad esempio, penalizza modelli con CPU obsolete per compiti pesanti). In questo modo, i primi risultati saranno sempre i più indicati per il budget inserito."
+        q: "Come viene valutata la qualità delle raccomandazioni?",
+        a: "Il sistema impiega una pipeline offline di pulizia dati, standardizzazione delle specifiche ed embedding semantici sul catalogo storico Amazon (aggiornato al 2023). Un algoritmo di affinità pesata calcola la compatibilità ideale rispetto alle esigenze d'uso e ai vincoli di budget."
       }
     ]
   },
@@ -45,8 +45,8 @@ const seoData: Record<string, {
         a: "For general office tasks and web browsing, an integrated GPU (Intel Iris or AMD Radeon) is perfect because it consumes less power and increases battery life. A dedicated GPU (NVIDIA RTX) is only necessary for 3D gaming, graphic design, and rendering."
       },
       {
-        q: "How is the recommendation quality guaranteed?",
-        a: "Our recommendation engine extracts real-time laptop specs and applies quality rules (for example, penalizing obsolete CPUs for heavy workloads). This ensures that the top results are always the best fit for your budget."
+        q: "How is recommendation quality evaluated?",
+        a: "The system uses an offline processing pipeline that cleans, standardizes technical specifications, and generates semantic embeddings from the historical Amazon laptop catalog (updated to 2023). A weighted affinity scoring algorithm ranks suitability based on workload requirements and budget limits."
       }
     ]
   },
@@ -67,8 +67,8 @@ const seoData: Record<string, {
         a: "Para tareas generales de oficina, la GPU integrada (Intel Iris o AMD Radeon) es ideal porque consume menos energía y extiende la batería. La GPU dedicada (NVIDIA RTX) es indispensable solo para juegos 3D y edición de video pesada."
       },
       {
-        q: "¿Cómo se garantiza la calidad de las recomendaciones?",
-        a: "Nuestro motor analiza las especificaciones de los portátiles en tiempo real y penaliza procesadores obsoletos en tareas de alto rendimiento. Esto garantiza que las primeras opciones sean siempre las mejores dentro de tu presupuesto."
+        q: "¿Cómo se evalúa la calidad de las recomendaciones?",
+        a: "El sistema utiliza un pipeline offline que limpia especificaciones y genera embeddings semánticos a partir del catálogo histórico de Amazon (actualizado a 2023). Un algoritmo de afinidad ponderada calcula la compatibilidad según las necesidades de uso y presupuesto."
       }
     ]
   },
@@ -89,8 +89,8 @@ const seoData: Record<string, {
         a: "Pour la bureautique, un GPU intégré (Intel Iris ou AMD Radeon) convient parfaitement car il économise la batterie. Un GPU dédié (NVIDIA RTX) est requis pour le jeu 3D, le montage vidéo et la création 3D."
       },
       {
-        q: "Comment la qualité des suggestions est-elle garantie?",
-        a: "Notre algorithme filtre les fiches techniques en temps réel et applique des règles de pertinence (par exemple, en masquant les processeurs obsolètes). Ainsi, les premiers résultats offrent le meilleur rapport qualité-prix."
+        q: "Comment la qualité des recommandations est-elle évaluée ?",
+        a: "Le système s'appuie sur un pipeline hors ligne qui nettoie et standardise les spécifications du catalogue historique Amazon (mis à jour en 2023). Un algorithme de score d'affinité pondéré évalue l'adéquation selon les besoins et le budget."
       }
     ]
   },
@@ -111,8 +111,8 @@ const seoData: Record<string, {
         a: "Für normale Office-Aufgaben ist eine integrierte GPU (z. B. Intel Iris Xe) teilt sich den Speicher mit der CPU und spart Strom. Eine dedizierte GPU (z. B. NVIDIA RTX) wird nur für 3D-Gaming und Videoschnitt benötigt."
       },
       {
-        q: "Wie wird die Qualität der Empfehlungen sichergestellt?",
-        a: "Unsere Empfehlungs-Engine prüft Laptop-Daten in Echtzeit und wendet Qualitätsregeln an. Dies garantiert, dass die ersten Ergebnisse immer die beste Wahl für Ihr Budget sind."
+        q: "Wie wird die Qualität der Empfehlungen bewertet?",
+        a: "Das System nutzt eine Offline-Pipeline zur Standardisierung technischer Daten und Erstellung semantischer Embeddings aus dem historischen Amazon-Katalog (Stand: 2023). Ein gewichteter Affinitätsalgorithmus berechnet die Eignung basierend auf Workload und Budget."
       }
     ]
   }

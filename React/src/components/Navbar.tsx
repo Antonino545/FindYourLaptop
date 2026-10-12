@@ -24,9 +24,14 @@ const Navbar: React.FC = () => {
                     <Link to="/" className="no-underline">
                         <div className="flex items-center gap-2.5">
                             <img src="/logo.png" alt="FindYourLaptop Logo" className="w-9 h-9 rounded-md object-contain hover:scale-105 transition-transform duration-200" />
-                            <h1 className="text-lg sm:text-xl font-semibold tracking-tight font-display text-foreground hover:text-primary transition-colors duration-200 cursor-pointer select-none">
-                                FindYourLaptop
-                            </h1>
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+                                <h1 className="text-lg sm:text-xl font-semibold tracking-tight font-display text-foreground hover:text-primary transition-colors duration-200 cursor-pointer select-none">
+                                    FindYourLaptop
+                                </h1>
+                                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-primary/10 text-primary border border-primary/20 select-none">
+                                    Academic Prototype · 2025
+                                </span>
+                            </div>
                         </div>
                     </Link>
                 </div>

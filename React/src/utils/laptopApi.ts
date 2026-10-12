@@ -176,7 +176,7 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     gpuType: string;
     screenSize: string;
     feature: string;
-    store: string;
+    store?: string;
     budget: { min: number; max: number };
 }): Laptop[] {
     return laptops.filter(laptop => {

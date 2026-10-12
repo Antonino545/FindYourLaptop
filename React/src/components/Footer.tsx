@@ -2,13 +2,13 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => void;
+  onShowTab?: (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => void;
 }
 
 const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
   const { t } = useLanguage();
 
-  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'affiliate' | 'contact' | 'about') => {
+  const handleLinkClick = (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => {
     if (onShowTab) {
       onShowTab(tab);
     }
@@ -54,13 +54,6 @@ const Footer: React.FC<FooterProps> = ({ onShowTab }) => {
             onClick={() => handleLinkClick('cookies')}
           >
             {t('termsTabCookies')}
-          </button>
-          <button
-            type="button"
-            className="hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-0 hover:underline"
-            onClick={() => handleLinkClick('affiliate')}
-          >
-            {t('termsTabAffiliate')}
           </button>
           <button
             type="button"

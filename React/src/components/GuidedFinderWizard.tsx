@@ -299,7 +299,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         handleFilterChange('gpuType', '');
         handleFilterChange('screenSize', '');
         handleFilterChange('feature', '');
-        handleFilterChange('store', '');
     };
 
     const handleSelectSuggestion = (query: string) => {
@@ -313,7 +312,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         handleFilterChange('gpuType', '');
         handleFilterChange('screenSize', '');
         handleFilterChange('feature', '');
-        handleFilterChange('store', '');
         handleBudgetChange('min', '1');
         handleBudgetChange('max', '3000');
         setSemanticQuery(query);
@@ -329,8 +327,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         || filters.brand !== ''
         || filters.gpuType !== ''
         || filters.screenSize !== ''
-        || filters.feature !== ''
-        || filters.store !== '';
+        || filters.feature !== '';
 
 
 
