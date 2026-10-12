@@ -64,10 +64,11 @@ app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024  # Limit request payload size
 
 ALLOWED_ORIGINS = [
     "https://findyourlaptop.onrender.com",
+    "https://findyourlaptop-test.onrender.com"
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4173",
-    "http://127.0.0.1:4173"
+    "http://127.0.0.1:4173",
 ]
 CORS(app, resources={r"/*": {"origins": ALLOWED_ORIGINS}})
 
