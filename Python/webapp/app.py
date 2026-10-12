@@ -68,13 +68,14 @@ else:
 app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024  # Limit request payload size to 1MB
 
 ALLOWED_ORIGINS = [
-    r"https://.*\.onrender\.com",
-    "https://findyourlaptop.onrender.com",
-    "https://findyourlaptop-test.onrender.com",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4173",
     "http://127.0.0.1:4173",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
 ]
 cors_env = os.environ.get("CORS_ORIGIN", "")
 if cors_env:

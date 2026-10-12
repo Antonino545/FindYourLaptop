@@ -85,12 +85,17 @@ async function retryRequest<T>(
 }
 
 export function getApiEndpoint(endpointPath: string): string {
+    const cleanPath = endpointPath.startsWith('/') ? endpointPath : `/${endpointPath}`;
     if (import.meta.env.DEV) {
-        return endpointPath.startsWith('/') ? endpointPath : `/${endpointPath}`;
+        return cleanPath;
     }
     const raw = (import.meta.env.VITE_API_URL || '').trim();
+    // In production/Docker, if VITE_API_URL is unset or points to local host,
+    // use relative paths so Nginx reverse proxy routes traffic internally to backend
+    if (!raw || raw.includes('localhost') || raw.includes('127.0.0.1')) {
+        return cleanPath;
+    }
     const cleanBase = raw.replace(/\/+$/, '');
-    const cleanPath = endpointPath.startsWith('/') ? endpointPath : `/${endpointPath}`;
     return `${cleanBase}${cleanPath}`;
 }
 

@@ -1,0 +1,40 @@
+# ==============================================================================
+# FindYourLaptop — Python Flask API Backend
+# ==============================================================================
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies needed for compiling C-extensions and health checks
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first to leverage Docker layer caching
+COPY Python/requirements.txt /app/Python/requirements.txt
+
+# Install dependencies with CPU-only PyTorch to minimize container size & memory footprint
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r /app/Python/requirements.txt
+
+# Copy Python backend files
+COPY Python /app/Python
+
+# Copy pre-computed academic catalog and vector embeddings
+COPY data /app/data
+
+# Environment variables
+ENV PYTHONPATH=/app/Python
+ENV PYTHONUNBUFFERED=1
+ENV PORT=5000
+
+# Expose backend port
+EXPOSE 5000
+
+# Health check using curl
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:5000/health || exit 1
+
+# Run Gunicorn with 1 worker and 4 worker threads for optimal memory footprint
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--timeout", "120", "--pythonpath", "Python", "--access-logfile", "-", "--capture-output", "--log-level", "info", "webapp.app:app"]

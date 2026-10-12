@@ -110,24 +110,81 @@ flowchart TD
 | **Machine Learning** | PyTorch, SentenceTransformers (`paraphrase-multilingual-MiniLM-L12-v2`), NumPy, Scikit-learn |
 | **Data Processing** | Pandas, PyArrow (Parquet), SQLite 3 |
 | **Testing & Quality** | Vitest, React Testing Library, ESLint 10, Python Unittest |
-| **Deployment** | Docker, Hugging Face Spaces (Backend), Render / Vercel (Frontend) |
+| **Containerization** | Docker, Docker Compose (Nginx reverse proxy + Gunicorn) |
+
+---
+
+## 📸 Application Gallery
+
+The prototype runs locally as a containerized full-stack application operating exclusively on the historical 2023 Amazon dataset:
+
+### 1. Academic Hero & Natural Language Query Interface
+The home interface prominently displays the academic context, catalog metadata (11,690 products, last updated 2023), and natural language prompt suggestions.
+
+![Academic Hero & Search Interface](docs/screenshots/01_hero_search.png)
+
+### 2. Semantic Search & Multi-Criteria Ranking
+Executing natural language queries (e.g., *"portatile leggero ed economico per studio e programmazione"*) matches hardware profiles using multilingual sentence embeddings with spec badges and relevance indicators.
+
+![Semantic Search Results](docs/screenshots/02_semantic_results.png)
+
+### 3. Detailed Hardware Specifications Modal
+Each laptop card opens an in-depth technical inspection dialog presenting complete CPU, GPU, RAM, screen, and operating system properties with direct non-monetized catalog links.
+
+![Laptop Specifications Modal](docs/screenshots/03_spec_modal.png)
+
+### 4. Side-by-Side Comparison Matrix
+Allows recruiters and evaluators to select multiple laptops and compare critical architectural metrics (dedicated GPU status, RAM capacity, weight, and pricing) in a responsive matrix.
+
+![Laptop Comparison Matrix](docs/screenshots/04_comparison_matrix.png)
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- **Node.js** 18+ and **npm**
-- **Python** 3.10+ (or Conda / uv)
-- **Git**
+### Method 1: Docker Compose (Recommended)
 
-### 1. Clone the Repository
+The easiest way to run the entire application locally with zero host environment dependencies:
+
+#### Prerequisites
+- [Docker](https://docs.docker.com/get-docker/) & **Docker Compose** installed on your system.
+
+#### 1. Clone the Repository
 ```bash
 git clone https://github.com/Antonino545/FindYourLaptop.git
 cd FindYourLaptop
 ```
 
-### 2. Start the Backend API (Flask)
+#### 2. Build and Start All Containers
+```bash
+docker compose up --build
+```
+
+#### 3. Open the Application
+Navigate to **`http://localhost:3000`** in your browser.
+
+> **Internal Docker Communication Architecture**:  
+> The `frontend` container (Nginx) serves the compiled React SPA on port `3000` and transparently reverse-proxies all API requests (`/SemanticSearch`, `/ClassifiedLaptop/*`, `/health`, `/docs`) to the `backend` container (`http://backend:5000`) across an isolated Docker bridge network (`findyourlaptop-net`). This guarantees:
+> - **Zero CORS configuration errors**.
+> - **Zero host port conflicts** (no dependency on host port 5000).
+> - **Self-contained execution** with automatic health check waiting.
+
+To stop the containers:
+```bash
+docker compose down
+```
+
+---
+
+### Method 2: Native Local Execution (Development Mode)
+
+If you prefer running the Python backend and Vite frontend directly on your host machine:
+
+#### Prerequisites
+- **Node.js** 18+ and **npm**
+- **Python** 3.10+ (or Conda / uv)
+
+#### 1. Start the Backend API (Flask)
 ```bash
 cd Python
 
@@ -135,15 +192,15 @@ cd Python
 python3 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
-# Install dependencies
-pip install -r requirements.txt
+# Install dependencies (CPU-only PyTorch recommended)
+pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
 # Start the Flask API
 python webapp/app.py
 ```
-*The API starts at `http://127.0.0.1:5000` with Swagger docs available at `http://127.0.0.1:5000/apidocs`.*
+*The API starts at `http://127.0.0.1:5000` with Swagger docs available at `http://127.0.0.1:5000/docs`.*
 
-### 3. Start the Frontend (React + Vite)
+#### 2. Start the Frontend (React + Vite)
 In a new terminal window:
 ```bash
 cd React
@@ -154,7 +211,7 @@ npm install
 # Start Vite dev server
 npm run dev
 ```
-*Open `http://localhost:5173` in your browser.*
+*Open `http://localhost:5173` in your browser. Vite automatically proxies API requests to `http://127.0.0.1:5000`.*
 
 ---
 
@@ -173,8 +230,8 @@ npm run build     # Verifies TypeScript compilation and production bundle
 ### Backend Automated Tests
 ```bash
 cd Python
-# Run feedback submission test
-python test/test_feedback.py
+# Run feedback submission and endpoint tests
+pytest test/test_feedback.py
 
 # Run deep semantic search validation across all multilingual categories
 python test/test_semantic_search.py
@@ -194,38 +251,9 @@ python pipeline/run_pipeline.py
 
 ---
 
-## 🚀 Deployment on Render (render.com)
-
-FindYourLaptop is pre-configured for deployment on **Render's Free Tier** (512 MB RAM, zero recurring hosting costs).
-
-### Option 1: 1-Click Blueprint (Recommended)
-
-1. Fork or push this repository to GitHub.
-2. Sign in to your [Render Dashboard](https://dashboard.render.com).
-3. Click **New +** and select **Blueprint**.
-4. Connect this repository. Render will automatically detect the [`render.yaml`](render.yaml) specification.
-5. Click **Apply**.
-6. Render builds the multi-stage Docker container (compiling the React frontend, packaging the Flask backend, and mounting the pre-computed 2023 catalog and vector embeddings) and launches the service.
-7. Your application will be live at `https://<service-name>.onrender.com`.
-
-### Option 2: Manual Web Service (Docker)
-
-If creating a service manually:
-- **Environment**: `Docker`
-- **Instance Type**: `Free` (512 MB RAM)
-- **Health Check Path**: `/health`
-- **Environment Variables**:
-  - `FLASK_DEBUG=0`
-  - `ENABLE_HF_UPLOAD=0`
-
-> **Note on Free Tier RAM Optimization**:  
-> The backend runs Gunicorn with 1 worker and 4 worker threads (`--workers 1 --threads 4`). This ensures that only a single instance of PyTorch and the SentenceTransformer model (`paraphrase-multilingual-MiniLM-L12-v2`) is loaded into memory, keeping memory consumption strictly under Render's 512 MB limit (~448 MB RSS) with 0 OOM errors.
-
----
-
 ## 📜 Git Branch Structure
 
-- **`main`** *(Active)*: The clean academic portfolio prototype. Uses exclusively the historical 2023 Amazon dataset, free of commercial integrations, affiliate links, and retailer scrapers.
+- **`main`** *(Active)*: The clean academic portfolio prototype. Uses exclusively the historical 2023 Amazon dataset, free of commercial integrations, affiliate links, and retailer scrapers. Fully containerized with Docker Compose.
 - **`old`** *(Archived)*: Preserved snapshot of previous commercial and multi-store experiments for historical and developmental reference.
 
 ---
@@ -242,3 +270,4 @@ Project Repository: [github.com/Antonino545/FindYourLaptop](https://github.com/A
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE) - feel free to inspect, evaluate, and learn from the codebase.
+
