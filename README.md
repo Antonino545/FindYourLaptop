@@ -1,13 +1,3 @@
----
-title: Find Your Laptop API
-emoji: 💻
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Find Your Laptop 💻🎓
 **Academic Laptop Recommendation & Comparison Prototype**
 
