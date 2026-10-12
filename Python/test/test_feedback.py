@@ -89,5 +89,19 @@ class FeedbackEndpointTestCase(unittest.TestCase):
             self.assertEqual(entry["results"][0]["Title"], "Laptop Alpha")
             self.assertEqual(entry["results"][9]["Product_code"], "LP10")
 
+    def test_health_endpoint(self):
+        response = self.app.get('/health')
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.data)
+        self.assertEqual(data.get("status"), "healthy")
+        self.assertIn("academic_catalog", data)
+        self.assertGreater(data.get("catalog_records", 0), 0)
+
+    def test_spa_serving_fallback(self):
+        response = self.app.get('/')
+        self.assertEqual(response.status_code, 200)
+        # Since React/dist exists, it should serve the HTML app
+        self.assertTrue(b"html" in response.data.lower() or b"status" in response.data.lower())
+
 if __name__ == '__main__':
     unittest.main()

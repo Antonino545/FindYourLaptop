@@ -346,5 +346,9 @@ def run_tests():
     print("==================================================")
 
 
+def test_semantic_search_suite():
+    run_tests()
+
+
 if __name__ == '__main__':
     run_tests()

@@ -40,7 +40,7 @@ except Exception as e:
     print("DEBUG error listing directories:", e)
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, redirect, request, jsonify
+from flask import Flask, render_template, redirect, request, jsonify, send_from_directory
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 from werkzeug.exceptions import HTTPException
@@ -58,18 +58,31 @@ from src.classifier.ClassifiedThresholdBased import LaptopClassifier
 from src.classifier.ScoreClassifier import ScoreClassifier
 from webapp.semantic_search import perform_semantic_search
 
+# Check if pre-built React frontend exists for unified full-stack serving
+_REACT_DIST = (Path(__file__).resolve().parents[2] / "React" / "dist")
+if _REACT_DIST.exists():
+    app = Flask(__name__, static_folder=str(_REACT_DIST), static_url_path="")
+else:
+    app = Flask(__name__)
 
-app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024  # Limit request payload size to 1MB
 
 ALLOWED_ORIGINS = [
+    r"https://.*\.onrender\.com",
     "https://findyourlaptop.onrender.com",
-    "https://findyourlaptop-test.onrender.com"
+    "https://findyourlaptop-test.onrender.com",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4173",
     "http://127.0.0.1:4173",
 ]
+cors_env = os.environ.get("CORS_ORIGIN", "")
+if cors_env:
+    for origin in cors_env.split(","):
+        origin_clean = origin.strip()
+        if origin_clean and origin_clean not in ALLOWED_ORIGINS:
+            ALLOWED_ORIGINS.append(origin_clean)
+
 CORS(app, resources={r"/*": {"origins": ALLOWED_ORIGINS}})
 
 # Inject security headers on every response
@@ -204,24 +217,23 @@ try:
 except Exception as e:
     logger.error(f"Error initializing SentenceTransformer or loading embeddings: {e}")
 
-# Route for main page
-@app.route('/')
-def index():
-    if os.getenv("DEBUG") == "1":
-        logger.debug("DEBUG from env: %s", os.getenv("DEBUG"))
-        logger.debug("Debug mode is on")
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        templates_path = os.path.join(base_dir, 'templates')
-        return render_template('index.html', templates_path=templates_path)
-    else:
-        return jsonify({
-            "status": "online",
-            "message": "FindYourLaptop Flask API is running successfully!",
-            "endpoints": {
-                "/ClassifiedLaptop/<name>": "POST",
-                "/SemanticSearch": "POST"
-            }
-        })
+@app.route('/health', methods=['GET'])
+def health():
+    """
+    Health check endpoint for Render, container orchestrators, and monitoring.
+    ---
+    responses:
+      200:
+        description: Service status, dataset metrics, and model loading state.
+    """
+    return jsonify({
+        "status": "healthy",
+        "academic_catalog": "Amazon Laptop Product Catalog (2023)",
+        "catalog_records": len(laptop_df) if laptop_df is not None else 0,
+        "embeddings_loaded": laptop_embeddings is not None,
+        "model_loaded": embedding_model is not None
+    }), 200
+
 
 
 @app.route('/ClassifiedLaptop/<name>', methods=['POST','OPTIONS'])
@@ -537,6 +549,31 @@ def SubmitFeedback():
         logger.error(f"Error in SubmitFeedback: {e}")
         return jsonify({"error": "An internal error occurred during feedback submission."}), 500
 
+@app.route('/', defaults={'path': ''})
+@app.route('/<path:path>')
+def serve_spa(path):
+    # If React build output exists, serve frontend assets with client-side SPA routing fallback
+    if _REACT_DIST.exists():
+        target_file = _REACT_DIST / path
+        if path != "" and target_file.exists():
+            return send_from_directory(str(_REACT_DIST), path)
+        return send_from_directory(str(_REACT_DIST), "index.html")
+
+    # API-only fallback when frontend is deployed separately or during backend-only development
+    if path == "":
+        return jsonify({
+            "status": "online",
+            "message": "FindYourLaptop Academic Prototype API is running successfully!",
+            "academic_catalog": "Amazon Laptop Product Catalog (2023)",
+            "endpoints": {
+                "/health": "GET",
+                "/ClassifiedLaptop/<name>": "POST",
+                "/SemanticSearch": "POST",
+                "/SubmitFeedback": "POST",
+                "/docs": "GET"
+            }
+        })
+    return jsonify({"error": "Resource not found"}), 404
 
 
 if __name__ == '__main__':

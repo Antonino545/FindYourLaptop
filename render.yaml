@@ -1,0 +1,24 @@
+# ==============================================================================
+# Render Blueprint Specification (render.yaml)
+# Project: FindYourLaptop — Academic Laptop Recommendation & Comparison Prototype
+# ==============================================================================
+# This blueprint defines the deployment configuration for Render (https://render.com).
+# It deploys FindYourLaptop as a unified, low-memory full-stack container on Render's
+# Free Tier (512MB RAM), packaging both the React frontend and Flask backend.
+
+services:
+  # Unified Full-Stack Web Service
+  - type: web
+    name: findyourlaptop
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: ENABLE_HF_UPLOAD
+        value: "0"
+      - key: PYTHONUNBUFFERED
+        value: "1"

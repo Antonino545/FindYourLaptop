@@ -84,18 +84,28 @@ async function retryRequest<T>(
     }
 }
 
+export function getApiEndpoint(endpointPath: string): string {
+    if (import.meta.env.DEV) {
+        return endpointPath.startsWith('/') ? endpointPath : `/${endpointPath}`;
+    }
+    const raw = (import.meta.env.VITE_API_URL || '').trim();
+    const cleanBase = raw.replace(/\/+$/, '');
+    const cleanPath = endpointPath.startsWith('/') ? endpointPath : `/${endpointPath}`;
+    return `${cleanBase}${cleanPath}`;
+}
+
 export async function fetchLaptops(
     category1: string,
     category2?: string | null,
     signal?: AbortSignal
 ): Promise<Laptop[]> {
-    const API_BASE_URL = import.meta.env.DEV ? '/ClassifiedLaptop/' : (import.meta.env.VITE_API_URL || '') + '/ClassifiedLaptop/';
     const filename = category2 ? `${category1.trim()}_${category2.trim()}` : category1.trim();
+    const url = getApiEndpoint(`/ClassifiedLaptop/${filename}`);
 
     try {
         const response = await retryRequest(() =>
             axios.post(
-                `${API_BASE_URL}${filename}`,
+                url,
                 {},
                 {
                     timeout: 10000,
@@ -134,13 +144,13 @@ export async function fetchLaptopsSemantic(
     tags: string[],
     signal?: AbortSignal
 ): Promise<Laptop[]> {
-    const API_BASE_URL = import.meta.env.DEV ? '/SemanticSearch' : (import.meta.env.VITE_API_URL || '') + '/SemanticSearch';
+    const url = getApiEndpoint('/SemanticSearch');
     const language = getLanguageOrDefault();
     
     try {
         const response = await retryRequest(() =>
             axios.post(
-                API_BASE_URL,
+                url,
                 { query, filters, tags, lang: language },
                 {
                     timeout: 15000,
@@ -252,10 +262,10 @@ export interface FeedbackPayload {
 }
 
 export async function submitFeedback(payload: FeedbackPayload): Promise<boolean> {
-    const API_BASE_URL = import.meta.env.DEV ? '/SubmitFeedback' : (import.meta.env.VITE_API_URL || '') + '/SubmitFeedback';
+    const url = getApiEndpoint('/SubmitFeedback');
     try {
         const response = await axios.post(
-            API_BASE_URL,
+            url,
             payload,
             {
                 timeout: 10000,

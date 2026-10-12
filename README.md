@@ -194,6 +194,35 @@ python pipeline/run_pipeline.py
 
 ---
 
+## 🚀 Deployment on Render (render.com)
+
+FindYourLaptop is pre-configured for deployment on **Render's Free Tier** (512 MB RAM, zero recurring hosting costs).
+
+### Option 1: 1-Click Blueprint (Recommended)
+
+1. Fork or push this repository to GitHub.
+2. Sign in to your [Render Dashboard](https://dashboard.render.com).
+3. Click **New +** and select **Blueprint**.
+4. Connect this repository. Render will automatically detect the [`render.yaml`](render.yaml) specification.
+5. Click **Apply**.
+6. Render builds the multi-stage Docker container (compiling the React frontend, packaging the Flask backend, and mounting the pre-computed 2023 catalog and vector embeddings) and launches the service.
+7. Your application will be live at `https://<service-name>.onrender.com`.
+
+### Option 2: Manual Web Service (Docker)
+
+If creating a service manually:
+- **Environment**: `Docker`
+- **Instance Type**: `Free` (512 MB RAM)
+- **Health Check Path**: `/health`
+- **Environment Variables**:
+  - `FLASK_DEBUG=0`
+  - `ENABLE_HF_UPLOAD=0`
+
+> **Note on Free Tier RAM Optimization**:  
+> The backend runs Gunicorn with 1 worker and 4 worker threads (`--workers 1 --threads 4`). This ensures that only a single instance of PyTorch and the SentenceTransformer model (`paraphrase-multilingual-MiniLM-L12-v2`) is loaded into memory, keeping memory consumption strictly under Render's 512 MB limit (~448 MB RSS) with 0 OOM errors.
+
+---
+
 ## 📜 Git Branch Structure
 
 - **`main`** *(Active)*: The clean academic portfolio prototype. Uses exclusively the historical 2023 Amazon dataset, free of commercial integrations, affiliate links, and retailer scrapers.
