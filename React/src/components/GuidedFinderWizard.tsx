@@ -166,7 +166,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
 
                 if (searchMode === 'semantic') {
                     const finalQuery = semanticQuery.trim() || 'laptop';
-                    laptops = await fetchLaptopsSemantic(finalQuery, filters, activeTags.map(t => t.label));
+                    laptops = await fetchLaptopsSemantic(finalQuery, filters, activeTags.map(t => t.label), undefined, language);
                     laptops = filterLaptopsByAdvanced(laptops, filters);
                 } else if (selectedCategories.primary) {
                     laptops = await fetchLaptops(selectedCategories.primary, selectedCategories.secondary);

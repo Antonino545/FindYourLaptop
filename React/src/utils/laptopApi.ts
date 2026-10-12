@@ -133,13 +133,13 @@ export async function fetchLaptops(
 }
 
 
-// For non-React contexts (e.g., tests), default to 'en' if LanguageContext is not available
+// For non-React contexts (e.g., tests), default to 'it' matching LanguageContext
 function getLanguageOrDefault(): string {
     try {
         const language = localStorage.getItem('language');
-        return language || 'en';
+        return language || 'it';
     } catch {
-        return 'en'; // Default fallback if localStorage is unavailable (e.g., SSR or blocked cookies)
+        return 'it'; // Default fallback if localStorage is unavailable
     }
 }
 
@@ -147,16 +147,17 @@ export async function fetchLaptopsSemantic(
     query: string,
     filters: any,
     tags: string[],
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    language?: string
 ): Promise<Laptop[]> {
     const url = getApiEndpoint('/SemanticSearch');
-    const language = getLanguageOrDefault();
+    const lang = language || getLanguageOrDefault();
     
     try {
         const response = await retryRequest(() =>
             axios.post(
                 url,
-                { query, filters, tags, lang: language },
+                { query, filters, tags, lang },
                 {
                     timeout: 15000,
                     // Pass the token inside the headers configuration

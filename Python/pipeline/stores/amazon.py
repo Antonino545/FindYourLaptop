@@ -395,7 +395,7 @@ def ingest(csv_path: str | Path, db_path: str | Path) -> int:
 
     # ---- Step 12: Normalize numeric columns ---------------------------------
     df["Price"]      = pd.to_numeric(df["Price"],      errors="coerce").fillna(0.0)
-    df["ScreenSize"] = pd.to_numeric(df["ScreenSize"], errors="coerce").fillna(0.0)
+    df["ScreenSize"] = df.apply(_extract_screen_size_ingest, axis=1)
     df["Length"]     = pd.to_numeric(df["Length"],     errors="coerce").fillna(0.0)
     df["Width"]      = pd.to_numeric(df["Width"],      errors="coerce").fillna(0.0)
     df["Height"]     = pd.to_numeric(df["Height"],     errors="coerce").fillna(0.0)

@@ -98,7 +98,25 @@ def _add_physical_columns(df: pd.DataFrame) -> pd.DataFrame:
     df["Height"]     = df["Height"].apply(_bin, args=([2, 2.5, 3, 4], _HEIGHT_LABELS))
     df["ItemWeight"] = df["ItemWeightKg"].apply(_bin, args=([1.5, 2, 2.5, 3], _WEIGHT_LABELS))
 
-    df["ScreenSize"] = pd.to_numeric(df["ScreenSize"], errors="coerce").fillna(0.0)
+    def _extract_screen_size(row) -> float:
+        val = pd.to_numeric(row.get("ScreenSize"), errors="coerce")
+        if pd.notna(val) and float(val) > 0.0:
+            return float(val)
+        pattern = r'\b(1[0-9](?:\.[0-9]+)?)\s*(?:-inch|inch|inches|in\b|\"|\'\'|”|“|fhd|hd|uhd|ips|oled|display|screen|lcd|led)'
+        for col in ("Title", "Description"):
+            text = row.get(col)
+            if isinstance(text, str) and text.strip():
+                m = re.search(pattern, text, re.IGNORECASE)
+                if m:
+                    try:
+                        v = float(m.group(1))
+                        if 10.0 <= v <= 22.0:
+                            return v
+                    except ValueError:
+                        pass
+        return 0.0
+
+    df["ScreenSize"] = df.apply(_extract_screen_size, axis=1)
     df["Price"]      = pd.to_numeric(df["Price"],      errors="coerce").fillna(0.0)
 
     return df

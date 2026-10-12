@@ -215,7 +215,9 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
             key: 'ScreenSize',
             icon: Monitor,
             label: t('screen'),
-            value: laptop.ScreenSize != null ? String(parseFloat(Number(laptop.ScreenSize).toFixed(1))).replace('"', '') : t('notAvailable'),
+            value: (laptop.ScreenSize != null && parseFloat(String(laptop.ScreenSize)) > 0)
+                ? `${parseFloat(Number(laptop.ScreenSize).toFixed(1))}"`
+                : t('notAvailable'),
             iconColor: "text-[#0ea5e9]"
         },
         {

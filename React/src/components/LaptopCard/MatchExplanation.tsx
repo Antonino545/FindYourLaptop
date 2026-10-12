@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Laptop } from '../../types/Laptop';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { translateExplanation } from '../../utils/matchExplanationTranslations';
 
 interface MatchExplanationProps {
     laptop: Laptop;
@@ -8,8 +9,10 @@ interface MatchExplanationProps {
 }
 
 export const MatchExplanation: React.FC<MatchExplanationProps> = ({ laptop, language }) => {
-    const reasons = Array.isArray(laptop.MatchReasons) ? laptop.MatchReasons.filter(Boolean).slice(0, 3) : [];
-    const tradeoffs = Array.isArray(laptop.Tradeoffs) ? laptop.Tradeoffs.filter(Boolean).slice(0, 2) : [];
+    const reasons = (Array.isArray(laptop.MatchReasons) ? laptop.MatchReasons.filter(Boolean).slice(0, 3) : [])
+        .map(reason => translateExplanation(reason, language));
+    const tradeoffs = (Array.isArray(laptop.Tradeoffs) ? laptop.Tradeoffs.filter(Boolean).slice(0, 2) : [])
+        .map(tradeoff => translateExplanation(tradeoff, language));
 
     if (reasons.length === 0 && tradeoffs.length === 0) {
         return null;

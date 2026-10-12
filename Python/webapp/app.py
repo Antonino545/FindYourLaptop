@@ -219,6 +219,7 @@ except Exception as e:
     logger.error(f"Error initializing SentenceTransformer or loading embeddings: {e}")
 
 @app.route('/health', methods=['GET'])
+@limiter.exempt
 def health():
     """
     Health check endpoint for Render, container orchestrators, and monitoring.

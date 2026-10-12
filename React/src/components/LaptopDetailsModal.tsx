@@ -16,6 +16,7 @@ import {
   Info
 } from 'lucide-react';
 import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
+import { translateExplanation } from '../utils/matchExplanationTranslations';
 
 interface LaptopDetailsModalProps {
   isOpen: boolean;
@@ -218,7 +219,9 @@ export const LaptopDetailsModal: React.FC<LaptopDetailsModalProps> = ({ isOpen, 
                   <Monitor className="w-3 h-3 text-primary" /> Display
                 </span>
                 <span className="text-xs font-bold text-foreground block truncate">
-                  {laptop.ScreenSize ? `${laptop.ScreenSize}"` : ''} {laptop.Resolution || ''}
+                  {(laptop.ScreenSize && parseFloat(String(laptop.ScreenSize)) > 0)
+                    ? `${parseFloat(Number(laptop.ScreenSize).toFixed(1))}" ${laptop.Resolution || ''}`.trim()
+                    : laptop.Resolution || t('notAvailable')}
                 </span>
               </div>
 
@@ -255,7 +258,7 @@ export const LaptopDetailsModal: React.FC<LaptopDetailsModalProps> = ({ isOpen, 
                     {laptop.MatchReasons.map((reason, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
                         <span className="text-emerald-500 mt-0.5">•</span>
-                        <span>{reason}</span>
+                        <span>{translateExplanation(reason, language)}</span>
                       </li>
                     ))}
                   </ul>
@@ -272,7 +275,7 @@ export const LaptopDetailsModal: React.FC<LaptopDetailsModalProps> = ({ isOpen, 
                     {laptop.Tradeoffs.map((tradeoff, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
                         <span className="text-amber-500 mt-0.5">•</span>
-                        <span>{tradeoff}</span>
+                        <span>{translateExplanation(tradeoff, language)}</span>
                       </li>
                     ))}
                   </ul>

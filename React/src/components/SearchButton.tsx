@@ -47,7 +47,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     onSearchStart
 }) => {
     const { setAlert } = useAppState();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     
     const scrollToLoader = () => {
         setTimeout(() => {
@@ -83,7 +83,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
             
             try {
                 const tags = activeTagsList || getDetectedTags(queryToSearch).map(tag => tag.label);
-                let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags, signal);
+                let laptops = await fetchLaptopsSemantic(queryToSearch, filters, tags, signal, language);
                 laptops = filterLaptopsByAdvanced(laptops, filters);
                 
                 if (activeAbortController === controller) {
