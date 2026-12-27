@@ -273,7 +273,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         const timer = setTimeout(() => {
             advancedFiltersRef.current?.scrollIntoView({
                 behavior: 'smooth',
-                block: 'start'
+                block: 'nearest'
             });
         }, 150);
 
@@ -342,29 +342,30 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
             />
 
             {isBudgetVisible && (
-                <BudgetSelector filters={filters} handleBudgetChange={handleBudgetChange} />
+                <div className="rounded-lg border bg-card px-4 sm:px-6">
+                    <BudgetSelector filters={filters} handleBudgetChange={handleBudgetChange} />
+                    <AdvancedFiltersPanel
+                        t={t}
+                        isVisible={isBudgetVisible}
+                        showAdvancedSpecs={showAdvancedSpecs}
+                        setShowAdvancedSpecs={setShowAdvancedSpecs}
+                        advancedFiltersRef={advancedFiltersRef}
+                        filters={filters}
+                        handleFilterChange={handleFilterChange}
+                        hasActiveSpecs={hasActiveSpecs}
+                        resetSpecs={resetSpecs}
+                        osOptions={osOptions}
+                        ramOptions={ramOptions}
+                        storageOptions={storageOptions}
+                        processorOptions={processorOptions}
+                        graphicsOptions={graphicsOptions}
+                        brandOptions={brandOptions}
+                        gpuTypeOptions={gpuTypeOptions}
+                        screenSizeOptions={screenSizeOptions}
+                        featureOptions={featureOptions}
+                    />
+                </div>
             )}
-
-            <AdvancedFiltersPanel
-                t={t}
-                isVisible={isBudgetVisible}
-                showAdvancedSpecs={showAdvancedSpecs}
-                setShowAdvancedSpecs={setShowAdvancedSpecs}
-                advancedFiltersRef={advancedFiltersRef}
-                filters={filters}
-                handleFilterChange={handleFilterChange}
-                hasActiveSpecs={hasActiveSpecs}
-                resetSpecs={resetSpecs}
-                osOptions={osOptions}
-                ramOptions={ramOptions}
-                storageOptions={storageOptions}
-                processorOptions={processorOptions}
-                graphicsOptions={graphicsOptions}
-                brandOptions={brandOptions}
-                gpuTypeOptions={gpuTypeOptions}
-                screenSizeOptions={screenSizeOptions}
-                featureOptions={featureOptions}
-            />
 
             <SearchCta
                 t={t}

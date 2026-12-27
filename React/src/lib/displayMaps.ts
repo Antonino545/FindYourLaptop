@@ -1,8 +1,8 @@
 export const filterDisplayMaps = {
   os: {
     windows: 'Windows',
-    'mac-os': 'Macos',
-    'chome-os': 'Chomeos',
+    'mac-os': 'macOS',
+    'chrome-os': 'ChromeOS',
   },
   ram: {
     '4': '4 GB',

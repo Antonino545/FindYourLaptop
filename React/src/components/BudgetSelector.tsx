@@ -93,31 +93,32 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
         : undefined;
 
     return (
-        <div className="space-y-3">
-            <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor="budget-range" className="font-semibold">
-                    {t('budgetQuestion')}
-                </label>
-                <span className="type-data text-lg font-semibold">
-                    {getBudgetLabel(filters.budget.max)}
-                </span>
+        <div className="grid gap-x-10 gap-y-4 py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+                <div className="flex items-baseline justify-between gap-4">
+                    <label htmlFor="budget-range" className="font-semibold">
+                        {t('budgetQuestion')}
+                    </label>
+                    <span className="type-data font-semibold">
+                        {getBudgetLabel(filters.budget.max)}
+                    </span>
+                </div>
+                <input
+                    id="budget-range"
+                    type="range"
+                    min="50"
+                    max="3000"
+                    step="50"
+                    value={filters.budget.max}
+                    onChange={(e) => {
+                        handleBudgetChange('min', '1');
+                        handleBudgetChange('max', e.target.value);
+                        handleBudgetChange('tierFrom', '0');
+                    }}
+                    style={{ '--range-fill': `${((filters.budget.max - 50) / 2950) * 100}%` } as CSSProperties}
+                    className="range-slider mt-1"
+                />
             </div>
-
-            <input
-                id="budget-range"
-                type="range"
-                min="50"
-                max="3000"
-                step="50"
-                value={filters.budget.max}
-                onChange={(e) => {
-                    handleBudgetChange('min', '1');
-                    handleBudgetChange('max', e.target.value);
-                    handleBudgetChange('tierFrom', '0');
-                }}
-                style={{ '--range-fill': `${((filters.budget.max - 50) / 2950) * 100}%` } as CSSProperties}
-                className="range-slider"
-            />
 
             <div className="flex flex-wrap gap-2">
                 {BUDGET_TIERS.map(preset => (
@@ -136,7 +137,7 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
             </div>
 
             {activePresetKey && (
-                <p className="text-sm text-muted-foreground">
+                <p className="-mt-1 text-sm text-muted-foreground lg:col-span-2">
                     {CHIP_DESCRIPTIONS[activePresetKey][language] || CHIP_DESCRIPTIONS[activePresetKey]['en']}
                 </p>
             )}

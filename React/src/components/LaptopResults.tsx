@@ -4,8 +4,9 @@ import { useLanguage } from '../context/LanguageContext';
 import LaptopCard from './LaptopCard';
 import FeedbackForm from './FeedbackForm';
 import type { Laptop } from '../types/Laptop';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { Button } from './ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { tierAdjustedScore, type Budget } from '../utils/budgetTier';
 import { getDetectedTags } from './GuidedFinderWizard/semanticQuery';
 
@@ -21,7 +22,7 @@ const COPY = {
   it: {
     count: (n: number) => n === 1 ? '1 portatile trovato' : `${n} portatili trovati`,
     tier: (from: number, to: number) => `Prima i modelli tra ${from} e ${to} €, la fascia che hai scelto.`,
-    brand: 'Marca', clear: 'Azzera', noBrands: 'Nessuna marca', sortBy: 'Ordina per',
+    brand: 'Marca', clear: 'Azzera', noBrands: 'Nessuna marca', sortBy: 'Ordina per', removeBrand: 'Togli',
     score: 'Compatibilità', priceAsc: 'Prezzo crescente', priceDesc: 'Prezzo decrescente', year: 'Più recenti',
     feedback: 'Risultati poco utili?',
     empty: 'Nessun portatile corrisponde alle marche selezionate.', resetBrands: 'Azzera filtri marca',
@@ -30,7 +31,7 @@ const COPY = {
   en: {
     count: (n: number) => n === 1 ? '1 laptop found' : `${n} laptops found`,
     tier: (from: number, to: number) => `Models between €${from} and €${to} first, the range you picked.`,
-    brand: 'Brand', clear: 'Clear', noBrands: 'No brands', sortBy: 'Sort by',
+    brand: 'Brand', clear: 'Clear', noBrands: 'No brands', sortBy: 'Sort by', removeBrand: 'Remove',
     score: 'Compatibility', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', year: 'Newest',
     feedback: 'Results not helpful?',
     empty: 'No laptops match the selected brands.', resetBrands: 'Reset brand filters',
@@ -39,7 +40,7 @@ const COPY = {
   es: {
     count: (n: number) => n === 1 ? '1 portátil encontrado' : `${n} portátiles encontrados`,
     tier: (from: number, to: number) => `Primero los modelos entre ${from} y ${to} €, el rango que has elegido.`,
-    brand: 'Marca', clear: 'Limpiar', noBrands: 'Sin marcas', sortBy: 'Ordenar por',
+    brand: 'Marca', clear: 'Limpiar', noBrands: 'Sin marcas', sortBy: 'Ordenar por', removeBrand: 'Quitar',
     score: 'Compatibilidad', priceAsc: 'Precio: menor a mayor', priceDesc: 'Precio: mayor a menor', year: 'Más nuevos',
     feedback: '¿Resultados poco útiles?',
     empty: 'Ningún portátil coincide con las marcas seleccionadas.', resetBrands: 'Restablecer filtros de marca',
@@ -48,7 +49,7 @@ const COPY = {
   fr: {
     count: (n: number) => n === 1 ? '1 ordinateur trouvé' : `${n} ordinateurs trouvés`,
     tier: (from: number, to: number) => `D'abord les modèles entre ${from} et ${to} €, la gamme que vous avez choisie.`,
-    brand: 'Marque', clear: 'Effacer', noBrands: 'Aucune marque', sortBy: 'Trier par',
+    brand: 'Marque', clear: 'Effacer', noBrands: 'Aucune marque', sortBy: 'Trier par', removeBrand: 'Retirer',
     score: 'Compatibilité', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant', year: 'Plus récents',
     feedback: 'Résultats peu utiles ?',
     empty: 'Aucun ordinateur ne correspond aux marques sélectionnées.', resetBrands: 'Réinitialiser les marques',
@@ -57,7 +58,7 @@ const COPY = {
   de: {
     count: (n: number) => n === 1 ? '1 Laptop gefunden' : `${n} Laptops gefunden`,
     tier: (from: number, to: number) => `Zuerst Modelle zwischen ${from} und ${to} €, deine gewählte Preisklasse.`,
-    brand: 'Marke', clear: 'Leeren', noBrands: 'Keine Marken', sortBy: 'Sortieren nach',
+    brand: 'Marke', clear: 'Leeren', noBrands: 'Keine Marken', sortBy: 'Sortieren nach', removeBrand: 'Entfernen',
     score: 'Übereinstimmung', priceAsc: 'Preis aufsteigend', priceDesc: 'Preis absteigend', year: 'Neueste',
     feedback: 'Ergebnisse nicht hilfreich?',
     empty: 'Kein Laptop entspricht den ausgewählten Marken.', resetBrands: 'Markenfilter zurücksetzen',
@@ -73,7 +74,7 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   filters
 }) => {
   const { laptops, loading } = useAppState();
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const copy = COPY[language];
   const { max: budgetMax, tierFrom = 0 } = filters.budget as Budget;
   const [showFeedback, setShowFeedback] = useState(false);
@@ -239,82 +240,103 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   if (loading || laptops.length === 0) return null;
 
   return (
-    <section id="results-section" className="scroll-mt-20 pt-4">
-      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h2 aria-live="polite" className="type-wide text-2xl font-bold">
-            {copy.count(filteredLaptops.length)}
-          </h2>
-          {tierFrom > 1 && sortBy === 'score' && (
-            <p className="mt-1 text-sm text-muted-foreground">{copy.tier(tierFrom, budgetMax)}</p>
-          )}
-        </div>
+    <section id="results-section" className="scroll-mt-36 pt-4">
+      <div className="mb-5 space-y-3">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 aria-live="polite" className="type-wide text-2xl font-bold">
+              {copy.count(filteredLaptops.length)}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {tierFrom > 1 && sortBy === 'score' && <>{copy.tier(tierFrom, budgetMax)} </>}
+              <Button
+                variant="link"
+                size="inline"
+                className="font-normal text-muted-foreground hover:text-foreground"
+                aria-expanded={showFeedback}
+                onClick={() => setShowFeedback(prev => !prev)}
+              >
+                {copy.feedback}
+              </Button>
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <div className="relative" ref={dropdownRef}>
-            <Button
-              variant="outline"
-              aria-expanded={showBrandDropdown}
-              onClick={() => setShowBrandDropdown(prev => !prev)}
-            >
-              {copy.brand}
-              {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
-              <ChevronDown className={`transition-transform duration-150 ${showBrandDropdown ? 'rotate-180' : ''}`} />
-            </Button>
-
-            {showBrandDropdown && (
-              <div className="absolute left-0 z-40 mt-1 max-h-80 w-56 overflow-y-auto rounded-md border border-input bg-popover p-1 shadow-sm md:right-0 md:left-auto">
-                {availableBrands.length === 0 ? (
-                  <p className="px-2 py-2 text-muted-foreground">{copy.noBrands}</p>
-                ) : (
-                  availableBrands.map(brand => (
-                    <label
-                      key={brand}
-                      className="flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-2 transition-colors hover:bg-muted"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(brand)}
-                        onChange={() => handleBrandToggle(brand)}
-                        className="size-4 accent-foreground"
-                      />
-                      <span className="truncate">{brand}</span>
-                    </label>
-                  ))
-                )}
-                {selectedBrands.length > 0 && (
-                  <div className="mt-1 border-t px-2 py-2">
-                    <Button variant="link" size="inline" onClick={handleClearBrands}>{copy.clear}</Button>
+          <div className="grid grid-cols-2 gap-3 text-sm md:flex">
+            <div className="min-w-0 space-y-1 md:w-40" ref={dropdownRef}>
+              <span id="brand-filter-label" className="block text-muted-foreground">{copy.brand}</span>
+              <div className="relative">
+                <button
+                  type="button"
+                  id="brand-filter"
+                  aria-labelledby="brand-filter-label brand-filter"
+                  aria-expanded={showBrandDropdown}
+                  onClick={() => setShowBrandDropdown(prev => !prev)}
+                  className="flex h-10 w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 transition-colors hover:border-foreground"
+                >
+                  <span className="truncate">
+                    {selectedBrands.length === 0 ? t('brandAll') : selectedBrands.join(', ')}
+                  </span>
+                  <ChevronDown className="size-4 shrink-0 text-muted-foreground opacity-50" />
+                </button>
+                {showBrandDropdown && (
+                  <div className="absolute left-0 z-40 mt-1 max-h-72 w-56 overflow-y-auto rounded-md border border-input bg-popover p-1 text-sm shadow-sm md:right-0 md:left-auto">
+                    {availableBrands.length === 0 ? (
+                      <p className="px-2 py-2 text-muted-foreground">{copy.noBrands}</p>
+                    ) : (
+                      availableBrands.map(brand => (
+                        <label
+                          key={brand}
+                          className="flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-2 transition-colors hover:bg-muted"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selectedBrands.includes(brand)}
+                            onChange={() => handleBrandToggle(brand)}
+                            className="size-4 accent-foreground"
+                          />
+                          <span className="truncate">{brand}</span>
+                        </label>
+                      ))
+                    )}
                   </div>
                 )}
               </div>
-            )}
-          </div>
+            </div>
 
-          <div className="relative">
-            <select
-              aria-label={copy.sortBy}
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="h-10 appearance-none rounded-md border border-input bg-transparent pr-9 pl-4 font-semibold transition-colors hover:border-foreground hover:bg-muted [&>option]:bg-popover"
-            >
-              <option value="score">{copy.score}</option>
-              <option value="priceAsc">{copy.priceAsc}</option>
-              <option value="priceDesc">{copy.priceDesc}</option>
-              <option value="year">{copy.year}</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4" />
+            <label className="min-w-0 space-y-1 md:w-48">
+              <span className="block text-muted-foreground">{copy.sortBy}</span>
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger aria-label={copy.sortBy} className="w-full bg-card [&>span]:truncate">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="score">{copy.score}</SelectItem>
+                  <SelectItem value="priceAsc">{copy.priceAsc}</SelectItem>
+                  <SelectItem value="priceDesc">{copy.priceDesc}</SelectItem>
+                  <SelectItem value="year">{copy.year}</SelectItem>
+                </SelectContent>
+              </Select>
+            </label>
           </div>
-
-          <Button
-            variant="ghost"
-            className="-ml-4 md:ml-0"
-            aria-expanded={showFeedback}
-            onClick={() => setShowFeedback(prev => !prev)}
-          >
-            {copy.feedback}
-          </Button>
         </div>
+
+        {selectedBrands.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            {selectedBrands.map(brand => (
+              <button
+                key={brand}
+                type="button"
+                aria-label={`${copy.removeBrand} ${brand}`}
+                onClick={() => handleBrandToggle(brand)}
+                className="inline-flex min-h-8 items-center gap-2 rounded-sm bg-highlight px-2.5 font-semibold text-highlight-foreground"
+              >
+                {brand}
+                <X className="size-3.5 opacity-65" />
+              </button>
+            ))}
+            <Button variant="link" size="inline" className="ml-1" onClick={handleClearBrands}>{copy.clear}</Button>
+          </div>
+        )}
       </div>
 
       {showFeedback && (

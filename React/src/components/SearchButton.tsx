@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import axios from 'axios';
 import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
@@ -47,6 +47,9 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     const { setAlert } = useAppState();
     const { t, language } = useLanguage();
     
+    // A search still running belongs to the mode the person just left
+    useEffect(() => () => activeAbortController?.abort(), [searchMode]);
+
     const scrollToLoader = () => {
         setTimeout(() => {
             const btn = document.getElementById('find-laptop-button');

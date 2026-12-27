@@ -77,20 +77,7 @@ describe('CategorySelector', () => {
     expect(screen.queryByText('2')).not.toBeInTheDocument()
   })
 
-  it('applies the solid primary class when a category is selected as primary', () => {
-    renderWithLanguage(
-      <CategorySelector
-        selectedCategories={{ primary: 'Gaming', secondary: null }}
-        handleCategorySelect={vi.fn()}
-      />
-    )
-
-    // The first choice is filled
-    const badge = screen.getByText('1')
-    expect(badge.className).toContain('bg-foreground')
-  })
-
-  it('applies the outlined badge when a category is selected as secondary', () => {
+  it('fills the chosen categories and numbers them in order', () => {
     renderWithLanguage(
       <CategorySelector
         selectedCategories={{ primary: 'Gaming', secondary: 'Travel' }}
@@ -98,7 +85,10 @@ describe('CategorySelector', () => {
       />
     )
 
-    const badge = screen.getByText('2')
-    expect(badge.className).toContain('bg-card')
+    const chosen = screen.getAllByRole('button', { pressed: true })
+    expect(chosen).toHaveLength(2)
+    chosen.forEach(card => expect(card.className).toContain('bg-foreground'))
+    expect(screen.getByText('1').closest('button')).toHaveTextContent(/gaming/i)
+    expect(screen.getByText('2').closest('button')).toHaveTextContent(/viaggio|travel/i)
   })
 })

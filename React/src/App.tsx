@@ -21,24 +21,26 @@ import LoadingSpinner from './components/LoadingSpinner';
 import SEOContent from './components/SEOContent';
 import ScrollToTop from './components/ui/ScrollToTop';
 
+const NO_FILTERS = {
+    os: '',
+    ram: '',
+    storage: '',
+    processor: '',
+    graphics: '',
+    brand: '',
+    gpuType: '',
+    screenSize: '',
+    feature: '',
+    budget: { min: 1, max: 3000, tierFrom: 0 }
+};
+
 function MainApp() {
     const { t } = useLanguage();
     const [selectedCategories, setSelectedCategories] = useState({
         primary: null as string | null,
         secondary: null as string | null
     });
-    const [filters, setFilters] = useState({
-        os: '',
-        ram: '',
-        storage: '',
-        processor: '',
-        graphics: '',
-        brand: '',
-        gpuType: '',
-        screenSize: '',
-        feature: '',
-        budget: { min: 1, max: 3000, tierFrom: 0 }
-    });
+    const [filters, setFilters] = useState(NO_FILTERS);
     const [showTermsModal, setShowTermsModal] = useState(false);
     const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'contact' | 'about'>('terms');
     const [semanticQuery, setSemanticQuery] = useState('');
@@ -76,6 +78,16 @@ function MainApp() {
             }
         }
     }, []);
+
+    // Budget and specs read from the written request, and its results, mean nothing in the
+    // category search (and the other way round), so each mode starts clean.
+    const handleSearchModeChange = (mode: 'classic' | 'semantic') => {
+        setSearchMode(mode);
+        setSelectedCategories({ primary: null, secondary: null });
+        setFilters(NO_FILTERS);
+        setLaptops([]);
+        setHasSearched(false);
+    };
 
     const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => {
         setTermsTab(tab);
@@ -252,7 +264,7 @@ function MainApp() {
                                     semanticQuery={semanticQuery}
                                     setSemanticQuery={setSemanticQuery}
                                     searchMode={searchMode}
-                                    setSearchMode={setSearchMode}
+                                    setSearchMode={handleSearchModeChange}
                                     triggerSearch={triggerSearch}
                                     loading={loading}
                                     hasSearched={hasSearched}

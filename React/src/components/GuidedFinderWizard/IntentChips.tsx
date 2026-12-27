@@ -39,6 +39,9 @@ const DEFAULT_LABELS: IntentChipsLabels = {
     remove: 'Remove'
 };
 
+/** Matches sm:w-60 plus a little air from the edge */
+const MENU_WIDTH = 256;
+
 export const IntentChips = ({
     detectedTags,
     availableTags,
@@ -50,6 +53,7 @@ export const IntentChips = ({
 }: IntentChipsProps) => {
     const [removingIds, setRemovingIds] = useState<string[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
+    const [opensLeft, setOpensLeft] = useState(false);
 
     // Clear any IDs that are no longer in detectedTags to avoid memory leaks or stale state
     useEffect(() => {
@@ -71,7 +75,7 @@ export const IntentChips = ({
     };
 
     return (
-        <div className="flex flex-wrap items-center gap-2 text-sm">
+        <div className="relative flex flex-wrap items-center gap-2 text-sm">
             <span className="mr-1 text-muted-foreground">{labels.detected}</span>
             {/* Highlighted like a marker on paper: these are the words the search understood */}
             {detectedTags.map((tag) => (
@@ -104,11 +108,16 @@ export const IntentChips = ({
                     <X className="size-3.5 opacity-65 transition-opacity group-hover:opacity-100" />
                 </button>
             ))}
-            <div className="relative">
+            {/* On a phone the menu spans the row; from sm up it hangs from the button, on the side with room */}
+            <div className="sm:relative">
                 <button
                     type="button"
                     aria-expanded={showDropdown}
-                    onClick={() => setShowDropdown(prev => !prev)}
+                    onClick={event => {
+                        const { left } = event.currentTarget.getBoundingClientRect();
+                        setOpensLeft(left + MENU_WIDTH > document.documentElement.clientWidth);
+                        setShowDropdown(prev => !prev);
+                    }}
                     className="inline-flex min-h-8 items-center gap-1 rounded-sm border border-input px-2.5 font-semibold transition-colors hover:border-foreground"
                 >
                     <Plus className="size-3.5" />
@@ -123,7 +132,7 @@ export const IntentChips = ({
                             className="fixed inset-0 z-10 cursor-default!"
                             onClick={() => setShowDropdown(false)}
                         />
-                        <div className="absolute left-0 z-20 mt-1 w-60 rounded-md border border-input bg-popover p-1 shadow-sm">
+                        <div className={`absolute inset-x-0 z-20 mt-1 sm:w-60 ${opensLeft ? 'sm:left-auto' : 'sm:right-auto'} rounded-md border border-input bg-popover p-1 shadow-sm`}>
                             <p className="px-2 py-1.5 text-xs text-muted-foreground">{labels.selectTag}</p>
                             <div className="max-h-56 overflow-y-auto">
                                 {availableTags.map((tag) => (

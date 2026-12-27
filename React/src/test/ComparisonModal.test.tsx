@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import ComparisonModal from '../components/ComparisonModal'
 import { LanguageProvider } from '../context/LanguageContext'
@@ -76,24 +76,38 @@ describe('ComparisonModal', () => {
     expect(onClose).toHaveBeenCalledWith(false)
   })
 
-  it('shows the laptop count bar when comparing 2 or more laptops', () => {
-    const l1 = makeLaptop({ Title: 'Laptop A', Product_code: 'A1' })
-    const l2 = makeLaptop({ Title: 'Laptop B', Product_code: 'B2', Price: 800, RAM: '8' })
-    renderModal([l1, l2])
+  it('tells two laptops apart by how much each wins, without repeating it as a loss', () => {
+    renderModal([
+      makeLaptop({ Title: 'Laptop A', Product_code: 'A1', RAM: '32' }),
+      makeLaptop({ Title: 'Laptop B', Product_code: 'B2', Price: 800 }),
+    ])
 
-    // The count bar renders something like "Confronto tra 2 laptop"
-    const countEl = screen.getByText(/confronto tra|comparing|comparando|comparaison|vergleich/i)
-    expect(countEl).toBeInTheDocument()
+    const [first, second] = ['Laptop A', 'Laptop B'].map(name => within(screen.getByText(name).closest('li')!))
+    expect(first.getByText('16 GB di RAM in più')).toBeInTheDocument()
+    expect(second.getByText('€400 in meno')).toBeInTheDocument()
+    expect(screen.queryByText('Punti deboli')).not.toBeInTheDocument()
+    expect(screen.getByText(/RTX 3060, 512 GB/)).toBeInTheDocument()
   })
 
-  it('shows "show only differences" toggle when comparing 2 or more laptops', () => {
-    const l1 = makeLaptop({ Title: 'Laptop A', Product_code: 'A1' })
-    const l2 = makeLaptop({ Title: 'Laptop B', Product_code: 'B2' })
-    renderModal([l1, l2])
+  it('names the best and the worst among three laptops', () => {
+    renderModal([
+      makeLaptop({ Title: 'Laptop A', Product_code: 'A1', Price: 1500 }),
+      makeLaptop({ Title: 'Laptop B', Product_code: 'B2', Price: 800 }),
+      makeLaptop({ Title: 'Laptop C', Product_code: 'C3' }),
+    ])
 
-    // Toggle is present — text comes from translation key 'showOnlyDiffs'
-    const toggle = screen.getByText(/differences|différences|differenze|Unterschiede/i)
-    expect(toggle).toBeInTheDocument()
+    expect(screen.getByText('Il meno caro')).toBeInTheDocument()
+    expect(screen.getByText('Il più caro')).toBeInTheDocument()
+  })
+
+  it('keeps the full table, with its differences toggle, behind a link', () => {
+    renderModal([makeLaptop({ Product_code: 'A1' }), makeLaptop({ Product_code: 'B2' })])
+    expect(screen.queryByRole('table')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /tutte le specifiche/i }))
+
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.getByText(/differenze/i)).toBeInTheDocument()
   })
 
   it('does NOT show the differences toggle for a single laptop', () => {

@@ -11,6 +11,7 @@ export interface CategorySelectorProps {
     handleCategorySelect: (categoryId: string) => void;
 }
 
+/** Sits on the blue search band: light cards, and a solid dark one for each choice */
 const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handleCategorySelect }) => {
     const { t } = useLanguage();
 
@@ -31,20 +32,15 @@ const CategorySelector: FC<CategorySelectorProps> = ({ selectedCategories, handl
                             type="button"
                             aria-pressed={isPrimary || isSecondary}
                             className={cn(
-                                'relative flex flex-col items-start rounded-md border bg-card p-4 pr-10 text-left transition-colors duration-150',
-                                isPrimary || isSecondary ? 'border-foreground ring-1 ring-foreground' : 'hover:border-foreground'
+                                'relative flex flex-col items-start rounded-md p-4 pr-10 text-left transition-colors duration-150',
+                                isPrimary || isSecondary ? 'bg-foreground text-background' : 'bg-card text-card-foreground hover:bg-accent'
                             )}
                             onClick={() => handleCategorySelect(category.id)}
                         >
                             <span className="font-semibold">{t(category.titleKey)}</span>
-                            <span className="mt-0.5 text-sm text-muted-foreground">{t(category.descriptionKey)}</span>
+                            <span className={cn('mt-0.5 text-sm', isPrimary || isSecondary ? 'opacity-80' : 'text-muted-foreground')}>{t(category.descriptionKey)}</span>
                             {(isPrimary || isSecondary) && (
-                                <span
-                                    className={cn(
-                                        'absolute top-3 right-3 flex size-6 items-center justify-center rounded-sm border border-foreground text-xs font-bold',
-                                        isPrimary ? 'bg-foreground text-background' : 'bg-card text-foreground'
-                                    )}
-                                >
+                                <span className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-sm bg-background text-xs font-bold text-foreground">
                                     {isPrimary ? '1' : '2'}
                                 </span>
                             )}

@@ -13,7 +13,6 @@ interface DialogProps {
   footer?: React.ReactNode
   className?: string
   bodyClassName?: string
-  bodyRef?: React.Ref<HTMLDivElement>
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -23,7 +22,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * scrollable body, optional footer. Closes on Escape and backdrop click,
  * keeps focus inside and gives it back when closed.
  */
-function Dialog({ title, closeLabel, onClose, children, footer, className, bodyClassName, bodyRef }: DialogProps) {
+function Dialog({ title, closeLabel, onClose, children, footer, className, bodyClassName }: DialogProps) {
   const panelRef = React.useRef<HTMLDivElement>(null)
   const onCloseRef = React.useRef(onClose)
   const titleId = React.useId()
@@ -92,7 +91,7 @@ function Dialog({ title, closeLabel, onClose, children, footer, className, bodyC
             <X className="size-5" />
           </Button>
         </header>
-        <div ref={bodyRef} className={cn("min-h-0 flex-1 overflow-y-auto p-5 sm:p-6", bodyClassName)}>
+        <div className={cn("min-h-0 flex-1 overflow-y-auto p-5 sm:p-6", bodyClassName)}>
           {children}
         </div>
         {footer && <footer className="shrink-0 border-t px-5 py-4 sm:px-6">{footer}</footer>}

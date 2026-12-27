@@ -207,7 +207,7 @@ const SearchModeSection = ({
         <>
             <div className="full-bleed py-10 text-white [--ring:white] sm:py-16">
                 <div className="flex items-center justify-between gap-12">
-                    <div className="w-full max-w-3xl min-w-0 space-y-6">
+                    <div className={`w-full min-w-0 space-y-6 ${isSemantic ? 'max-w-3xl' : ''}`}>
                         <div>
                             <h1 className="text-[2.25rem] leading-[1.08] font-bold tracking-[-0.02em] sm:text-[3.25rem]">
                                 {titleByLanguage[supportedLanguage]}
@@ -217,7 +217,7 @@ const SearchModeSection = ({
                             </p>
                         </div>
 
-                        {isSemantic && (
+                        {isSemantic ? (
                             <>
                                 <div className="rounded-lg bg-card text-card-foreground [--ring:var(--foreground)] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-white">
                                     <textarea
@@ -260,6 +260,11 @@ const SearchModeSection = ({
 
                                 <SearchSuggestions language={language} t={t} onSelect={onSelectSuggestion} />
                             </>
+                        ) : (
+                            <CategorySelector
+                                selectedCategories={selectedCategories}
+                                handleCategorySelect={handleCategorySelect}
+                            />
                         )}
 
                         <Button
@@ -276,7 +281,7 @@ const SearchModeSection = ({
                 </div>
             </div>
 
-            {isSemantic ? (
+            {isSemantic && (
                 <div className="space-y-5 empty:hidden">
                     <IntentChips
                         detectedTags={detectedTags}
@@ -308,11 +313,6 @@ const SearchModeSection = ({
                         </div>
                     )}
                 </div>
-            ) : (
-                <CategorySelector
-                    selectedCategories={selectedCategories}
-                    handleCategorySelect={handleCategorySelect}
-                />
             )}
         </>
     );
