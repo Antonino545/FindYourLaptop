@@ -1,13 +1,15 @@
+import json
 import os
+import sqlite3
 import sys
 import logging
-import threading
+from contextlib import closing
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Logging configuration
 # ---------------------------------------------------------------------------
-# Check if running in a Hugging Face Space with persistent storage mounted at /data
+# Use the persistent volume when one is mounted at /data (see docker-compose.yml)
 if os.path.exists("/data"):
     _LOG_DIR = Path("/data/logs")
 else:
@@ -16,6 +18,7 @@ else:
 
 _LOG_DIR.mkdir(parents=True, exist_ok=True)
 _LOG_FILE = _LOG_DIR / "flask.log"
+_FEEDBACK_DB = _LOG_DIR / "feedback.db"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -51,7 +54,7 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_limiter.errors import RateLimitExceeded
 from flasgger import Swagger
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, model_validator
 from typing import Optional, List, Dict, Any
 
 from src.classifier.ClassifiedThresholdBased import LaptopClassifier
@@ -173,11 +176,19 @@ class SemanticSearchRequestModel(BaseModel):
 
 class FeedbackRequestModel(BaseModel):
     query: Optional[str] = Field(default="", max_length=1000)
-    feedback: str = Field(..., min_length=1, max_length=1000)
+    feedback: str = Field(default="", max_length=1000)
     feedbackReason: Optional[str] = Field(default="None", max_length=1000)
     searchMode: Optional[str] = Field(default="", max_length=50)
     filters: Optional[Dict[str, Any]] = Field(default_factory=dict)
     results: Optional[List[Dict[str, Any]]] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def require_text_or_reason(self):
+        # The form sends the string "None" when no reason is selected
+        reason = (self.feedbackReason or "").strip()
+        if not self.feedback.strip() and reason in ("", "None"):
+            raise ValueError("Provide a feedback text or a reason.")
+        return self
 
 conf = ScoreClassifier()
 classifier = LaptopClassifier(conf)
@@ -380,59 +391,34 @@ def SemanticSearch():
         return jsonify({"error": "An internal error occurred during semantic search."}), 500
 
 
-def upload_to_hf_dataset():
-    # Check if upload is enabled/disabled by environment config
-    is_debug = os.getenv("FLASK_DEBUG") == "1" or os.getenv("DEBUG") == "1"
-    enable_upload_env = os.getenv("ENABLE_HF_UPLOAD")
-    
-    if enable_upload_env in ["0", "false"]:
-        should_upload = False
-    elif enable_upload_env in ["1", "true"]:
-        should_upload = True
-    else:
-        should_upload = not is_debug
-
-    if not should_upload:
-        logger.debug(f"HF upload skipped (ENABLE_HF_UPLOAD={enable_upload_env}, is_debug={is_debug})")
-        return
-
-    hf_token = os.getenv("WRITEHUGGINFACE")
-    if not hf_token or hf_token == "your_hugging_face_token_here":
-        logger.debug("WRITEHUGGINFACE token not configured or is placeholder. Skipping dataset upload.")
-        return
-
-    try:
-        from huggingface_hub import HfApi
-        api = HfApi(token=hf_token)
-        
-        # Upload feedback.jsonl
-        feedback_file = _LOG_DIR / "feedback.jsonl"
-        if feedback_file.exists():
-            api.upload_file(
-                path_or_fileobj=str(feedback_file),
-                path_in_repo="feedback.jsonl",
-                repo_id="Antonino54/FindYourLaptop",
-                repo_type="dataset",
-                commit_message="Update feedback.jsonl"
+def save_feedback(entry: Dict[str, Any]) -> None:
+    """Append one feedback entry to the SQLite database, creating it on first use."""
+    row = {
+        **entry,
+        "filters": json.dumps(entry["filters"], ensure_ascii=False),
+        "results": json.dumps(entry["results"], ensure_ascii=False),
+    }
+    # closing() releases the connection, "with conn" commits or rolls back
+    with closing(sqlite3.connect(_FEEDBACK_DB, timeout=10)) as conn, conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS feedback (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT NOT NULL,
+                query TEXT NOT NULL,
+                feedback TEXT NOT NULL,
+                feedback_reason TEXT NOT NULL,
+                search_mode TEXT NOT NULL,
+                filters TEXT NOT NULL,
+                results_count INTEGER NOT NULL,
+                results TEXT NOT NULL
             )
-            
-        # Upload flask.log
-        if _LOG_FILE.exists():
-            api.upload_file(
-                path_or_fileobj=str(_LOG_FILE),
-                path_in_repo="flask.log",
-                repo_id="Antonino54/FindYourLaptop",
-                repo_type="dataset",
-                commit_message="Update flask.log"
-            )
-            
-        logger.info("Successfully uploaded logs and feedback to Hugging Face dataset Antonino54/FindYourLaptop")
-    except Exception as e:
-        logger.error(f"Failed to upload to Hugging Face dataset: {e}")
-
-
-def trigger_upload_background():
-    threading.Thread(target=upload_to_hf_dataset, daemon=True).start()
+        """)
+        conn.execute("""
+            INSERT INTO feedback (timestamp, query, feedback, feedback_reason,
+                                  search_mode, filters, results_count, results)
+            VALUES (:timestamp, :query, :feedback, :feedback_reason,
+                    :search_mode, :filters, :results_count, :results)
+        """, row)
 
 
 @app.route('/SubmitFeedback', methods=['POST', 'OPTIONS'])
@@ -447,8 +433,6 @@ def SubmitFeedback():
         required: true
         schema:
           id: FeedbackRequest
-          required:
-            - feedback
           properties:
             query:
               type: string
@@ -457,11 +441,11 @@ def SubmitFeedback():
             feedback:
               type: string
               maxLength: 1000
-              description: Feedback text detail.
+              description: Feedback text detail. Required when no reason is given.
             feedbackReason:
               type: string
               maxLength: 1000
-              description: Categorized reason.
+              description: Categorized reason. Required when the feedback text is empty.
             searchMode:
               type: string
               enum: [classic, semantic]
@@ -535,14 +519,9 @@ def SubmitFeedback():
             ]
         }
 
-        # Write to logs/feedback.jsonl
-        feedback_file = _LOG_DIR / "feedback.jsonl"
-        import json
-        with open(feedback_file, "a", encoding="utf-8") as f:
-            f.write(json.dumps(feedback_entry, ensure_ascii=False) + "\n")
+        save_feedback(feedback_entry)
 
         logger.info("Feedback submitted successfully for query: %s", query)
-        trigger_upload_background()
         return jsonify({"status": "success", "message": "Feedback submitted successfully."})
 
     except HTTPException as e:

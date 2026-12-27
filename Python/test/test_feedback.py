@@ -1,37 +1,37 @@
 import os
 import sys
 import json
+import sqlite3
+import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 # Add Python directory to sys.path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 # Import app but avoid loading full transformer model if not needed
 # (or let it load; since it's a test runner, let's keep it simple)
-from webapp.app import app, _LOG_DIR
+from webapp.app import app
 
 class FeedbackEndpointTestCase(unittest.TestCase):
     def setUp(self):
         self.app = app.test_client()
         self.app.testing = True
-        
-        # Backup existing feedback file if it exists
-        self.feedback_file = _LOG_DIR / "feedback.jsonl"
-        self.backup_file = _LOG_DIR / "feedback.jsonl.bak"
-        self.backup_exists = False
-        if self.feedback_file.exists():
-            self.feedback_file.rename(self.backup_file)
-            self.backup_exists = True
 
-    def tearDown(self):
-        # Clean up test feedback file
-        if self.feedback_file.exists():
-            self.feedback_file.unlink()
-        
-        # Restore backup
-        if self.backup_exists and self.backup_file.exists():
-            self.backup_file.rename(self.feedback_file)
+        # Write to a throwaway database, never to the real one
+        tmp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp_dir.cleanup)
+        self.feedback_db = Path(tmp_dir.name) / "feedback.db"
+        db_patch = patch("webapp.app._FEEDBACK_DB", self.feedback_db)
+        db_patch.start()
+        self.addCleanup(db_patch.stop)
+
+    def read_entries(self):
+        with closing(sqlite3.connect(self.feedback_db)) as conn:
+            conn.row_factory = sqlite3.Row
+            return [dict(row) for row in conn.execute("SELECT * FROM feedback ORDER BY id")]
 
     def test_submit_feedback_success(self):
         payload = {
@@ -68,26 +68,47 @@ class FeedbackEndpointTestCase(unittest.TestCase):
         res_data = json.loads(response.data)
         self.assertEqual(res_data.get("status"), "success")
         
-        # Verify the file was created and contents match
-        self.assertTrue(self.feedback_file.exists())
-        
-        with open(self.feedback_file, 'r', encoding='utf-8') as f:
-            lines = f.readlines()
-            self.assertEqual(len(lines), 1)
-            
-            entry = json.loads(lines[0])
-            self.assertEqual(entry["query"], "gaming laptop 16GB RAM")
-            self.assertEqual(entry["feedback"], "I expected a laptop with RTX 4070 but got RTX 4050")
-            self.assertEqual(entry["search_mode"], "semantic")
-            self.assertEqual(entry["feedback_reason"], "Results are not relevant")
-            self.assertEqual(entry["filters"]["os"], "windows")
-            self.assertEqual(entry["results_count"], 12)
-            
-            # Check results list has exactly 10 items (truncated)
-            self.assertEqual(len(entry["results"]), 10)
-            self.assertEqual(entry["results"][0]["Product_code"], "LP01")
-            self.assertEqual(entry["results"][0]["Title"], "Laptop Alpha")
-            self.assertEqual(entry["results"][9]["Product_code"], "LP10")
+        entries = self.read_entries()
+        self.assertEqual(len(entries), 1)
+
+        entry = entries[0]
+        self.assertEqual(entry["query"], "gaming laptop 16GB RAM")
+        self.assertEqual(entry["feedback"], "I expected a laptop with RTX 4070 but got RTX 4050")
+        self.assertEqual(entry["search_mode"], "semantic")
+        self.assertEqual(entry["feedback_reason"], "Results are not relevant")
+        self.assertEqual(json.loads(entry["filters"])["os"], "windows")
+        self.assertEqual(entry["results_count"], 12)
+
+        # Only the first 10 results are kept
+        results = json.loads(entry["results"])
+        self.assertEqual(len(results), 10)
+        self.assertEqual(results[0]["Product_code"], "LP01")
+        self.assertEqual(results[0]["Title"], "Laptop Alpha")
+        self.assertEqual(results[9]["Product_code"], "LP10")
+
+    def test_submit_feedback_with_reason_only(self):
+        response = self.app.post('/SubmitFeedback', json={
+            "query": "",
+            "feedback": "",
+            "feedbackReason": "Prices are incorrect",
+            "searchMode": "semantic",
+        })
+
+        self.assertEqual(response.status_code, 200)
+        entry = self.read_entries()[0]
+        self.assertEqual(entry["feedback"], "")
+        self.assertEqual(entry["feedback_reason"], "Prices are incorrect")
+        self.assertEqual(entry["query"], "")
+
+    def test_submit_feedback_without_text_or_reason_is_rejected(self):
+        response = self.app.post('/SubmitFeedback', json={
+            "feedback": "   ",
+            "feedbackReason": "None",
+            "searchMode": "semantic",
+        })
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(self.feedback_db.exists())
 
     def test_health_endpoint(self):
         response = self.app.get('/health')

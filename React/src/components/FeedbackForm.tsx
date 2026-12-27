@@ -87,8 +87,9 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
         dispatch({ type: 'SUBMIT_START' });
 
         // Prepare feedback payload
+        const searchLabel = searchMode === 'semantic' ? query : 'Classic Category Search';
         const payload = {
-            query: searchMode === 'semantic' ? query : 'Classic Category Search',
+            query: state.includeDetails ? searchLabel : '',
             feedback: state.feedbackText,
             feedbackReason: state.selectedReason ? t(REASONS.find(r => r.id === state.selectedReason)?.labelKey || '') : 'None',
             searchMode,
