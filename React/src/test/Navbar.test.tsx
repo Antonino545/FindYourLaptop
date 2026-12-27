@@ -43,6 +43,17 @@ describe('Navbar', () => {
     expect(screen.getByText('FindYourLaptop')).toBeInTheDocument()
   })
 
+  it('shows the university prototype notice in the selected language', () => {
+    renderNavbar()
+    const select = screen.getByRole('combobox', { name: /language/i })
+
+    fireEvent.change(select, { target: { value: 'en' } })
+    expect(screen.getByRole('note')).toHaveTextContent('University prototype')
+
+    fireEvent.change(select, { target: { value: 'it' } })
+    expect(screen.getByRole('note')).toHaveTextContent('Prototipo universitario')
+  })
+
   it('renders the language selector with all 5 options', () => {
     renderNavbar()
 

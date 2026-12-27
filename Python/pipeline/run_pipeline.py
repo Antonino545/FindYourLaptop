@@ -5,9 +5,10 @@ Single entrypoint for the full data pipeline.
 
 Stages
 ------
-    1. Ingest   — store-specific cleaning → laptops.db
+    1. Ingest   — download the raw catalog if missing, store-specific cleaning → laptops.db
     2. Standardize — universal parsing + categorization → LaptopDataCleanedCategory.parquet
-    3. Embeddings — vector generation → laptop_embeddings.npy  (optional)
+    3. T^CL     — prototypes + COCOS + HermiT consistency → data/prototypes, data/cocos  (needs Java)
+    4. Embeddings — vector generation → laptop_embeddings.npy  (optional)
 
 Usage
 -----
@@ -22,6 +23,9 @@ Usage
 
     # Skip ingest (re-run standardize + embeddings on existing DB)
     python pipeline/run_pipeline.py --skip-ingest
+
+    # Only regenerate prototypes and COCOS from the existing parquet
+    python pipeline/run_pipeline.py --only-tcl
 """
 
 import argparse
@@ -83,6 +87,9 @@ def _run_ingest(store: str) -> None:
     if source is None:
         print(f"[Error] Unknown store '{store}'. Available: {list(_STORE_SOURCES)}")
         sys.exit(1)
+    if store == "amazon":
+        from pipeline.download import ensure_amazon_csv
+        ensure_amazon_csv(source)
     if not source.exists():
         print(f"[Error] Source file not found: {source}")
         sys.exit(1)
@@ -102,6 +109,11 @@ def _run_standardize() -> None:
     standardize(_DB_PATH, _PARQUET_PATH)
 
 
+def _run_tcl() -> None:
+    from pipeline.tcl import run_tcl
+    run_tcl(_PARQUET_PATH, _DATA_DIR)
+
+
 def _run_embeddings() -> None:
     if not _EMBED_SCRIPT.exists():
         print(f"[Embeddings] Script not found at {_EMBED_SCRIPT} — skipping.")
@@ -112,7 +124,9 @@ def _run_embeddings() -> None:
         cwd=str(_PROJECT_DIR),
     )
     if result.returncode != 0:
-        print("[Embeddings] Warning: embedding script exited with errors.")
+        # Stale embeddings no longer line up with the parquet rows
+        print("[Error] Embedding script exited with errors.")
+        sys.exit(1)
 
 
 # ---------------------------------------------------------------------------
@@ -141,9 +155,16 @@ def main() -> None:
         action="store_true",
         help="Skip embedding regeneration",
     )
+    parser.add_argument(
+        "--only-tcl",
+        action="store_true",
+        help="Only regenerate T^CL prototypes and COCOS files from the existing parquet",
+    )
     args = parser.parse_args()
+    if args.only_tcl:
+        args.skip_ingest = args.skip_embeddings = True
 
-    total_steps = 3 - args.skip_ingest - args.skip_embeddings
+    total_steps = 4 - args.skip_ingest - args.skip_embeddings - args.only_tcl
     step = 0
     overall_start = time.time()
 
@@ -161,11 +182,19 @@ def main() -> None:
         print(f"  ✓ Ingest complete in {_elapsed(t)}")
         print()
 
+    if not args.only_tcl:
+        step += 1
+        _step(step, total_steps, "Standardize + Categorize")
+        t = time.time()
+        _run_standardize()
+        print(f"  ✓ Standardize complete in {_elapsed(t)}")
+        print()
+
     step += 1
-    _step(step, total_steps, "Standardize + Categorize")
+    _step(step, total_steps, "T^CL Prototypes + COCOS")
     t = time.time()
-    _run_standardize()
-    print(f"  ✓ Standardize complete in {_elapsed(t)}")
+    _run_tcl()
+    print(f"  ✓ T^CL complete in {_elapsed(t)}")
     print()
 
     if not args.skip_embeddings:

@@ -1,19 +1,14 @@
-import { type FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { BUDGET_TIERS, type Budget } from '../utils/budgetTier';
+import { Chip } from './ui/chip';
 
 export interface BudgetSelectorProps {
     filters: {
-        budget: { min: number; max: number };
+        budget: Budget;
     };
     handleBudgetChange: (type: string, value: string) => void;
 }
-
-const BUDGET_PRESETS = [
-    { key: 'affordable', max: 600 },
-    { key: 'intermediate', max: 1200 },
-    { key: 'premium', max: 2000 },
-    { key: 'professional', max: 3000 }
-];
 
 const CHIP_LABELS: Record<string, Record<string, string>> = {
     affordable: {
@@ -91,69 +86,61 @@ const BudgetSelector: FC<BudgetSelectorProps> = ({ filters, handleBudgetChange }
         }
     };
 
-    // Find if the current max exactly matches one of the presets
-    const activePreset = BUDGET_PRESETS.find(preset => filters.budget.max === preset.max);
-    const activePresetKey = activePreset?.key;
+    // The slider starts at the top, which is "no limit" and not a choice of the priciest tier
+    const { max, tierFrom } = filters.budget;
+    const activePresetKey = tierFrom || max < 3000
+        ? BUDGET_TIERS.find(tier => tier.max === max)?.key
+        : undefined;
 
     return (
-        <div className="space-y-4">
-            <div className="flex justify-between items-center">
-                <h3 className="text-base font-medium text-muted-foreground">
-                    {t('budgetQuestion')}
-                </h3>
-                <span className="text-base font-bold text-primary bg-primary/10 px-3 py-1 rounded-lg">
-                    {getBudgetLabel(filters.budget.max)}
-                </span>
-            </div>
-
-            <div className="pt-2">
+        <div className="grid gap-x-10 gap-y-4 py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+                <div className="flex items-baseline justify-between gap-4">
+                    <label htmlFor="budget-range" className="font-semibold">
+                        {t('budgetQuestion')}
+                    </label>
+                    <span className="type-data font-semibold">
+                        {getBudgetLabel(filters.budget.max)}
+                    </span>
+                </div>
                 <input
+                    id="budget-range"
                     type="range"
-                    min="1"
+                    min="50"
                     max="3000"
                     step="50"
                     value={filters.budget.max}
                     onChange={(e) => {
                         handleBudgetChange('min', '1');
                         handleBudgetChange('max', e.target.value);
+                        handleBudgetChange('tierFrom', '0');
                     }}
-                    className="w-full h-1.5 bg-border rounded-lg appearance-none cursor-pointer accent-primary"
+                    style={{ '--range-fill': `${((filters.budget.max - 50) / 2950) * 100}%` } as CSSProperties}
+                    className="range-slider mt-1"
                 />
             </div>
 
-            <div className="space-y-2">
-                {/* Updated Container: Grid on mobile, Flex on larger screens */}
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:justify-between pt-1">
-                    {BUDGET_PRESETS.map(preset => {
-                        const isActive = filters.budget.max === preset.max;
-                        const label = CHIP_LABELS[preset.key][language] || CHIP_LABELS[preset.key]['en'];
-                        return (
-                            <button
-                                key={preset.key}
-                                type="button"
-                                onClick={() => {
-                                    handleBudgetChange('min', '1');
-                                    handleBudgetChange('max', preset.max.toString());
-                                }}
-                                // Updated Button: Take full grid cell width on mobile, auto width on larger screens
-                                className={`w-full sm:w-auto text-center px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
-                                    isActive
-                                        ? 'bg-primary text-background border-primary font-bold shadow-md shadow-primary/25'
-                                        : 'bg-border/40 border-input/50 text-foreground hover:border-primary/50 hover:bg-border/85'
-                                }`}
-                            >
-                                {label}
-                            </button>
-                        );
-                    })}
-                </div>
-
-                {activePresetKey && (
-                    <p className="text-xs text-muted-foreground italic mt-2 animate-fade-in pl-1">
-                        {CHIP_DESCRIPTIONS[activePresetKey][language] || CHIP_DESCRIPTIONS[activePresetKey]['en']}
-                    </p>
-                )}
+            <div className="flex flex-wrap gap-2">
+                {BUDGET_TIERS.map(preset => (
+                    <Chip
+                        key={preset.key}
+                        selected={activePresetKey === preset.key}
+                        onClick={() => {
+                            handleBudgetChange('min', '1');
+                            handleBudgetChange('max', preset.max.toString());
+                            handleBudgetChange('tierFrom', preset.from.toString());
+                        }}
+                    >
+                        {CHIP_LABELS[preset.key][language] || CHIP_LABELS[preset.key]['en']}
+                    </Chip>
+                ))}
             </div>
+
+            {activePresetKey && (
+                <p className="-mt-1 text-sm text-muted-foreground lg:col-span-2">
+                    {CHIP_DESCRIPTIONS[activePresetKey][language] || CHIP_DESCRIPTIONS[activePresetKey]['en']}
+                </p>
+            )}
         </div>
     );
 };

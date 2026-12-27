@@ -12,3 +12,4 @@ huggingface-hub>=0.28.0
 flask-limiter>=3.5.0
 pydantic>=2.0.0
 flasgger>=0.9.7.1
+owlready2==0.51

@@ -14,6 +14,7 @@ Public API
 """
 
 import re
+from functools import lru_cache
 
 from .reference_loaders import (
     BRANDS, BRAND_MISSPELLINGS, NEGATIONS, PREFERENCES,
@@ -28,7 +29,7 @@ from .utils import normalize_ui_tag
 
 _TAG_KEYWORDS: dict = {
     'gaming': [
-        'game', 'gaming', 'gioc', 'giocare', 'giochi', 'gioco',
+        'game', 'gaming', 'gioc', 'videogioc', 'giocare', 'giochi', 'gioco',
         'fortnite', 'minecraft', 'cyberpunk', 'gta', 'cod', 'call of duty',
         'valorant', 'league of legends', 'lol', 'cs2', 'csgo', 'fps',
         'moba', 'rpg', 'mmo', 'esport', 'streamer', 'twitch', 'nvidia',
@@ -48,7 +49,7 @@ _TAG_KEYWORDS: dict = {
         'intelligenza artificiale', 'inteligenza',
     ],
     'creative': [
-        'grafica', 'video', 'montaggio', 'photoshop', 'premiere',
+        'grafica', 'video', 'videomont', 'montaggio', 'photoshop', 'premiere',
         'creative', 'creativ', 'edit', 'disegn', 'audio', 'design',
         'illustrator', 'after effects', 'lightroom', 'davinci', 'resolve',
         'final cut', 'logic pro', 'ableton', 'music production',
@@ -58,7 +59,7 @@ _TAG_KEYWORDS: dict = {
     ],
     'office': [
         'office', 'ufficio', 'word', 'excel', 'scrivere', 'lavoro',
-        'work', 'business', 'documenti', 'powerpoint', 'outlook',
+        'work', 'working', 'business', 'documenti', 'powerpoint', 'outlook',
         'teams', 'zoom', 'email', 'spreadsheet', 'presentazione',
         'riunioni', 'meeting', 'smartworking', 'smart working',
         'telelavoro', 'remote work', 'contabilità', 'accounting',
@@ -244,6 +245,34 @@ def translate_and_expand_multilingual(query_lower: str) -> list:
     return expansions
 
 
+# Matched as whole words only: as prefixes they would fire on "ultrabook",
+# "workstation" and "videogiochi".
+_WHOLE_WORD_KEYWORDS = {'ultra', 'work', 'video'}
+
+
+@lru_cache(maxsize=None)
+def _keyword_pattern(keyword: str):
+    """
+    Regex for an intent keyword, anchored at the start of a word.
+
+    Plain substring checks read "top" in "laptop" and "play" in "display".
+    Keywords of 4+ letters may continue ("gioc" -> "giocare"), shorter ones only
+    take a plural s, so "cod" does not match "code". Digits do not count as part
+    of the word: "120hz" and "rtx4060" still match.
+    """
+    word = keyword.strip().lower()
+    whole_word = len(word) <= 3 or word in _WHOLE_WORD_KEYWORDS
+    end = r's?(?![^\W\d_])' if whole_word else ''
+    return re.compile(rf'(?<![^\W\d_]){re.escape(word)}{end}')
+
+
+def intent_position(tag: str, query_lower: str) -> int:
+    """Where the intent is first mentioned; past the end if it only came from a UI tag."""
+    kws = _TAG_KEYWORDS.get(tag, []) + INTENT_KEYWORDS.get(tag, [])
+    hits = [m.start() for m in (_keyword_pattern(k).search(query_lower) for k in kws) if m]
+    return min(hits, default=len(query_lower))
+
+
 def detect_search_intents(query_lower: str) -> dict:
     """
     Derive a boolean intent dict from the free-text query.
@@ -253,7 +282,7 @@ def detect_search_intents(query_lower: str) -> dict:
     """
     def _match(tag: str) -> bool:
         kws = _TAG_KEYWORDS.get(tag, []) + INTENT_KEYWORDS.get(tag, [])
-        return any(k in query_lower for k in kws)
+        return any(_keyword_pattern(k).search(query_lower) for k in kws)
 
     intents = {
         'gaming':       _match('gaming'),

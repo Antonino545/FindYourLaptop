@@ -60,7 +60,7 @@ export class CategoryData {
             emoji: '💻'
         },
         {
-            id: 'Professional',
+            id: 'Office',
             titleKey: 'category_professional_title',
             descriptionKey: 'category_professional_desc',
             icon: UserSquare,
@@ -68,7 +68,7 @@ export class CategoryData {
             emoji: '🧑‍💼'
         },
         {
-            id: 'Office',
+            id: 'Professional',
             titleKey: 'category_business_title',
             descriptionKey: 'category_business_desc',
             icon: Building2,

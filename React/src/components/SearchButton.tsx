@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import axios from 'axios';
 import { fetchLaptops, fetchLaptopsSemantic, filterLaptopsByBudget, filterLaptopsByAdvanced } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
 import { useAppState } from '../context/AppStateContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getDetectedTags } from '../components/GuidedFinderWizard/semanticQuery';
-import LoadingSpinner from "./LoadingSpinner";
 
 let activeAbortController: AbortController | null = null;
 
@@ -41,7 +40,6 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     filters,
     setLoading,
     setLaptops,
-    loading,
     semanticQuery,
     searchMode,
     onSearchStart
@@ -49,6 +47,9 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     const { setAlert } = useAppState();
     const { t, language } = useLanguage();
     
+    // A search still running belongs to the mode the person just left
+    useEffect(() => () => activeAbortController?.abort(), [searchMode]);
+
     const scrollToLoader = () => {
         setTimeout(() => {
             const btn = document.getElementById('find-laptop-button');
@@ -157,16 +158,14 @@ const SearchButton: React.FC<SearchButtonProps> = ({
     };
 
     return (
-        <div className="text-center">
+        <div>
             <button
                 id="find-laptop-button"
-                className={`bg-gradient-to-r from-primary to-[#3b82f6] hover:from-primary hover:to-primary text-background font-bold py-4 px-12 rounded-full text-xl transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl ${loading ? 'opacity-80 cursor-wait' : ''}`}
+                type="button"
                 onClick={handleClick}
             >
                 {t('findLaptop')}
             </button>
-
-            {loading && <LoadingSpinner />}
         </div>
     );
 };

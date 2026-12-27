@@ -1,14 +1,126 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalLink, X } from 'lucide-react';
 import type { Laptop } from '../types/Laptop';
 import { useLanguage } from '../context/LanguageContext';
 import { useLaptopComparison } from '../hooks/useLaptopComparison';
 import { formatCPUName, formatGPUName, formatOSName, formatStorageName, getCpuPerformance, getGpuPerformance, parseStorageToGb } from '../utils/formatters';
+import { getGap, getVerdicts, type VerdictMetric } from '../utils/comparisonVerdict';
+import { cn } from '@/lib/utils';
+import { Button } from './ui/button';
+import { Dialog } from './ui/dialog';
 
 interface Props {
     comparisonList: Laptop[];
     setShowComparisonModal: (show: boolean) => void;
     handleToggleCompare: (laptop: Laptop) => void;
 }
+
+interface SpecRow {
+    label: string;
+    getValue: (item: Laptop) => string;
+    /** Index of the laptop that wins this row, -1 when there is none */
+    bestIdx?: number;
+    /** What makes two laptops tie on this row. Defaults to the printed value */
+    getRank?: (item: Laptop) => number | string;
+    /** Rows that stay visible when only differences are shown */
+    alwaysVisible?: boolean;
+}
+
+const COLUMNS: Record<number, string> = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' };
+const LAPTOP_COLUMNS: Record<number, string> = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' };
+
+interface VerdictCopy {
+    best: Record<VerdictMetric, string>;
+    worst: Record<VerdictMetric, string>;
+    /** Between two laptops: how much better, not just that it is */
+    versus: Record<VerdictMetric, (gap: string) => string>;
+    shared: string;
+    drawbacks: string;
+    even: string;
+}
+
+const VERDICT_COPY: Record<string, VerdictCopy> = {
+    it: {
+        best: { price: 'Il meno caro', gpu: 'Grafica più potente', cpu: 'Processore più potente', ram: 'Più RAM', weight: 'Il più leggero', storage: 'Più spazio', score: 'Il più adatto alla tua ricerca' },
+        worst: { price: 'Il più caro', gpu: 'Grafica meno potente', cpu: 'Processore meno potente', ram: 'Meno RAM', weight: 'Il più pesante', storage: 'Meno spazio', score: 'Il meno adatto alla tua ricerca' },
+        versus: {
+            price: gap => `${gap} in meno`,
+            gpu: () => 'Grafica più potente',
+            cpu: () => 'Processore più potente',
+            ram: gap => `${gap} di RAM in più`,
+            weight: gap => `${gap} più leggero`,
+            storage: gap => `${gap} di spazio in più`,
+            score: () => 'Più adatto alla tua ricerca'
+        },
+        shared: 'In comune',
+        drawbacks: 'Punti deboli',
+        even: 'Nessun vantaggio netto sugli altri.'
+    },
+    en: {
+        best: { price: 'Cheapest', gpu: 'Most powerful graphics', cpu: 'Most powerful processor', ram: 'Most RAM', weight: 'Lightest', storage: 'Most storage', score: 'Best match for your search' },
+        worst: { price: 'Most expensive', gpu: 'Least powerful graphics', cpu: 'Least powerful processor', ram: 'Least RAM', weight: 'Heaviest', storage: 'Least storage', score: 'Weakest match for your search' },
+        versus: {
+            price: gap => `${gap} cheaper`,
+            gpu: () => 'More powerful graphics',
+            cpu: () => 'More powerful processor',
+            ram: gap => `${gap} more RAM`,
+            weight: gap => `${gap} lighter`,
+            storage: gap => `${gap} more storage`,
+            score: () => 'Better match for your search'
+        },
+        shared: 'In common',
+        drawbacks: 'Weak points',
+        even: 'No clear advantage over the others.'
+    },
+    es: {
+        best: { price: 'El más barato', gpu: 'Gráfica más potente', cpu: 'Procesador más potente', ram: 'Más RAM', weight: 'El más ligero', storage: 'Más espacio', score: 'El más adecuado a tu búsqueda' },
+        worst: { price: 'El más caro', gpu: 'Gráfica menos potente', cpu: 'Procesador menos potente', ram: 'Menos RAM', weight: 'El más pesado', storage: 'Menos espacio', score: 'El menos adecuado a tu búsqueda' },
+        versus: {
+            price: gap => `${gap} menos`,
+            gpu: () => 'Gráfica más potente',
+            cpu: () => 'Procesador más potente',
+            ram: gap => `${gap} más de RAM`,
+            weight: gap => `${gap} más ligero`,
+            storage: gap => `${gap} más de espacio`,
+            score: () => 'Más adecuado a tu búsqueda'
+        },
+        shared: 'En común',
+        drawbacks: 'Puntos débiles',
+        even: 'Sin ventajas claras sobre los demás.'
+    },
+    fr: {
+        best: { price: 'Le moins cher', gpu: 'Carte graphique la plus puissante', cpu: 'Processeur le plus puissant', ram: 'Le plus de RAM', weight: 'Le plus léger', storage: 'Le plus de stockage', score: 'Le plus adapté à votre recherche' },
+        worst: { price: 'Le plus cher', gpu: 'Carte graphique la moins puissante', cpu: 'Processeur le moins puissant', ram: 'Le moins de RAM', weight: 'Le plus lourd', storage: 'Le moins de stockage', score: 'Le moins adapté à votre recherche' },
+        versus: {
+            price: gap => `${gap} de moins`,
+            gpu: () => 'Carte graphique plus puissante',
+            cpu: () => 'Processeur plus puissant',
+            ram: gap => `${gap} de RAM en plus`,
+            weight: gap => `${gap} plus léger`,
+            storage: gap => `${gap} de stockage en plus`,
+            score: () => 'Plus adapté à votre recherche'
+        },
+        shared: 'En commun',
+        drawbacks: 'Points faibles',
+        even: 'Aucun avantage net sur les autres.'
+    },
+    de: {
+        best: { price: 'Am günstigsten', gpu: 'Stärkste Grafik', cpu: 'Stärkster Prozessor', ram: 'Am meisten RAM', weight: 'Am leichtesten', storage: 'Am meisten Speicher', score: 'Passt am besten zur Suche' },
+        worst: { price: 'Am teuersten', gpu: 'Schwächste Grafik', cpu: 'Schwächster Prozessor', ram: 'Am wenigsten RAM', weight: 'Am schwersten', storage: 'Am wenigsten Speicher', score: 'Passt am wenigsten zur Suche' },
+        versus: {
+            price: gap => `${gap} günstiger`,
+            gpu: () => 'Stärkere Grafik',
+            cpu: () => 'Stärkerer Prozessor',
+            ram: gap => `${gap} mehr RAM`,
+            weight: gap => `${gap} leichter`,
+            storage: gap => `${gap} mehr Speicher`,
+            score: () => 'Passt besser zur Suche'
+        },
+        shared: 'Gemeinsam',
+        drawbacks: 'Schwächen',
+        even: 'Kein klarer Vorteil gegenüber den anderen.'
+    }
+};
 
 export default function ComparisonModal({
     comparisonList,
@@ -19,646 +131,305 @@ export default function ComparisonModal({
     const { bestPriceIdx, bestScoreIdx, bestRamIdx, bestStorageIdx, bestGpuIdx, bestWeightIdx, bestResolutionIdx } = useLaptopComparison(comparisonList);
     const [showOnlyDiffs, setShowOnlyDiffs] = useState(false);
     const [showAllSpecs, setShowAllSpecs] = useState(false);
-    const [highlightBestSpecs, setHighlightBestSpecs] = useState(true);
-    const modalBodyRef = useRef<HTMLDivElement>(null);
-    const expandButtonRef = useRef<HTMLButtonElement>(null);
-    const scrollAnimRef = useRef<number | null>(null);
-    const isFirstRender = useRef(true);
+    const specsRef = useRef<HTMLDivElement>(null);
 
+    const verdictCopy = VERDICT_COPY[language] ?? VERDICT_COPY.en;
+    const verdicts = getVerdicts(comparisonList);
+    const isComparing = comparisonList.length > 1;
+    // With one laptop there is nothing to judge, so its specs are the content
+    const areSpecsVisible = showAllSpecs || !isComparing;
+
+    // Bring the newly revealed table into view
     useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
+        if (showAllSpecs) specsRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    }, [showAllSpecs]);
+
+    const cpuScores = comparisonList.map(item => getCpuPerformance(item.CPU).score);
+
+    const specRows: SpecRow[] = [
+        {
+            label: t('price'),
+            getValue: item => item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable'),
+            bestIdx: bestPriceIdx,
+            alwaysVisible: true
+        },
+        {
+            label: t('affinityScore'),
+            getValue: item => `${Math.round(Number(item.Score))}%`,
+            bestIdx: bestScoreIdx,
+            alwaysVisible: true
+        },
+        {
+            label: 'CPU',
+            getValue: item => formatCPUName(item.CPU),
+            bestIdx: cpuScores.indexOf(Math.max(...cpuScores)),
+            getRank: item => getCpuPerformance(item.CPU).score
+        },
+        {
+            label: t('gpu'),
+            getValue: item => formatGPUName(item.GPU, t('gpuIntegrated')),
+            bestIdx: bestGpuIdx,
+            getRank: item => getGpuPerformance(item.GPU).score
+        },
+        {
+            label: t('ramLabel'),
+            getValue: item => item.RAM ? `${parseFloat(item.RAM)} GB` : t('notAvailable'),
+            bestIdx: bestRamIdx
+        },
+        {
+            label: t('storage'),
+            getValue: item => formatStorageName(item.Storage),
+            bestIdx: bestStorageIdx,
+            getRank: item => parseStorageToGb(item.Storage)
+        },
+        {
+            label: t('weight'),
+            getValue: item => item.ItemWeightKg ? `${parseFloat(item.ItemWeightKg).toFixed(2)} kg` : t('notAvailable'),
+            bestIdx: bestWeightIdx
+        },
+        {
+            label: t('screen'),
+            getValue: item => item.ScreenSize ? `${parseFloat(item.ScreenSize)}"` : t('notAvailable')
+        },
+        {
+            label: t('resolution'),
+            getValue: item => item.Resolution || t('notAvailable'),
+            bestIdx: bestResolutionIdx
+        },
+        {
+            label: t('os'),
+            getValue: item => formatOSName(item.OS)
+        },
+        {
+            label: t('touchscreen'),
+            getValue: item => item.Touchscreen ? t('yes') : t('no')
+        },
+        {
+            label: t('convertible'),
+            getValue: item => item.Convertible ? t('yes') : t('no')
         }
+    ];
 
-        if (modalBodyRef.current) {
-            const container = modalBodyRef.current;
-            
-            const performScroll = () => {
-                // Cancel any running animation
-                if (scrollAnimRef.current !== null) {
-                    cancelAnimationFrame(scrollAnimRef.current);
-                }
+    const isDifferent = (row: SpecRow) =>
+        comparisonList.some(item => row.getValue(item) !== row.getValue(comparisonList[0]));
 
-                const targetScrollTop = container.scrollHeight - container.clientHeight;
-                if (targetScrollTop > container.scrollTop) {
-                    const start = container.scrollTop;
-                    const change = targetScrollTop - start;
-                    const duration = 450; // ms
-                    const startTime = performance.now();
+    const visibleRows = specRows.filter(row => !showOnlyDiffs || row.alwaysVisible || isDifferent(row));
 
-                    const animate = (currentTime: number) => {
-                        const elapsed = currentTime - startTime;
-                        const progress = Math.min(elapsed / duration, 1);
-                        // Ease in-out quadratic formula
-                        const ease = progress < 0.5 
-                            ? 2 * progress * progress 
-                            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-                        
-                        container.scrollTop = start + change * ease;
+    // Laptops on par with the winner win too; when all are on par nobody does
+    const isBest = (row: SpecRow, item: Laptop) => {
+        if (row.bestIdx === undefined || row.bestIdx < 0) return false;
+        const rank = row.getRank ?? row.getValue;
+        const best = rank(comparisonList[row.bestIdx]);
+        return rank(item) === best && comparisonList.some(other => rank(other) !== best);
+    };
 
-                        if (progress < 1) {
-                            scrollAnimRef.current = requestAnimationFrame(animate);
-                        } else {
-                            scrollAnimRef.current = null;
-                        }
-                    };
+    const renderValue = (row: SpecRow, item: Laptop) => (
+        <span
+            className={cn(
+                'type-data font-semibold break-words',
+                isBest(row, item) && '-mx-1 rounded-sm bg-highlight box-decoration-clone px-1 text-highlight-foreground'
+            )}
+        >
+            {row.getValue(item)}
+        </span>
+    );
 
-                    scrollAnimRef.current = requestAnimationFrame(animate);
-                }
-            };
+    const metricValue: Record<VerdictMetric, (item: Laptop) => string> = {
+        price: () => '',
+        score: item => `${Math.round(Number(item.Score))}%`,
+        cpu: item => formatCPUName(item.CPU),
+        gpu: item => formatGPUName(item.GPU, t('gpuIntegrated')),
+        ram: item => `${parseFloat(item.RAM)} GB`,
+        storage: item => formatStorageName(item.Storage),
+        weight: item => `${parseFloat(item.ItemWeightKg).toFixed(2)} kg`
+    };
 
-            // Staggered timeouts to ensure rendering/layout calculation is complete
-            const timer1 = setTimeout(performScroll, 50);
-            const timer2 = setTimeout(performScroll, 150);
-            const timer3 = setTimeout(performScroll, 300);
+    const formatGap: Record<VerdictMetric, (gap: number) => string> = {
+        price: gap => `€${Math.round(gap).toLocaleString()}`,
+        ram: gap => `${gap} GB`,
+        storage: gap => gap >= 1024 ? `${parseFloat((gap / 1024).toFixed(1))} TB` : `${gap} GB`,
+        weight: gap => `${gap.toFixed(2)} kg`,
+        cpu: () => '',
+        gpu: () => '',
+        score: () => ''
+    };
 
-            return () => {
-                clearTimeout(timer1);
-                clearTimeout(timer2);
-                clearTimeout(timer3);
-                if (scrollAnimRef.current !== null) {
-                    cancelAnimationFrame(scrollAnimRef.current);
-                }
-            };
-        }
-    }, [showAllSpecs, showOnlyDiffs, highlightBestSpecs]);
+    const isDuel = comparisonList.length === 2;
 
-    const laptopBadges = [
-                        { text: 'text-primary', bg: 'bg-primary/10', border: 'border-primary/30' },
-                        { text: 'text-[#3b82f6]', bg: 'bg-[#3b82f6]/10', border: 'border-[#3b82f6]/30' },
-                        { text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' }
-                    ];
+    const claim = (metric: VerdictMetric, idx: number) => isDuel
+        ? verdictCopy.versus[metric](formatGap[metric](getGap(metric, comparisonList[idx], comparisonList[1 - idx])))
+        : verdictCopy.best[metric];
 
-                    const specRows: {
-                        label: string;
-                        getValue: (item: Laptop) => string;
-                        isBest?: (idx: number) => boolean;
-                        highlight?: boolean;
-                        isSecondary?: boolean;
-                        renderCustom?: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => React.ReactNode;
-                    }[] = [
-                        { 
-                            label: t('budget'), 
-                            getValue: (item: Laptop) => item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable'), 
-                            isBest: (idx: number) => idx === bestPriceIdx,
-                            highlight: true,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
-                                const priceVal = item.Price || 0;
-                                const affordability = priceVal ? Math.max(8, Math.min(100, 100 - (priceVal / 2500) * 100)) : 0;
-                                return (
-                                    <div className="flex flex-col w-full text-left">
-                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-primary'}>
-                                                {item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable')}
-                                            </span>
-                                            <span className="text-[10px] text-muted-foreground font-normal">
-                                                {t('affordabilityLabel') || 'Affordability'}: {Math.round(affordability)}%
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${affordability}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: t('affinityScore'), 
-                            getValue: (item: Laptop) => `${parseFloat(Number(item.Score).toFixed(2))}%`, 
-                            isBest: (idx: number) => idx === bestScoreIdx,
-                            highlight: true,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
-                                const scoreVal = parseFloat(Number(item.Score).toFixed(2));
-                                return (
-                                    <div className="flex flex-col w-full text-left">
-                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
-                                                {scoreVal}%
-                                            </span>
-                                            <span className="text-[10px] text-muted-foreground font-normal">
-                                                {t('affinityScore')}
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${scoreVal}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: "CPU", 
-                            getValue: (item: Laptop) => formatCPUName(item.CPU),
-                            renderCustom: (item: Laptop, _idx: number, _isBest: boolean) => {
-                                const perf = getCpuPerformance(item.CPU);
-                                const formattedName = formatCPUName(item.CPU);
-                                return (
-                                    <div className="flex flex-col w-full text-left gap-1">
-                                        <div className="text-xs sm:text-sm font-bold text-foreground leading-tight">
-                                            {formattedName}
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-1.5">
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-semibold border ${perf.bgClass} ${perf.borderClass} text-primary`}>
-                                                {t(perf.labelKey)}
-                                            </span>
-                                            <span className="text-[9px] text-muted-foreground font-medium leading-none">
-                                                {Math.round(perf.score)}% Power
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${perf.score}%` }}
-                                            />
-                                        </div>
-                                        <div className="hidden md:block text-[10px] text-muted-foreground/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
-                                            {t(perf.descKey)}
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: t('ramLabel'), 
-                            getValue: (item: Laptop) => item.RAM ? `${parseFloat(item.RAM)} GB` : t('notAvailable'),
-                            isBest: (idx: number) => idx === bestRamIdx,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => {
-                                const ramGb = parseFloat(item.RAM) || 0;
-                                if (!isDifferent) {
-                                    return (
-                                        <div className="text-xs sm:text-sm font-bold text-foreground text-center w-full">
-                                            {ramGb ? `${ramGb} GB` : t('notAvailable')}
-                                        </div>
-                                    );
-                                }
-                                const pct = Math.min(100, (ramGb / 32) * 100);
-                                return (
-                                    <div className="flex flex-col w-full text-left">
-                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
-                                                {ramGb ? `${ramGb} GB` : t('notAvailable')}
-                                            </span>
-                                            <span className="text-[10px] text-muted-foreground font-normal">
-                                                RAM
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${pct}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: t('gpu'), 
-                            getValue: (item: Laptop) => formatGPUName(item.GPU, t('gpuIntegrated')),
-                            isBest: (idx: number) => idx === bestGpuIdx,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean) => {
-                                const perf = getGpuPerformance(item.GPU);
-                                const formattedName = formatGPUName(item.GPU, t('gpuIntegrated'));
-                                return (
-                                    <div className="flex flex-col w-full text-left gap-1">
-                                        <div className={`text-xs sm:text-sm font-bold leading-tight ${isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}`}>
-                                            {formattedName}
-                                            {isBest && <span className="ml-1 text-xs" title="Best GPU">🏆</span>}
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-1.5">
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-semibold border ${perf.bgClass} ${perf.borderClass} text-primary`}>
-                                                {t(perf.labelKey)}
-                                            </span>
-                                            <span className="text-[9px] text-muted-foreground font-medium leading-none">
-                                                {Math.round(perf.score)}% Power
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${perf.score}%` }}
-                                            />
-                                        </div>
-                                        <div className="hidden md:block text-[10px] text-muted-foreground/90 font-medium italic leading-tight mt-0.5 max-w-[240px] whitespace-normal">
-                                            {t(perf.descKey)}
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: t('storage'), 
-                            getValue: (item: Laptop) => formatStorageName(item.Storage),
-                            isBest: (idx: number) => idx === bestStorageIdx,
-                            renderCustom: (item: Laptop, _idx: number, isBest: boolean, isDifferent: boolean) => {
-                                const formatted = formatStorageName(item.Storage);
-                                if (!isDifferent) {
-                                    return (
-                                        <div className="text-xs sm:text-sm font-bold text-foreground text-center w-full">
-                                            {formatted}
-                                        </div>
-                                    );
-                                }
-                                const storageGb = parseStorageToGb(item.Storage);
-                                const pct = Math.min(100, (storageGb / 1024) * 100);
-                                return (
-                                    <div className="flex flex-col w-full text-left">
-                                        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                                            <span className={isBest ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}>
-                                                {formatted}
-                                            </span>
-                                            <span className="text-[10px] text-muted-foreground font-normal">
-                                                {t('storage')}
-                                            </span>
-                                        </div>
-                                        <div className="w-full bg-muted border border-border rounded-sm h-1.5 overflow-hidden mt-1">
-                                            <div 
-                                                className="h-full bg-primary transition-all duration-300"
-                                                style={{ width: `${pct}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            }
-                        },
-                        { 
-                            label: t('screen'), 
-                            getValue: (item: Laptop) => item.ScreenSize ? `${parseFloat(item.ScreenSize)}"` : t('notAvailable'),
-                            isSecondary: true
-                        },
-                        { 
-                            label: t('resolution'), 
-                            getValue: (item: Laptop) => item.Resolution || t('notAvailable'),
-                            isBest: (idx: number) => idx === bestResolutionIdx,
-                            highlight: true,
-                            isSecondary: true
-                        },
-                        { 
-                            label: t('os'), 
-                            getValue: (item: Laptop) => formatOSName(item.OS),
-                            isSecondary: true
-                        },
-                        { 
-                            label: t('weight'), 
-                            getValue: (item: Laptop) => item.ItemWeightKg ? `${parseFloat(item.ItemWeightKg).toFixed(2)} kg` : t('notAvailable'),
-                            isBest: (idx: number) => idx === bestWeightIdx,
-                            highlight: true,
-                            isSecondary: true
-                        },
-                        { 
-                            label: t('touchscreen'), 
-                            getValue: (item: Laptop) => item.Touchscreen ? t('yes') : t('no'),
-                            isSecondary: true
-                        },
-                        { 
-                            label: t('convertible'), 
-                            getValue: (item: Laptop) => item.Convertible ? t('yes') : t('no'),
-                            isSecondary: true
-                        },
-                    ];
+    const sharedSpecs = (['cpu', 'gpu', 'ram', 'storage'] as const)
+        .filter(metric => comparisonList.every(item => metricValue[metric](item) === metricValue[metric](comparisonList[0])))
+        .map(metric => metric === 'ram' ? `${metricValue.ram(comparisonList[0])} RAM` : metricValue[metric](comparisonList[0]));
 
-                    return (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md transition-all duration-200 animate-in fade-in">
-                            <div className="bg-background border border-border rounded-md shadow-lg w-full max-w-5xl mx-auto relative max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
-                                
-                                {/* Modal Header */}
-                                <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
-                                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground font-display">
-                                        {t('comparisonTitle')}
-                                    </h2>
-                                    <button
-                                        onClick={() => setShowComparisonModal(false)}
-                                        className="text-muted-foreground hover:text-primary text-xl font-bold transition-colors w-7 h-7 flex items-center justify-center rounded-sm hover:bg-muted border border-transparent hover:border-border cursor-pointer"
-                                        aria-label={t('termsClose')}
-                                    >
-                                        ×
-                                    </button>
-                                </div>
+    const renderLaptop = (item: Laptop, idx: number) => {
+        const { pros, cons } = verdicts[idx];
+        return (
+            <li
+                key={item.Product_code}
+                className="relative flex flex-col gap-3 py-4 first:pt-0 last:pb-0 md:px-5 md:py-0 md:first:pl-0 md:last:pr-0"
+            >
+                <button
+                    type="button"
+                    onClick={() => handleToggleCompare(item)}
+                    className="absolute top-2 right-0 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:top-0 md:right-3 md:[li:last-child>&]:right-0"
+                    title={t('close')}
+                >
+                    <X className="size-4" />
+                </button>
+                <div className="flex gap-4 pr-8 md:flex-col md:gap-3 md:pr-0">
+                    <div className="flex h-20 w-24 shrink-0 items-center justify-center rounded-sm bg-white md:h-28 md:w-36">
+                        <img src={item.Images || undefined} alt="" className="max-h-full max-w-full object-contain" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-xs text-muted-foreground">
+                            <span>#{idx + 1}</span> <span>{item.Brand}</span>
+                        </p>
+                        <h3 className="line-clamp-2 text-sm leading-snug font-semibold md:min-h-[2lh] md:text-base md:leading-snug" title={item.Title}>
+                            {item.Title}
+                        </h3>
+                        <p className="type-data mt-1 text-xl font-bold">
+                            {item.Price ? `€${item.Price.toLocaleString()}` : t('notAvailable')}
+                        </p>
+                    </div>
+                </div>
 
-                                {/* Modal Body (Scrollable) */}
-                                <div ref={modalBodyRef} className="flex-1 overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-                                    {/* Controls bar (Only if comparing multiple laptops) */}
-                                    {comparisonList.length > 1 && (
-                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 bg-card border border-border rounded-md p-3 font-mono">
-                                            <div className="text-xs sm:text-sm text-muted-foreground">
-                                                {t('comparingCount')?.replace('{count}', String(comparisonList.length)) || `Confronto tra ${comparisonList.length} laptop`}
-                                            </div>
-                                            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setShowOnlyDiffs(prev => !prev)}
-                                                    className="flex items-center space-x-2 cursor-pointer select-none focus:outline-none bg-transparent border-none"
-                                                >
-                                                    <span className="text-xs sm:text-sm font-bold text-foreground">
-                                                        {t('showOnlyDiffs') || 'Mostra solo differenze'}
-                                                    </span>
-                                                    <div className="relative">
-                                                        <div className={`w-9 h-5 rounded-md border border-border transition-colors duration-150 ${showOnlyDiffs ? 'bg-primary' : 'bg-transparent'}`} />
-                                                        <div className={`absolute left-0.5 top-0.5 bg-foreground w-4 h-4 rounded-sm transition-transform duration-150 ${showOnlyDiffs ? 'transform translate-x-4 bg-primary-foreground' : ''}`} />
-                                                    </div>
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setHighlightBestSpecs(prev => !prev)}
-                                                    className="flex items-center space-x-2 cursor-pointer select-none focus:outline-none bg-transparent border-none"
-                                                >
-                                                    <span className="text-xs sm:text-sm font-bold text-foreground">
-                                                        {language === 'it' ? 'Evidenzia migliori' : language === 'es' ? 'Destacar mejores' : language === 'fr' ? 'Surligner les meilleurs' : language === 'de' ? 'Beste hervorheben' : 'Highlight Best'}
-                                                    </span>
-                                                    <div className="relative">
-                                                        <div className={`w-9 h-5 rounded-md border border-border transition-colors duration-150 ${highlightBestSpecs ? 'bg-primary' : 'bg-transparent'}`} />
-                                                        <div className={`absolute left-0.5 top-0.5 bg-foreground w-4 h-4 rounded-sm transition-transform duration-150 ${highlightBestSpecs ? 'transform translate-x-4 bg-primary-foreground' : ''}`} />
-                                                    </div>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* Desktop View Table */}
-                                    <div className="hidden md:block overflow-x-auto scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent pb-4">
-                                        <table className="w-full text-left border-collapse min-w-[600px]">
-                                            <thead>
-                                                <tr className="border-b border-border">
-                                                    <th className="p-3 text-xs font-bold text-primary uppercase tracking-wider w-[120px] sm:w-[160px]">{t('comparisonSpecs')}</th>
-                                                    {comparisonList.map((item, idx) => (
-                                                        <th key={idx} className="p-3 w-1/3 min-w-[200px] text-center relative border-l border-border">
-                                                            <button
-                                                                onClick={() => handleToggleCompare(item)}
-                                                                className="absolute top-2 right-2 text-muted-foreground hover:text-[#ef4444] transition-colors"
-                                                                title={t('close')}
-                                                            >
-                                                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                                                                </svg>
-                                                            </button>
-                                                            <div className="flex flex-col items-center gap-2 pt-4">
-                                                                <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded text-[10px] font-bold border mb-1 ${laptopBadges[idx % laptopBadges.length].text} ${laptopBadges[idx % laptopBadges.length].bg} ${laptopBadges[idx % laptopBadges.length].border}`}>
-                                                                    #{idx + 1}
-                                                                </span>
-                                                                <div className="w-24 h-16 bg-white p-2 rounded-sm flex items-center justify-center border border-border">
-                                                                    <img src={item.Images} alt={item.Title} className="max-w-full max-h-full object-contain" />
-                                                                </div>
-                                                                <span className="text-xs font-bold text-muted-foreground">{item.Brand}</span>
-                                                                <span className="text-xs sm:text-sm font-bold text-foreground line-clamp-2 text-center px-2">{item.Title}</span>
-                                                            </div>
-                                                        </th>
-                                                    ))}
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {specRows
-                                                    .filter(row => {
-                                                        if (showOnlyDiffs) {
-                                                            if (row.label === t('budget') || row.label === t('affinityScore')) return true;
-                                                            const firstVal = row.getValue(comparisonList[0]);
-                                                            const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
-                                                            if (!isDiff) return false;
-                                                        }
-                                                        if (!showAllSpecs && row.isSecondary) {
-                                                            return false;
-                                                        }
-                                                        return true;
-                                                    })
-                                                    .map((row, rIdx) => {
-                                                        const isDifferent = comparisonList.length > 1 && (() => {
-                                                            const firstVal = row.getValue(comparisonList[0]);
-                                                            return comparisonList.some(item => row.getValue(item) !== firstVal);
-                                                        })();
-
-                                                    return (
-                                                        <tr key={rIdx} className={`border-b border-border/50 ${rIdx % 2 === 0 ? 'bg-border/15' : 'bg-transparent'}`}>
-                                                            <td className={`p-3 text-xs font-bold ${isDifferent ? 'text-primary' : 'text-foreground'} flex items-center gap-1.5`}>
-                                                                <span>{row.label}</span>
-                                                                {isDifferent && (
-                                                                    <span className="text-[9px] bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30 px-1 rounded-md font-medium uppercase tracking-wider">
-                                                                        Diff
-                                                                    </span>
-                                                                )}
-                                                            </td>
-                                                            {!isDifferent ? (
-                                                                <td colSpan={comparisonList.length} className="p-3 text-center text-xs sm:text-sm border-l border-border/50 text-foreground">
-                                                                    {row.renderCustom ? (
-                                                                        <div className="flex items-center justify-center w-full">
-                                                                            {row.renderCustom(comparisonList[0], 0, false, false)}
-                                                                        </div>
-                                                                    ) : (
-                                                                        <span>{row.getValue(comparisonList[0])}</span>
-                                                                    )}
-                                                                </td>
-                                                            ) : (
-                                                                comparisonList.map((item, idx) => {
-                                                                    const isBest = (row.isBest && highlightBestSpecs) ? row.isBest(idx) : false;
-                                                                    
-                                                                    if (row.renderCustom) {
-                                                                        return (
-                                                                            <td key={item.Product_code} className={`p-3 text-xs sm:text-sm border-l border-border/50 vertical-align-middle min-w-[200px] ${isBest ? 'bg-emerald-500/10 border-l-2 border-l-emerald-500' : ''}`}>
-                                                                                <div className="flex items-center justify-start w-full">
-                                                                                    {row.renderCustom(item, idx, isBest, isDifferent)}
-                                                                                </div>
-                                                                            </td>
-                                                                        );
-                                                                    }
-
-                                                                    let cellColorClass = 'text-muted-foreground';
-                                                                    if (row.highlight) {
-                                                                        cellColorClass = 'text-primary font-bold';
-                                                                    }
-                                                                    if (isBest) {
-                                                                        cellColorClass = 'text-emerald-600 dark:text-emerald-400 font-extrabold';
-                                                                    }
-
-                                                                    return (
-                                                                        <td key={item.Product_code} className={`p-3 text-center text-xs sm:text-sm border-l border-border/50 ${isBest ? 'bg-emerald-500/10 border-l-2 border-l-emerald-500' : ''} ${cellColorClass}`}>
-                                                                            <div className="flex items-center justify-center gap-1">
-                                                                                <span>{row.getValue(item)}</span>
-                                                                                {isBest && (
-                                                                                    <span className="text-xs" title="Migliore / Best">🏆</span>
-                                                                                )}
-                                                                            </div>
-                                                                        </td>
-                                                                    );
-                                                                })
-                                                            )}
-                                                        </tr>
-                                                    );
-                                                })}
-                                                <tr className="bg-border/30">
-                                                    <td className="p-4 text-xs font-bold text-foreground"></td>
-                                                    {comparisonList.map((item, idx) => (
-                                                        <td key={idx} className="p-4 text-center border-l border-border/50">
-                                                            {item.Affiliate_link ? (
-                                                                <a
-                                                                    href={item.Affiliate_link}
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    className="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs py-2 px-4 rounded-md transition duration-150"
-                                                                >
-                                                                    <span>{t('buy')}</span>
-                                                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                                                    </svg>
-                                                                </a>
-                                                            ) : (
-                                                                <span className="text-xs text-muted-foreground font-semibold">{t('notAvailable')}</span>
-                                                            )}
-                                                        </td>
-                                                    ))}
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-
-                                    {/* Mobile View Layout */}
-                                    <div className="block md:hidden space-y-4">
-                                        {/* Sticky Laptop Headers at the Top of the Scrollable Body */}
-                                        <div className={`sticky top-0 z-20 bg-background pt-1 pb-3 border-b border-border mb-4 grid gap-2 ${comparisonList.length === 3 ? 'grid-cols-3' : comparisonList.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                                            {comparisonList.map((item, idx) => {
-                                                const badge = laptopBadges[idx % laptopBadges.length];
-                                                return (
-                                                    <div key={idx} className="bg-card border border-border rounded-md p-2.5 flex flex-col justify-between relative min-w-0">
-                                                        <button
-                                                            onClick={() => handleToggleCompare(item)}
-                                                            className="absolute top-1.5 right-1.5 text-muted-foreground hover:text-[#ef4444] transition-colors"
-                                                            title={t('close')}
-                                                        >
-                                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                                                            </svg>
-                                                        </button>
-                                                        <div className="flex items-center gap-2 mb-2 pr-3">
-                                                            <div className="w-9 h-9 bg-white p-0.5 rounded-sm flex items-center justify-center border border-border shrink-0">
-                                                                <img src={item.Images} alt={item.Title} className="max-w-full max-h-full object-contain" />
-                                                            </div>
-                                                            <div className="min-w-0 flex-1">
-                                                                <span className={`inline-flex items-center justify-center px-1 rounded text-[9px] font-extrabold border ${badge.text} ${badge.bg} ${badge.border} mb-0.5`}>
-                                                                    #{idx + 1}
-                                                                </span>
-                                                                <h4 className="text-[11px] font-bold text-muted-foreground truncate">{item.Brand}</h4>
-                                                                <h3 className="text-xs font-bold text-foreground truncate">{item.Title.split(' ').slice(0, 2).join(' ')}</h3>
-                                                            </div>
-                                                        </div>
-                                                        {item.Affiliate_link ? (
-                                                            <a
-                                                                href={item.Affiliate_link}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="inline-flex items-center justify-center gap-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs py-1.5 px-2 rounded-md w-full text-center transition duration-150"
-                                                            >
-                                                                <span>{t('buy')}</span>
-                                                                <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                                                </svg>
-                                                            </a>
-                                                        ) : (
-                                                            <span className="text-[10px] text-muted-foreground font-semibold text-center py-1">{t('notAvailable')}</span>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-
-                                        {/* Spec List */}
-                                        <div className="bg-card border border-border rounded-md divide-y divide-border overflow-hidden">
-                                            {specRows
-                                                .filter(row => {
-                                                    if (showOnlyDiffs) {
-                                                        if (row.label === t('budget') || row.label === t('affinityScore')) return true;
-                                                        const firstVal = row.getValue(comparisonList[0]);
-                                                        const isDiff = comparisonList.some(item => row.getValue(item) !== firstVal);
-                                                        if (!isDiff) return false;
-                                                    }
-                                                    if (!showAllSpecs && row.isSecondary) {
-                                                        return false;
-                                                    }
-                                                    return true;
-                                                })
-                                                .map((row, rIdx) => {
-                                                    const firstVal = row.getValue(comparisonList[0]);
-                                                    const isDifferent = comparisonList.length > 1 && comparisonList.some(item => row.getValue(item) !== firstVal);
-
-                                                return (
-                                                    <div key={rIdx} className="p-3">
-                                                        <h3 className={`text-xs font-extrabold mb-1.5 flex items-center justify-between uppercase tracking-wider ${isDifferent ? 'text-primary' : 'text-primary'}`}>
-                                                            <span>{row.label}</span>
-                                                            {isDifferent && (
-                                                                <span className="text-[9px] bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30 px-1.5 rounded font-medium uppercase tracking-normal">Diff</span>
-                                                            )}
-                                                        </h3>
-                                                        {!isDifferent ? (
-                                                            <div className="bg-background/45 p-3 rounded-lg border border-border/30 w-full text-center">
-                                                                {row.renderCustom ? (
-                                                                    row.renderCustom(comparisonList[0], 0, false, false)
-                                                                ) : (
-                                                                    <span className="text-xs font-semibold text-foreground">{row.getValue(comparisonList[0])}</span>
-                                                                )}
-                                                            </div>
-                                                        ) : (
-                                                            <div className={`grid gap-2 ${comparisonList.length === 3 ? 'grid-cols-3' : comparisonList.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                                                                {comparisonList.map((item, idx) => {
-                                                                    const isBest = (row.isBest && highlightBestSpecs) ? row.isBest(idx) : false;
-                                                                    let cellColorClass = 'text-muted-foreground';
-                                                                    if (row.highlight) {
-                                                                        cellColorClass = 'text-[#f59e0b] font-bold';
-                                                                    }
-                                                                    if (isBest) {
-                                                                        cellColorClass = 'text-[#10b981] font-extrabold';
-                                                                    }
-
-                                                                    const badge = laptopBadges[idx % laptopBadges.length];
-
-                                                                    return (
-                                                                        <div 
-                                                                            key={item.Product_code} 
-                                                                            className={`flex flex-col bg-background/45 p-2 rounded-sm border ${isBest ? 'border-emerald-500/40 bg-emerald-500/10 border-l-2 border-l-emerald-500' : 'border-border'} min-w-0`}
-                                                                        >
-                                                                            <span className={`font-bold text-[9px] mb-0.5 flex items-center gap-1 ${badge.text}`}>
-                                                                                <span className={`w-1.5 h-1.5 rounded-full ${badge.text.replace('text-', 'bg-')}`} />
-                                                                                #{idx + 1}
-                                                                            </span>
-                                                                            {row.renderCustom ? (
-                                                                                row.renderCustom(item, idx, isBest, isDifferent)
-                                                                            ) : (
-                                                                                <div className={`flex items-center gap-0.5 truncate ${cellColorClass}`}>
-                                                                                    <span className="truncate text-xs font-semibold">{row.getValue(item)}</span>
-                                                                                    {isBest && <span className="text-xs shrink-0">🏆</span>}
-                                                                                </div>
-                                                                            )}
-                                                                        </div>
-                                                                    );
-                                                                })}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    </div>
-
-                                    {/* Expand/Collapse Button (for both desktop and mobile layouts) */}
-                                    <div className="flex justify-center mt-6">
-                                        <button
-                                            ref={expandButtonRef}
-                                            type="button"
-                                            onClick={() => setShowAllSpecs(prev => !prev)}
-                                            className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-border border border-input text-primary hover:bg-border/80 hover:border-primary/45 transition-all duration-300 shadow-sm flex items-center space-x-1.5"
-                                        >
-                                            <span>{showAllSpecs ? '↑' : '↓'}</span>
-                                            <span>
-                                                {showAllSpecs 
-                                                    ? (t('showLessSpecs') || 'Mostra meno specifiche') 
-                                                    : (t('showAllSpecs') || 'Mostra tutte le specifiche')}
-                                            </span>
-                                        </button>
-                                    </div>
-                                </div>
+                {isComparing && (
+                    <div className="space-y-3 text-sm">
+                        {pros.length > 0 ? (
+                            <ul className="space-y-1.5">
+                                {pros.map(metric => (
+                                    <li key={metric} className="flex flex-wrap items-baseline gap-x-2">
+                                        <span className="rounded-sm bg-highlight px-1.5 py-0.5 font-semibold text-highlight-foreground">
+                                            {claim(metric, idx)}
+                                        </span>
+                                        <span className="type-data text-muted-foreground">{metricValue[metric](item)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-muted-foreground">{verdictCopy.even}</p>
+                        )}
+                        {cons.length > 0 && (
+                            <div>
+                                <p className="text-muted-foreground">{verdictCopy.drawbacks}</p>
+                                <ul>
+                                    {cons.map(metric => (
+                                        <li key={metric}>
+                                            {[verdictCopy.worst[metric], metricValue[metric](item)].filter(Boolean).join(': ')}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
+                        )}
+                    </div>
+                )}
+
+                {item.Affiliate_link && (
+                    <Button asChild variant="outline" size="sm" className="mt-auto self-start">
+                        <a href={item.Affiliate_link} target="_blank" rel="noopener noreferrer">
+                            {t('buy')}
+                            <ExternalLink />
+                        </a>
+                    </Button>
+                )}
+            </li>
+        );
+    };
+
+    const columnName = (item: Laptop, idx: number) => `#${idx + 1} ${item.Brand}`;
+
+    return (
+        <Dialog
+            title={t('comparisonTitle')}
+            closeLabel={t('close')}
+            onClose={() => setShowComparisonModal(false)}
+            className={comparisonList.length > 2 ? 'max-w-4xl' : 'max-w-3xl'}
+        >
+            <ul className={cn('grid divide-y md:divide-x md:divide-y-0', LAPTOP_COLUMNS[comparisonList.length])}>
+                {comparisonList.map(renderLaptop)}
+            </ul>
+
+            {isComparing && sharedSpecs.length > 0 && (
+                <p className="mt-5 border-t pt-4 text-sm">
+                    <span className="text-muted-foreground">{verdictCopy.shared}: </span>
+                    {sharedSpecs.join(', ')}
+                </p>
+            )}
+
+            {isComparing && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+                    <Button variant="link" size="inline" aria-expanded={showAllSpecs} onClick={() => setShowAllSpecs(prev => !prev)}>
+                        {t(showAllSpecs ? 'showLessSpecs' : 'showAllSpecs')}
+                    </Button>
+                    {showAllSpecs && (
+                        <ToggleOption label={t('showOnlyDiffs')} checked={showOnlyDiffs} onChange={setShowOnlyDiffs} />
+                    )}
+                </div>
+            )}
+
+            {areSpecsVisible && (
+                <div ref={specsRef} className="mt-4 text-sm">
+                    {/* Desktop: one table, laptops as columns */}
+                    <table className="hidden w-full table-fixed border-collapse text-left md:table">
+                        <thead>
+                            <tr>
+                                <th scope="col" className="w-32 pb-2">
+                                    <span className="sr-only">{t('comparisonSpecs')}</span>
+                                </th>
+                                {comparisonList.map((item, idx) => (
+                                    <th key={item.Product_code} scope="col" className="pb-2 pl-5 font-semibold">{columnName(item, idx)}</th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {visibleRows.map(row => (
+                                <tr key={row.label} className="border-t align-top">
+                                    <th scope="row" className="py-2 pr-4 font-normal text-muted-foreground">{row.label}</th>
+                                    {comparisonList.map(item => (
+                                        <td key={item.Product_code} className="py-2 pl-5">{renderValue(row, item)}</td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+
+                    {/* Mobile: spec name on its own line, values side by side below it */}
+                    <div className="md:hidden">
+                        <div className={cn('grid gap-4 pb-2 font-semibold', COLUMNS[comparisonList.length])}>
+                            {comparisonList.map((item, idx) => <p key={item.Product_code}>{columnName(item, idx)}</p>)}
                         </div>
-                    );
+                        <dl>
+                            {visibleRows.map(row => (
+                                <div key={row.label} className="border-t py-2">
+                                    <dt className="text-muted-foreground">{row.label}</dt>
+                                    <dd className={cn('mt-0.5 grid gap-4', COLUMNS[comparisonList.length])}>
+                                        {comparisonList.map(item => (
+                                            <div key={item.Product_code} className="min-w-0">{renderValue(row, item)}</div>
+                                        ))}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
+                </div>
+            )}
+        </Dialog>
+    );
+}
+
+function ToggleOption({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+    return (
+        <label className="flex cursor-pointer items-center gap-2 py-1 font-semibold">
+            <input
+                type="checkbox"
+                checked={checked}
+                onChange={event => onChange(event.target.checked)}
+                className="size-4 accent-foreground"
+            />
+            {label}
+        </label>
+    );
 }

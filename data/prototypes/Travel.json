@@ -1,0 +1,88 @@
+{
+  "Travel": {
+    "Storage": {
+      "512gb": 0.9,
+      "64gb": 0.85,
+      "128gb": 0.71,
+      "32gb": 0.71,
+      "1tb": 0.6,
+      "256gb": 0.88
+    },
+    "CPU": {
+      "celeron": 0.9,
+      "i3": 0.64,
+      "mediatek-mt8183": 0.62,
+      "i7": 0.69,
+      "r5": 0.61,
+      "i5": 0.7,
+      "a-series": 0.61,
+      "r7": 0.6,
+      "pentium": 0.63,
+      "a6": 0.6,
+      "r3": 0.62
+    },
+    "GPU": {
+      "intel-uhd-graphics": 0.9,
+      "integrated": 0.83,
+      "amd-radeon-graphics": 0.75,
+      "intel-uhd-graphics-600": 0.86,
+      "intel-iris-xe-graphics": 0.78,
+      "intel-iris-plus": 0.6,
+      "amd-radeon": 0.61,
+      "intel-hd-graphics": 0.64,
+      "intel-uhd-graphics-620": 0.68,
+      "intel-hd-graphics-400": 0.61,
+      "intel": 0.66,
+      "amd-radeon-r5": 0.6,
+      "intel-hd-graphics-620": 0.61,
+      "intel-hd-graphics-500": 0.72,
+      "intel-hd-graphics-520": 0.6,
+      "intel-uhd-graphics-605": 0.64,
+      "amd-radeon-vega-3": 0.61,
+      "amd-radeon-r4": 0.61
+    },
+    "OS": {
+      "windows": 0.9,
+      "chrome-os": 0.6
+    },
+    "ItemWeight": {
+      "light": 1.0,
+      "-Heavy": 1.0,
+      "-Very-Heavy": 1.0
+    },
+    "Resolution": {
+      "1366x768": 0.9,
+      "1920x1080": 0.83,
+      "3840x2160": 0.6,
+      "1920x1200": 0.61
+    },
+    "RAM": {
+      "16": 0.6,
+      "4": 0.9,
+      "8": 0.67
+    },
+    "Length": {
+      "compact": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "14.0": 0.9,
+      "11.6": 0.68,
+      "13.3": 0.6
+    },
+    "Touchscreen": {
+      "0": 0.9
+    },
+    "Convertible": {
+      "0": 0.9
+    }
+  }
+}

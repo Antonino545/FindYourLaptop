@@ -1,13 +1,9 @@
 import type React from 'react';
-import type { LucideIcon } from 'lucide-react';
-import { ChevronDown, Cpu, HardDrive, Laptop, Monitor, Sliders, Tag, Trash2, Zap } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { getDisplayValue } from '../../lib/displayMaps';
+import { Button } from '../ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import type { FilterOption, NumericFilterOption, WizardFilters } from './types';
-
-interface FilterColor {
-    active: string;
-    inactive: string;
-}
 
 interface AdvancedFiltersPanelProps {
     t: (key: string) => string;
@@ -30,111 +26,40 @@ interface AdvancedFiltersPanelProps {
     featureOptions: FilterOption[];
 }
 
-const colors = {
-    os: {
-        active: 'bg-primary text-background border-primary shadow-[0_0_10px_rgba(203,166,247,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-primary/50 hover:bg-border/80'
-    },
-    ram: {
-        active: 'bg-[#10b981] text-background border-[#10b981] shadow-[0_0_10px_rgba(166,227,161,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#10b981]/50 hover:bg-border/80'
-    },
-    storage: {
-        active: 'bg-[#ec4899] text-background border-[#ec4899] shadow-[0_0_10px_rgba(245,194,231,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#ec4899]/50 hover:bg-border/80'
-    },
-    processor: {
-        active: 'bg-[#f59e0b] text-background border-[#f59e0b] shadow-[0_0_10px_rgba(249,226,175,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#f59e0b]/50 hover:bg-border/80'
-    },
-    gpuType: {
-        active: 'bg-[#3b82f6] text-background border-[#3b82f6] shadow-[0_0_10px_rgba(137,180,250,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#3b82f6]/50 hover:bg-border/80'
-    },
-    graphics: {
-        active: 'bg-[#f97316] text-background border-[#f97316] shadow-[0_0_10px_rgba(250,179,135,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#f97316]/50 hover:bg-border/80'
-    },
-    screen: {
-        active: 'bg-[#0ea5e9] text-background border-[#0ea5e9] shadow-[0_0_10px_rgba(137,220,235,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-[#0ea5e9]/50 hover:bg-border/80'
-    },
-    brand: {
-        active: 'bg-primary/80 text-background border-primary shadow-[0_0_10px_rgba(180,190,254,0.25)] scale-105 font-extrabold',
-        inactive: 'bg-border/40 border-input/45 text-foreground hover:border-primary/50 hover:bg-border/80'
-    }
-} satisfies Record<string, FilterColor>;
-
-interface OptionButtonProps {
-    isActive: boolean;
-    color: FilterColor;
-    onClick: () => void;
-    children: React.ReactNode;
-}
-
-const OptionButton = ({ isActive, color, onClick, children }: OptionButtonProps) => (
-    <button
-        type="button"
-        onClick={onClick}
-        className={`px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all duration-200 cursor-pointer ${
-            isActive ? color.active : color.inactive
-        }`}
-    >
-        {children}
-    </button>
-);
-
-interface FilterRowProps {
-    icon: LucideIcon;
-    iconClassName: string;
+interface FilterSelectProps {
     label: string;
-    children: React.ReactNode;
-    isLast?: boolean;
+    anyLabel: string;
+    value: string;
+    options: { value: string; label: string }[];
+    onSelect: (value: string) => void;
 }
 
-const FilterRow = ({ icon: Icon, iconClassName, label, children, isLast = false }: FilterRowProps) => (
-    <div className={`grid grid-cols-1 md:grid-cols-[160px_1fr] items-start gap-1.5 md:gap-4 ${isLast ? 'pb-2' : 'pb-3 md:pb-4 border-b border-border/40'}`}>
-        <div className={`flex items-center gap-2 font-bold text-xs uppercase tracking-wider md:pt-2 select-none ${iconClassName}`}>
-            <Icon className="w-4 h-4 shrink-0" />
-            <span>{label}</span>
-        </div>
-        <div className="flex flex-wrap gap-2">{children}</div>
-    </div>
-);
+/** Radix reserves the empty string, so "no filter" needs a value of its own */
+const ANY = 'any';
 
-const renderScreenSizeIcon = (value: string, isActive: boolean) => {
-    const colorClass = isActive ? 'border-background bg-background/25' : 'border-[#0ea5e9] bg-[#0ea5e9]/10';
-    const hingeColor = isActive ? 'border-b-background' : 'border-b-[#0ea5e9]';
-
-    if (!value) {
-        return (
-            <div className="flex items-center justify-center shrink-0 relative w-5 h-3 select-none">
-                <div className={`border rounded-[1.5px] w-2.5 h-1.5 absolute top-0 left-0.5 opacity-60 ${colorClass}`} />
-                <div className={`border rounded-[1.5px] w-3 h-2 absolute bottom-0 right-0.5 ${colorClass}`} />
-            </div>
-        );
-    }
-
-    let width = 'w-3.5';
-    let height = 'h-2';
-    if (value === 'compact') {
-        width = 'w-3';
-        height = 'h-1.8';
-    } else if (value === 'large') {
-        width = 'w-4';
-        height = 'h-2.5';
-    } else if (value === 'huge') {
-        width = 'w-4.5';
-        height = 'h-3';
-    }
+const FilterSelect = ({ label, anyLabel, value, options, onSelect }: FilterSelectProps) => {
+    // Values read from the written request may differ in case or not be listed at all
+    const known = options.find(option => option.value.toLowerCase() === value.toLowerCase());
+    const choices = value && !known ? [...options, { value, label: value }] : options;
 
     return (
-        <div className="flex flex-col items-center justify-center shrink-0 select-none">
-            <div className={`border rounded-[2px] ${width} ${height} ${colorClass} transition-all duration-300 relative overflow-hidden`}>
-                {isActive && <div className="absolute top-0 left-0 w-full h-full bg-white/20 skew-x-12 translate-x-1" />}
-            </div>
-            <div className={`h-[1px] w-[calc(100%+4px)] border-b rounded-full ${hingeColor} mt-0.5`} />
-        </div>
+        <label className="min-w-0 space-y-1 text-sm">
+            <span className="block text-muted-foreground">{label}</span>
+            <Select value={known?.value ?? (value || ANY)} onValueChange={next => onSelect(next === ANY ? '' : next)}>
+                <SelectTrigger
+                    aria-label={label}
+                    className={`w-full [&>span]:truncate ${value ? 'border-foreground font-semibold' : ''}`}
+                >
+                    <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="max-h-72">
+                    <SelectItem value={ANY}>{anyLabel}</SelectItem>
+                    {choices.map(option => (
+                        <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </label>
     );
 };
 
@@ -157,157 +82,69 @@ const AdvancedFiltersPanel = ({
     gpuTypeOptions,
     screenSizeOptions,
     featureOptions
-}: AdvancedFiltersPanelProps) => (
-    <div
-        ref={advancedFiltersRef}
-        className={`transition-all duration-300 ease-out transform scroll-mt-6 ${
-            isVisible
-                ? 'opacity-100 translate-y-0 max-h-[1200px]'
-                : 'opacity-0 translate-y-2 max-h-0 overflow-hidden pointer-events-none'
-        }`}
-    >
-        {isVisible && (
-            <div className="border-t border-border/40 pt-6">
+}: AdvancedFiltersPanelProps) => {
+    if (!isVisible) return null;
+
+    const translated = (options: FilterOption[]) =>
+        options.map(option => ({ value: option.value, label: t(option.label) }));
+
+    const selects: (Pick<FilterSelectProps, 'label' | 'options'> & { key: Exclude<keyof WizardFilters, 'budget'> })[] = [
+        {
+            key: 'os',
+            label: t('osLabel'),
+            options: osOptions.map(option => ({ value: option.value, label: getDisplayValue('os', option.value, t) }))
+        },
+        {
+            key: 'ram',
+            label: 'RAM',
+            options: ramOptions.map(option => ({ value: option.value.toString(), label: option.label }))
+        },
+        { key: 'storage', label: t('storage'), options: storageOptions },
+        { key: 'processor', label: t('processorLabel'), options: processorOptions },
+        { key: 'gpuType', label: 'GPU', options: translated(gpuTypeOptions) },
+        { key: 'graphics', label: t('graphicsLabel'), options: graphicsOptions },
+        { key: 'screenSize', label: t('screen'), options: translated(screenSizeOptions) },
+        { key: 'feature', label: t('specialFeaturesLabel'), options: translated(featureOptions) },
+        { key: 'brand', label: t('brandLabel'), options: brandOptions }
+    ];
+
+    const activeCount = selects.filter(({ key }) => filters[key]).length;
+
+    return (
+        <div ref={advancedFiltersRef} className="border-t">
+            <div className="flex items-center justify-between gap-4">
                 <button
                     type="button"
+                    aria-expanded={showAdvancedSpecs}
                     onClick={() => setShowAdvancedSpecs(!showAdvancedSpecs)}
-                    className="w-full flex items-center justify-between p-3.5 bg-background/40 hover:bg-background/75 border border-border/80 rounded-2xl text-xs sm:text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
+                    className="flex flex-1 items-center gap-2 py-3.5 text-left font-semibold transition-colors hover:text-primary"
                 >
-                    <div className="flex items-center gap-2">
-                        <Sliders className="w-4 h-4 text-primary" />
-                        <span>{t('advancedFilters')} ({t('optional') || 'Opzionale'})</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <ChevronDown className={`w-4 h-4 text-primary transition-transform duration-300 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
-                    </div>
+                    {t('advancedFilters')}{activeCount > 0 && ` (${activeCount})`}
+                    <ChevronDown className={`size-4 transition-transform duration-200 ${showAdvancedSpecs ? 'rotate-180' : ''}`} />
                 </button>
-
-                {showAdvancedSpecs && (
-                    <div className="mt-3.5 p-3.5 sm:p-5 bg-background/25 border border-border/60 rounded-2xl animate-slide-in">
-                        <div className="space-y-3.5 md:space-y-5 bg-background/30 border border-border/85 p-3.5 md:p-6 rounded-2xl max-h-[220px] md:max-h-[420px] overflow-y-auto pr-2 md:pr-3 scrollbar-custom border-t-white/3 border-l-white/3">
-                            <FilterRow icon={Laptop} iconClassName="text-primary" label={t('osLabel')}>
-                                <OptionButton isActive={filters.os === ''} color={colors.os} onClick={() => handleFilterChange('os', '')}>
-                                    {t('osAll')}
-                                </OptionButton>
-                                {osOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.os === option.value} color={colors.os} onClick={() => handleFilterChange('os', option.value)}>
-                                        {getDisplayValue('os', option.value, t)}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Zap} iconClassName="text-[#10b981]" label="RAM">
-                                <OptionButton isActive={filters.ram === ''} color={colors.ram} onClick={() => handleFilterChange('ram', '')}>
-                                    {t('ramAll')}
-                                </OptionButton>
-                                {ramOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.ram === option.value.toString()} color={colors.ram} onClick={() => handleFilterChange('ram', option.value.toString())}>
-                                        {option.label}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={HardDrive} iconClassName="text-[#ec4899]" label={t('storage')}>
-                                <OptionButton isActive={filters.storage === ''} color={colors.storage} onClick={() => handleFilterChange('storage', '')}>
-                                    {t('storageAll')}
-                                </OptionButton>
-                                {storageOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.storage === option.value} color={colors.storage} onClick={() => handleFilterChange('storage', option.value)}>
-                                        {option.label}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Cpu} iconClassName="text-[#f59e0b]" label={t('processorLabel')}>
-                                <OptionButton isActive={filters.processor === ''} color={colors.processor} onClick={() => handleFilterChange('processor', '')}>
-                                    {t('processorAll') || 'Tutti'}
-                                </OptionButton>
-                                {processorOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.processor === option.value} color={colors.processor} onClick={() => handleFilterChange('processor', option.value)}>
-                                        {option.label}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Cpu} iconClassName="text-[#3b82f6]" label="GPU">
-                                <OptionButton isActive={filters.gpuType === ''} color={colors.gpuType} onClick={() => handleFilterChange('gpuType', '')}>
-                                    {t('gpuAll')}
-                                </OptionButton>
-                                {gpuTypeOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.gpuType === option.value} color={colors.gpuType} onClick={() => handleFilterChange('gpuType', option.value)}>
-                                        {t(option.label)}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Sliders} iconClassName="text-[#f97316]" label={t('graphicsLabel') || 'Brand GPU'}>
-                                <OptionButton isActive={filters.graphics === ''} color={colors.graphics} onClick={() => handleFilterChange('graphics', '')}>
-                                    {t('gpuAll') || 'Qualsiasi GPU'}
-                                </OptionButton>
-                                {graphicsOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.graphics === option.value} color={colors.graphics} onClick={() => handleFilterChange('graphics', option.value)}>
-                                        {option.label}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Monitor} iconClassName="text-[#0ea5e9]" label={t('screen')}>
-                                <OptionButton isActive={filters.screenSize === ''} color={colors.screen} onClick={() => handleFilterChange('screenSize', '')}>
-                                    <div className="flex items-center gap-1.5">
-                                        {renderScreenSizeIcon('', filters.screenSize === '')}
-                                        <span>{t('screenSizeAll')}</span>
-                                    </div>
-                                </OptionButton>
-                                {screenSizeOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.screenSize === option.value} color={colors.screen} onClick={() => handleFilterChange('screenSize', option.value)}>
-                                        <div className="flex items-center gap-1.5">
-                                            {renderScreenSizeIcon(option.value, filters.screenSize === option.value)}
-                                            <span>{t(option.label)}</span>
-                                        </div>
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Sliders} iconClassName="text-[#f97316]" label={t('specialFeaturesLabel')}>
-                                <OptionButton isActive={filters.feature === ''} color={colors.graphics} onClick={() => handleFilterChange('feature', '')}>
-                                    {t('specialFeaturesAll')}
-                                </OptionButton>
-                                {featureOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.feature === option.value} color={colors.graphics} onClick={() => handleFilterChange('feature', option.value)}>
-                                        {t(option.label)}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-
-                            <FilterRow icon={Tag} iconClassName="text-primary" label={t('brandLabel')} isLast>
-                                <OptionButton isActive={filters.brand === ''} color={colors.brand} onClick={() => handleFilterChange('brand', '')}>
-                                    {t('brandAll')}
-                                </OptionButton>
-                                {brandOptions.map((option) => (
-                                    <OptionButton key={option.value} isActive={filters.brand === option.value} color={colors.brand} onClick={() => handleFilterChange('brand', option.value)}>
-                                        {option.label}
-                                    </OptionButton>
-                                ))}
-                            </FilterRow>
-                        </div>
-
-                        {hasActiveSpecs && (
-                            <div className="mt-3 flex justify-end">
-                                <button
-                                    type="button"
-                                    onClick={resetSpecs}
-                                    className="text-[#ef4444] hover:underline font-bold text-xs flex items-center gap-1.5 cursor-pointer bg-transparent border-0"
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                    {t('resetFilters')}
-                                </button>
-                            </div>
-                        )}
-                    </div>
+                {hasActiveSpecs && (
+                    <Button variant="link" size="inline" onClick={resetSpecs}>
+                        {t('resetFilters')}
+                    </Button>
                 )}
             </div>
-        )}
-    </div>
-);
+
+            {showAdvancedSpecs && (
+                <div className="grid grid-cols-2 gap-x-4 gap-y-3 pb-5 animate-in fade-in duration-200 md:grid-cols-3 lg:grid-cols-5">
+                    {selects.map(({ key, label, options }) => (
+                        <FilterSelect
+                            key={key}
+                            label={label}
+                            options={options}
+                            anyLabel={t('anyOption')}
+                            value={filters[key] ?? ''}
+                            onSelect={value => handleFilterChange(key, value)}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
 
 export default AdvancedFiltersPanel;

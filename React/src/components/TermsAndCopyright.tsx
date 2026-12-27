@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "../context/LanguageContext";
-import { FileText, Shield, Cookie, Mail, X, Info } from 'lucide-react';
 
 interface TermsAndCopyrightModalProps {
     isOpen: boolean;
@@ -18,18 +18,13 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
 }) => {
     const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState<TabType>(defaultTab);
+    const [openedWith, setOpenedWith] = useState<{ isOpen: boolean; tab: TabType }>({ isOpen, tab: defaultTab });
 
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = "hidden";
-            setActiveTab(defaultTab);
-        } else {
-            document.body.style.overflow = "";
-        }
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [isOpen, defaultTab]);
+    // Every opening starts from the tab that was requested
+    if (openedWith.isOpen !== isOpen || openedWith.tab !== defaultTab) {
+        setOpenedWith({ isOpen, tab: defaultTab });
+        setActiveTab(defaultTab);
+    }
 
     if (!isOpen) return null;
 
@@ -55,7 +50,7 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
                     parts.push(trimmed.substring(cursor, match.index));
                 }
                 parts.push(
-                    <strong key={match.index} className="font-bold text-primary">
+                    <strong key={match.index} className="font-semibold text-foreground">
                         {match[1]}
                     </strong>
                 );
@@ -68,223 +63,96 @@ const TermsAndCopyrightModal: React.FC<TermsAndCopyrightModalProps> = ({
 
             if (isListItem) {
                 return (
-                    <li key={index} className="ml-6 list-disc text-sm text-muted-foreground mb-2 leading-relaxed">
+                    <li key={index} className="ml-5 list-disc">
                         {parts}
                     </li>
                 );
             }
 
             if (trimmed === '') {
-                return <div key={index} className="h-3" />;
+                return null;
             }
 
             return (
-                <p key={index} className="text-sm leading-relaxed text-muted-foreground mb-3">
+                <p key={index}>
                     {parts}
                 </p>
             );
         });
     };
 
-    const tabsList = [
-        { id: 'about' as TabType, label: t('termsTabAbout') || 'Chi Siamo', icon: Info },
-        { id: 'terms' as TabType, label: t('termsTabTerms') || 'Terms', icon: FileText },
-        { id: 'privacy' as TabType, label: t('termsTabPrivacy') || 'Privacy', icon: Shield },
-        { id: 'cookies' as TabType, label: t('termsTabCookies') || 'Cookies', icon: Cookie },
-        { id: 'contact' as TabType, label: t('termsTabContact') || 'Contacts', icon: Mail },
-    ];
-
-    const renderTabContent = () => {
-        switch (activeTab) {
-            case 'about':
-                return (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                            🎓 {t('termsAboutTitle')}
-                        </h2>
-                        <div className="text-sm leading-relaxed text-muted-foreground">
-                            {renderMarkdown(t('termsAboutText') || '')}
-                        </div>
-                    </div>
-                );
-            case 'terms':
-                return (
-                    <div className="space-y-6">
-                        <div>
-                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                                📊 {t('termsDataOriginTitle')}
-                            </h2>
-                            <div className="text-sm leading-relaxed text-muted-foreground">
-                                {renderMarkdown(t('termsDataOriginText'))}
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                                ⚖️ {t('termsCopyrightTitle')}
-                            </h2>
-                            <div className="text-sm leading-relaxed text-muted-foreground">
-                                {renderMarkdown(t('termsCopyrightText'))}
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                                ⚠️ {t('termsLiabilityTitle')}
-                            </h2>
-                            <div className="text-sm leading-relaxed text-muted-foreground">
-                                {renderMarkdown(t('termsLiabilityText'))}
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                                🏷️ {t('termsTrademarksTitle')}
-                            </h2>
-                            <div className="text-sm leading-relaxed text-muted-foreground">
-                                {renderMarkdown(t('termsTrademarksText'))}
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                                🏛️ {t('termsLawTitle')}
-                            </h2>
-                            <div className="text-sm leading-relaxed text-muted-foreground">
-                                {renderMarkdown(t('termsLawText'))}
-                            </div>
-                        </div>
-                    </div>
-                );
-            case 'privacy':
-                return (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                            🛡️ {t('termsPrivacyTitle')}
-                        </h2>
-                        <div className="text-sm leading-relaxed text-muted-foreground">
-                            {renderMarkdown(t('termsPrivacyText'))}
-                        </div>
-                    </div>
-                );
-            case 'cookies':
-                return (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                            🍪 {t('termsTabCookies')}
-                        </h2>
-                        <div className="text-sm leading-relaxed text-muted-foreground">
-                            {renderMarkdown(t('termsCookieText') || '')}
-                        </div>
-                    </div>
-                );
-            case 'contact':
-                return (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-bold text-[#ec4899] mb-2 flex items-center gap-2">
-                            ✉️ {t('termsTabContact')}
-                        </h2>
-                        <div className="text-sm leading-relaxed text-muted-foreground">
-                            {renderMarkdown(t('termsContactText') || '')}
-                        </div>
-                    </div>
-                );
-            default:
-                return null;
+    const tabs: { id: TabType; label: string; sections: { heading: string; text: string }[] }[] = [
+        {
+            id: 'about',
+            label: t('termsTabAbout'),
+            sections: [{ heading: t('termsAboutTitle'), text: t('termsAboutText') }]
+        },
+        {
+            id: 'terms',
+            label: t('termsTabTerms'),
+            sections: [
+                { heading: t('termsDataOriginTitle'), text: t('termsDataOriginText') },
+                { heading: t('termsCopyrightTitle'), text: t('termsCopyrightText') },
+                { heading: t('termsLiabilityTitle'), text: t('termsLiabilityText') },
+                { heading: t('termsTrademarksTitle'), text: t('termsTrademarksText') },
+                { heading: t('termsLawTitle'), text: t('termsLawText') }
+            ]
+        },
+        {
+            id: 'privacy',
+            label: t('termsTabPrivacy'),
+            sections: [{ heading: t('termsPrivacyTitle'), text: t('termsPrivacyText') }]
+        },
+        {
+            id: 'cookies',
+            label: t('termsTabCookies'),
+            sections: [{ heading: t('termsTabCookies'), text: t('termsCookieText') }]
+        },
+        {
+            id: 'contact',
+            label: t('termsTabContact'),
+            sections: [{ heading: t('termsTabContact'), text: t('termsContactText') }]
         }
-    };
+    ];
+    const sections = tabs.find(tab => tab.id === activeTab)?.sections ?? [];
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-background/80 backdrop-blur-md transition-all duration-300 animate-in fade-in">
-            <div className="bg-background/95 border border-border rounded-2xl shadow-2xl w-full max-w-4xl mx-auto relative flex flex-col md:flex-row h-[90vh] md:h-[75vh] overflow-hidden animate-in zoom-in-95 duration-200">
-                
-                {/* Close Button */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-4 right-4 text-muted-foreground hover:text-primary text-2xl font-bold transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-border/50 z-10"
-                    aria-label={t('termsClose')}
-                >
-                    <X className="w-5 h-5" />
-                </button>
-
-                {/* Sidebar Navigation - Desktop */}
-                <div className="hidden md:flex flex-col w-64 bg-background/40 border-r border-border p-5 shrink-0 pt-16">
-                    <h2 className="text-primary text-xs font-bold uppercase tracking-wider mb-6 px-3">
-                        {t('title') || 'FindYourLaptop'}
-                    </h2>
-                    <nav className="space-y-1">
-                        {tabsList.map(tab => {
-                            const Icon = tab.icon;
-                            const isActive = activeTab === tab.id;
-                            return (
-                                <button
-                                    key={tab.id}
-                                    onClick={() => setActiveTab(tab.id)}
-                                    className={`w-full flex items-center space-x-3 px-3 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                                        isActive
-                                            ? 'bg-gradient-to-r from-primary/15 to-[#3b82f6]/5 text-primary border-l-4 border-primary'
-                                            : 'text-muted-foreground hover:text-foreground hover:bg-border/40 border-l-4 border-transparent'
-                                    }`}
-                                >
-                                    <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
-                                    <span>{tab.label}</span>
-                                </button>
-                            );
-                        })}
-                    </nav>
+        <Dialog
+            title={t('title')}
+            closeLabel={t('termsClose')}
+            onClose={onClose}
+            className="h-[92dvh] max-w-4xl sm:h-[75vh]"
+            bodyClassName="flex flex-col overflow-hidden p-0 sm:p-0 md:flex-row"
+            footer={
+                <div className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-muted-foreground">{t('termsLastUpdate')}</span>
+                    <Button variant="outline" onClick={onClose}>{t('close')}</Button>
                 </div>
+            }
+        >
+            <nav className="scrollbar-none flex shrink-0 overflow-x-auto border-b px-3 md:w-56 md:flex-col md:border-r md:border-b-0 md:p-3">
+                {tabs.map(tab => (
+                    <button
+                        key={tab.id}
+                        type="button"
+                        aria-current={activeTab === tab.id ? 'page' : undefined}
+                        onClick={() => setActiveTab(tab.id)}
+                        className="shrink-0 border-b-2 border-transparent px-3 py-3 text-left text-sm whitespace-nowrap text-muted-foreground -outline-offset-2! transition-colors hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground md:rounded-md md:border-b-0 md:py-2 md:whitespace-normal md:aria-[current=page]:bg-muted"
+                    >
+                        {tab.label}
+                    </button>
+                ))}
+            </nav>
 
-                {/* Horizontal navigation - Mobile */}
-                <div className="md:hidden flex overflow-x-auto border-b border-border bg-background/20 p-2 pt-12 shrink-0 scrollbar-none space-x-1">
-                    {tabsList.map(tab => {
-                        const Icon = tab.icon;
-                        const isActive = activeTab === tab.id;
-                        return (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
-                                    isActive
-                                        ? 'bg-primary text-popover shadow-md'
-                                        : 'bg-border/50 text-muted-foreground hover:text-foreground'
-                                }`}
-                            >
-                                <Icon className="w-3.5 h-3.5" />
-                                <span>{tab.label}</span>
-                            </button>
-                        );
-                    })}
-                </div>
-
-                {/* Main Content Area */}
-                <div className="flex-1 flex flex-col min-h-0 bg-transparent">
-                    {/* Header */}
-                    <div className="p-6 md:p-8 border-b border-border/50 pb-4 hidden md:block">
-                        <h1 className="text-2xl font-extrabold text-primary">
-                            {tabsList.find(t => t.id === activeTab)?.label}
-                        </h1>
-                    </div>
-
-                    {/* Scrollable text content */}
-                    <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-                        {renderTabContent()}
-                    </div>
-
-                    {/* Footer */}
-                    <div className="p-4 md:px-8 border-t border-border/50 flex items-center justify-between shrink-0 bg-background/10">
-                        <span className="text-muted-foreground text-xs font-medium">
-                            {t('termsLastUpdate')}
-                        </span>
-                        <Button
-                            variant="default"
-                            size="sm"
-                            onClick={onClose}
-                            className="bg-primary hover:bg-primary text-background font-bold px-6 py-2 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
-                        >
-                            {t('close') || 'Close'}
-                        </Button>
-                    </div>
-
-                </div>
-
+            <div key={activeTab} className="min-h-0 flex-1 space-y-8 overflow-y-auto p-5 sm:p-8">
+                {sections.map(({ heading, text }) => (
+                    <section key={heading} className="max-w-prose">
+                        <h3 className="text-lg font-semibold">{heading}</h3>
+                        <div className="mt-2 space-y-3 text-muted-foreground">{renderMarkdown(text)}</div>
+                    </section>
+                ))}
             </div>
-        </div>
+        </Dialog>
     );
 };
 

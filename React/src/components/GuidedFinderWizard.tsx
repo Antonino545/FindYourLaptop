@@ -37,7 +37,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     const [showAdvancedSpecs, setShowAdvancedSpecs] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const advancedFiltersRef = useRef<HTMLDivElement>(null);
-    const [placeholderIndex, setPlaceholderIndex] = useState(0);
     const [liveCount, setLiveCount] = useState<number | null>(null);
     const [isCounting, setIsCounting] = useState(false);
 
@@ -122,6 +121,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     const handleRemoveFilter = (filterType: string, value: string) => {
         if (filterType === 'budgetMax') {
             handleBudgetChange('max', '3000');
+            handleBudgetChange('tierFrom', '0');
             const newQuery = stripBudgetFromQuery(semanticQuery);
             setSemanticQuery(newQuery);
         } else {
@@ -141,16 +141,6 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     const isCtaVisible = (searchMode === 'semantic' && semanticQuery.trim().length >= 10)
         || (searchMode === 'classic' && selectedCategories.primary !== null)
         || showAdvancedSpecs;
-
-    useEffect(() => {
-        if (searchMode !== 'semantic') return;
-
-        const interval = setInterval(() => {
-            setPlaceholderIndex((previous) => (previous + 1) % 3);
-        }, 3000);
-
-        return () => clearInterval(interval);
-    }, [searchMode]);
 
     useEffect(() => {
         if (!isProgressiveVisible) {
@@ -210,6 +200,13 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key !== 'Enter') return;
 
+            // Enter is a page-wide search shortcut, but it must keep its native
+            // meaning on other controls, in the feedback form and inside dialogs.
+            const target = event.target as HTMLElement | null;
+            if (target !== textareaRef.current && target?.closest?.('button, a, select, summary, textarea, input:not([type="range"]), [role="dialog"], [role="listbox"]')) {
+                return;
+            }
+
             if (document.activeElement?.tagName === 'TEXTAREA' && event.shiftKey) {
                 return;
             }
@@ -228,22 +225,14 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         const textarea = textareaRef.current;
         if (!textarea) return;
 
-        if (!semanticQuery) {
-            textarea.style.height = '40px';
-            textarea.style.overflowY = 'hidden';
-            return;
-        }
-
         textarea.style.height = 'auto';
-        const scrollHeight = textarea.scrollHeight;
-        const nextHeight = scrollHeight <= 44 ? 40 : Math.min(scrollHeight + 4, 180);
-        textarea.style.height = `${nextHeight}px`;
+        if (!semanticQuery) return;
 
+        const { scrollHeight } = textarea;
+        textarea.style.height = `${Math.min(scrollHeight, 180)}px`;
+        textarea.style.overflowY = scrollHeight > 180 ? 'auto' : 'hidden';
         if (scrollHeight > 180) {
-            textarea.style.overflowY = 'auto';
-            textarea.scrollTop = textarea.scrollHeight;
-        } else {
-            textarea.style.overflowY = 'hidden';
+            textarea.scrollTop = scrollHeight;
         }
     }, [semanticQuery]);
 
@@ -260,6 +249,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         const detectedBudget = detectBudgetFilter(semanticQuery);
         if (detectedBudget !== null && detectedBudget !== filters.budget.max) {
             handleBudgetChange('max', detectedBudget.toString());
+            handleBudgetChange('tierFrom', '0');
         } else if (detectedBudget === null && !semanticQuery.trim() && filters.budget.max !== 3000) {
             handleBudgetChange('max', '3000');
         }
@@ -283,7 +273,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         const timer = setTimeout(() => {
             advancedFiltersRef.current?.scrollIntoView({
                 behavior: 'smooth',
-                block: 'start'
+                block: 'nearest'
             });
         }, 150);
 
@@ -314,6 +304,7 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         handleFilterChange('feature', '');
         handleBudgetChange('min', '1');
         handleBudgetChange('max', '3000');
+        handleBudgetChange('tierFrom', '0');
         setSemanticQuery(query);
         setTimeout(() => {
             handleSearchSubmit();
@@ -329,81 +320,64 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         || filters.screenSize !== ''
         || filters.feature !== '';
 
-
-
     return (
-        <div className="w-full max-w-xl md:max-w-3xl lg:max-w-4xl mx-auto py-8 sm:py-8 mobile:py-4 px-4 min-h-screen md:min-h-0 flex flex-col justify-start">
-            <div className="flex flex-col gap-6 relative w-full">
-                <SearchModeSection
-                    language={language}
-                    t={t}
-                    searchMode={searchMode}
-                    setSearchMode={setSearchMode}
-                    semanticQuery={semanticQuery}
-                    setSemanticQuery={setSemanticQuery}
-                    placeholderIndex={placeholderIndex}
-                    textareaRef={textareaRef}
-                    selectedCategories={selectedCategories}
-                    handleCategorySelect={handleCategorySelect}
-                    detectedTags={activeTags}
-                    onRemoveTag={handleRemoveTag}
-                    onAddTag={handleAddTag}
-                    onSubmit={handleSearchSubmit}
-                    activeFilters={activeFilters}
-                    onRemoveFilter={handleRemoveFilter}
-                    onSelectSuggestion={handleSelectSuggestion}
-                />
+        <div className="flex flex-col gap-8 pb-10">
+            <SearchModeSection
+                language={language}
+                t={t}
+                searchMode={searchMode}
+                setSearchMode={setSearchMode}
+                semanticQuery={semanticQuery}
+                setSemanticQuery={setSemanticQuery}
+                textareaRef={textareaRef}
+                selectedCategories={selectedCategories}
+                handleCategorySelect={handleCategorySelect}
+                detectedTags={activeTags}
+                onRemoveTag={handleRemoveTag}
+                onAddTag={handleAddTag}
+                onSubmit={handleSearchSubmit}
+                onSelectSuggestion={handleSelectSuggestion}
+                activeFilters={activeFilters}
+                onRemoveFilter={handleRemoveFilter}
+            />
 
-                <div
-                    className={`transition-all duration-300 ease-out transform ${
-                        isBudgetVisible
-                            ? 'opacity-100 translate-y-0 max-h-[300px] mt-6'
-                            : 'opacity-0 translate-y-2 max-h-0 overflow-hidden pointer-events-none mt-0'
-                    }`}
-                >
-                    {isBudgetVisible && (
-                        <div className="border-t border-border/40 pt-6">
-                            <BudgetSelector
-                                filters={filters}
-                                handleBudgetChange={handleBudgetChange}
-                            />
-                        </div>
-                    )}
+            {isBudgetVisible && (
+                <div className="rounded-lg border bg-card px-4 sm:px-6">
+                    <BudgetSelector filters={filters} handleBudgetChange={handleBudgetChange} />
+                    <AdvancedFiltersPanel
+                        t={t}
+                        isVisible={isBudgetVisible}
+                        showAdvancedSpecs={showAdvancedSpecs}
+                        setShowAdvancedSpecs={setShowAdvancedSpecs}
+                        advancedFiltersRef={advancedFiltersRef}
+                        filters={filters}
+                        handleFilterChange={handleFilterChange}
+                        hasActiveSpecs={hasActiveSpecs}
+                        resetSpecs={resetSpecs}
+                        osOptions={osOptions}
+                        ramOptions={ramOptions}
+                        storageOptions={storageOptions}
+                        processorOptions={processorOptions}
+                        graphicsOptions={graphicsOptions}
+                        brandOptions={brandOptions}
+                        gpuTypeOptions={gpuTypeOptions}
+                        screenSizeOptions={screenSizeOptions}
+                        featureOptions={featureOptions}
+                    />
                 </div>
+            )}
 
-                <AdvancedFiltersPanel
-                    t={t}
-                    isVisible={isBudgetVisible}
-                    showAdvancedSpecs={showAdvancedSpecs}
-                    setShowAdvancedSpecs={setShowAdvancedSpecs}
-                    advancedFiltersRef={advancedFiltersRef}
-                    filters={filters}
-                    handleFilterChange={handleFilterChange}
-                    hasActiveSpecs={hasActiveSpecs}
-                    resetSpecs={resetSpecs}
-                    osOptions={osOptions}
-                    ramOptions={ramOptions}
-                    storageOptions={storageOptions}
-                    processorOptions={processorOptions}
-                    graphicsOptions={graphicsOptions}
-                    brandOptions={brandOptions}
-                    gpuTypeOptions={gpuTypeOptions}
-                    screenSizeOptions={screenSizeOptions}
-                    featureOptions={featureOptions}
-                />
-
-                <SearchCta
-                    t={t}
-                    language={language}
-                    isVisible={isCtaVisible}
-                    liveCount={liveCount}
-                    isCounting={isCounting}
-                    loading={loading}
-                    resetSpecs={resetSpecs}
-                    triggerSearch={handleSearchSubmit}
-                    hasSearched={hasSearched}
-                />
-            </div>
+            <SearchCta
+                t={t}
+                language={language}
+                isVisible={isCtaVisible}
+                liveCount={liveCount}
+                isCounting={isCounting}
+                loading={loading}
+                resetSpecs={resetSpecs}
+                triggerSearch={handleSearchSubmit}
+                hasSearched={hasSearched}
+            />
         </div>
     );
 };

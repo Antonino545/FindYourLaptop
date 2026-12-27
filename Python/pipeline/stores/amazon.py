@@ -120,7 +120,7 @@ def _parse_details_json(raw) -> dict:
 
 
 def _parse_weight_pounds(raw) -> float:
-    """Extract weight from a string like '4.5 Pounds' or '72 Ounces'. Returns 0.0 on failure."""
+    """Extract weight in pounds from a string like '4.5 Pounds', '72 Ounces' or '1.8 Kilograms'. Returns 0.0 on failure."""
     if pd.isna(raw):
         return 0.0
     s = str(raw).lower().strip()
@@ -128,7 +128,13 @@ def _parse_weight_pounds(raw) -> float:
     if not m:
         return 0.0
     val = float(m.group(1))
-    return val / 16.0 if ("ounce" in s or "oz" in s) else val
+    if "ounce" in s or "oz" in s:
+        return val / 16.0
+    if "kilogram" in s or "kg" in s:
+        return val * 2.20462
+    if "gram" in s:
+        return val * 0.00220462
+    return val
 
 
 def _parse_dimensions_cm(dim_str) -> tuple[float, float, float]:
@@ -259,7 +265,7 @@ def _write_to_db(df: pd.DataFrame, db_path: str) -> None:
 
 def _extract_screen_size_ingest(row) -> float:
     val = pd.to_numeric(row.get("ScreenSize"), errors="coerce")
-    if pd.notna(val) and val > 0.0:
+    if pd.notna(val) and 7.0 <= val <= 22.0:
         return float(val)
     pattern = r'\b(1[0-9](?:\.[0-9]+)?)\s*(?:-inch|inch|inches|in\b|\"|\'\'|”|“|fhd|hd|uhd|ips|oled|display|screen|lcd|led)'
     for col in ("Title", "Description"):

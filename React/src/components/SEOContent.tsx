@@ -1,14 +1,13 @@
 import React, { useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 const seoData: Record<string, {
   title: string;
-  subtitle: string;
   faqs: { q: string; a: string }[];
 }> = {
   it: {
-    title: "Domande Frequenti",
-    subtitle: "Tutto quello che c'è da sapere sulla scelta del laptop ideale con l'IA",
+    title: "Domande frequenti",
     faqs: [
       {
         q: "Come funziona la ricerca di portatili basata su IA?",
@@ -29,8 +28,7 @@ const seoData: Record<string, {
     ]
   },
   en: {
-    title: "Frequently Asked Questions",
-    subtitle: "Everything you need to know about finding your ideal laptop with AI",
+    title: "Frequently asked questions",
     faqs: [
       {
         q: "How does AI-based laptop search work?",
@@ -51,8 +49,7 @@ const seoData: Record<string, {
     ]
   },
   es: {
-    title: "Preguntas Frecuentes",
-    subtitle: "Todo lo que necesitas saber para encontrar tu portátil ideal con IA",
+    title: "Preguntas frecuentes",
     faqs: [
       {
         q: "¿Cómo funciona la búsqueda de portátiles con IA?",
@@ -60,7 +57,7 @@ const seoData: Record<string, {
       },
       {
         q: "¿Cuánta memoria RAM se recomienda para mí?",
-        a: "Para uso diario (navegar, oficina, ver películas), 8 GB di RAM es óptimo. Si trabajas en programación, edición de video o juegos, recomendamos 16 GB o más para evitar lentitud."
+        a: "Para uso diario (navegar, oficina, ver películas), 8 GB de RAM es óptimo. Si trabajas en programación, edición de video o juegos, recomendamos 16 GB o más para evitar lentitud."
       },
       {
         q: "¿Necesito una tarjeta gráfica dedicada (GPU)?",
@@ -73,8 +70,7 @@ const seoData: Record<string, {
     ]
   },
   fr: {
-    title: "Foire Aux Questions",
-    subtitle: "Tout savoir pour trouver l'ordinateur portable idéal grâce à l'IA",
+    title: "Foire aux questions",
     faqs: [
       {
         q: "Comment fonctionne la recherche d'ordinateur portable par IA?",
@@ -95,8 +91,7 @@ const seoData: Record<string, {
     ]
   },
   de: {
-    title: "Häufig Gestellte Fragen",
-    subtitle: "Alles, was Sie über die Suche nach Ihrem idealen Laptop mit KI wissen müssen",
+    title: "Häufig gestellte Fragen",
     faqs: [
       {
         q: "Wie funktioniert die KI-gestützte Laptop-Suche?",
@@ -141,31 +136,22 @@ const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
   };
 
   return (
-    <details 
-      open={isRendered} 
-      className="group py-3 sm:py-4 transition-all duration-300"
-    >
-      <summary 
+    <details open={isRendered}>
+      <summary
         onClick={handleToggle}
-        className="flex items-start justify-between text-xs sm:text-base font-semibold text-foreground hover:text-[#3b82f6] cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden transition-colors duration-300 py-1.5 focus:outline-none focus:text-[#3b82f6]"
+        className="flex list-none items-start justify-between gap-6 py-4 font-semibold transition-colors hover:text-primary [&::-webkit-details-marker]:hidden"
       >
-        <span className="pr-4 leading-snug font-semibold">{q}</span>
-        <span className={`shrink-0 text-muted-foreground transition-transform duration-300 pt-0.5 ${isOpen ? 'rotate-180' : ''}`}>
-          <svg className="w-4 h-4 sm:w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-          </svg>
-        </span>
+        {q}
+        <ChevronDown className={`mt-1 size-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </summary>
-      <div 
+      <div
         onTransitionEnd={handleTransitionEnd}
-        className={`grid transition-all duration-300 ease-in-out ${
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ${
           isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
       >
         <div className="overflow-hidden">
-          <p className="mt-2 text-muted-foreground leading-relaxed text-[11px] sm:text-sm pl-1 pr-6 pb-2">
-            {a}
-          </p>
+          <p className="max-w-prose pb-5 text-muted-foreground">{a}</p>
         </div>
       </div>
     </details>
@@ -212,17 +198,9 @@ const SEOContent: React.FC = () => {
   }, [data]);
 
   return (
-    <section className="mt-12 mb-6 sm:mb-8 px-4 sm:px-6 max-w-3xl mx-auto transition-all duration-300">
-      <div className="text-center mb-6 sm:mb-8">
-        <h2 className="text-lg sm:text-2xl font-extrabold text-primary tracking-wide uppercase mb-2">
-          {data.title}
-        </h2>
-        <p className="text-muted-foreground text-[11px] sm:text-sm">
-          {data.subtitle}
-        </p>
-      </div>
-
-      <div className="border-t border-border/80 divide-y divide-border/80">
+    <section className="mt-12 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-20">
+      <h2 className="type-wide text-2xl font-bold">{data.title}</h2>
+      <div className="-mt-4 divide-y">
         {data.faqs.map((faq, index) => (
           <FaqItem key={index} q={faq.q} a={faq.a} />
         ))}

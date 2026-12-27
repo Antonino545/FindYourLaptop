@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Button } from '../ui/button';
 import { toSupportedLanguage } from './constants';
 
 interface SearchCtaProps {
@@ -22,19 +22,19 @@ const countingLabel = {
 };
 
 const initialSearchLabel = {
-    it: 'Cerca portatili →',
-    en: 'Search laptops →',
-    es: 'Buscar portátiles →',
-    fr: 'Rechercher des ordinateurs →',
-    de: 'Laptops suchen →'
+    it: 'Cerca portatili',
+    en: 'Search laptops',
+    es: 'Buscar portátiles',
+    fr: 'Rechercher des ordinateurs',
+    de: 'Laptops suchen'
 };
 
 const refineLabel = {
-    it: 'Perfeziona i risultati →',
-    en: 'Refine results →',
-    es: 'Refinar resultados →',
-    fr: 'Affiner les résultats →',
-    de: 'Ergebnisse verfeinern →'
+    it: 'Perfeziona i risultati',
+    en: 'Refine results',
+    es: 'Refinar resultados',
+    fr: 'Affiner les résultats',
+    de: 'Ergebnisse verfeinern'
 };
 
 const SearchCta = ({
@@ -48,48 +48,31 @@ const SearchCta = ({
     triggerSearch,
     hasSearched = false
 }: SearchCtaProps) => {
+    if (!isVisible) return null;
+
     const supportedLanguage = toSupportedLanguage(language);
+    const label = hasSearched ? refineLabel : initialSearchLabel;
 
     return (
-        <div
-            className={`transition-all duration-300 ease-out transform ${
-                isVisible
-                    ? 'opacity-100 translate-y-0 mt-6'
-                    : 'opacity-0 translate-y-2 pointer-events-none h-0 overflow-hidden'
-            } sticky bottom-4 left-0 right-0 w-full z-40 md:relative md:bottom-auto md:z-auto space-y-4`}
-        >
-            {isVisible && (
-                <>
-                    {liveCount === 0 && (
-                        <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-2xl text-[#ef4444] text-xs sm:text-sm font-bold text-center w-full animate-fade-in select-none">
-                            <p>{t('empty_results_wizard')}</p>
-                            <button
-                                type="button"
-                                onClick={resetSpecs}
-                                className="mt-2 text-xs text-white underline hover:no-underline font-extrabold cursor-pointer border-0 bg-transparent"
-                            >
-                                {t('resetFilters')}
-                            </button>
-                        </div>
-                    )}
-
-                    <button
-                        onClick={triggerSearch}
-                        disabled={loading || liveCount === 0}
-                        type="button"
-                        className="w-full py-3 rounded-xl font-bold text-base flex items-center justify-center space-x-2 bg-primary text-background hover:brightness-110 border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition-all shadow-lg shadow-primary/25"
-                    >
-                        <Search className="w-5 h-5" />
-                        <span>
-                            {isCounting
-                                ? countingLabel[supportedLanguage]
-                                : hasSearched
-                                    ? refineLabel[supportedLanguage]
-                                    : initialSearchLabel[supportedLanguage]}
-                        </span>
-                    </button>
-                </>
+        // Stays reachable while scrolling long filter lists on small screens
+        <div className="sticky bottom-0 z-30 -mx-4 space-y-3 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
+            {liveCount === 0 && (
+                <div role="status" className="text-sm">
+                    <p>{t('empty_results_wizard')}</p>
+                    <Button variant="link" size="inline" className="mt-1" onClick={resetSpecs}>
+                        {t('resetFilters')}
+                    </Button>
+                </div>
             )}
+
+            <Button
+                size="lg"
+                onClick={triggerSearch}
+                disabled={loading || liveCount === 0}
+                className="w-full sm:w-auto sm:min-w-56"
+            >
+                {(isCounting ? countingLabel : label)[supportedLanguage]}
+            </Button>
         </div>
     );
 };

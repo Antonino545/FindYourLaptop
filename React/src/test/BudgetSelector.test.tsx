@@ -70,7 +70,7 @@ describe('BudgetSelector', () => {
     expect(handler).toHaveBeenCalledWith('max', '600')
   })
 
-  it('marks the active preset chip with the purple active style', () => {
+  it('marks the active preset chip as selected', () => {
     renderWithLanguage(
       <BudgetSelector
         filters={{ budget: { min: 1, max: 600 } }}
@@ -79,8 +79,8 @@ describe('BudgetSelector', () => {
     )
 
     const chip = screen.getByText('Economico')
-    // Active chip has the purple background class
-    expect(chip.className).toContain('bg-primary')
+    expect(chip).toHaveAttribute('aria-pressed', 'true')
+    expect(chip).toHaveClass('bg-foreground')
   })
 
   it('shows the description text for the active preset', () => {

@@ -143,17 +143,17 @@ def apply_negative_rules(final_scores: Dict[str, Dict[str, Dict[str, float]]]) -
                     final_scores[category][attribute][word] = 1.0
 
 
-def save_results(final_scores: Dict[str, Dict[str, Dict[str, float]]]) -> None:
-    os.makedirs(Conf.OUTPUT_PATH, exist_ok=True)
+def save_results(final_scores: Dict[str, Dict[str, Dict[str, float]]], output_dir: str = Conf.OUTPUT_PATH) -> None:
+    os.makedirs(output_dir, exist_ok=True)
     for category, attributes in final_scores.items():
         if not attributes:
             continue
-        file_path = os.path.join(Conf.OUTPUT_PATH, f"{category.capitalize()}.json")
+        file_path = os.path.join(output_dir, f"{category.capitalize()}.json")
         with open(file_path, "w", encoding="utf-8") as file:
             json.dump({category.capitalize(): attributes}, file, indent=2)
 
 
-def generate_all_prototypes(df: pd.DataFrame, categories: List[str]):
+def generate_all_prototypes(df: pd.DataFrame, categories: List[str], output_dir: str = Conf.OUTPUT_PATH):
     print("Extracting word frequencies...")
     laptop_dict = process_corpus(df, categories)
     
@@ -163,17 +163,16 @@ def generate_all_prototypes(df: pd.DataFrame, categories: List[str]):
     print("Applying negative scoring rules...")
     apply_negative_rules(final_scores)
     
-    print(f"Saving results to {Conf.OUTPUT_PATH}...")
-    save_results(final_scores)
+    print(f"Saving results to {output_dir}...")
+    save_results(final_scores, output_dir)
     print("All categories processed successfully.")
 
 
 if __name__ == "__main__":
-    categoryes=['workstation','creative','travel','education','gaming','everyday','professional','office']
     try:
         print("Loading data from Parquet file...")
         df = pd.read_parquet(Conf.INPUT_PATH)
         print("Data loaded successfully.")
-        generate_all_prototypes(df, categoryes)
+        generate_all_prototypes(df, Conf.CATEGORIES)
     except Exception as e:
         print(f"An error occurred while loading or processing the data: {e}")
