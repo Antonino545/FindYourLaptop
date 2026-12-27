@@ -43,7 +43,7 @@ except Exception as e:
     print("DEBUG error listing directories:", e)
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, redirect, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 from werkzeug.exceptions import HTTPException
