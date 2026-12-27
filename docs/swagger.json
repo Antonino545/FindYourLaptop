@@ -3,12 +3,12 @@
     "FeedbackRequest": {
       "properties": {
         "feedback": {
-          "description": "Feedback text detail.",
+          "description": "Feedback text detail. Required when no reason is given.",
           "maxLength": 1000,
           "type": "string"
         },
         "feedbackReason": {
-          "description": "Categorized reason.",
+          "description": "Categorized reason. Required when the feedback text is empty.",
           "maxLength": 1000,
           "type": "string"
         },
@@ -36,10 +36,7 @@
           ],
           "type": "string"
         }
-      },
-      "required": [
-        "feedback"
-      ]
+      }
     },
     "SemanticSearchRequest": {
       "properties": {

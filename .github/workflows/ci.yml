@@ -31,7 +31,6 @@ jobs:
         env:
           FLASK_DEBUG: 0
           DEBUG: 0
-          ENABLE_HF_UPLOAD: 0
           PYTHONPATH: ${{ github.workspace }}/Python
         run: |
           cd Python/test

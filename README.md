@@ -81,6 +81,14 @@ To rebuild only prototypes and hybrids:
 python pipeline/run_pipeline.py --only-tcl
 ```
 
+## Feedback
+
+Messages sent from the feedback form are stored in a SQLite database, `logs/feedback.db`. With Docker Compose it lives in the `backend-data` volume, at `/data/logs/feedback.db`. To read the latest ones:
+
+```bash
+sqlite3 logs/feedback.db "SELECT timestamp, feedback_reason, feedback, query FROM feedback ORDER BY id DESC LIMIT 20"
+```
+
 ## Tests
 
 ```bash

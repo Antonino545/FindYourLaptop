@@ -22,10 +22,12 @@ services:
     restart: unless-stopped
     environment:
       - FLASK_DEBUG=0
-      - ENABLE_HF_UPLOAD=0
       - PYTHONUNBUFFERED=1
     expose:
       - "5000"
+    volumes:
+      # Keeps logs and feedback.db when the container is recreated
+      - backend-data:/data
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
       interval: 10s
@@ -51,6 +53,9 @@ services:
         condition: service_healthy
     networks:
       - findyourlaptop-net
+
+volumes:
+  backend-data:
 
 networks:
   findyourlaptop-net:
