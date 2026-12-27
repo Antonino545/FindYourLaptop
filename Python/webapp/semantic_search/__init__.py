@@ -40,6 +40,7 @@ from .filters import (
     apply_data_quality_penalties,
 )
 from .scoring import apply_hybrid_scoring_heuristics
+from .tcl_ranking import TCL_WEIGHT, concept_for, tcl_scores
 from .explanations import build_match_explanations
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -83,6 +84,7 @@ def perform_semantic_search(
     if df is None or df.empty:
         return pd.DataFrame()
 
+    catalogue = df
     df = df.copy()
     query_lower = query.lower()
 
@@ -414,8 +416,20 @@ def perform_semantic_search(
                 inplace=True, errors='ignore')
         return df
 
-    high_score_df = df[df['Score'] >= 50.0]
-    df = high_score_df if not high_score_df.empty else df[df['Score'] >= 35.0]
+    # The cutoff looks at the text score. Non-English queries score lower overall,
+    # so laptops that T^CL puts in the requested concept get in with less.
+    concept  = concept_for(intents, query_lower)
+    tcl      = tcl_scores(concept, catalogue).reindex(df.index) if concept else None
+    relevant = df['Score'] >= 50.0
+    if tcl is not None:
+        relevant |= tcl.notna() & (df['Score'] >= 35.0)
+    df = df[relevant] if relevant.any() else df[df['Score'] >= 35.0]
+
+    if tcl is not None and tcl.notna().any():
+        df = df.copy()
+        df['Score'] = (
+            (1 - TCL_WEIGHT) * df['Score'] + TCL_WEIGHT * tcl.reindex(df.index).fillna(0.0)
+        ).round(2)
 
     df.drop(columns=['Length', 'Width', 'Height', 'ItemWeight', 'MultiCategories'],
             inplace=True, errors='ignore')

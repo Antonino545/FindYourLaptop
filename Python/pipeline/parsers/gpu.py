@@ -19,11 +19,18 @@ DEDICATED_PATTERNS = [
     # Older Nvidia GT series
     r"\b(GT\s*-?\s*\d{3,4}\s*(?:Ti|Super|Mobile)?)\b",
     # Nvidia Quadro
-    r"\b(Quadro\s*(?:RTX)?\s*[A-Z]?\d{3,4})\b",
+    r"\b(Quadro\s*(?:RTX)?\s*[A-Z]?\d{3,4}M?)\b",
+    # Nvidia T-series workstation and older GeForce mobile
+    r"\b(NVIDIA\s*T\d{3,4})\b",
+    r"\b(GeForce\s*\d{3}MX?)\b",
     # AMD Radeon RX & Pro Dedicated Mobile
     r"\b((?:AMD\s*)?Radeon\s*(?:RX|Pro)\s*\d{3,4}\s*(?:M|S|XT)?)\b",
+    # RX without the Radeon name (RX5500M)
+    r"\b(RX\s*\d{4}\s*(?:M|S|XT)?)\b",
     # Intel Arc Dedicated
-    r"\b((?:Intel\s*)?Arc\s*[A-Z]\d{3}\s*M?)\b"
+    r"\b((?:Intel\s*)?Arc\s*[A-Z]\d{3}\s*M?)\b",
+    # Nvidia without a model: still a dedicated card
+    r"\b(NVIDIA\s*GeForce|GeForce|NVIDIA)\b"
 ]
 
 # Patterns that indicate an Integrated GPU.
@@ -40,8 +47,11 @@ INTEGRATED_PATTERNS = [
     r"\b(Radeon\s*Graphics)\b",
     # Intel Integrated
     r"\b((?:Intel\s*)?Iris\s*Xe(?:\s*Graphics)?)\b",
-    r"\b((?:Intel\s*)?UHD\s*(?:Graphics)?(?:\s*\d{3,4})?)\b",
-    r"\b((?:Intel\s*)?HD\s*(?:Graphics)?(?:\s*\d{3,4})?)\b",
+    r"\b((?:Intel\s*)?Iris(?:\s*(?:Plus|Pro))?(?:\s*Graphics)?(?:\s*\d{3,4})?)\b",
+    # "HD"/"UHD" alone is the display, so require Intel or Graphics next to it
+    r"\b(Intel\s*U?HD(?:\s*Graphics)?(?:\s*\d{3,4})?)\b",
+    r"\b(U?HD\s*Graphics(?:\s*\d{3,4})?)\b",
+    r"\b(U?HD\s*[456]\d{2})\b",
     r"\b(Intel\s*Graphics)\b",
     # Apple
     r"\b(Apple\s*M[1-9]\s*(?:Pro|Max|Ultra)?\s*(?:GPU|Graphics)?)\b"
@@ -53,7 +63,8 @@ def parse_gpu_vectorized(raw_gpu_series: pd.Series, title_series: pd.Series) -> 
     Vectorized version of parse_gpu.
     Returns (gpu_slug_series, dedicated_gpu_series).
     """
-    text = raw_gpu_series.astype(str).fillna("") + " " + title_series.astype(str).fillna("")
+    # The separator stops a pattern from spanning both fields ("Intel" + "HD Laptop")
+    text = raw_gpu_series.astype(str).fillna("") + " | " + title_series.astype(str).fillna("")
 
     text = text.str.replace(r'(?i)r[-\s_]*t[-\s_]*x', 'RTX', regex=True)
     text = text.str.replace(r'(?i)g[-\s_]*t[-\s_]*x', 'GTX', regex=True)
@@ -90,84 +101,25 @@ def parse_gpu_vectorized(raw_gpu_series: pd.Series, title_series: pd.Series) -> 
     final_slug = final_slug.fillna("integrated")
 
     # 6. Final Slug Cleaning
-    def vectorize_clean_slug(s_series):
-        s = s_series.str.upper().str.strip()
-        s = s.str.replace(r'\s+', '-', regex=True)
-        s = s.str.replace(r'(GTX|RTX|MX|GT|RX)(?!-)', r'\1-', regex=True)
-        s = s.str.replace(r'TI(?!-)|-TI$', '-TI', regex=True)
-        s = s.str.replace(r'-+', '-', regex=True)
-        s = s.str.replace(r'GT[-\s]*X', 'GTX', regex=True)
-        s = s.str.replace(r'RT[-\s]*X', 'GTX', regex=True)
-        return s.str.lower()
+    return final_slug.map(_clean_slug), is_dedicated
 
-    final_slug = vectorize_clean_slug(final_slug)
-
-    return final_slug, is_dedicated
 
 def _clean_slug(text: str) -> str:
-
     """Standardizes spacing and casing for the database slug."""
-    s = text.upper().strip()
-
-    # Replace any spaces with dashes
-    s = re.sub(r'\s+', '-', s)
-
+    s = re.sub(r'\s+', '-', text.upper().strip())
     # Ensure families have a dash (GTX1650 -> GTX-1650)
-    s = re.sub(r'(GTX|RTX|MX|GT|RX)(?!-)', r'\1-', s)
-
+    s = re.sub(r'(GTX|RTX|MX|GT|RX)(?=[A-Z]?\d)', r'\1-', s)
     # Fix Ti suffix spacing (GTX-1650TI -> GTX-1650-TI)
-    s = re.sub(r'TI(?!-)|-TI$', '-TI', s)
-
-    # Clean up any accidental double dashes
-    s = re.sub(r'-+', '-', s)
-    # fix gt-x-1650 -> GTX-1650
-    s = re.sub(r'GT[-\s]*X', 'GTX', s)
-    s = re.sub(r'RT[-\s]*X', 'GTX', s)
-
-
-    return s.lower()
+    s = re.sub(r'(?<=\d)TI\b', '-TI', s)
+    return re.sub(r'-+', '-', s).strip('-').lower()
 
 
 def parse_gpu(raw_gpu, title: str = "") -> tuple[str, bool]:
     """
     Extract the GPU model slug and return (gpu_slug, dedicated_gpu_bool).
     """
-    if pd.isna(raw_gpu): raw_gpu = ""
-    if pd.isna(title): title = ""
-
-    search_text = f"{str(raw_gpu)} {str(title)}"
-
-    # 1. PRE-NORMALIZE FRACTURED ACRONYMS
-    # Aggressively stitch together messy typos before applying patterns.
-    # This turns "gt-x-1650" or "g t x" instantly into "GTX"
-    search_text = re.sub(r'(?i)r[-\s_]*t[-\s_]*x', 'RTX', search_text)
-    search_text = re.sub(r'(?i)g[-\s_]*t[-\s_]*x', 'GTX', search_text)
-    search_text = re.sub(r'(?i)\bm[-\s_]*x\b', 'MX', search_text)
-    search_text = re.sub(r'(?i)\br[-\s_]*x\b', 'RX', search_text)
-    search_text = re.sub(r'(?i)\bg[-\s_]*t\b', 'GT', search_text)
-
-    # 2. Replace remaining dashes/underscores with spaces for smooth regex matching
-    search_text = search_text.replace('-', ' ').replace('_', ' ')
-
-    # 3. Search for a Dedicated GPU
-    for pat in DEDICATED_PATTERNS:
-        match = re.search(pat, search_text, re.IGNORECASE)
-        if match:
-            return _clean_slug(match.group(1)), True
-
-    # 4. Search for known Integrated GPUs to preserve their name
-    for pat in INTEGRATED_PATTERNS:
-        match = re.search(pat, search_text, re.IGNORECASE)
-        if match:
-            return _clean_slug(match.group(1)), False
-
-    # 5. Catch exact standalone strings
-    raw_clean = str(raw_gpu).strip().lower()
-    if raw_clean in ('amd', 'intel', 'integrated'):
-        return raw_clean, False
-
-    # 6. Fallback if nothing is found
-    return "integrated", False
+    slug, dedicated = parse_gpu_vectorized(pd.Series([raw_gpu]), pd.Series([title]))
+    return slug.iloc[0], bool(dedicated.iloc[0])
 
 
 def format_gpu_for_display(gpu_slug: str, vram: str | None = None) -> str:

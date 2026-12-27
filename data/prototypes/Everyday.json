@@ -1,0 +1,90 @@
+{
+  "Everyday": {
+    "Storage": {
+      "256gb": 0.79,
+      "128gb": 0.9,
+      "512gb": 0.6,
+      "64gb": 0.85,
+      "none": 0.62,
+      "32gb": 0.75,
+      "1tb": 0.65
+    },
+    "CPU": {
+      "pentium": 0.66,
+      "celeron": 0.9,
+      "i5": 0.61,
+      "a6": 0.6,
+      "i7": 0.61,
+      "i3": 0.74,
+      "athlon": 0.61,
+      "mediatek-mt8183": 0.6,
+      "r3": 0.62,
+      "a4": 0.6,
+      "a-series": 0.62
+    },
+    "GPU": {
+      "intel-uhd-graphics": 0.9,
+      "intel-uhd-graphics-605": 0.66,
+      "integrated": 0.81,
+      "intel-iris-xe-graphics": 0.63,
+      "amd-radeon-graphics": 0.69,
+      "intel-uhd-graphics-600": 0.86,
+      "amd-radeon": 0.61,
+      "intel-hd-graphics": 0.63,
+      "amd-radeon-r3": 0.61,
+      "intel": 0.67,
+      "amd-radeon-vega-3": 0.63,
+      "amd-radeon-r5": 0.63,
+      "intel-hd-graphics-400": 0.62,
+      "intel-uhd-graphics-620": 0.64,
+      "intel-hd-graphics-500": 0.7,
+      "amd-radeon-r4": 0.65,
+      "amd": 0.61,
+      "intel-hd-graphics-610": 0.61,
+      "intel-hd-graphics-615": 0.6,
+      "intel-hd-graphics-620": 0.61
+    },
+    "OS": {
+      "windows": 0.9,
+      "chrome-os": 0.6
+    },
+    "ItemWeight": {
+      "medium": 0.9,
+      "light": 0.6
+    },
+    "Resolution": {
+      "1920x1080": 0.74,
+      "1366x768": 0.9,
+      "1600x900": 0.6
+    },
+    "RAM": {
+      "4": 0.9,
+      "8": 0.6
+    },
+    "Length": {
+      "standard": 0.6,
+      "compact": 0.9
+    },
+    "Width": {
+      "narrow": 0.9
+    },
+    "Height": {
+      "thin": 0.9
+    },
+    "DedicatedGPU": {
+      "false": 0.9
+    },
+    "ScreenSize": {
+      "15.6": 0.88,
+      "14.0": 0.9,
+      "11.6": 0.77,
+      "17.3": 0.6
+    },
+    "Touchscreen": {
+      "0": 0.9
+    },
+    "Convertible": {
+      "0": 0.9
+    }
+  }
+}

@@ -19,11 +19,22 @@ import pandas as pd
 # Optimized Apple Pattern to catch 'Apple M1', 'M2 Max', 'Apple M3 Ultra', etc.
 APPLE_PATTERN = re.compile(r"(?:Apple\s*)?(M[1-9](?:\s*(?:Pro|Max|Ultra))?)", re.IGNORECASE)
 
+# Marketing comparisons ("Beats i7-8850H", ">i7-11370H") name somebody else's CPU.
+COMPARISON_PATTERN = re.compile(
+    r"(?:>|\bbeats?\b|\b(?:faster|better)\s+than\b|\bvs\b\.?)\s*"
+    r"(?:Intel\s*)?(?:Core\s*)?i[3579][- ]?\d{4,5}\w*",
+    re.IGNORECASE
+)
+
+# Model number + suffix: 1165G7, 10750H, 12900HK, 8265U
+_INTEL_MODEL = r"\d{4,5}(?:G\d|H[KXQ]|M[QX]|[A-Z](?![A-Z]))?"
+
 PRIMARY_PATTERN = re.compile(
-    r"(Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
-    r"(?:Celeron|Pentium|Xeon|Athlon|Core|Ryzen|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
-    r"i[3579][- ]?\d{4}[A-Z]?|"
-    r"Ryzen\s*\d+[- ]?\d{4}[UHX]?|"
+    r"(Intel\s*(?:Core\s*)?i[3579][- ]?" + _INTEL_MODEL + r"|"
+    r"Intel\s*(Core|Pentium|Celeron|Xeon|Atom|Evo)?\s*i?[3579][- ]?\d{3,4}[A-Z]?|"
+    r"(?:Celeron|Pentium|Xeon|Athlon|Core|Threadripper)\s*\d+[- ]?\d{4}[A-Z]?|"
+    r"Ryzen\s*\d+[- ]?\d{4}(?:H[SX]|[A-Z](?![A-Z]))?|"
+    r"i[3579][- ]?" + _INTEL_MODEL + r"|"
     r"AMD[- \s]*FX[- ]?\d{4}|"
     r"AMD[- \s]*(?:Phenom|Sempron|Turion)\s*(?:II)?\s*[a-zA-Z0-9-]*|"
     r"AMD[- \s]*E[- ]?\d{3,4}|"
@@ -43,7 +54,7 @@ PRIMARY_PATTERN = re.compile(
     re.IGNORECASE
 )
 
-FALLBACK_PATTERN = re.compile(r"Intel\s*Core\s*i[579]\b", re.IGNORECASE)
+FALLBACK_PATTERN = re.compile(r"Intel\s*Core\s*i[3579]\b|\bRyzen\s*[3579]\b", re.IGNORECASE)
 
 
 import numpy as np
@@ -129,7 +140,10 @@ def parse_cpu_vectorized(raw_cpu_series: pd.Series, title_series: pd.Series, bra
 
     s = s.str.strip().str.replace(r'-+$', '', regex=True)
     s = s.str.replace('inteli', 'i', regex=False)
-    s = s.mask(s.str.contains('intel-mobile-cpu', na=False), 'Unknown')
+    # "i7 10750H" loses its space during extraction: i710750h -> i7-10750h
+    s = s.str.replace(r'^i([3579])(\d{4,5}[a-z]*\d?)$', r'i\1-\2', regex=True)
+    s = s.str.replace(r'^intel-?(pentium|celeron|xeon|atom)', r'\1', regex=True)
+    s = s.mask(s.str.contains('intel-mobile-cpu', na=False), 'unknown')
     s = s.str.replace(' ', '-', regex=False)
 
     return s
@@ -146,6 +160,7 @@ def extract_cpu_from_title(title, current_cpu_model, brand, year):
         title = str(title)
     if not isinstance(brand, str):
         brand = str(brand)
+    title = COMPARISON_PATTERN.sub(" ", title)
     try:
         year = int(year)
     except:
@@ -171,104 +186,14 @@ def extract_cpu_from_title(title, current_cpu_model, brand, year):
     return current_cpu_model
 
 
-def clean_cpu_single(raw: str) -> str | None:
-    if pd.isna(raw) or not str(raw).strip():
-        return None
-    s = str(raw).strip().lower()
-
-    # Strip anything starting from an opening parenthesis
-    s = re.sub(r'\s*\(.*$', '', s)
-
-    # Handle Intel Core Ultra
-    s = re.sub(r'(?:intel\s*)?core\s*ultra\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'IU\1-\2', s)
-    # Handle normal Intel Core i3/i5/i7/i9
-    s = re.sub(r'(?:intel\s*)?core\s*i?(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'I\1-\2', s)
-    s = re.sub(r'core-?i(3|5|7|9)', r'i\1', s)
-
-    # Apple M-series
-    m = re.search(r'apple\s*(m[1-9])(?:\s*(pro|max|ultra))?', s, re.I)
-    if not m:
-        # Fallback if just "m1 pro" without "apple"
-        m = re.search(r'\b(m[1-9])(?:\s*(pro|max|ultra))?\b', s, re.I)
-
-    if m:
-        mnum = m.group(1).upper()
-        suffix = m.group(2).title() if m.group(2) else ''
-        return f"APPLE-{mnum}" + (f" {suffix}" if suffix else "")
-
-    # AMD Ryzen
-    s = re.sub(r'(?:amd\s*)?ryzen\s*(3|5|7|9)-?(\d+[a-zA-Z]*)?', r'R\1-\2', s)
-
-    # ... [Keep the rest of your AMD/Intel Regex substitutions exactly the same] ...
-
-    # AMD FX
-    s = re.sub(r'(?:amd\s*)?fx-?(\d{4})', r'FX-\1', s)
-    s = re.sub(r'(?:amd[- \s]*)?a(\d{1,2})-?(\d{4}[a-zA-Z]*)', r'A\1-\2', s)
-    s = re.sub(r'amd[- \s]?(r|a|e|c)[- \s]?series', r'\1-series', s)
-    s = re.sub(r'amd[- \s]?a(\d{1,2})(?:[- \s]?series)?', r'A\1', s)
-    s = re.sub(r'(?:amd[- \s]*)?e-?(\d{3,4})', r'E-\1', s)
-    s = re.sub(r'(?:amd\s*)?athlon\s*gold\s*(\d+[a-zA-Z]*)', r'Athlon-Gold-\1', s)
-    s = re.sub(r'(?:amd\s*)?athlon\s*silver\s*(\d+[a-zA-Z]*)', r'Athlon-Silver-\1', s)
-    s = re.sub(r'(?:amd\s*)?athlon\s*(?:ii\s*)?(\d+[a-zA-Z]*)', r'Athlon-\1', s)
-    s = re.sub(r'celeron\s*-?\s*n?(\d+[a-zA-Z]*)', r'Celeron-N\1', s)
-    s = re.sub(r'pentium\s*silver\s*n?(\d+[a-zA-Z]*)', r'Pentium-Silver-N\1', s)
-
-    # Remove unwanted characters
-    s = re.sub(r'[\(\),;:\s]+$', '', s)
-    s = re.sub(r'\s{2,}', ' ', s).strip()
-    s = re.sub(r'-+$', '', s)
-
-    # Standardize dashes
-    s = re.sub(r'[-\s]+', '-', s)
-    s = s.upper()
-
-    return s if s != 'NAN' else None
-
-
 def parse_cpu(raw_cpu, title: str = "", brand: str = "Unknown", year: int = 0) -> str | None:
     """
-    Parse a raw CPU value into a compact slug for storage.
+    Parse a single raw CPU value into a compact slug for storage.
     """
-    extracted = extract_cpu_from_title(title, raw_cpu, brand, year)
-    cleaned = clean_cpu_single(extracted)
-    if not cleaned:
-        return None
-
-    cpu_val = cleaned.lower()
-
-    # Apply unified regex for Intel i-series variations
-    cpu_val = re.sub(r'\bi([3579])(?:-family)?\b', r'i\1', cpu_val)
-    cpu_val = re.sub(r'intel-core-([3579])', r'i\1', cpu_val)
-
-    replacements = {
-        r'pentium-pentium': 'pentium',
-        r'celeron-celeron': 'celeron',
-        r'intel-core-ultra-': 'iu',
-        r'processore-': '',
-        r'raptor-lake-': '',
-        r'core-': '',
-        r':': '',
-    }
-
-    for pattern, repl in replacements.items():
-        cpu_val = re.sub(pattern, repl, cpu_val)
-
-    if 'snapdragon-x-plus' in cpu_val:
-        cpu_val = 'snapdragon-x-plus'
-    elif 'snapdragon-8cx-gen3' in cpu_val:
-        cpu_val = 'snapdragon-8cx-gen3'
-    elif 'snapdragon-8cx-gen2' in cpu_val:
-        cpu_val = 'snapdragon-8cx-gen2'
-
-    cpu_val = cpu_val.strip()
-    cpu_val = re.sub(r'-+$', '', cpu_val)
-
-    if cpu_val.startswith('inteli'):
-        cpu_val = cpu_val.replace('inteli', 'i')
-    if cpu_val.__str__().lower().__contains__('intel-mobile-cpu'):
-        cpu_val = "Unknown"
-    cpu_val=cpu_val.replace(' ', '-')
-    return cpu_val if cpu_val else None
+    slug = parse_cpu_vectorized(
+        pd.Series([raw_cpu]), pd.Series([title]), pd.Series([brand]), pd.Series([year])
+    ).iloc[0]
+    return None if pd.isna(slug) else slug
 
 
 def expand_cpu_for_display(slug: str) -> str:

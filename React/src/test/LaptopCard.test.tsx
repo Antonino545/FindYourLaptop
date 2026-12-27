@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import LaptopCard from '../components/LaptopCard'
 import { LanguageProvider } from '../context/LanguageContext'
@@ -92,27 +92,18 @@ describe('LaptopCard', () => {
     expect(screen.getByText('16 GB')).toBeInTheDocument()
   })
 
-  it('toggles the display of secondary specs when the collapse/expand button is clicked', () => {
+  it('keeps secondary specs out of the card and shows them in the details dialog', () => {
     renderCard(baseLaptop)
 
-    // "Windows" is OS, which is a secondary spec (should be hidden initially)
     expect(screen.queryByText('Windows')).not.toBeInTheDocument()
+    expect(screen.queryByText('Touchscreen')).not.toBeInTheDocument()
 
-    // Find the toggle button
-    const toggleBtn = screen.getByRole('button', { name: /mostra tutte le specifiche|show all specs/i })
-    expect(toggleBtn).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /dettagli|details/i }))
 
-    // Click it to expand
-    fireEvent.click(toggleBtn)
-
-    // Now secondary specs like OS ("Windows") should be visible
-    expect(screen.getByText('Windows')).toBeInTheDocument()
-
-    // Click it again to collapse
-    fireEvent.click(toggleBtn)
-
-    // Secondary specs like OS ("Windows") should be hidden again
-    expect(screen.queryByText('Windows')).not.toBeInTheDocument()
+    const dialog = within(screen.getByRole('dialog'))
+    expect(dialog.getByText('Windows')).toBeInTheDocument()
+    expect(dialog.getByText(/1920x1080/)).toBeInTheDocument()
+    expect(dialog.getByText('Touchscreen')).toBeInTheDocument()
   })
 
   it('renders MatchReasons section when provided', () => {

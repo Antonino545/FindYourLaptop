@@ -37,6 +37,19 @@ jobs:
           cd Python/test
           python test_semantic_search.py
 
+      - name: Set up Java (HermiT reasoner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run T^CL and data cleaning tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/Python
+        run: |
+          pip install pytest==9.1.0
+          python -m pytest Python/test/test_tcl.py Python/test/test_parsers.py Python/test/test_intents.py Python/test/test_tcl_ranking.py -q
+
   frontend-tests:
     name: Frontend Tests (React)
     runs-on: ubuntu-latest

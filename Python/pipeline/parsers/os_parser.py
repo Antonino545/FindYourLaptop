@@ -55,14 +55,14 @@ def parse_os_vectorized(raw_os_series: pd.Series, title_series: pd.Series, brand
     # Family categorization
     import numpy as np
     conditions = [
-        s.str.contains(r'(win|wnd|wim|wid|wdw|dos|operating)', regex=True, na=False),
         s.str.contains('chrome|chome', na=False),
+        s.str.contains(r'(win|wnd|wim|wid|wdw|dos|operating)', regex=True, na=False),
         s.str.contains('mac|apple|sierra|catalina', na=False),
         s.str.contains('linux|ubuntu', na=False),
         s.str.contains('android', na=False),
         s.str.contains('ios', na=False)
     ]
-    choices = ['windows', 'chrome-os', 'mac-os', 'linux', 'android', 'ios']
+    choices = ['chrome-os', 'windows', 'mac-os', 'linux', 'android', 'ios']
     res_os = np.select(conditions, choices, default='unknown-os')
 
     # Non-Apple mac-os check
@@ -70,6 +70,13 @@ def parse_os_vectorized(raw_os_series: pd.Series, title_series: pd.Series, brand
     # if s == 'mac-os' and 'apple' not in brand_str: s = 'unknown-os'
     # Note: the condition 's == mac-os' is based on the RESULT of the family check.
     res_os_series = pd.Series(res_os, index=s.index)
+
+    # The product name is more reliable than the seller-filled OS field
+    title_lower = title_series.astype(str).str.lower()
+    is_chromebook = title_lower.str.contains('chromebook') & ~title_lower.str.contains(r'(?:not|no|than)\s+(?:a\s+)?chromebook')
+    is_macbook = title_lower.str.contains('macbook') & brand_series.astype(str).str.lower().str.contains('apple')
+    res_os_series.loc[is_chromebook] = 'chrome-os'
+    res_os_series.loc[is_macbook] = 'mac-os'
     mask_mac_non_apple = (res_os_series == 'mac-os') & (~brand_lower.str.contains('apple', na=False))
     res_os_series.loc[mask_mac_non_apple] = 'unknown-os'
 
@@ -78,74 +85,10 @@ def parse_os_vectorized(raw_os_series: pd.Series, title_series: pd.Series, brand
 
     return res_os_series
 
-def extract_os_from_title(title, current_os):
-
-    os_pattern = r"(?i)\b(Windows \d{2}|MacOS|OS X|Chrome OS|Linux|Ubuntu|FreeDOS|DOS|Android|iOS|Win \d{2}S|Win \d{2}|Mac OS|OSX|ChromeOS|Win\d{2})\b"
-    if not isinstance(title, str) or not isinstance(current_os, str):
-        return current_os
-
-    match = re.search(os_pattern, title, re.IGNORECASE)
-
-    if match:
-        os_val = match.group(0).strip().upper().replace(" ", "")
-        return os_val
-    else:
-        return current_os
-
 
 def parse_os(raw_os, title: str = "", brand: str = "") -> str | None:
     """
-    Standardize the OS string using exact notebook cleaning rules.
+    Standardize a single OS string. Returns None for Windows 7 and older.
     """
-    if pd.isnull(raw_os) or str(raw_os).lower() in ("nan", "none", ""):
-        extracted = extract_os_from_title(title, "")
-    else:
-        extracted = extract_os_from_title(title, str(raw_os))
-
-    if pd.isnull(extracted) or str(extracted).lower() in ("nan", "none", ""):
-        return None
-
-    s = str(extracted).lower().strip()
-    
-    # Notebook initial normalizations (cell 7 and 8)
-    s = s.replace('sistema operativo ', '')
-    s = re.sub(r'[ _]', '-', s)
-    s = s.replace('microsoft-', '')
-    s = s.replace('apple-mac-os', 'mac-os')
-    s = re.sub(r'win[-\s]?10', 'windows-10', s)
-    s = s.replace('w10', 'windows-10')
-    s = s.replace('win11', 'windows-11')
-    s = re.sub(r'windows,[-\s]?windows-11', 'windows-11', s)
-    s = s.replace('genuine-', '')
-    s = s.replace('w8.1', 'windows-8.1')
-    
-    # Clean up non-alphanumeric characters except hyphens and dots
-    s = re.sub(r'[^\w\.-]', '', s)
-    
-    # Check for windows 7 or inferior filter
-    win_old_pattern = r'(?i)(?:win|windows)[-\s]?(?:7|vista|xp|2000|98|95)\b'
-    if re.search(win_old_pattern, s):
-        return None
-
-    # Check broad OS families and clean typos
-    if re.search(r'(win|wnd|wim|wid|wdw|dos|operating)', s):
-        s = 'windows'
-    elif 'chrome' in s or 'chome' in s:
-        s = 'chrome-os'
-    elif 'mac' in s or 'apple' in s or 'sierra' in s or 'catalina' in s:
-        s = 'mac-os'
-    elif 'linux' in s or 'ubuntu' in s:
-        s = 'linux'
-    elif 'android' in s:
-        s = 'android'
-    elif 'ios' in s:
-        s = 'ios'
-    else:
-        s = 'unknown-os'
-        
-    # Non-Apple mac-os check
-    brand_str = str(brand).strip().lower() if brand else ""
-    if s == 'mac-os' and 'apple' not in brand_str:
-        s = 'unknown-os'
-        
-    return s if s else None
+    slug = parse_os_vectorized(pd.Series([raw_os]), pd.Series([title]), pd.Series([brand])).iloc[0]
+    return None if pd.isna(slug) else slug

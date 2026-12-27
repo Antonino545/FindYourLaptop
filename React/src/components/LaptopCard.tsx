@@ -1,28 +1,12 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo } from 'react';
 import type { Laptop } from "../types/Laptop";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCPUName, formatGPUName, formatOSName, formatStorageName } from '../utils/formatters';
-import {
-    Cpu,
-    HardDrive,
-    Monitor,
-    Zap,
-    Weight,
-    Laptop as LaptopIcon,
-    Calendar,
-    Tag,
-    Maximize,
-    Hand,
-    RotateCcw,
-    Info
-} from 'lucide-react';
-import type { LucideProps } from 'lucide-react';
+import { formatCPUName, formatGPUName, formatStorageName } from '../utils/formatters';
 import { useLanguage } from "@/context/LanguageContext.tsx";
 import { LaptopDetailsModal } from './LaptopDetailsModal';
 import { MatchExplanation } from './LaptopCard/MatchExplanation';
 import { LaptopImage } from './LaptopCard/LaptopImage';
-import { SpecsGrid } from './LaptopCard/SpecsGrid';
+import { SpecsGrid, type SpecItem } from './LaptopCard/SpecsGrid';
 
 interface Props {
     laptop: Laptop;
@@ -31,28 +15,19 @@ interface Props {
     activeTags?: Array<{ id: string; label: string; emoji: string }>;
 }
 
-interface SpecItem {
-    key: keyof Laptop;
-    icon: React.ComponentType<LucideProps>;
-    label: string;
-    value: React.ReactNode;
-    iconColor: string;
-}
-
-const getScoreBadgeClasses = (scoreNum: number): string => {
-    if (scoreNum >= 75) return "bg-background text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
-    if (scoreNum >= 50) return "bg-background text-amber-600 dark:text-amber-400 border border-amber-500/20";
-    return "bg-background text-destructive border border-destructive/20";
+const PRICE_NOTE = {
+    it: "Prezzo d'archivio dal catalogo Amazon storico (aggiornato al 2023)",
+    en: "Archival price from the historical Amazon catalog (updated to 2023)",
+    es: "Precio de archivo del catálogo histórico de Amazon (actualizado a 2023)",
+    fr: "Prix d'archive du catalogue historique Amazon (mis à jour en 2023)",
+    de: "Archivpreis aus dem historischen Amazon-Katalog (Stand 2023)"
 };
+
+const DETAILS_LABEL = { it: 'Dettagli', en: 'Details', es: 'Detalles', fr: 'Détails', de: 'Details' };
 
 const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, activeTags = [] }) => {
     const { t, language } = useLanguage();
-    const [showAllSpecs, setShowAllSpecs] = useState(false);
     const [showDetails, setShowDetails] = useState(false);
-    const [imageLoaded, setImageLoaded] = useState(false);
-    const [isVisible, setIsVisible] = useState(false);
-
-    const cardRef = useRef<HTMLDivElement>(null);
 
     const elevatedSpecKeys = useMemo(() => {
         const keys = new Set<string>();
@@ -92,78 +67,12 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     }, [language]);
 
     const gamingWarningLabel = useMemo(() => {
-        if (language === 'it') return '⚠️ Integrata - Limite Gaming';
-        if (language === 'es') return '⚠️ Integrada - Límite de Juego';
-        if (language === 'fr') return '⚠️ Intégrée - Limite Jeu';
-        if (language === 'de') return '⚠️ Integriert - Gaming-Limit';
-        return '⚠️ Integrated - Gaming Limit';
+        if (language === 'it') return 'Integrata - Limite Gaming';
+        if (language === 'es') return 'Integrada - Límite de Juego';
+        if (language === 'fr') return 'Intégrée - Limite Jeu';
+        if (language === 'de') return 'Integriert - Gaming-Limit';
+        return 'Integrated - Gaming Limit';
     }, [language]);
-
-    const toggleLabel = useMemo(() => {
-        if (showAllSpecs) {
-            if (language === 'it') return 'Mostra meno';
-            if (language === 'es') return 'Mostrar menos';
-            if (language === 'fr') return 'Montrer moins';
-            if (language === 'de') return 'Weniger anzeigen';
-            return 'Show less';
-        } else {
-            if (language === 'it') return 'Mostra tutte le specifiche';
-            if (language === 'es') return 'Mostrar tutte le specifiche';
-            if (language === 'fr') return 'Montrer toutes les spécifications';
-            if (language === 'de') return 'Alle Spezifikationen anzeigen';
-            return 'Show all specs';
-        }
-    }, [showAllSpecs, language]);
-
-    // Wait until the image is loaded to prevent flashes and layout shifts
-    useEffect(() => {
-        let isCurrent = true;
-        if (!laptop.Images) {
-            setImageLoaded(true);
-            return;
-        }
-
-        const img = new Image();
-        img.src = laptop.Images;
-        if (img.complete) {
-            setImageLoaded(true);
-        } else {
-            img.onload = () => {
-                if (isCurrent) setImageLoaded(true);
-            };
-            img.onerror = () => {
-                if (isCurrent) setImageLoaded(true);
-            };
-        }
-
-        return () => {
-            isCurrent = false;
-        };
-    }, [laptop.Images]);
-
-    // Intersection observer to trigger entrance animation when user scrolls down
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.disconnect(); // keep visible once intersected
-                }
-            },
-            {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            }
-        );
-
-        if (cardRef.current) {
-            observer.observe(cardRef.current);
-        }
-
-        return () => {
-            observer.disconnect();
-        };
-    }, []);
 
     const score = (laptop && laptop.Score) ? laptop.Score : 0;
 
@@ -178,195 +87,98 @@ const LaptopCard: React.FC<Props> = ({ laptop, comparisonList, onToggleCompare, 
     };
     const isCompared = comparisonList.some(item => isSameLaptop(item, laptop));
 
-    // === BUTTON COLORS ===
-    const primaryButtonClass = "bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-md border-0 transition-colors duration-150";
-
-    // === SPECS ===
+    // The specs people compare at a glance; everything else is in the details dialog
     const specs: SpecItem[] = [
         {
             key: 'CPU',
-            icon: Cpu,
             label: "CPU",
-            value: formatCPUName(laptop.CPU),
-            iconColor: "text-primary"
+            value: formatCPUName(laptop.CPU)
         },
         {
             key: 'RAM',
-            icon: Zap,
             label: t('ramLabel'),
-            value: laptop.RAM ? `${parseFloat(String(laptop.RAM))} GB` : t('notAvailable'),
-            iconColor: "text-[#10b981]"
+            value: laptop.RAM ? `${parseFloat(String(laptop.RAM))} GB` : t('notAvailable')
         },
         {
             key: 'GPU',
-            icon: Cpu,
             label: t('gpu'),
-            value: formatGPUName(laptop.GPU, t('gpuIntegrated')),
-            iconColor: "text-[#3b82f6]"
+            value: formatGPUName(laptop.GPU, t('gpuIntegrated'))
         },
         {
             key: 'Storage',
-            icon: HardDrive,
             label: t('storage'),
-            value: formatStorageName(laptop.Storage),
-            iconColor: "text-[#ec4899]"
+            value: formatStorageName(laptop.Storage)
         },
         {
             key: 'ScreenSize',
-            icon: Monitor,
             label: t('screen'),
             value: (laptop.ScreenSize != null && parseFloat(String(laptop.ScreenSize)) > 0)
                 ? `${parseFloat(Number(laptop.ScreenSize).toFixed(1))}"`
-                : t('notAvailable'),
-            iconColor: "text-[#0ea5e9]"
-        },
-        {
-            key: 'OS',
-            icon: LaptopIcon,
-            label: t('os'),
-            value: formatOSName(laptop.OS),
-            iconColor: "text-[#14b8a6]"
-        },
-        {
-            key: 'Year',
-            icon: Calendar,
-            label: t('year'),
-            value: laptop.Year && laptop.Year !== 0 ? laptop.Year.toString() : t('notAvailable'),
-            iconColor: "text-[#f59e0b]"
-        },
-        {
-            key: 'Brand',
-            icon: Tag,
-            label: t('brand'),
-            value: String(laptop.Brand),
-            iconColor: "text-[#f97316]"
+                : t('notAvailable')
         },
         {
             key: 'ItemWeightKg',
-            icon: Weight,
             label: t('weight'),
-            value: laptop.ItemWeightKg ? `${parseFloat(Number(laptop.ItemWeightKg).toFixed(2))} kg` : t('notAvailable'),
-            iconColor: "text-[#e11d48]"
-        },
-        {
-            key: 'Resolution',
-            icon: Maximize,
-            label: t('resolution'),
-            value: laptop.Resolution ? String(laptop.Resolution) : t('notAvailable'),
-            iconColor: "text-primary"
-        },
-        {
-            key: 'Touchscreen',
-            icon: Hand,
-            label: t('touchscreen'),
-            value: laptop.Touchscreen ? t('yes') : t('no'),
-            iconColor: "text-[#ef4444]"
-        },
-        {
-            key: 'Convertible',
-            icon: RotateCcw,
-            label: t('convertible'),
-            value: laptop.Convertible ? t('yes') : t('no'),
-            iconColor: "text-[#fb7185]"
+            value: laptop.ItemWeightKg ? `${parseFloat(Number(laptop.ItemWeightKg).toFixed(2))} kg` : t('notAvailable')
         },
     ];
 
-    const renderTitle = () => {
-        return (
-            <div className="flex flex-col justify-between min-h-[64px]">
-                <h3 className="text-base font-bold text-foreground leading-snug line-clamp-2" title={laptop.Title}>
-                    {laptop.Title}
-                </h3>
+    return (
+        <article className="flex h-full flex-col gap-4 rounded-lg border bg-card p-4 sm:p-5">
+            <div className="flex min-h-6 items-center justify-between gap-3 text-sm">
+                {score >= 60 ? (
+                    <p>
+                        <span className="type-data text-base font-bold">{Math.round(score)}%</span>{' '}
+                        <span className="text-muted-foreground">{t('affinityScore').toLowerCase()}</span>
+                    </p>
+                ) : (
+                    <Button variant="link" size="inline" onClick={() => setShowDetails(true)}>
+                        {seeWhyItMatchesLabel}
+                    </Button>
+                )}
+                <label className="flex cursor-pointer items-center gap-2 py-1 font-semibold">
+                    <input
+                        type="checkbox"
+                        checked={isCompared}
+                        onChange={() => onToggleCompare(laptop)}
+                        className="size-4 cursor-pointer accent-foreground"
+                    />
+                    {t('compareLabel')}
+                </label>
             </div>
-        );
-    };
 
-    const renderPriceAndActionRow = () => {
-        return (
-            <div className="flex justify-between items-center gap-4 mt-1">
-                <div className="flex flex-col shrink-0" title={language === 'it' ? "Prezzo d'archivio dal catalogo Amazon storico (aggiornato al 2023)" : "Archival price from historical Amazon catalog (updated to 2023)"}>
-                    <div className="flex items-baseline gap-1">
-                        <span className="text-primary font-semibold text-lg font-display">
-                            {laptop.Price ? `€${laptop.Price.toLocaleString()}*` : t('notAvailable')}
-                        </span>
-                        <span className="text-[10px] font-mono text-muted-foreground select-none">
-                            (2023)
-                        </span>
-                    </div>
-                </div>
-                <Button
-                    onClick={() => setShowDetails(true)}
-                    size="sm"
-                    className={`flex-1 max-w-[160px] flex items-center justify-center gap-2 ${primaryButtonClass}`}
-                >
-                    <Info className="w-4 h-4 text-primary-foreground" />
-                    {language === 'it' ? 'Dettagli' : language === 'es' ? 'Detalles' : language === 'fr' ? 'Détails' : language === 'de' ? 'Details' : 'Details'}
+            <LaptopImage laptop={laptop} />
+
+            <h3 className="line-clamp-2 min-h-[2lh] leading-snug font-semibold" title={laptop.Title}>
+                {laptop.Title}
+            </h3>
+
+            <div className="flex items-center justify-between gap-4">
+                <p className="type-data" title={PRICE_NOTE[language]}>
+                    <span className="text-2xl font-bold">
+                        {laptop.Price ? `€${laptop.Price.toLocaleString()}` : t('notAvailable')}
+                    </span>
+                    {!!laptop.Price && <span className="ml-1.5 text-sm text-muted-foreground">(2023)</span>}
+                </p>
+                <Button variant="outline" size="sm" onClick={() => setShowDetails(true)}>
+                    {DETAILS_LABEL[language]}
                 </Button>
             </div>
-        );
-    };
 
-    return (
-        <div className="h-full">
-            <Card 
-                ref={cardRef}
-                className={`group relative flex flex-col h-full rounded-md overflow-hidden border bg-card/40 border-border hover:border-primary/50 transition-all duration-300 ${
-                    (imageLoaded && isVisible) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
-                }`}
-            >
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        onToggleCompare(laptop);
-                    }}
-                    className={`absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-150 border cursor-pointer ${
-                        isCompared
-                            ? 'bg-primary text-primary-foreground border-primary'
-                            : 'bg-background/80 text-foreground border-border hover:border-primary/50 hover:text-primary'
-                    }`}
-                >
-                    <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center transition-all">
-                        {isCompared && (
-                            <svg className="w-1.5 h-1.5 fill-current" viewBox="0 0 20 20">
-                                <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
-                            </svg>
-                        )}
-                    </span>
-                    <span>{t('compareLabel')}</span>
-                </button>
-                <CardContent className="flex flex-col flex-1 pt-14 px-4 pb-4 gap-3.5 sm:px-6 sm:pb-6 sm:gap-5">
-                    <LaptopImage
-                        laptop={laptop}
-                        score={score}
-                        imageLoaded={imageLoaded}
-                        setImageLoaded={setImageLoaded}
-                        affinityScoreLabel={t('affinityScore')}
-                        seeWhyItMatchesLabel={seeWhyItMatchesLabel}
-                        scoreBadgeClasses={getScoreBadgeClasses(score)}
-                    />
+            <MatchExplanation laptop={laptop} language={language} />
 
-                    {renderTitle()}
-                    {renderPriceAndActionRow()}
-                    <MatchExplanation laptop={laptop} language={language} />
+            <SpecsGrid
+                specs={specs}
+                laptop={laptop}
+                elevatedSpecKeys={elevatedSpecKeys}
+                activeTags={activeTags}
+                t={t}
+                mostRelevantLabel={mostRelevantLabel}
+                gamingWarningLabel={gamingWarningLabel}
+            />
 
-                    <SpecsGrid
-                        specs={specs}
-                        laptop={laptop}
-                        showAllSpecs={showAllSpecs}
-                        setShowAllSpecs={setShowAllSpecs}
-                        elevatedSpecKeys={elevatedSpecKeys}
-                        activeTags={activeTags}
-                        t={t}
-                        mostRelevantLabel={mostRelevantLabel}
-                        gamingWarningLabel={gamingWarningLabel}
-                        toggleLabel={toggleLabel}
-                    />
-                </CardContent>
-            </Card>
             <LaptopDetailsModal isOpen={showDetails} onClose={() => setShowDetails(false)} laptop={laptop} />
-        </div>
+        </article>
     );
 };
 

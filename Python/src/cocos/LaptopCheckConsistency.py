@@ -179,16 +179,17 @@ def process_single_cocos_file(args):
         return False, cocos
 
 
-def process_all_cocos_files(cocos_path: str) -> None:
+def process_all_cocos_files(cocos_path: str) -> List[str]:
     """
     Processes all cocos files in the specified directory to check consistency in parallel.
+    Returns the names of the files that could not be processed.
     """
     if not os.path.exists(cocos_path):
         os.makedirs(cocos_path)
 
     if not os.path.isdir(cocos_path):
         logger.error(f"Invalid directory: {cocos_path}")
-        return
+        return [cocos_path]
 
     cocos_files = [f for f in os.listdir(cocos_path) if f.endswith('.json')]
     logger.info(f"Found {len(cocos_files)} cocos files in {cocos_path}")
@@ -198,18 +199,19 @@ def process_all_cocos_files(cocos_path: str) -> None:
     print("-" * 100)
     print(f"Starting parallel consistency check for {len(cocos_files)} files...")
     
-    successful = 0
+    failed = []
     with concurrent.futures.ProcessPoolExecutor(max_workers=os.cpu_count()) as executor:
         for i, (success, cocos) in enumerate(executor.map(process_single_cocos_file, args_list), 1):
             if success:
-                successful += 1
                 print(f"[{i}/{len(cocos_files)}] Processed {cocos} successfully")
             else:
+                failed.append(cocos)
                 print(f"[{i}/{len(cocos_files)}] Failed to process {cocos}")
                 
     print("-" * 100)
-    print(f"All cocos files processed. {successful}/{len(cocos_files)} succeeded.")
-    print("Results saved in the bottom of each file cocos in ../../..data/cocos")
+    print(f"All cocos files processed. {len(cocos_files) - len(failed)}/{len(cocos_files)} succeeded.")
+    print(f"Results saved in the bottom of each cocos file in {cocos_path}")
+    return failed
 
 
 def checkJava():

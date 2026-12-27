@@ -18,7 +18,7 @@ export interface WizardFilters {
     screenSize: string;
     feature: string;
     store?: string;
-    budget: { min: number; max: number };
+    budget: { min: number; max: number; tierFrom?: number };
 }
 
 export interface FilterOption {

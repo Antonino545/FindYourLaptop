@@ -210,7 +210,7 @@ def standardize(db_path: str | Path, parquet_path: str | Path) -> int:
 
         # ---- Apply vectorized parsers -----------------------------------------
         # RAM
-        df["RAM"] = parse_ram_vectorized(df["RAM"])
+        df["RAM"] = parse_ram_vectorized(df["RAM"], df["Title"])
 
         # CPU
         df["CPU"] = parse_cpu_vectorized(df["CPU"], df["Title"], df["Brand"], df["Year"])

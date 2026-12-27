@@ -37,7 +37,7 @@ function MainApp() {
         gpuType: '',
         screenSize: '',
         feature: '',
-        budget: { min: 1, max: 3000 }
+        budget: { min: 1, max: 3000, tierFrom: 0 }
     });
     const [showTermsModal, setShowTermsModal] = useState(false);
     const [termsTab, setTermsTab] = useState<'terms' | 'privacy' | 'cookies' | 'contact' | 'about'>('terms');
@@ -47,7 +47,6 @@ function MainApp() {
     const [showComparisonModal, setShowComparisonModal] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
     const { setAlert, setLoading, setLaptops, loading, laptops } = useAppState();
-
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
@@ -78,19 +77,6 @@ function MainApp() {
         }
     }, []);
 
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                setShowComparisonModal(false);
-                setShowTermsModal(false);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown);
-        };
-    }, []);
-
     const handleOpenTermsTab = (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => {
         setTermsTab(tab);
         setShowTermsModal(true);
@@ -110,22 +96,13 @@ function MainApp() {
         const isSmallDevice = window.innerWidth < 768;
         const maxLimit = isSmallDevice ? 2 : 3;
 
-        setComparisonList(prev => {
-            const exists = prev.some(item => isSameLaptop(item, laptop));
-            if (exists) {
-                return prev.filter(item => !isSameLaptop(item, laptop));
-            } else {
-                if (prev.length >= maxLimit) {
-                    if (isSmallDevice) {
-                        setAlert(t('comparisonLimitWarningMobile') || "On mobile devices, I can select a maximum of 2 laptops to compare.");
-                    } else {
-                        setAlert(t('comparisonLimitWarning') || "I can select a maximum of 3 laptops to compare.");
-                    }
-                    return prev;
-                }
-                return [...prev, laptop];
-            }
-        });
+        if (comparisonList.some(item => isSameLaptop(item, laptop))) {
+            setComparisonList(prev => prev.filter(item => !isSameLaptop(item, laptop)));
+        } else if (comparisonList.length >= maxLimit) {
+            setAlert(t(isSmallDevice ? 'comparisonLimitWarningMobile' : 'comparisonLimitWarning'));
+        } else {
+            setComparisonList(prev => [...prev, laptop]);
+        }
     };
 
     const handleClearComparison = () => {
@@ -263,93 +240,82 @@ function MainApp() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={
-                        <main className="bg-background">
+                        <>
                             <Navbar />
-                            <div className="min-h-screen">
-                                <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 max-w-full sm:max-w-7xl ">
-                                    {/* Guided Laptop Finder Wizard */}
-                                    <GuidedFinderWizard
+                            <main className="mx-auto min-h-screen max-w-6xl px-4 sm:px-6">
+                                <GuidedFinderWizard
+                                    selectedCategories={selectedCategories}
+                                    handleCategorySelect={handleCategorySelect}
+                                    filters={filters}
+                                    handleFilterChange={handleFilterChange}
+                                    handleBudgetChange={handleBudgetChange}
+                                    semanticQuery={semanticQuery}
+                                    setSemanticQuery={setSemanticQuery}
+                                    searchMode={searchMode}
+                                    setSearchMode={setSearchMode}
+                                    triggerSearch={triggerSearch}
+                                    loading={loading}
+                                    hasSearched={hasSearched}
+                                    osOptions={osOptions}
+                                    ramOptions={ramOptions}
+                                    storageOptions={storageOptions}
+                                    processorOptions={processorOptions}
+                                    graphicsOptions={graphicsOptions}
+                                    brandOptions={brandOptions}
+                                    gpuTypeOptions={gpuTypeOptions}
+                                    screenSizeOptions={screenSizeOptions}
+                                    featureOptions={featureOptions}
+                                />
+
+                                {/* Alert Container */}
+                                <AlertContainer />
+
+                                {/* Search Button (always present but hidden in Wizard) */}
+                                <div className="hidden">
+                                    <SearchButton
                                         selectedCategories={selectedCategories}
-                                        handleCategorySelect={handleCategorySelect}
                                         filters={filters}
-                                        handleFilterChange={handleFilterChange}
-                                        handleBudgetChange={handleBudgetChange}
-                                        semanticQuery={semanticQuery}
-                                        setSemanticQuery={setSemanticQuery}
-                                        searchMode={searchMode}
-                                        setSearchMode={setSearchMode}
-                                        triggerSearch={triggerSearch}
+                                        setAlert={setAlert}
+                                        setLoading={setLoading}
+                                        setLaptops={setLaptops}
                                         loading={loading}
-                                        hasSearched={hasSearched}
-                                        osOptions={osOptions}
-                                        ramOptions={ramOptions}
-                                        storageOptions={storageOptions}
-                                        processorOptions={processorOptions}
-                                        graphicsOptions={graphicsOptions}
-                                        brandOptions={brandOptions}
-                                        gpuTypeOptions={gpuTypeOptions}
-                                        screenSizeOptions={screenSizeOptions}
-                                        featureOptions={featureOptions}
-                                    />
-
-                                    {/* Alert Container */}
-                                    <AlertContainer />
-
-                                    {/* Search Button (always present but hidden in Wizard) */}
-                                    <div className="hidden">
-                                        <SearchButton
-                                            selectedCategories={selectedCategories}
-                                            filters={filters}
-                                            setAlert={setAlert}
-                                            setLoading={setLoading}
-                                            setLaptops={setLaptops}
-                                            loading={loading}
-                                            semanticQuery={semanticQuery}
-                                            searchMode={searchMode}
-                                            onSearchStart={() => setHasSearched(true)}
-                                        />
-                                    </div>
-
-
-
-                                    {/* Selected filters summary */}
-                                    <SelectedFiltersSummary
-                                        selectedCategories={searchMode === 'classic' ? selectedCategories : { primary: null, secondary: null }}
-                                        categories={CategoryData.categories}
-                                        filters={filters}
-                                    />
-                                    {/* Loading Spinner */}
-                                    {loading && (
-                                        <div className="w-full flex justify-center my-8">
-                                            <LoadingSpinner />
-                                        </div>
-                                    )}
-
-                                    {/* Results Section */}
-                                    <LaptopResults 
-                                        comparisonList={comparisonList} 
-                                        onToggleCompare={handleToggleCompare}
                                         semanticQuery={semanticQuery}
                                         searchMode={searchMode}
-                                        filters={filters}
+                                        onSearchStart={() => setHasSearched(true)}
                                     />
-
-                                    {/* Feedback Section (Fallback for Empty Results) */}
-                                    {hasSearched && !loading && laptops.length === 0 && (
-                                        <FeedbackForm
-                                            query={semanticQuery}
-                                            searchMode={searchMode}
-                                            filters={filters}
-                                            results={laptops}
-                                        />
-                                    )}
-
-                                    <div className="w-full h-px bg-border/60 my-8" />
-                                    <SEOContent />
-                                    <Footer onShowTab={handleOpenTermsTab} />
                                 </div>
-                            </div>
-                        </main>
+
+                                {/* Selected filters summary */}
+                                <SelectedFiltersSummary
+                                    selectedCategories={searchMode === 'classic' ? selectedCategories : { primary: null, secondary: null }}
+                                    categories={CategoryData.categories}
+                                    filters={filters}
+                                />
+                                {loading && <LoadingSpinner />}
+
+                                {/* Results Section */}
+                                <LaptopResults 
+                                    comparisonList={comparisonList} 
+                                    onToggleCompare={handleToggleCompare}
+                                    semanticQuery={semanticQuery}
+                                    searchMode={searchMode}
+                                    filters={filters}
+                                />
+
+                                {/* Feedback Section (Fallback for Empty Results) */}
+                                {hasSearched && !loading && laptops.length === 0 && (
+                                    <FeedbackForm
+                                        query={semanticQuery}
+                                        searchMode={searchMode}
+                                        filters={filters}
+                                        results={laptops}
+                                    />
+                                )}
+
+                                <SEOContent />
+                            </main>
+                            <Footer onShowTab={handleOpenTermsTab} />
+                        </>
                     } />
                 </Routes>
                 <TermsAndCopyrightModal isOpen={showTermsModal} onClose={() => setShowTermsModal(false)} defaultTab={termsTab} />

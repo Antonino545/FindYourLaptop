@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Laptop } from '../../types/Laptop';
-import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 import { translateExplanation } from '../../utils/matchExplanationTranslations';
 
 interface MatchExplanationProps {
@@ -36,43 +36,28 @@ export const MatchExplanation: React.FC<MatchExplanationProps> = ({ laptop, lang
         ? 'À vérifier'
         : language === 'de'
         ? 'Zu beachten'
-        : 'Tradeoffs';
+        : 'Worth considering';
+
+    const sections = [
+        { heading: title, items: reasons, Icon: Check, iconClass: 'text-foreground' },
+        { heading: tradeoffTitle, items: tradeoffs, Icon: Minus, iconClass: 'text-muted-foreground' }
+    ].filter(section => section.items.length > 0);
 
     return (
-        <div className="rounded-2xl bg-background/35 border border-border/55 p-3.5 space-y-3">
-            {reasons.length > 0 && (
-                <div>
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#10b981] font-extrabold mb-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{title}</span>
-                    </div>
-                    <ul className="space-y-1.5 list-none pl-0">
-                        {reasons.map((reason, index) => (
-                            <li key={`reason-${index}`} className="text-xs text-foreground leading-relaxed flex items-start gap-2">
-                                <span className="text-[#10b981] mt-0.5 shrink-0">✓</span>
-                                <span>{reason}</span>
+        <div className="space-y-3 text-sm">
+            {sections.map(({ heading, items, Icon, iconClass }) => (
+                <div key={heading}>
+                    <h4 className="font-semibold">{heading}</h4>
+                    <ul className="mt-1 space-y-1">
+                        {items.map((item, index) => (
+                            <li key={index} className="flex items-start gap-2">
+                                <Icon className={`mt-[3px] size-3.5 shrink-0 ${iconClass}`} />
+                                <span>{item}</span>
                             </li>
                         ))}
                     </ul>
                 </div>
-            )}
-
-            {tradeoffs.length > 0 && (
-                <div className={reasons.length > 0 ? 'border-t border-border/45 pt-3' : ''}>
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#f59e0b] font-extrabold mb-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5" />
-                        <span>{tradeoffTitle}</span>
-                    </div>
-                    <ul className="space-y-1.5 list-none pl-0">
-                        {tradeoffs.map((tradeoff, index) => (
-                            <li key={`tradeoff-${index}`} className="text-xs text-foreground leading-relaxed flex items-start gap-2">
-                                <span className="text-[#f59e0b] mt-0.5 shrink-0">⚠</span>
-                                <span>{tradeoff}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
+            ))}
         </div>
     );
 };

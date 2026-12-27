@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, ArrowUp, Mic, MicOff } from 'lucide-react';
+import { Mic, MicOff, Plus, X } from 'lucide-react';
 import CategorySelector from '../CategorySelector';
 import { PLACEHOLDERS, toSupportedLanguage } from './constants';
 import type { SearchMode, SelectedCategories } from './types';
 import IntentChips from './IntentChips';
+import SearchSuggestions from './SearchSuggestions';
+import HeroIllustration from '../HeroIllustration';
+import { Button } from '../ui/button';
 
 interface SearchModeSectionProps {
     language: string;
@@ -12,7 +15,6 @@ interface SearchModeSectionProps {
     setSearchMode: (mode: SearchMode) => void;
     semanticQuery: string;
     setSemanticQuery: (query: string) => void;
-    placeholderIndex: number;
     textareaRef: React.RefObject<HTMLTextAreaElement | null>;
     selectedCategories: SelectedCategories;
     handleCategorySelect: (categoryId: string) => void;
@@ -20,25 +22,41 @@ interface SearchModeSectionProps {
     onRemoveTag: (id: string) => void;
     onAddTag: (tag: { id: string; label: string; emoji: string }) => void;
     onSubmit: () => void;
+    onSelectSuggestion: (query: string) => void;
     activeFilters?: Array<{ type: string; value: string; label: string }>;
     onRemoveFilter?: (type: string, value: string) => void;
-    onSelectSuggestion?: (query: string) => void;
 }
 
 const titleByLanguage = {
-    it: 'Trova il laptop perfetto',
-    es: 'Encuentra el portátil perfecto',
-    fr: 'Trouvez le portable parfait',
-    de: 'Finde den perfekten Laptop',
-    en: 'Find the perfect laptop'
+    it: 'Che portatile ti serve?',
+    en: 'What laptop do you need?',
+    es: '¿Qué portátil necesitas?',
+    fr: 'Quel ordinateur vous faut-il ?',
+    de: 'Welchen Laptop brauchst du?'
 };
 
-const subtitleByLanguage: Record<string, string> = {
-    it: 'Prototipo accademico di raccomandazione & ricerca semantica (Tesi 2025 · Dataset Amazon aggiornato al 2023)',
-    en: 'Academic recommendation & semantic search prototype (2025 Thesis · Amazon Catalog updated to 2023)',
-    es: 'Prototipo académico de recomendación y búsqueda semántica (Tesis 2025 · Catálogo de Amazon actualizado a 2023)',
-    fr: 'Prototype académique de recommandation et recherche sémantique (Thèse 2025 · Catalogue Amazon mis à jour en 2023)',
-    de: 'Akademischer Prototyp für Empfehlungen & semantische Suche (Thesis 2025 · Amazon-Katalog aktualisiert bis 2023)'
+const subtitleByLanguage = {
+    it: 'Raccontacelo con parole tue. Cerchiamo tra oltre 12.000 modelli di un catalogo Amazon fermo al 2023.',
+    en: 'Tell us in your own words. We search over 12,000 models from an Amazon catalog that stops at 2023.',
+    es: 'Cuéntanoslo con tus palabras. Buscamos entre más de 12.000 modelos de un catálogo de Amazon que llega hasta 2023.',
+    fr: "Dites-le avec vos mots. Nous cherchons parmi plus de 12 000 modèles d'un catalogue Amazon arrêté à 2023.",
+    de: 'Sag es in eigenen Worten. Wir suchen in über 12.000 Modellen aus einem Amazon-Katalog mit Stand 2023.'
+};
+
+const categorySubtitleByLanguage = {
+    it: "Scegli l'uso principale e, se vuoi, un secondo uso.",
+    en: 'Pick the main use and, if you like, a second one.',
+    es: 'Elige el uso principal y, si quieres, un segundo uso.',
+    fr: "Choisissez l'usage principal et, si vous voulez, un second.",
+    de: 'Wähle die Hauptnutzung und, wenn du magst, eine zweite.'
+};
+
+const COPY = {
+    it: { field: 'Descrivi il laptop che cerchi', search: 'Cerca', related: 'Aggiungi alla ricerca', byCategory: 'Preferisci scegliere per categoria?', byWords: 'Torna alla ricerca a parole', detected: 'Dalla tua richiesta', add: 'Aggiungi', selectTag: 'Aggiungi un uso', allActive: 'Hai già aggiunto tutti gli usi', remove: 'Rimuovi' },
+    en: { field: 'Describe the laptop you want', search: 'Search', related: 'Add to your search', byCategory: 'Rather choose by category?', byWords: 'Back to searching in words', detected: 'From your request', add: 'Add', selectTag: 'Add a use', allActive: 'All uses are already added', remove: 'Remove' },
+    es: { field: 'Describe el portátil que buscas', search: 'Buscar', related: 'Añadir a la búsqueda', byCategory: '¿Prefieres elegir por categoría?', byWords: 'Volver a la búsqueda con palabras', detected: 'De tu petición', add: 'Añadir', selectTag: 'Añadir un uso', allActive: 'Ya has añadido todos los usos', remove: 'Quitar' },
+    fr: { field: "Décrivez l'ordinateur recherché", search: 'Rechercher', related: 'Ajouter à la recherche', byCategory: 'Plutôt choisir par catégorie ?', byWords: 'Revenir à la recherche libre', detected: 'Dans votre demande', add: 'Ajouter', selectTag: 'Ajouter un usage', allActive: 'Tous les usages sont déjà ajoutés', remove: 'Retirer' },
+    de: { field: 'Beschreibe den gesuchten Laptop', search: 'Suchen', related: 'Zur Suche hinzufügen', byCategory: 'Lieber nach Kategorie wählen?', byWords: 'Zurück zur freien Suche', detected: 'Aus deiner Anfrage', add: 'Hinzufügen', selectTag: 'Nutzung hinzufügen', allActive: 'Alle Nutzungen sind bereits hinzugefügt', remove: 'Entfernen' }
 };
 
 const ALL_TAGS = [
@@ -71,49 +89,6 @@ const KEYWORD_MAP: Record<string, string[]> = {
     everyday: ['everyday', 'quotidiano', 'giorno', 'casa', 'home', 'navigare', 'browser', 'web', 'social', 'facebook', 'instagram', 'mail']
 };
 
-const suggestionsByLanguage: Record<string, Array<{ emoji: string; query: string; label: string }>> = {
-    it: [
-        { emoji: "🎮", query: "laptop da gaming utilizzabile in ufficio", label: "Gaming per ufficio" },
-        { emoji: "✈️", query: "portatile leggero ed economico per viaggiare con buona batteria", label: "Leggero da viaggio" },
-        { emoji: "🎨", query: "computer ad alte prestazioni per montaggio video e grafica", label: "Grafica e video" },
-        { emoji: "💻", query: "computer semplice per netflix e studio economico", label: "Netflix e studio" },
-        { emoji: "🚀", query: "portatile potente per programmazione e compilazione", label: "Programmazione & Dev" },
-        { emoji: "🏷️", query: "miglior pc sotto i 500 euro per lavoro", label: "Budget sotto 500€" }
-    ],
-    en: [
-        { emoji: "🎮", query: "gaming laptop that I can use in office", label: "Gaming for office" },
-        { emoji: "✈️", query: "cheap lightweight travel laptop with good battery life", label: "Light travel laptop" },
-        { emoji: "🎨", query: "high performance computer for video editing and graphics", label: "Graphics & video" },
-        { emoji: "💻", query: "simple cheap laptop for netflix and studying", label: "Netflix & studying" },
-        { emoji: "🚀", query: "powerful laptop for programming and compilations", label: "Programming & dev" },
-        { emoji: "🏷️", query: "best laptop under 500 euros for office work", label: "Budget under 500$" }
-    ],
-    es: [
-        { emoji: "🎮", query: "portátil de gaming para uso en oficina", label: "Gaming de oficina" },
-        { emoji: "✈️", query: "portátil ligera y económica para viajar con buena batería", label: "Viaje ligero" },
-        { emoji: "🎨", query: "ordenador de alto rendimiento para edición de vídeo y gráficos", label: "Vídeo y gráficos" },
-        { emoji: "💻", query: "dispositivo sencillo para netflix y estudiar económico", label: "Netflix y estudio" },
-        { emoji: "🚀", query: "portátil potente para programación y desarrollo", label: "Programación y dev" },
-        { emoji: "🏷️", query: "mejor portátil por menos de 500 euros para oficina", label: "Presupuesto bajo 500€" }
-    ],
-    fr: [
-        { emoji: "🎮", query: "ordinateur portable de gaming utilisable au bureau", label: "Gaming pour bureau" },
-        { emoji: "✈️", query: "ordinateur portable léger et économique pour voyage avec bonne batterie", label: "Voyage léger" },
-        { emoji: "🎨", query: "ordinateur haute performance pour montage vidéo et graphisme", label: "Graphisme & vidéo" },
-        { emoji: "💻", query: "appareil simple pour netflix et études pas cher", label: "Netflix & études" },
-        { emoji: "🚀", query: "ordinateur portable puissant pour programmation et développement", label: "Programmation & dev" },
-        { emoji: "🏷️", query: "meilleur ordinateur portable à moins de 500 euros pour bureau", label: "Budget moins de 500€" }
-    ],
-    de: [
-        { emoji: "🎮", query: "gaming laptop fürs büro nutzbar", label: "Gaming im Büro" },
-        { emoji: "✈️", query: "leichter und günstiger reise laptop mit gutem akku", label: "Leichter Reise-Laptop" },
-        { emoji: "🎨", query: "hochleistungscomputer für videoschnitt und grafikdesign", label: "Grafik & Videoschnitt" },
-        { emoji: "💻", query: "einfaches gerät für netflix und studium günstig", label: "Netflix & Studium" },
-        { emoji: "🚀", query: "leistungsstarker laptop für programmierung und entwicklung", label: "Programmierung & Dev" },
-        { emoji: "🏷️", query: "bester laptop unter 500 euro für büroarbeit", label: "Budget unter 500€" }
-    ]
-};
-
 const getSpeechLocale = (lang: string) => {
     switch (lang) {
         case 'it': return 'it-IT';
@@ -131,7 +106,6 @@ const SearchModeSection = ({
     setSearchMode,
     semanticQuery,
     setSemanticQuery,
-    placeholderIndex,
     textareaRef,
     selectedCategories,
     handleCategorySelect,
@@ -139,15 +113,15 @@ const SearchModeSection = ({
     onRemoveTag,
     onAddTag,
     onSubmit,
+    onSelectSuggestion,
     activeFilters = [],
-    onRemoveFilter,
-    onSelectSuggestion
+    onRemoveFilter
 }: SearchModeSectionProps) => {
     const supportedLanguage = toSupportedLanguage(language);
     const availableTags = ALL_TAGS.filter(
         (tag) => !detectedTags.some((active) => active.id === tag.id)
     );
-    const suggestions = suggestionsByLanguage[supportedLanguage] || suggestionsByLanguage['en'];
+    const copy = COPY[supportedLanguage];
 
     const [isListening, setIsListening] = useState(false);
     const [speechSupported] = useState(() => {
@@ -210,7 +184,7 @@ const SearchModeSection = ({
     const suggestedTags = (() => {
         if (!semanticQuery.trim() || semanticQuery.length < 2) return [];
         const queryLower = semanticQuery.toLowerCase();
-        const words = queryLower.split(/\s+/).filter(w => w.length >= 2);
+        const words = queryLower.split(/\s+/).filter(w => w.length >= 3);
         
         return ALL_TAGS.filter(tag => {
             const isActive = detectedTags.some(active => active.id === tag.id);
@@ -224,248 +198,123 @@ const SearchModeSection = ({
             return keywords.some(keyword => 
                 words.some(word => keyword.includes(word) || word.includes(keyword))
             );
-        });
+        }).slice(0, 4);
     })();
 
+    const isSemantic = searchMode === 'semantic';
+
     return (
-        <div className="relative space-y-4">
-            <div className="text-center py-2 space-y-1.5">
-                <h2 className="text-2xl sm:text-3xl font-semibold font-display text-foreground tracking-tight">
-                    {titleByLanguage[supportedLanguage]}
-                </h2>
-                <p className="text-xs sm:text-sm font-sans text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                    {subtitleByLanguage[supportedLanguage]}
-                </p>
+        <>
+            <div className="full-bleed py-10 text-white [--ring:white] sm:py-16">
+                <div className="flex items-center justify-between gap-12">
+                    <div className="w-full max-w-3xl min-w-0 space-y-6">
+                        <div>
+                            <h1 className="text-[2.25rem] leading-[1.08] font-bold tracking-[-0.02em] sm:text-[3.25rem]">
+                                {titleByLanguage[supportedLanguage]}
+                            </h1>
+                            <p className="mt-3 max-w-xl sm:text-lg">
+                                {(isSemantic ? subtitleByLanguage : categorySubtitleByLanguage)[supportedLanguage]}
+                            </p>
+                        </div>
+
+                        {isSemantic && (
+                            <>
+                                <div className="rounded-lg bg-card text-card-foreground [--ring:var(--foreground)] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-white">
+                                    <textarea
+                                        ref={textareaRef}
+                                        id="semantic-search-textarea"
+                                        name="semantic-query"
+                                        aria-label={copy.field}
+                                        rows={2}
+                                        maxLength={500}
+                                        className="block max-h-[180px] w-full resize-none overflow-hidden bg-transparent px-5 pt-5 pb-1 text-lg leading-normal placeholder:text-muted-foreground focus-visible:outline-none"
+                                        placeholder={PLACEHOLDERS[supportedLanguage]}
+                                        value={semanticQuery}
+                                        onChange={(event) => setSemanticQuery(event.target.value)}
+                                    />
+                                    <div className="flex items-center gap-1 p-2.5 pl-5">
+                                        <span className="type-data mr-auto text-xs text-muted-foreground">{semanticQuery.length}/500</span>
+                                        {semanticQuery && (
+                                            <Button variant="ghost" size="icon" onClick={() => setSemanticQuery('')} aria-label="Clear search">
+                                                <X />
+                                            </Button>
+                                        )}
+                                        {speechSupported && (
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                onClick={toggleListening}
+                                                aria-pressed={isListening}
+                                                className={isListening ? 'text-destructive' : undefined}
+                                                aria-label={isListening ? "Stop listening" : "Start voice search"}
+                                                title={isListening ? "Stop listening" : "Start voice search"}
+                                            >
+                                                {isListening ? <MicOff /> : <Mic />}
+                                            </Button>
+                                        )}
+                                        <Button onClick={onSubmit} size="lg" className="ml-1">
+                                            {copy.search}
+                                        </Button>
+                                    </div>
+                                </div>
+
+                                <SearchSuggestions language={language} t={t} onSelect={onSelectSuggestion} />
+                            </>
+                        )}
+
+                        <Button
+                            variant="link"
+                            size="inline"
+                            className="text-white"
+                            onClick={() => setSearchMode(isSemantic ? 'classic' : 'semantic')}
+                        >
+                            {isSemantic ? copy.byCategory : copy.byWords}
+                        </Button>
+                    </div>
+
+                    {isSemantic && <HeroIllustration className="hidden w-80 shrink-0 lg:block" />}
+                </div>
             </div>
 
+            {isSemantic ? (
+                <div className="space-y-5 empty:hidden">
+                    <IntentChips
+                        detectedTags={detectedTags}
+                        availableTags={availableTags}
+                        onRemoveTag={onRemoveTag}
+                        onAddTag={onAddTag}
+                        activeFilters={activeFilters}
+                        onRemoveFilter={onRemoveFilter}
+                        labels={copy}
+                    />
 
-
-            {searchMode === 'semantic' ? (
-                <div className="space-y-4">
-                    <div className="relative w-full">
-                        <div className="grid grid-cols-[auto_1fr_auto] items-end bg-background/50 border border-border focus-within:border-primary rounded-md px-3.5 py-2.5 transition-colors duration-200">
-                            <div className="shrink-0 h-8 w-8 flex items-center justify-center text-muted-foreground mb-1">
-                                <Search className="w-4 h-4" />
-                            </div>
-                            <textarea
-                                ref={textareaRef}
-                                id="semantic-search-textarea"
-                                name="semantic-query"
-                                aria-label={language === 'it' ? 'Ricerca laptop con IA' : 'AI laptop search'}
-                                rows={1}
-                                maxLength={500}
-                                className="w-full min-w-0 bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-foreground placeholder-muted-foreground/50 text-sm resize-none overflow-hidden py-1.5 px-3 leading-normal min-h-[40px] max-h-[180px] break-words placeholder:whitespace-nowrap placeholder:truncate"
-                                placeholder={PLACEHOLDERS[supportedLanguage][placeholderIndex] || 'Search...'}
-                                value={semanticQuery}
-                                onChange={(event) => setSemanticQuery(event.target.value)}
-                            />
-                            <div className="flex items-center gap-1.5 mb-0.5 shrink-0">
-                                {speechSupported && (
-                                    <button
-                                        onClick={toggleListening}
-                                        className={`p-1.5 rounded-full transition-all duration-300 cursor-pointer border-0 flex items-center justify-center shrink-0 w-[28px] h-[28px] ${
-                                            isListening
-                                                ? 'bg-[#ef4444]/20 text-[#ef4444] border border-[#ef4444]/45 shadow-[0_0_12px_rgba(243,139,168,0.35)] animate-pulse'
-                                                : 'text-muted-foreground hover:text-primary hover:bg-border/80'
-                                        }`}
-                                        type="button"
-                                        aria-label={isListening ? "Stop listening" : "Start voice search"}
-                                        title={isListening ? "Stop listening" : "Start voice search"}
-                                    >
-                                        {isListening ? <MicOff className="w-4 h-4 text-[#ef4444]" /> : <Mic className="w-4 h-4" />}
-                                    </button>
-                                )}
-                                {semanticQuery && (
-                                    <button
-                                        onClick={() => setSemanticQuery('')}
-                                        className="p-1.5 text-muted-foreground hover:text-[#ef4444] rounded-full hover:bg-border/80 transition-all hover:rotate-90 cursor-pointer border-0"
-                                        type="button"
-                                        aria-label="Clear search"
-                                    >
-                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                                        </svg>
-                                    </button>
-                                )}
+                    {suggestedTags.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                            <span className="text-muted-foreground">{copy.related}</span>
+                            {suggestedTags.map(tag => (
                                 <button
-                                    onClick={onSubmit}
-                                    className="rounded-full p-1.5 bg-primary text-background hover:brightness-110 flex items-center justify-center transition-all cursor-pointer border-0 w-[28px] h-[28px] shrink-0"
-                                    type="button"
-                                    aria-label="Submit search"
-                                >
-                                    <ArrowUp className="w-4 h-4" />
-                                </button>
-                            </div>
-                        </div>
-                        {/* Live Tag Suggestions Panel */}
-                        {suggestedTags.length > 0 && (
-                            <div className="w-full mt-3 bg-card/45 border border-border/60 rounded-2xl p-2.5 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
-                                <div className="px-2.5 py-1 text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider select-none">
-                                    {language === 'it' ? 'Aggiungi Tag Correlati' : language === 'es' ? 'Añadir Etiquetas Relacionadas' : language === 'fr' ? 'Ajouter des Tags Associés' : language === 'de' ? 'Relevante Tags hinzufügen' : 'Add Related Tags'}
-                                </div>
-                                <div className="flex flex-wrap gap-2 p-1.5 max-h-36 overflow-y-auto scrollbar-thin">
-                                    {suggestedTags.map(tag => (
-                                        <button
-                                            key={tag.id}
-                                            type="button"
-                                            onClick={() => {
-                                                onAddTag(tag);
-                                                textareaRef.current?.focus();
-                                            }}
-                                            className="px-3 py-1.5 rounded-xl bg-border/60 border border-input hover:border-primary text-foreground hover:text-primary transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                                        >
-                                            <span>{tag.emoji}</span>
-                                            <span>{tag.label}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="flex justify-start items-center px-2 select-none mt-2">
-                        <span className="text-muted-foreground text-xs font-semibold">{semanticQuery.length}/500</span>
-                    </div>
-
-                    <div>
-                        <IntentChips
-                            detectedTags={detectedTags}
-                            availableTags={availableTags}
-                            onRemoveTag={onRemoveTag}
-                            onAddTag={onAddTag}
-                            activeFilters={activeFilters}
-                            onRemoveFilter={onRemoveFilter}
-                        />
-                    </div>
-
-                    <div className="flex flex-col items-start w-full space-y-3">
-                        <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest select-none">
-                            {t('trySearching')}
-                        </span>
-                        
-                        {/* Mobile Only: Moving Marquee (Right to Left) */}
-                        <div className="block sm:hidden w-full overflow-hidden relative -mx-4 px-4">
-                            {/* Gradient fading edges */}
-                            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-                            
-                            <div className="animate-marquee flex gap-2.5 pb-2">
-                                {/* First set */}
-                                {suggestions.map((prompt, index) => (
-                                    <button
-                                        key={`wizard-prompt-mob-1-${index}`}
-                                        type="button"
-                                        onClick={() => {
-                                            if (onSelectSuggestion) {
-                                                onSelectSuggestion(prompt.query);
-                                            } else {
-                                                setSemanticQuery(prompt.query);
-                                                setTimeout(() => {
-                                                    onSubmit();
-                                                }, 50);
-                                            }
-                                        }}
-                                        className="p-3 rounded-xl border border-border/60 bg-background/45 active:bg-border/40 active:border-primary/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-primary/50 focus:ring-0 cursor-pointer"
-                                    >
-                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
-                                            <span className="truncate">{prompt.label}</span>
-                                            <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
-                                        </div>
-                                        <span className="block text-[10px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
-                                            {prompt.query}
-                                        </span>
-                                    </button>
-                                ))}
-                                {/* Duplicate set for seamless looping */}
-                                {suggestions.map((prompt, index) => (
-                                    <button
-                                        key={`wizard-prompt-mob-2-${index}`}
-                                        type="button"
-                                        onClick={() => {
-                                            if (onSelectSuggestion) {
-                                                onSelectSuggestion(prompt.query);
-                                            } else {
-                                                setSemanticQuery(prompt.query);
-                                                setTimeout(() => {
-                                                    onSubmit();
-                                                }, 50);
-                                            }
-                                        }}
-                                        className="p-3 rounded-xl border border-border/60 bg-background/45 active:bg-border/40 active:border-primary/50 transition-all duration-300 text-left flex flex-col justify-center shrink-0 w-[220px] focus:outline-none focus:border-primary/50 focus:ring-0 cursor-pointer"
-                                    >
-                                        <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
-                                            <span className="truncate">{prompt.label}</span>
-                                            <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
-                                        </div>
-                                        <span className="block text-[10px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
-                                            {prompt.query}
-                                        </span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Desktop Only: Static Grid */}
-                        <div className="hidden sm:grid sm:grid-cols-3 sm:gap-2.5 sm:w-full">
-                            {suggestions.map((prompt, index) => (
-                                <button
-                                    key={`wizard-prompt-desk-${index}`}
+                                    key={tag.id}
                                     type="button"
                                     onClick={() => {
-                                        if (onSelectSuggestion) {
-                                            onSelectSuggestion(prompt.query);
-                                        } else {
-                                            setSemanticQuery(prompt.query);
-                                            setTimeout(() => {
-                                                onSubmit();
-                                            }, 50);
-                                        }
+                                        onAddTag(tag);
+                                        textareaRef.current?.focus();
                                     }}
-                                    className="p-3 rounded-xl border border-border/60 bg-background/45 hover:bg-border/40 hover:border-primary/50 transition-all duration-300 cursor-pointer text-left flex flex-col justify-center w-full focus:outline-none focus:border-primary/50 focus:ring-0"
+                                    className="inline-flex min-h-8 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
                                 >
-                                    <div className="flex items-center justify-between gap-1.5 text-xs font-semibold text-foreground w-full">
-                                        <span className="truncate">{prompt.label}</span>
-                                        <Search className="w-3.5 h-3.5 text-primary opacity-80 shrink-0" />
-                                    </div>
-                                    <span className="block text-[11px] text-muted-foreground/80 leading-normal line-clamp-2 mt-1">
-                                        {prompt.query}
-                                    </span>
+                                    <Plus className="size-3.5" />
+                                    {tag.label}
                                 </button>
                             ))}
                         </div>
-                    </div>
-                    
-                    {/* Hallmark Typographic Link CTA for switching to classic mode */}
-                    <div className="flex justify-center pt-2">
-                        <button
-                            type="button"
-                            onClick={() => setSearchMode('classic')}
-                            className="text-muted-foreground hover:text-foreground text-sm font-medium inline-flex items-center gap-1 cursor-pointer transition-colors bg-transparent border-0 outline-none"
-                        >
-                            {language === 'it' ? 'Oppure sfoglia per categoria' : language === 'es' ? 'O buscar por categoría' : language === 'fr' ? 'Ou parcourir par catégorie' : language === 'de' ? 'Oder nach Kategorie durchsuchen' : 'Or browse by category'} <span className="text-primary ml-1 transition-transform group-hover:translate-x-1">→</span>
-                        </button>
-                    </div>
+                    )}
                 </div>
             ) : (
-                <div className="space-y-4">
-                    <CategorySelector
-                        selectedCategories={selectedCategories}
-                        handleCategorySelect={handleCategorySelect}
-                    />
-                    {/* Hallmark Typographic Link CTA for switching back to AI mode */}
-                    <div className="flex justify-center pt-2">
-                        <button
-                            type="button"
-                            onClick={() => setSearchMode('semantic')}
-                            className="text-muted-foreground hover:text-foreground text-sm font-medium inline-flex items-center gap-1 cursor-pointer transition-colors bg-transparent border-0 outline-none"
-                        >
-                            <span className="text-primary mr-1 transition-transform group-hover:-translate-x-1">←</span> {language === 'it' ? 'Torna alla Ricerca AI' : language === 'es' ? 'Volver a la Búsqueda AI' : language === 'fr' ? 'Retour à la Recherche IA' : language === 'de' ? 'Zurück zur KI-Suche' : 'Back to AI Search'}
-                        </button>
-                    </div>
-                </div>
+                <CategorySelector
+                    selectedCategories={selectedCategories}
+                    handleCategorySelect={handleCategorySelect}
+                />
             )}
-
-        </div>
+        </>
     );
 };
 

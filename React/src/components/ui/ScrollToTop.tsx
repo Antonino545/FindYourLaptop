@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { Button } from './button';
 
 const scrollToTop = () => {
     window.scrollTo({
@@ -28,19 +29,19 @@ const ScrollToTop: React.FC = () => {
         };
     }, []);
 
+    if (!isVisible) return null;
+
     return (
-        <div className="fixed bottom-6 right-6 z-50">
-            {isVisible && (
-                <button
-                    onClick={scrollToTop}
-                    type="button"
-                    className="p-3 bg-primary hover:bg-primary text-background rounded-full shadow-2xl border-none transition-all duration-300 hover:scale-110 hover:shadow-primary/20 active:scale-95 cursor-pointer flex items-center justify-center animate-in fade-in slide-in-from-bottom-5 duration-300"
-                    aria-label="Scroll to top"
-                >
-                    <ArrowUp className="w-5 h-5" />
-                </button>
-            )}
-        </div>
+        // Sits above the comparison bar
+        <Button
+            variant="outline"
+            size="icon"
+            onClick={scrollToTop}
+            className="fixed right-4 bottom-32 z-30 bg-card sm:right-6 sm:bottom-24"
+            aria-label="Scroll to top"
+        >
+            <ArrowUp />
+        </Button>
     );
 };
 

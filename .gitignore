@@ -29,8 +29,6 @@ data/ClassificationAnalysis/
 data/ClassifiedThresholdBased/
 data/ClassifiedBalancedThresholdBased/
 data/ClassifiedHighScore/
-data/cocos/
-data/prototypes/
 Python/data/
 data/Laptops.csv
 data/LaptopsForClassification.csv
@@ -57,3 +55,4 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+CLAUDE.md

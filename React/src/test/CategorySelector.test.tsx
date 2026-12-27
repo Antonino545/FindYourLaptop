@@ -19,7 +19,7 @@ describe('CategorySelector', () => {
       />
     )
 
-    // Each category has its emoji rendered inside a button
+    // Each category is a button
     const buttons = screen.getAllByRole('button')
     // At least 8 category buttons (there may be more if labels render separately)
     expect(buttons.length).toBeGreaterThanOrEqual(CategoryData.categories.length)
@@ -34,7 +34,7 @@ describe('CategorySelector', () => {
       />
     )
 
-    // Click the first category button (Workstation emoji 💼)
+    // Click the first category button (Workstation)
     const buttons = screen.getAllByRole('button')
     fireEvent.click(buttons[0])
 
@@ -42,7 +42,7 @@ describe('CategorySelector', () => {
     expect(handler).toHaveBeenCalledWith(CategoryData.categories[0].id)
   })
 
-  it('shows "1st" badge on the primary selected category', () => {
+  it('shows "1" badge on the primary selected category', () => {
     renderWithLanguage(
       <CategorySelector
         selectedCategories={{ primary: 'Gaming', secondary: null }}
@@ -50,10 +50,10 @@ describe('CategorySelector', () => {
       />
     )
 
-    expect(screen.getByText('1st')).toBeInTheDocument()
+    expect(screen.getByText('1')).toBeInTheDocument()
   })
 
-  it('shows "2nd" badge on the secondary selected category', () => {
+  it('shows "2" badge on the secondary selected category', () => {
     renderWithLanguage(
       <CategorySelector
         selectedCategories={{ primary: 'Gaming', secondary: 'Travel' }}
@@ -61,8 +61,8 @@ describe('CategorySelector', () => {
       />
     )
 
-    expect(screen.getByText('1st')).toBeInTheDocument()
-    expect(screen.getByText('2nd')).toBeInTheDocument()
+    expect(screen.getByText('1')).toBeInTheDocument()
+    expect(screen.getByText('2')).toBeInTheDocument()
   })
 
   it('shows no badges when nothing is selected', () => {
@@ -73,11 +73,11 @@ describe('CategorySelector', () => {
       />
     )
 
-    expect(screen.queryByText('1st')).not.toBeInTheDocument()
-    expect(screen.queryByText('2nd')).not.toBeInTheDocument()
+    expect(screen.queryByText('1')).not.toBeInTheDocument()
+    expect(screen.queryByText('2')).not.toBeInTheDocument()
   })
 
-  it('applies the primary (yellow) highlight class when a category is selected as primary', () => {
+  it('applies the solid primary class when a category is selected as primary', () => {
     renderWithLanguage(
       <CategorySelector
         selectedCategories={{ primary: 'Gaming', secondary: null }}
@@ -85,12 +85,12 @@ describe('CategorySelector', () => {
       />
     )
 
-    // The Gaming button should have the yellow border class
-    const badge = screen.getByText('1st')
-    expect(badge.className).toContain('bg-yellow-400')
+    // The first choice is filled
+    const badge = screen.getByText('1')
+    expect(badge.className).toContain('bg-foreground')
   })
 
-  it('applies the secondary (blue) highlight class when a category is selected as secondary', () => {
+  it('applies the outlined badge when a category is selected as secondary', () => {
     renderWithLanguage(
       <CategorySelector
         selectedCategories={{ primary: 'Gaming', secondary: 'Travel' }}
@@ -98,7 +98,7 @@ describe('CategorySelector', () => {
       />
     )
 
-    const badge = screen.getByText('2nd')
-    expect(badge.className).toContain('bg-blue-400')
+    const badge = screen.getByText('2')
+    expect(badge.className).toContain('bg-card')
   })
 })

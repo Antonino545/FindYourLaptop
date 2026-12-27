@@ -2,7 +2,8 @@ import React, { useReducer } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { submitFeedback } from '../utils/laptopApi';
 import type { Laptop } from '../types/Laptop';
-import { MessageSquare, Send, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
+import { Button } from './ui/button';
+import { Chip } from './ui/chip';
 
 interface FeedbackFormProps {
     query: string;
@@ -106,151 +107,81 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
 
     if (state.submitStatus === 'success') {
         return (
-            <div className="mt-8 bg-card/40 backdrop-blur-md border border-border rounded-2xl p-6 sm:p-8 text-center shadow-lg animate-reveal max-w-3xl mx-auto">
-                <div className="flex justify-center mb-4">
-                    <div className="bg-[#22c55e]/10 p-3 rounded-full text-[#22c55e]">
-                        <CheckCircle2 className="w-10 h-10" />
-                    </div>
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">
-                    {t('feedbackSuccess')}
-                </h3>
-                <p className="text-sm text-muted-foreground mb-6">
-                    {t('feedbackSubtitle')}
-                </p>
-                <button
-                    onClick={() => dispatch({ type: 'SET_STATUS', payload: 'idle' })}
-                    className="bg-border hover:bg-input text-foreground px-6 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer"
-                    type="button"
-                >
+            <div role="status" className="flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5 sm:p-6">
+                <p className="font-semibold">{t('feedbackSuccess')}</p>
+                <Button variant="outline" size="sm" onClick={() => dispatch({ type: 'SET_STATUS', payload: 'idle' })}>
                     {t('close')}
-                </button>
+                </Button>
             </div>
         );
     }
 
     return (
-        <div className="mt-12 bg-card/45 backdrop-blur-md border border-border hover:border-input/80 transition-all rounded-3xl p-6 sm:p-8 shadow-xl max-w-3xl mx-auto animate-reveal relative overflow-hidden">
-            {/* Glowing accent decorations */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/5 to-[#3b82f6]/5 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-[#ef4444]/5 to-primary/5 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div className="flex items-center space-x-3 mb-4">
-                <div className="bg-primary/10 p-2.5 rounded-2xl text-primary">
-                    <MessageSquare className="w-6 h-6" />
-                </div>
+        <form onSubmit={handleSubmit} className="rounded-lg border bg-card p-5 sm:p-8">
+            <div className="max-w-2xl space-y-6">
                 <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                        {t('feedbackTitle')}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
-                        {t('feedbackSubtitle')}
+                    <h3 className="text-xl font-bold">{t('feedbackTitle')}</h3>
+                    <p className="mt-1 text-muted-foreground">{t('feedbackSubtitle')}</p>
+                    <p className="mt-3 text-sm">
+                        <strong className="font-semibold">{t('feedbackTipTitle').replace('💡 ', '')}</strong>{' '}
+                        {t(searchMode === 'semantic' ? 'feedbackTipSemantic' : 'feedbackTipClassic')}
                     </p>
                 </div>
-            </div>
 
-            {/* Dynamic Search Tips Banner */}
-            <div className="bg-[#3b82f6]/5 border border-[#3b82f6]/20 rounded-2xl p-4 mb-6 flex items-start space-x-3">
-                <div className="text-[#3b82f6] mt-0.5 shrink-0">
-                    <Sparkles className="w-5 h-5" />
-                </div>
-                <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#3b82f6] mb-1">
-                        {t('feedbackTipTitle')}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                        {searchMode === 'semantic' ? t('feedbackTipSemantic') : t('feedbackTipClassic')}
-                    </p>
-                </div>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Reason Selection */}
-                <div>
-                    <label className="block text-xs sm:text-sm font-bold text-muted-foreground mb-3">
-                        {t('feedbackReasonLabel')}
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <fieldset>
+                    <legend className="text-sm font-semibold">{t('feedbackReasonLabel')}</legend>
+                    <div className="mt-2 flex flex-wrap gap-2">
                         {REASONS.map((reason) => (
-                            <button
+                            <Chip
                                 key={reason.id}
-                                type="button"
+                                selected={state.selectedReason === reason.id}
                                 onClick={() => dispatch({ type: 'SET_REASON', payload: reason.id })}
-                                className={`text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                                    state.selectedReason === reason.id
-                                        ? 'bg-primary/10 border-primary text-primary shadow-[0_0_12px_rgba(203,166,247,0.15)]'
-                                        : 'bg-border/40 border-input text-foreground hover:bg-border/80 hover:border-muted-foreground'
-                                }`}
                             >
                                 {t(reason.labelKey)}
-                            </button>
+                            </Chip>
                         ))}
                     </div>
-                </div>
+                </fieldset>
 
-                {/* Feedback Textarea */}
-                <div>
-                    <textarea
-                        id="feedback-textarea"
-                        name="feedback-text"
-                        aria-label={t('feedbackPlaceholder')}
-                        value={state.feedbackText}
-                        onChange={(e) => dispatch({ type: 'SET_TEXT', payload: e.target.value })}
-                        placeholder={t('feedbackPlaceholder')}
-                        className="w-full min-h-[100px] bg-background/50 border border-input focus:border-primary text-foreground placeholder-muted-foreground p-4 rounded-2xl text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary transition-all resize-y"
-                        required={!state.selectedReason}
-                    />
-                </div>
+                <textarea
+                    id="feedback-textarea"
+                    name="feedback-text"
+                    aria-label={t('feedbackPlaceholder')}
+                    value={state.feedbackText}
+                    onChange={(e) => dispatch({ type: 'SET_TEXT', payload: e.target.value })}
+                    placeholder={t('feedbackPlaceholder')}
+                    className="block min-h-28 w-full resize-y rounded-md border border-input bg-transparent p-3 placeholder:text-muted-foreground"
+                    required={!state.selectedReason}
+                />
 
-                {/* Include Details Checkbox */}
-                <div className="flex items-start space-x-3 bg-border/20 border border-border/55 px-4 py-3.5 rounded-2xl">
+                <label htmlFor="include-details" className="flex items-start gap-3 text-sm">
                     <input
                         id="include-details"
                         type="checkbox"
                         checked={state.includeDetails}
                         onChange={(e) => dispatch({ type: 'SET_INCLUDE_DETAILS', payload: e.target.checked })}
-                        className="rounded text-primary focus:ring-primary bg-border border-input h-4.5 w-4.5 mt-0.5 cursor-pointer accent-primary"
+                        className="mt-0.5 size-4 shrink-0 accent-foreground"
                     />
-                    <label htmlFor="include-details" className="text-xs text-muted-foreground leading-normal select-none cursor-pointer">
+                    <span>
                         {t('feedbackIncludeDetails')}
-                        {state.includeDetails && (
-                            <span className="block mt-1 text-[10px] text-[#3b82f6] font-semibold">
-                                {searchMode === 'semantic' ? `Query: "${query}"` : 'Classic Search'} • {results.length} laptops
-                            </span>
+                        {state.includeDetails && searchMode === 'semantic' && query && (
+                            <span className="block text-muted-foreground">“{query}”</span>
                         )}
-                    </label>
-                </div>
+                    </span>
+                </label>
 
-                {/* Error Banner */}
                 {state.submitStatus === 'error' && (
-                    <div className="bg-[#ef4444]/10 border border-[#ef4444]/20 rounded-2xl p-4 flex items-center space-x-3 text-[#ef4444]">
-                        <AlertCircle className="w-5 h-5 shrink-0" />
-                        <span className="text-xs sm:text-sm font-semibold">{t('feedbackError')}</span>
-                    </div>
+                    <p role="alert" className="text-sm font-semibold text-destructive">{t('feedbackError')}</p>
                 )}
 
-                {/* Submit Action */}
-                <div className="flex justify-end">
-                    <button
-                        type="submit"
-                        disabled={state.isSubmitting || (!state.feedbackText.trim() && !state.selectedReason)}
-                        className="flex items-center space-x-2 bg-gradient-to-r from-primary to-[#3b82f6] hover:from-primary hover:to-primary disabled:from-border disabled:to-border disabled:text-muted-foreground disabled:cursor-not-allowed text-background font-bold py-3 px-8 rounded-xl text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl active:scale-95 cursor-pointer"
-                    >
-                        {state.isSubmitting ? (
-                            <>
-                                <div className="w-4 h-4 border-2 border-t-transparent border-background rounded-full animate-spin"></div>
-                                <span>{t('feedbackSubmitting')}</span>
-                            </>
-                        ) : (
-                            <>
-                                <Send className="w-4 h-4" />
-                                <span>{t('feedbackSubmit')}</span>
-                            </>
-                        )}
-                    </button>
-                </div>
-            </form>
-        </div>
+                <Button
+                    type="submit"
+                    disabled={state.isSubmitting || (!state.feedbackText.trim() && !state.selectedReason)}
+                >
+                    {t(state.isSubmitting ? 'feedbackSubmitting' : 'feedbackSubmit')}
+                </Button>
+            </div>
+        </form>
     );
 };
 

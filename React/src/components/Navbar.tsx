@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, type Language } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon } from 'lucide-react';
-
+import { Button } from "./ui/button";
+import BrandMark from "./BrandMark";
 import {
     Select,
     SelectContent,
@@ -12,75 +13,52 @@ import {
     SelectValue,
 } from "./ui/select";
 
+const LANGUAGES: { value: Language; label: string }[] = [
+    { value: 'it', label: 'Italiano' },
+    { value: 'en', label: 'English' },
+    { value: 'es', label: 'Español' },
+    { value: 'fr', label: 'Français' },
+    { value: 'de', label: 'Deutsch' },
+];
+
 const Navbar: React.FC = () => {
     const { language, setLanguage } = useLanguage();
     const { theme, setTheme } = useTheme();
-    
-    return (
-        <div className="w-full px-2 sm:px-4 max-w-7xl mx-auto pt-4 mb-2 sm:mb-8 sticky top-0 z-50">
-            <nav className="flex flex-row items-center justify-between px-6 py-3.5 bg-background/80 backdrop-blur-md border border-border rounded-full transition-all duration-300">                
-                {/* Logo / Title */}
-                <div className="flex items-center gap-3">
-                    <Link to="/" className="no-underline">
-                        <div className="flex items-center gap-2.5">
-                            <img src="/logo.png" alt="FindYourLaptop Logo" className="w-9 h-9 rounded-md object-contain hover:scale-105 transition-transform duration-200" />
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
-                                <h1 className="text-lg sm:text-xl font-semibold tracking-tight font-display text-foreground hover:text-primary transition-colors duration-200 cursor-pointer select-none">
-                                    FindYourLaptop
-                                </h1>
-                                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-primary/10 text-primary border border-primary/20 select-none">
-                                    Academic Prototype · 2025
-                                </span>
-                            </div>
-                        </div>
-                    </Link>
-                </div>
+    const isDark = theme === 'dark'
+        || (theme === 'system' && !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches);
 
-                {/* Controls - Theme & Language Selection */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                    <button
-                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                        className="p-2 rounded-full bg-transparent hover:bg-muted text-foreground border border-border hover:border-primary/50 transition-all duration-200 cursor-pointer"
+    return (
+        <header className="sticky top-0 z-50 border-b bg-card">
+            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+                <Link to="/" className="flex items-center gap-2.5 text-lg font-bold">
+                    <span className="flex size-8 items-center justify-center rounded-sm bg-brand text-white">
+                        <BrandMark className="size-6" />
+                    </span>
+                    FindYourLaptop
+                </Link>
+
+                <div className="flex items-center gap-1">
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setTheme(isDark ? "light" : "dark")}
                         aria-label="Toggle theme"
                     >
-                        {theme === "dark" ? (
-                            <Sun className="w-4 h-4" />
-                        ) : (
-                            <Moon className="w-4 h-4" />
-                        )}
-                    </button>
-                    <Select
-                        value={language}
-                        onValueChange={(val) => setLanguage(val as any)}
-                    >
-                        <SelectTrigger 
-                            className="bg-transparent text-foreground text-xs font-mono font-medium border border-border hover:border-primary focus:border-primary focus:ring-0 rounded-full px-4 py-1.5 cursor-pointer transition-all duration-200 w-[90px] sm:w-[100px] h-[36px]"
-                            aria-label="Language selection"
-                        >
+                        {isDark ? <Sun /> : <Moon />}
+                    </Button>
+                    <Select value={language} onValueChange={(val) => setLanguage(val as Language)}>
+                        <SelectTrigger className="border-transparent hover:border-transparent hover:bg-muted" aria-label="Language selection">
                             <SelectValue placeholder="Language" />
                         </SelectTrigger>
-                        <SelectContent className="bg-background border border-border text-foreground rounded-md shadow-lg z-50 font-mono text-xs">
-                            <SelectItem value="it" className="focus:bg-muted focus:text-primary text-foreground font-semibold py-1.5 cursor-pointer">
-                                IT
-                            </SelectItem>
-                            <SelectItem value="en" className="focus:bg-muted focus:text-primary text-foreground font-semibold py-1.5 cursor-pointer">
-                                EN
-                            </SelectItem>
-                            <SelectItem value="es" className="focus:bg-muted focus:text-primary text-foreground font-semibold py-1.5 cursor-pointer">
-                                ES
-                            </SelectItem>
-                            <SelectItem value="fr" className="focus:bg-muted focus:text-primary text-foreground font-semibold py-1.5 cursor-pointer">
-                                FR
-                            </SelectItem>
-                            <SelectItem value="de" className="focus:bg-muted focus:text-primary text-foreground font-semibold py-1.5 cursor-pointer">
-                                DE
-                            </SelectItem>
+                        <SelectContent align="end">
+                            {LANGUAGES.map(({ value, label }) => (
+                                <SelectItem key={value} value={value}>{label}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                 </div>
-
-            </nav>
-        </div>
+            </div>
+        </header>
     );
 };
 

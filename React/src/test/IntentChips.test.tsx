@@ -25,7 +25,7 @@ describe('IntentChips', () => {
         expect(container.firstChild).toBeNull();
     });
 
-    it('renders the label, tags and "+ Add" button when tags are provided', () => {
+    it('renders the label, tags and "Add" button when tags are provided', () => {
         render(
             <IntentChips
                 detectedTags={sampleTags}
@@ -35,14 +35,14 @@ describe('IntentChips', () => {
             />
         );
 
-        expect(screen.getByText(/Detected/i)).toBeInTheDocument();
+        expect(screen.getByText('From your request')).toBeInTheDocument();
         expect(screen.getByText('Gaming')).toBeInTheDocument();
         expect(screen.getByText('Office & Business')).toBeInTheDocument();
         expect(screen.getByText('Some custom tag')).toBeInTheDocument();
-        expect(screen.getByText('+ Add')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
     });
 
-    it('applies correct Catppuccin color pairings to tags', () => {
+    it('marks every detected tag with the highlight color', () => {
         render(
             <IntentChips
                 detectedTags={sampleTags}
@@ -52,26 +52,12 @@ describe('IntentChips', () => {
             />
         );
 
-        // Gaming tag should have purple classes
-        const gamingTag = screen.getByText('Gaming').closest('div');
-        expect(gamingTag).toHaveClass('bg-primary/15');
-        expect(gamingTag).toHaveClass('border-primary/40');
-        expect(gamingTag).toHaveClass('text-primary');
-
-        // Office tag should have blue classes
-        const officeTag = screen.getByText('Office & Business').closest('div');
-        expect(officeTag).toHaveClass('bg-[#3b82f6]/15');
-        expect(officeTag).toHaveClass('border-[#3b82f6]/40');
-        expect(officeTag).toHaveClass('text-[#3b82f6]');
-
-        // Unknown tag should have fallback classes
-        const unknownTag = screen.getByText('Some custom tag').closest('div');
-        expect(unknownTag).toHaveClass('bg-border/60');
-        expect(unknownTag).toHaveClass('border-input/50');
-        expect(unknownTag).toHaveClass('text-foreground');
+        for (const { label } of sampleTags) {
+            expect(screen.getByText(label).closest('div')).toHaveClass('bg-highlight');
+        }
     });
 
-    it('opens the dropdown when "+ Add" is clicked and calls onAddTag when a tag option is selected', () => {
+    it('opens the dropdown when "Add" is clicked and calls onAddTag when a tag option is selected', () => {
         const availableTags = [
             { id: 'design-editing', label: 'Design & Editing', emoji: '🎨' }
         ];
@@ -84,8 +70,8 @@ describe('IntentChips', () => {
             />
         );
 
-        // Click "+ Add" to open dropdown
-        const addButton = screen.getByText('+ Add');
+        // Click "Add" to open dropdown
+        const addButton = screen.getByRole('button', { name: 'Add' });
         fireEvent.click(addButton);
 
         // Dropdown option should be visible

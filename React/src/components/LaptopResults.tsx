@@ -4,7 +4,9 @@ import { useLanguage } from '../context/LanguageContext';
 import LaptopCard from './LaptopCard';
 import FeedbackForm from './FeedbackForm';
 import type { Laptop } from '../types/Laptop';
-import { ChevronDown, SlidersHorizontal, ArrowUpDown, MessageSquare } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { Button } from './ui/button';
+import { tierAdjustedScore, type Budget } from '../utils/budgetTier';
 import { getDetectedTags } from './GuidedFinderWizard/semanticQuery';
 
 interface LaptopResultsProps {
@@ -15,6 +17,54 @@ interface LaptopResultsProps {
   filters: any;
 }
 
+const COPY = {
+  it: {
+    count: (n: number) => n === 1 ? '1 portatile trovato' : `${n} portatili trovati`,
+    tier: (from: number, to: number) => `Prima i modelli tra ${from} e ${to} €, la fascia che hai scelto.`,
+    brand: 'Marca', clear: 'Azzera', noBrands: 'Nessuna marca', sortBy: 'Ordina per',
+    score: 'Compatibilità', priceAsc: 'Prezzo crescente', priceDesc: 'Prezzo decrescente', year: 'Più recenti',
+    feedback: 'Risultati poco utili?',
+    empty: 'Nessun portatile corrisponde alle marche selezionate.', resetBrands: 'Azzera filtri marca',
+    note: "Prototipo accademico (tesi 2025), senza scopo commerciale. Specifiche e prezzi vengono da un catalogo Amazon storico aggiornato al 2023 e sono conservati a fini di ricerca."
+  },
+  en: {
+    count: (n: number) => n === 1 ? '1 laptop found' : `${n} laptops found`,
+    tier: (from: number, to: number) => `Models between €${from} and €${to} first, the range you picked.`,
+    brand: 'Brand', clear: 'Clear', noBrands: 'No brands', sortBy: 'Sort by',
+    score: 'Compatibility', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', year: 'Newest',
+    feedback: 'Results not helpful?',
+    empty: 'No laptops match the selected brands.', resetBrands: 'Reset brand filters',
+    note: 'Academic prototype (2025 thesis), non-commercial. Specifications and prices come from a historical Amazon catalog updated to 2023 and are kept for research purposes.'
+  },
+  es: {
+    count: (n: number) => n === 1 ? '1 portátil encontrado' : `${n} portátiles encontrados`,
+    tier: (from: number, to: number) => `Primero los modelos entre ${from} y ${to} €, el rango que has elegido.`,
+    brand: 'Marca', clear: 'Limpiar', noBrands: 'Sin marcas', sortBy: 'Ordenar por',
+    score: 'Compatibilidad', priceAsc: 'Precio: menor a mayor', priceDesc: 'Precio: mayor a menor', year: 'Más nuevos',
+    feedback: '¿Resultados poco útiles?',
+    empty: 'Ningún portátil coincide con las marcas seleccionadas.', resetBrands: 'Restablecer filtros de marca',
+    note: 'Prototipo académico (tesis 2025), sin fines comerciales. Las especificaciones y los precios proceden de un catálogo histórico de Amazon actualizado a 2023 y se conservan para investigación.'
+  },
+  fr: {
+    count: (n: number) => n === 1 ? '1 ordinateur trouvé' : `${n} ordinateurs trouvés`,
+    tier: (from: number, to: number) => `D'abord les modèles entre ${from} et ${to} €, la gamme que vous avez choisie.`,
+    brand: 'Marque', clear: 'Effacer', noBrands: 'Aucune marque', sortBy: 'Trier par',
+    score: 'Compatibilité', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant', year: 'Plus récents',
+    feedback: 'Résultats peu utiles ?',
+    empty: 'Aucun ordinateur ne correspond aux marques sélectionnées.', resetBrands: 'Réinitialiser les marques',
+    note: "Prototype académique (thèse 2025), non commercial. Les spécifications et les prix proviennent d'un catalogue Amazon historique mis à jour en 2023 et sont conservés à des fins de recherche."
+  },
+  de: {
+    count: (n: number) => n === 1 ? '1 Laptop gefunden' : `${n} Laptops gefunden`,
+    tier: (from: number, to: number) => `Zuerst Modelle zwischen ${from} und ${to} €, deine gewählte Preisklasse.`,
+    brand: 'Marke', clear: 'Leeren', noBrands: 'Keine Marken', sortBy: 'Sortieren nach',
+    score: 'Übereinstimmung', priceAsc: 'Preis aufsteigend', priceDesc: 'Preis absteigend', year: 'Neueste',
+    feedback: 'Ergebnisse nicht hilfreich?',
+    empty: 'Kein Laptop entspricht den ausgewählten Marken.', resetBrands: 'Markenfilter zurücksetzen',
+    note: 'Akademischer Prototyp (Abschlussarbeit 2025), nicht kommerziell. Spezifikationen und Preise stammen aus einem historischen Amazon-Katalog (Stand 2023) und dienen Forschungszwecken.'
+  }
+};
+
 const LaptopResults: React.FC<LaptopResultsProps> = ({ 
   comparisonList, 
   onToggleCompare,
@@ -24,6 +74,8 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
 }) => {
   const { laptops, loading } = useAppState();
   const { language } = useLanguage();
+  const copy = COPY[language];
+  const { max: budgetMax, tierFrom = 0 } = filters.budget as Budget;
   const [showFeedback, setShowFeedback] = useState(false);
 
   const activeTags = useMemo(() => {
@@ -173,10 +225,10 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
       list.sort((a, b) => (b.Year || 0) - (a.Year || 0));
     } else {
       // score (default)
-      list.sort((a, b) => b.Score - a.Score);
+      list.sort((a, b) => tierAdjustedScore(b, tierFrom) - tierAdjustedScore(a, tierFrom));
     }
     return list;
-  }, [filteredLaptops, sortBy]);
+  }, [filteredLaptops, sortBy, tierFrom]);
 
   // Slice the sorted laptops directly to render individual cards
   const visibleLaptops = useMemo(() => {
@@ -187,180 +239,84 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
   if (loading || laptops.length === 0) return null;
 
   return (
-    <div id="results-section" className="mt-8">
-      {/* Results Header / Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/60 backdrop-blur-md border border-border p-4 rounded-md mb-6 relative z-30">
-        
-        {/* Results count label */}
-        <div className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
-          {language === 'it' 
-            ? `Ho trovato ${filteredLaptops.length} portatili` 
-            : language === 'es'
-            ? `He encontrado ${filteredLaptops.length} portátiles`
-            : language === 'fr'
-            ? `J'ai trouvé ${filteredLaptops.length} ordinateurs`
-            : language === 'de'
-            ? `Ich habe ${filteredLaptops.length} Laptops gefunden`
-            : `I found ${filteredLaptops.length} laptops`}
-          {selectedBrands.length > 0 && (
-            <span className="text-[10px] text-primary ml-2 lowercase font-sans">
-              ({language === 'it' ? 'filtrati' : language === 'es' ? 'filtrados' : language === 'fr' ? 'filtrés' : language === 'de' ? 'gefiltert' : 'filtered'})
-            </span>
+    <section id="results-section" className="scroll-mt-20 pt-4">
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 aria-live="polite" className="type-wide text-2xl font-bold">
+            {copy.count(filteredLaptops.length)}
+          </h2>
+          {tierFrom > 1 && sortBy === 'score' && (
+            <p className="mt-1 text-sm text-muted-foreground">{copy.tier(tierFrom, budgetMax)}</p>
           )}
         </div>
 
-        {/* Controls layout */}
-        <div className="grid grid-cols-2 gap-2 w-full md:flex md:flex-wrap md:items-center md:gap-3 md:w-auto">
-          
-          {/* Brand Selection Dropdown */}
-          <div className="relative w-full md:w-auto" ref={dropdownRef}>
-            <button
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div className="relative" ref={dropdownRef}>
+            <Button
+              variant="outline"
+              aria-expanded={showBrandDropdown}
               onClick={() => setShowBrandDropdown(prev => !prev)}
-              className="flex items-center justify-between md:justify-start space-x-2 bg-transparent border border-border hover:border-primary/50 text-foreground px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full"
-              type="button"
             >
-              <div className="flex items-center space-x-2">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
-                <span>
-                  {language === 'it' ? 'MARCA' : language === 'es' ? 'MARCA' : language === 'fr' ? 'MARQUE' : language === 'de' ? 'MARKE' : 'BRAND'} 
-                  {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
-                </span>
-              </div>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${showBrandDropdown ? 'transform rotate-180' : ''}`} />
-            </button>
+              {copy.brand}
+              {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ''}
+              <ChevronDown className={`transition-transform duration-150 ${showBrandDropdown ? 'rotate-180' : ''}`} />
+            </Button>
 
             {showBrandDropdown && (
-              <div className="absolute left-0 md:right-0 md:left-auto mt-2 w-56 bg-background border border-border rounded-md shadow-lg z-50 p-3 max-h-72 overflow-y-auto">
-                <div className="flex justify-between items-center mb-2 pb-2 border-b border-border">
-                  <span className="text-xs font-semibold text-primary uppercase tracking-wider font-mono">
-                    {language === 'it' ? 'Marca' : language === 'es' ? 'Marca' : language === 'fr' ? 'Marque' : language === 'de' ? 'Marke' : 'Brand'}
-                  </span>
-                  {selectedBrands.length > 0 && (
-                    <button
-                      onClick={handleClearBrands}
-                      className="text-[10px] font-mono font-medium text-destructive hover:underline cursor-pointer"
-                      type="button"
-                    >
-                      {language === 'it' ? 'CLEAR' : language === 'es' ? 'LIMPIAR' : language === 'fr' ? 'EFFACER' : language === 'de' ? 'LEER' : 'CLEAR'}
-                    </button>
-                  )}
-                </div>
+              <div className="absolute left-0 z-40 mt-1 max-h-80 w-56 overflow-y-auto rounded-md border border-input bg-popover p-1 shadow-sm md:right-0 md:left-auto">
                 {availableBrands.length === 0 ? (
-                  <div className="text-xs font-mono text-muted-foreground py-2 text-center">
-                    {language === 'it' ? 'Nessuna marca' : language === 'es' ? 'No marcas' : language === 'fr' ? 'Pas de marques' : language === 'de' ? 'Keine Marken' : 'No brands'}
-                  </div>
+                  <p className="px-2 py-2 text-muted-foreground">{copy.noBrands}</p>
                 ) : (
-                  <div className="space-y-1.5 py-1">
-                    {availableBrands.map(brand => (
-                      <label 
-                        key={brand} 
-                        className="flex items-center space-x-2.5 px-2 py-1.5 hover:bg-muted rounded-sm cursor-pointer text-xs font-mono text-foreground transition-colors"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedBrands.includes(brand)}
-                          onChange={() => handleBrandToggle(brand)}
-                          className="rounded-sm text-primary focus:ring-0 bg-transparent border-border h-3.5 w-3.5"
-                        />
-                        <span className="truncate">{brand}</span>
-                      </label>
-                    ))}
+                  availableBrands.map(brand => (
+                    <label
+                      key={brand}
+                      className="flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-2 transition-colors hover:bg-muted"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selectedBrands.includes(brand)}
+                        onChange={() => handleBrandToggle(brand)}
+                        className="size-4 accent-foreground"
+                      />
+                      <span className="truncate">{brand}</span>
+                    </label>
+                  ))
+                )}
+                {selectedBrands.length > 0 && (
+                  <div className="mt-1 border-t px-2 py-2">
+                    <Button variant="link" size="inline" onClick={handleClearBrands}>{copy.clear}</Button>
                   </div>
                 )}
               </div>
             )}
           </div>
 
-          {/* Sort Selection */}
-          <div className="flex items-center space-x-2 w-full md:w-auto">
-            <span className="text-xs font-semibold text-muted-foreground hidden md:inline">
-              {language === 'it' 
-                ? 'Ordino per:' 
-                : language === 'es' 
-                ? 'Ordeno por:' 
-                : language === 'fr' 
-                ? 'Trier par :' 
-                : language === 'de' 
-                ? 'Sortieren nach:' 
-                : 'Sort by:'}
-            </span>
-            <div className="relative w-full">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="appearance-none bg-transparent border border-border focus:border-primary/50 text-foreground pl-9 pr-8 py-2 rounded-md text-xs font-mono font-medium focus:outline-none transition-all cursor-pointer w-full"
-              >
-                <option value="score">
-                  {language === 'it' 
-                    ? 'Punteggio Affinità' 
-                    : language === 'es' 
-                    ? 'Puntuación de Afinidad' 
-                    : language === 'fr' 
-                    ? 'Score d\'Affinité' 
-                    : language === 'de' 
-                    ? 'Übereinstimmungs-Score' 
-                    : 'Affinity Score'}
-                </option>
-                <option value="priceAsc">
-                  {language === 'it' 
-                    ? 'Prezzo: Crescente' 
-                    : language === 'es' 
-                    ? 'Precio: Menor a Mayor' 
-                    : language === 'fr' 
-                    ? 'Prix : du - au +' 
-                    : language === 'de' 
-                    ? 'Preis: Niedrig bis Hoch' 
-                    : 'Price: Low to High'}
-                </option>
-                <option value="priceDesc">
-                  {language === 'it' 
-                    ? 'Prezzo: Decrescente' 
-                    : language === 'es' 
-                    ? 'Precio: Mayor a Menor' 
-                    : language === 'fr' 
-                    ? 'Prix : du + au -' 
-                    : language === 'de' 
-                    ? 'Preis: Hoch bis Niedrig' 
-                    : 'Price: High to Low'}
-                </option>
-                <option value="year">
-                  {language === 'it' 
-                    ? 'Anno: Più Recenti' 
-                    : language === 'es' 
-                    ? 'Año: Más Nuevos' 
-                    : language === 'fr' 
-                    ? 'Année : Plus Récents' 
-                    : language === 'de' 
-                    ? 'Jahr: Neueste' 
-                    : 'Year: Newest'}
-                </option>
-              </select>
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-primary">
-                <ArrowUpDown className="w-3.5 h-3.5" />
-              </div>
-            </div>
+          <div className="relative">
+            <select
+              aria-label={copy.sortBy}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="h-10 appearance-none rounded-md border border-input bg-transparent pr-9 pl-4 font-semibold transition-colors hover:border-foreground hover:bg-muted [&>option]:bg-popover"
+            >
+              <option value="score">{copy.score}</option>
+              <option value="priceAsc">{copy.priceAsc}</option>
+              <option value="priceDesc">{copy.priceDesc}</option>
+              <option value="year">{copy.year}</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4" />
           </div>
 
-          {/* Feedback Toggle Button */}
-          <button
+          <Button
+            variant="ghost"
+            className="-ml-4 md:ml-0"
+            aria-expanded={showFeedback}
             onClick={() => setShowFeedback(prev => !prev)}
-            className={`flex items-center justify-center space-x-2 border px-4 py-2 rounded-md text-xs font-mono font-medium transition-all focus:outline-none cursor-pointer w-full md:w-auto ${
-              showFeedback 
-                ? 'border-primary text-primary bg-primary/10' 
-                : 'border-border bg-transparent text-foreground hover:border-primary/50'
-            }`}
-            type="button"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-primary" />
-            <span>
-              {language === 'it' ? 'FEEDBACK?' : language === 'es' ? '¿COMENTARIOS?' : language === 'fr' ? 'COMMENTAIRES ?' : language === 'de' ? 'FEEDBACK?' : 'FEEDBACK?'}
-            </span>
-          </button>
-
+            {copy.feedback}
+          </Button>
         </div>
       </div>
 
-      {/* Collapsible Feedback Form */}
       {showFeedback && (
         <div className="mb-8">
           <FeedbackForm
@@ -372,39 +328,16 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
         </div>
       )}
 
-      {/* Laptops Grid */}
       {sortedLaptops.length === 0 ? (
-        <div className="bg-card border border-border rounded-md p-12 text-center text-muted-foreground font-mono text-xs">
-          <p className="font-semibold mb-2">
-            {language === 'it' 
-              ? 'Nessun computer corrisponde alle marche selezionate.' 
-              : language === 'es'
-              ? 'Ningún portátil coincide con las marcas seleccionadas.'
-              : language === 'fr'
-              ? 'Aucun ordinateur ne correspond aux marques sélectionnées.'
-              : language === 'de'
-              ? 'Kein Laptop entspricht den ausgewählten Marken.'
-              : 'No laptops match the selected brands.'}
-          </p>
-          <button
-            onClick={handleClearBrands}
-            className="text-sm text-primary hover:underline font-semibold cursor-pointer"
-            type="button"
-          >
-            {language === 'it' 
-              ? 'Azzera i miei filtri marca' 
-              : language === 'es' 
-              ? 'Restablecer mis filtros de marca' 
-              : language === 'fr' 
-              ? 'Réinitialiser mes filtres de marque' 
-              : language === 'de' 
-              ? 'Meine Markenfilter zurücksetzen' 
-              : 'Reset my brand filters'}
-          </button>
+        <div className="border-y py-12">
+          <p className="font-semibold">{copy.empty}</p>
+          <Button variant="link" size="inline" className="mt-2" onClick={handleClearBrands}>
+            {copy.resetBrands}
+          </Button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {visibleLaptops.map((laptop) => (
               <LaptopCard
                 laptop={laptop}
@@ -416,27 +349,13 @@ const LaptopResults: React.FC<LaptopResultsProps> = ({
             ))}
           </div>
           {displayLimit < sortedLaptops.length && (
-            <div ref={sentinelRef} className="flex justify-center items-center py-12">
-              <div className="w-8 h-8 border-2 border-t-transparent border-primary rounded-full animate-spin"></div>
-            </div>
+            <div ref={sentinelRef} className="h-24" />
           )}
 
-          {/* Academic Prototype Footnote */}
-          <div className="mt-8 px-4 py-3 rounded-md bg-card/45 border border-border text-[10px] text-muted-foreground leading-relaxed text-center select-none font-mono">
-            🎓 {language === 'it' 
-              ? "Prototipo Accademico (Tesi 2025): Dimostrazione non commerciale basata sul catalogo storico Amazon aggiornato al 2023. Specifiche e prezzi d'archivio sono conservati a fini di ricerca e benchmarking." 
-              : language === 'es'
-              ? "Prototipo Académico (Tesis 2025): Demostración no comercial basada en el catálogo histórico de Amazon actualizado a 2023. Las especificaciones y precios de archivo se conservan para investigación."
-              : language === 'fr'
-              ? "Prototype Académique (Thèse 2025) : Démonstration non commerciale basée sur le catalogue historique Amazon mis à jour en 2023. Les spécifications et prix d'archive sont conservés à des fins d'évaluation."
-              : language === 'de'
-              ? "Akademischer Prototyp (Bachelorarbeit 2025): Nicht-kommerzielle Demonstration basierend auf dem historischen Amazon-Katalog (Stand: 2023). Spezifikationen und Archivpreise dienen Evaluierungszwecken."
-              : "Academic Prototype (2025 Thesis): Non-commercial demonstration utilizing the historical Amazon laptop catalog updated to 2023. Specifications and archival prices are retained for evaluation and research purposes."
-            }
-          </div>
+          <p className="mt-8 max-w-3xl text-sm text-muted-foreground">{copy.note}</p>
         </>
       )}
-    </div>
+    </section>
   );
 };
 

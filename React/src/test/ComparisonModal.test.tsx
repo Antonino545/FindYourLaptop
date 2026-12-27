@@ -69,8 +69,8 @@ describe('ComparisonModal', () => {
     const onClose = vi.fn()
     renderModal([makeLaptop()], onClose)
 
-    // The close button is the × character
-    const closeBtn = screen.getByText('×')
+    // The dialog's own close button comes first, before the per-laptop remove buttons
+    const [closeBtn] = screen.getAllByRole('button', { name: /close|chiudi/i })
     fireEvent.click(closeBtn)
 
     expect(onClose).toHaveBeenCalledWith(false)

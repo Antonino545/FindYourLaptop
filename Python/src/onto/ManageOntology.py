@@ -1,7 +1,8 @@
 import os
 from random import randint
 
-from owlready2 import onto_path, World, types, sync_reasoner_hermit, Thing, ObjectProperty, Not
+from owlready2 import onto_path, World, types, sync_reasoner_hermit, Thing, ObjectProperty, Not, \
+    OwlReadyInconsistentOntologyError
 
 
 class ManageOntology:
@@ -70,7 +71,7 @@ class ManageOntology:
                     if col == r_col and attrs != r_attrs and not r[1]:
                         # Create the conflicting attribute
                         tmp_not_attr = self.create_class(
-                            f'{col}:{r_attrs.lstrip('-')}',
+                            f"{col}:{r_attrs.lstrip('-')}",
                             parent=self.colum_class[self.columns.index(col)][1]
                         )
                         # Add negation of conflicting attribute
@@ -91,7 +92,7 @@ class ManageOntology:
             attr_name = attrs.lstrip('-')
 
             # Create attribute class
-            tmp_attr = self.create_class(f'{col}:{attr_name.replace(' ', '_')}',
+            tmp_attr = self.create_class(f"{col}:{attr_name.replace(' ', '_')}",
                                          parent=self.colum_class[self.columns.index(col)][1])
 
             if attrs.startswith('-'):
@@ -199,11 +200,9 @@ class ManageOntology:
         try:
             with self.onto:
                 sync_reasoner_hermit(self.my_world)
-                inconsistent_classes = list(self.my_world.inconsistent_classes())
-                return len(inconsistent_classes) == 0
-        except Exception as e:
-            print(f"Error during consistency check: {e}")
+        except OwlReadyInconsistentOntologyError:
             return False
+        return not list(self.my_world.inconsistent_classes())
 
     def is_consistent(self):
         return self.consistency()

@@ -15,14 +15,23 @@ import pandas as pd
 
 # All sizes that a laptop can legitimately ship with (in GB).
 _VALID_RAM_SIZES: frozenset[int] = frozenset(
-    {1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128}
+    {1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 48, 64, 96, 128}
 )
 
 
-def parse_ram_vectorized(series: pd.Series) -> pd.Series:
+_TITLE_RAM = r"\b(\d{1,3}\s*GB)\s*(?:LPDDR|DDR|RAM\b|Memory\b)"
+
+
+def parse_ram_vectorized(series: pd.Series, title_series: pd.Series | None = None) -> pd.Series:
     """
-    Vectorized version of parse_ram.
+    Vectorized version of parse_ram. Rows whose field gives no valid size
+    ("DDR5", empty) fall back to the size stated in the title.
     """
+    if title_series is not None:
+        ram = parse_ram_vectorized(series)
+        stated = title_series.astype(str).str.extract(_TITLE_RAM, flags=re.IGNORECASE, expand=False)
+        return ram.where(ram > 0, parse_ram_vectorized(stated))
+
     s = series.astype(str).str.strip().str.lower()
 
     # Extract value and unit

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { Button } from './ui/button';
 
 interface CookieConsentProps {
   onOpenTab: (tab: 'terms' | 'privacy' | 'cookies' | 'contact' | 'about') => void;
@@ -12,7 +13,7 @@ const CookieConsent: React.FC<CookieConsentProps> = ({ onOpenTab }) => {
   useEffect(() => {
     const consent = localStorage.getItem('cookieConsentAccepted');
     if (!consent) {
-      // Small timeout to make the slide-in transition visible
+      // Let the page settle before asking
       const timer = setTimeout(() => setIsVisible(true), 1000);
       return () => clearTimeout(timer);
     }
@@ -26,34 +27,17 @@ const CookieConsent: React.FC<CookieConsentProps> = ({ onOpenTab }) => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 max-w-sm md:max-w-md w-[calc(100vw-3rem)] bg-background/95 backdrop-blur-md border border-border shadow-2xl rounded-2xl p-5 md:p-6 text-foreground animate-in fade-in slide-in-from-bottom-5 duration-500">
-      <div className="flex flex-col gap-4">
-        <div>
-          <h3 className="text-lg font-bold text-primary flex items-center gap-2">
-            🍪 {t('cookieTitle')}
-          </h3>
-          <p className="text-sm text-foreground mt-2 leading-relaxed">
-            {t('cookieMessage')}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => onOpenTab('cookies')}
-            className="text-xs text-primary hover:underline bg-transparent border-none cursor-pointer py-2 px-3 font-semibold transition duration-150"
-          >
-            {t('cookieReadTerms')}
-          </button>
-          <button
-            type="button"
-            onClick={handleAccept}
-            className="bg-primary hover:bg-primary text-popover font-bold text-sm py-2 px-5 rounded-xl shadow-md hover:shadow-lg transition duration-200 transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-          >
-            {t('cookieAccept')}
-          </button>
-        </div>
+    <section
+      aria-labelledby="cookie-title"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-input bg-popover p-5 animate-in fade-in slide-in-from-bottom-4 duration-200 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:rounded-lg sm:border"
+    >
+      <h2 id="cookie-title" className="font-semibold">{t('cookieTitle')}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{t('cookieMessage')}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <Button size="sm" onClick={handleAccept}>{t('cookieAccept')}</Button>
+        <Button variant="link" size="inline" onClick={() => onOpenTab('cookies')}>{t('cookieReadTerms')}</Button>
       </div>
-    </div>
+    </section>
   );
 };
 

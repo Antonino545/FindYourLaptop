@@ -1,5 +1,7 @@
 import type { Laptop } from '../types/Laptop';
+import { X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Button } from './ui/button';
 
 interface Props {
     comparisonList: Laptop[];
@@ -19,42 +21,36 @@ export default function FloatingComparisonBar({
     if (comparisonList.length === 0) return null;
 
     return (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-background/95 backdrop-blur-md border border-border shadow-lg rounded-md px-4 py-3 flex flex-col md:flex-row items-center gap-3 md:gap-6 animate-in slide-in-from-bottom-10 duration-500 ease-out w-[calc(100vw-3rem)] md:w-auto max-w-lg md:max-w-none hover:border-primary/50 transition-all duration-300">
-            <div className="flex items-center gap-2 font-mono text-xs">
-                <span className="flex h-2 w-2 rounded-full bg-primary" />
-                <span className="font-semibold text-foreground">
-                    {comparisonList.length} {t('comparisonBarText')}
-                </span>
-            </div>
-            
-            <div className="flex items-center gap-2">
-                {comparisonList.map((item, idx) => (
-                    <div key={idx} className="relative w-8 h-8 rounded-sm bg-white p-1 border border-border flex items-center justify-center">
-                        <img src={item.Images} alt={item.Title} className="max-w-full max-h-full object-contain" />
-                        <button
-                            onClick={() => handleToggleCompare(item)}
-                            className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-sm bg-destructive text-primary-foreground flex items-center justify-center text-[9px] font-semibold hover:bg-destructive/90 transition-colors"
-                            title={t('close')}
-                        >
-                            ×
-                        </button>
-                    </div>
-                ))}
-            </div>
-
-            <div className="flex items-center gap-2 w-full md:w-auto font-mono">
-                <button
-                    onClick={() => setShowComparisonModal(true)}
-                    className="flex-1 md:flex-none bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs px-4 py-2 rounded-md transition duration-150"
-                >
-                    {t('comparisonCompareBtn')}
-                </button>
-                <button
-                    onClick={handleClearComparison}
-                    className="flex-1 md:flex-none bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground font-semibold text-xs px-3 py-2 rounded-md border border-border transition duration-150"
-                >
-                    {t('comparisonClear')}
-                </button>
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card animate-in slide-in-from-bottom-4 duration-200">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:px-6">
+                <ul className="flex items-center gap-2">
+                    {comparisonList.map(item => (
+                        <li key={item.Product_code}>
+                            <button
+                                type="button"
+                                onClick={() => handleToggleCompare(item)}
+                                className="group relative flex size-11 items-center justify-center rounded-md border bg-white p-1"
+                                title={`${t('close')}: ${item.Title}`}
+                            >
+                                <img src={item.Images || undefined} alt="" className="max-h-full max-w-full object-contain" />
+                                <span className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-sm bg-foreground text-background">
+                                    <X className="size-3" />
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+                <p className="type-data text-sm">
+                    <strong>{comparisonList.length}</strong> {t('comparisonBarText')}
+                </p>
+                <div className="flex w-full gap-2 sm:ml-auto sm:w-auto">
+                    <Button variant="ghost" className="flex-1" onClick={handleClearComparison}>
+                        {t('comparisonClear')}
+                    </Button>
+                    <Button className="flex-1" onClick={() => setShowComparisonModal(true)}>
+                        {t('comparisonCompareBtn')}
+                    </Button>
+                </div>
             </div>
         </div>
     );
