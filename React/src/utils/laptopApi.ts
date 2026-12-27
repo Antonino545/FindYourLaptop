@@ -196,18 +196,30 @@ export function filterLaptopsByAdvanced(laptops: Laptop[], filters: {
     budget: { min: number; max: number };
 }): Laptop[] {
     return laptops.filter(laptop => {
-        if (filters.os && !laptop.OS.toLowerCase().includes(filters.os.toLowerCase())) return false;
-        
+        if (filters.os) {
+            const norm = (s: string) => s.toLowerCase().replace(/[-\s]/g, '');
+            if (!norm(laptop.OS || '').includes(norm(filters.os))) return false;
+        }
+
         if (filters.processor) {
             let cpuFilter = filters.processor.toLowerCase();
             if (cpuFilter.startsWith('ryzen')) {
                 cpuFilter = cpuFilter.replace('ryzen', 'r');
             }
-            if (!laptop.CPU.toLowerCase().includes(cpuFilter)) return false;
+            if (!(laptop.CPU || '').toLowerCase().includes(cpuFilter)) return false;
         }
 
-        if (filters.ram && Number(laptop.RAM) !== Number(filters.ram)) return false;
-        if (filters.storage && !laptop.Storage.toString().includes(filters.storage.toString())) return false;
+        if (filters.ram) {
+            const laptopRam = parseInt(String(laptop.RAM ?? ''), 10);
+            const filterRam = parseInt(String(filters.ram), 10);
+            if (isNaN(laptopRam) || laptopRam !== filterRam) return false;
+        }
+
+        if (filters.storage) {
+            const storageStr = String(laptop.Storage || '').toLowerCase().replace(/\s+/g, '');
+            const filterStr = String(filters.storage).toLowerCase().replace(/\s+/g, '');
+            if (!storageStr.includes(filterStr)) return false;
+        }
         if (filters.store && (!laptop.Store || !laptop.Store.toLowerCase().includes(filters.store.toLowerCase()))) return false;
         if (filters.brand && (!laptop.Brand || !laptop.Brand.toLowerCase().includes(filters.brand.toLowerCase()))) return false;
         

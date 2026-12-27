@@ -239,9 +239,20 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
     useEffect(() => {
         if (searchMode !== 'semantic') return;
 
+        if (!semanticQuery.trim()) {
+            const keys = ['os', 'ram', 'storage', 'processor', 'brand', 'gpuType'] as const;
+            for (const key of keys) {
+                if (filters[key] !== '') handleFilterChange(key, '');
+            }
+            if (filters.budget.max !== 3000) {
+                handleBudgetChange('max', '3000');
+            }
+            return;
+        }
+
         const detectedFilters = detectSemanticFilters(semanticQuery);
         for (const [filterType, value] of Object.entries(detectedFilters)) {
-            if (filters[filterType as keyof typeof detectedFilters] !== value) {
+            if (value && filters[filterType as keyof typeof detectedFilters] !== value) {
                 handleFilterChange(filterType, value);
             }
         }
@@ -250,22 +261,8 @@ const GuidedFinderWizard: React.FC<GuidedFinderWizardProps> = ({
         if (detectedBudget !== null && detectedBudget !== filters.budget.max) {
             handleBudgetChange('max', detectedBudget.toString());
             handleBudgetChange('tierFrom', '0');
-        } else if (detectedBudget === null && !semanticQuery.trim() && filters.budget.max !== 3000) {
-            handleBudgetChange('max', '3000');
         }
-    }, [
-        semanticQuery,
-        searchMode,
-        filters.os,
-        filters.ram,
-        filters.storage,
-        filters.processor,
-        filters.brand,
-        filters.gpuType,
-        filters.budget.max,
-        handleFilterChange,
-        handleBudgetChange
-    ]);
+    }, [semanticQuery, searchMode]);
 
     useEffect(() => {
         if (!showAdvancedSpecs || !advancedFiltersRef.current) return;
